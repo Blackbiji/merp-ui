@@ -1,3 +1,4 @@
+import { installSkillPickerSpecializations } from "./merp-rmu/skill-picker-specializations.js";
 import { installMerpLoreSelectors } from "./merp-rmu/lore-selectors.js";
 import { registerCreationLoreGuidance } from "./merp-rmu/creation-lore-guidance.js";
 import { registerCreationTalentsOrder } from "./merp-rmu/creation-talents-order.js";
@@ -520,6 +521,7 @@ Hooks.once("ready", async () => {
   installMerpPrimeStatHelper();
   await installRmuCreationPrototypeFixes();
   try { await installMerpLoreSelectors(); } catch(error) { console.warn("merp-ui | Lore selectors", error); }
+  try { await installSkillPickerSpecializations(); } catch(error) { console.warn("merp-ui | Skill specialization pickers", error); }
   try { await installWhitfordHobbies(); } catch(error) { console.warn("merp-ui | Hobby Whitford non disponibles", error); }
   await installMerpSpecialPowerManeuverResults();
 

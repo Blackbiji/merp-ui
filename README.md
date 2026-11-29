@@ -1,10 +1,19 @@
-# MERP-ui 2.0.21
+# MERP-ui 2.0.22
 
 **MERP-UI** is a free, unofficial, non-commercial English/French module for **Foundry Virtual Tabletop**, designed to bring Middle-earth-oriented content to the **Rolemaster Unified (RMU)** system. RMU remains the rules engine: MERP-UI provides supplemental content, presentation and localization rather than replacing RMU.
 
 > **Rights and naming.** **Rolemaster Unified (RMU)** is a copyrighted and trademarked property of **Iron Crown Enterprises Ltd (ICE)**. **MERP-RMU** is used purely as a **descriptive title**, without any intention of challenging ICE's rights. This is an **unofficial** fan add-on: it is not authorised, licensed, affiliated with or endorsed by ICE or by Tolkien/Middle-earth rights holders. ICE's rights in RMU do not constitute permission to use Middle-earth material. See [NOTICE.md](NOTICE.md) and the [next-release rights checklist](docs/RIGHTS-CHECKLIST-NEXT-RELEASE.md).
 
-**Release:** 2.0.21 (24 November 2026). Fix redundant Race/Culture/Profession descriptions and historical variants in newly created RMU Actors. The eleven prebuilt Foundry Compendiums and earlier releases are retained.
+**Release:** 2.0.22 (29 November 2026). Bilingual Middle-earth skill specialisation menus, unified Lore selectors, culture-aware labels and improved character sheet header readability. The eleven native Foundry Compendiums and prior fixes are retained.
+
+## 2.0.22 — Middle-earth skill specialisations, Lore selectors and sheet header (29 November 2026)
+
+- Localise and curate the skill specialisation menus for MERP-ui using the RMU 1.4.103 Core Law reference. Remove unsuitable modern or setting-inappropriate suggestions; retain manual specialisation entry and existing Actor skills.
+- Pilotage, Survival, Administration, Trade and other affected skills have consistent French/English suggestions, including the 13 Survival environments plus Own Region.
+- Show the Actor's actual culture in place of Own Culture when available, without changing its technical value.
+- Replace duplicate native Lore selectors with the MERP hierarchy; separate Beast and Creature Lore, remove chapter numbering, and organise Regional and Racial Lore by region/subregion and people/culture.
+- Increase character sheet header height for Initiative and improve the contrast of Level and XP labels.
+- These three focused patches were validated by the author in Foundry. Existing RMU rules, ranks, Lore RollTables and eleven Compendiums are preserved.
 
 ## 2.0.21 — Lightweight Actor identities (24 November 2026)
 

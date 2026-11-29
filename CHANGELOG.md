@@ -1,5 +1,15 @@
 # MERP-ui — Changelog
 
+## 2.0.22 — Middle-earth skill specialisations, Lore selectors and sheet header (29 November 2026)
+
+- Localise and curate the skill specialisation menus for MERP-ui using the RMU 1.4.103 Core Law reference. Remove unsuitable modern or setting-inappropriate suggestions; retain manual specialisation entry and existing Actor skills.
+- Pilotage, Survival, Administration, Trade and other affected skills have consistent French/English suggestions, including the 13 Survival environments plus Own Region.
+- Show the Actor's actual culture in place of Own Culture when available, without changing its technical value.
+- Replace duplicate native Lore selectors with the MERP hierarchy; separate Beast and Creature Lore, remove chapter numbering, and organise Regional and Racial Lore by region/subregion and people/culture.
+- Increase character sheet header height for Initiative and improve the contrast of Level and XP labels.
+- These three focused patches were validated by the author in Foundry. Existing RMU rules, ranks, Lore RollTables and eleven Compendiums are preserved.
+
+
 ## 2.0.21 — Lightweight Race, Culture and Profession Items (24 November 2026)
 
 - Fix an incomplete 2.0.6 Actor-identity compactor: both generated \`compendiumAgeVariants\` / \`compendiumLocalizations\` and source \`ageVariants\` / \`localizations\` flags are removed from *embedded* MERP-ui Race, Culture and Profession Items.

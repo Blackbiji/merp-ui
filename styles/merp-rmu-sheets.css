@@ -2757,3 +2757,25 @@ html body.game.system-rmu.theme-dark {
   font-size: 12px !important;
   line-height: 1.2 !important;
 }
+
+/* MERP-ui 2.0.22 — Compact actor header: keep Initiative fully visible.
+ * RMU 1.4.103 sets both height and flex-basis to 6rem; override both.
+ * Scope to Actor sheets and their actual native header, not Item sheets.
+ */
+.rmu-appv2-sheet.rmu-actor-sheet.merp-ui-actor .sheet-header:has(> .rmu-header-grid) {
+  height: 7rem !important;
+  min-height: 7rem !important;
+  flex: 0 0 7rem !important;
+}
+
+/* Level / XP labels: the last native stats column is language-independent.
+ * Match the light grey resource labels on the left; keep values unchanged.
+ */
+.rmu-appv2-sheet.rmu-actor-sheet.merp-ui-actor
+.sheet-header > .rmu-header-grid > .rmu-header-stats-col:last-child
+> .rmu-header-stat-row > .label {
+  background: #e3e3e3 !important;
+  color: #202020 !important;
+  -webkit-text-fill-color: #202020 !important;
+  text-shadow: none !important;
+}

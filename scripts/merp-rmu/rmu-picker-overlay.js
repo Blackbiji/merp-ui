@@ -6,6 +6,10 @@
 import { loadSharedSkillRegistry, loadSharedSkillCategoryRegistry } from "../skill-registry.js";
 import { contentLanguage } from "./localization.js";
 import {
+  readablePickerLabel, pickerSkillKey, skillPickerName, specializationLabel,
+  preparedPickerContext, ownCultureLabel, isOwnCulture
+} from "./skill-picker-specializations.js";
+import {
   actorMerpCultureKey, compatibleProfessionRows
 } from "./profession-compatibility.js";
 
@@ -67,8 +71,11 @@ function normalize(value) {
   return String(value ?? "").normalize("NFKC").replace(/\s+/g, " ").trim().toLocaleLowerCase("fr");
 }
 function add(map, source, translation) {
+  // RMU's i18n tables also contain nested objects, not just string labels.
+  // Do not stringify these as "[object Object]" or overwrite reviewed labels.
   const key = normalize(source);
-  if (key && translation && normalize(translation) !== key) map.set(key, String(translation).trim());
+  const label = readablePickerLabel(translation, "fr");
+  if (key && label && label !== "[object Object]" && normalize(label) !== key) map.set(key, label);
 }
 function isFrench() {
   // Match the selected MERP-RMU editorial language, even when Foundry's UI
@@ -113,7 +120,28 @@ async function dictionary() {
     } catch (error) {
       console.debug("merp-ui | Ressource des libellés FR RMU indisponible", error);
     }
-    return {names, cats, specs};
+    const inverse = new Map();
+    const ambiguous = new Set();
+    for (const [key, label] of specs) {
+      const normalized = normalize(label);
+      if (inverse.has(normalized) && normalize(inverse.get(normalized)) !== key) ambiguous.add(normalized);
+      // Raw i18n keys may not be printable English; fetch actual EN strings below.
+      inverse.set(normalized, key);
+    }
+    const specsEn = new Map();
+    try {
+      const path = foundry?.utils?.getRoute?.("systems/rmu/lang/en.json") ?? "systems/rmu/lang/en.json";
+      const response = await fetch(path);
+      if (response.ok) {
+        const json = await response.json();
+        for (const [raw, value] of Object.entries(json?.RMU?.Specializations ?? {})) {
+          const fr = specs.get(normalize(raw));
+          const en = readablePickerLabel(value, "en");
+          if (fr && en && !ambiguous.has(normalize(fr))) specsEn.set(normalize(fr),en);
+        }
+      }
+    } catch (error) { console.debug("merp-ui | Ressource EN RMU indisponible", error); }
+    return {names, cats, specs, specsEn};
   })().catch(error => {dictionaryPromise = null; throw error;});
   return dictionaryPromise;
 }
@@ -154,14 +182,130 @@ function translateNode(node, table) {
   const after = translated(text, table);
   if (after !== text) node.textContent = after;
 }
-function localizeControls(root, dict) {
-  for (const select of root.querySelectorAll("select")) {
-    const field = select.name;
-    const table = field === "category" ? dict.cats : field === "skill" ? dict.names : dict.specs;
-    // Text only: never reorder, remove or reparent <option> nodes; RMU uses indices.
-    for (const opt of select.options) translateNode(opt, table);
+// Keep the actual native option value if RMU omitted an explicit value attribute.
+function setOptionLabel(opt, label) {
+  if (!label || label === "[object Object]" || opt.textContent.trim() === label.trim()) return;
+  if (!opt.hasAttribute("value")) opt.setAttribute("value", opt.value);
+  opt.textContent = label;
+}
+const originalCultureOptions = new WeakMap();
+const originalComboOptions = new WeakMap();
+function fieldKind(select) {
+  const field = `${select.name ?? ""} ${select.id ?? ""} ${select.dataset?.action ?? ""} ${select.getAttribute("aria-label") ?? ""}`;
+  if (select.name === "special" || select.id === "selections" || /speciali[sz]ation|specialIndex|special-index|special_index|selectedSpecial|spécialisation/i.test(field)) return "spec";
+  if (/category|catégorie/i.test(field)) return "category";
+  if (/skill|compétence/i.test(field)) return "skill";
+  return null;
+}
+function nativeOptionLabel(opt, key, kind, context, lang) {
+  const raw = opt.value, shown = opt.textContent.trim();
+  if (kind === "skill") {
+    const index = /^\d+$/.test(raw) ? Number(raw) : -1;
+    const row = index >= 0 ? context.skillRows?.[index] : null;
+    const selected = pickerSkillKey(row) ?? pickerSkillKey(raw) ?? pickerSkillKey(shown);
+    if (selected) return skillPickerName(selected, lang);
+    if (shown === "[object Object]") {
+      if (opt.selected && key) return skillPickerName(key, lang);
+      const name = readablePickerLabel(row?.name,lang);
+      if(name)return name;
+    }
+    return null;
   }
-  for (const opt of root.querySelectorAll(".rmu-combobox-option")) translateNode(opt, dict.specs);
+  if (!key || kind !== "spec") return null;
+  // Numeric values are RMU row indices; never substitute a localized value.
+  const index = /^\d+$/.test(raw) ? Number(raw) : -1;
+  const byIndex = index >= 0 && index < context.options.length ? context.options[index] : null;
+  return specializationLabel(key, byIndex ?? raw, lang) ?? specializationLabel(key, shown, lang);
+}
+function ownCultureOption(opt, name, lang) {
+  const previous = originalCultureOptions.get(opt);
+  if (isOwnCulture(opt.value) || isOwnCulture(opt.textContent) ||
+      (previous?.value === opt.value && previous?.label === opt.textContent.trim())) {
+    const label = name ?? (lang === "fr" ? "Culture d’origine" : "Own Culture");
+    setOptionLabel(opt, label);
+    originalCultureOptions.set(opt,{value:opt.value,label});
+    return true;
+  }
+  return false;
+}
+function localizeSkillMenus(root, app, dict, lang, cultureName) {
+  const context = preparedPickerContext(app) ?? {key: pickerSkillKey(app?._selectedSkill),options:app?._selectedSkill?.options??[]};
+  const key = context.key;
+  // Never relabel a spell list or a different skill's specialization from a
+  // coincidental shared word in the glossary. Scope translations to the picker.
+  for (const select of root.querySelectorAll("select")) {
+    const options = [...select.options];
+    let kind = fieldKind(select);
+    if (!kind && key) {
+      const skillMatch = options.some(o => pickerSkillKey(o.value) || pickerSkillKey(o.textContent));
+      const specMatch = options.some(o => specializationLabel(key,o.value,lang) || specializationLabel(key,o.textContent,lang));
+      if ((skillMatch || options.some(o => o.selected && o.textContent.trim() === "[object Object]")) && !specMatch) kind = "skill";
+      else if (specMatch && !skillMatch) kind = "spec";
+    }
+    for (const opt of options) {
+      if (ownCultureOption(opt,cultureName,lang)) continue;
+      if (select.closest("[data-merp-lore-picker]")) continue;
+      const label = nativeOptionLabel(opt,key,kind,context,lang);
+      if (label) {setOptionLabel(opt,label); continue;}
+      if (lang === "fr") {
+        const table = kind === "category" ? dict.cats : kind === "skill" ? dict.names : dict.specs;
+        setOptionLabel(opt,translated(opt.textContent,table));
+      } else if (key && kind === "spec") {
+        // Unique reverse matches from the official RMU dictionary only.
+        const shown = normalize(opt.textContent);
+        const original = dict.specsEn.get(shown);
+        if (original) setOptionLabel(opt,original);
+      }
+    }
+  }
+  for (const opt of root.querySelectorAll(".rmu-combobox-option")) {
+    const combo = opt.closest(".rmu-combobox");
+    if (combo?.querySelector("input")?.id !== "selections") continue;
+    const priorCombo = originalComboOptions.get(opt);
+    const shown = opt.textContent.trim();
+    const raw = priorCombo?.label === shown && priorCombo?.value === opt.dataset?.value
+      ? priorCombo.raw : opt.dataset?.value ?? shown;
+    const previous = originalCultureOptions.get(opt);
+    if (isOwnCulture(raw) || (previous?.label === opt.textContent.trim() && previous?.value === opt.dataset?.value)) {
+      const label = cultureName ?? (lang === "fr" ? "Culture d’origine" : "Own Culture");
+      replacePlainText(opt,label);
+      originalCultureOptions.set(opt,{value:opt.dataset?.value,label});
+      continue;
+    }
+    const index = /^\d+$/.test(raw) ? Number(raw) : -1;
+    const indexed = index >= 0 && index < context.options.length ? context.options[index] : null;
+    const label = key && (specializationLabel(key,indexed ?? raw,lang) ?? specializationLabel(key,shown,lang));
+    if (label) {
+      replacePlainText(opt,label);
+      originalComboOptions.set(opt,{raw,value:opt.dataset?.value,label});
+    }
+    else if (lang === "fr") translateNode(opt,dict.specs);
+    else if (key) {const en = dict.specsEn.get(normalize(opt.textContent)); if (en) replacePlainText(opt,en);}
+  }
+  // Free-entry RMU combo: localize the chosen value too, without writing
+  // a translated value into the native response or touching arbitrary text.
+  const input=root.querySelector('input#selections[name="specialInput"]');
+  const current=app?._enteredSpecialization;
+  if(input && current && key){
+    const label=specializationLabel(key,current,lang);
+    const fr=specializationLabel(key,current,"fr"), en=specializationLabel(key,current,"en");
+    if(label && [current,fr,en].includes(input.value) && input.value!==label)input.value=label;
+  }
+  if(input && isOwnCulture(current) && cultureName)input.value=cultureName;
+
+}
+function localizeControls(root, dict, app, lang, cultureName) {
+  const isSkillDialog = root.classList.contains("rmu-add-untrained-skill-dialog") || root.classList.contains("rmu-culture-skill-dialog");
+  if (isSkillDialog) localizeSkillMenus(root, app, dict, lang, cultureName);
+  else if (lang === "fr") {
+    for (const select of root.querySelectorAll("select")) {
+      const field = select.name;
+      const table = field === "category" ? dict.cats : field === "skill" ? dict.names : dict.specs;
+      for (const opt of select.options) setOptionLabel(opt,translated(opt.textContent,table));
+    }
+    for (const opt of root.querySelectorAll(".rmu-combobox-option")) translateNode(opt, dict.specs);
+  }
+  if (lang !== "fr") return;
   for (const field of root.querySelectorAll(".rmu-row-add-skill .rmu-label, .rmu-row-culture-skill .rmu-label")) {
     const t = field.textContent?.trim().replace(/:$/, "");
     const translatedLabel = CHROME.get(t) ?? (t === "Skill category" ? "Catégorie de compétences" : null);
@@ -222,11 +366,16 @@ async function decorate(app, html) {
     const label = fr ? CHROME.get(source) : ({"Races communes":"Common races", "Races restreintes":"Restricted races"}[source]);
     if (label) replacePlainText(heading, label);
   }
-  if (!fr) return;
-  const dict = await dictionary();
+  const skillDialog = type === "rmu-add-untrained-skill-dialog" || type === "rmu-culture-skill-dialog";
+  if (!fr && !skillDialog) return;
+  const lang = fr ? "fr" : "en";
+  const [dict, cultureName] = await Promise.all([dictionary().catch(error => {
+    console.warn("merp-ui | Skill label dictionary unavailable", error);
+    return {names:new Map(),cats:new Map(),specs:new Map(),specsEn:new Map()};
+  }), skillDialog ? ownCultureLabel(app, lang) : null]);
   // A modal might have closed while dictionaries were loading.
-  if (!root.isConnected) return;
-  localizeControls(root, dict);
+  if (!root.isConnected || isFrench() !== fr) return;
+  localizeControls(root, dict, app, lang, cultureName);
 }
 function register(app, html) {
   const root = getRoot(app, html);

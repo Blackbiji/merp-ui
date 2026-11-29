@@ -5,6 +5,9 @@
  * native dialog response; the native dialog still handles Add/Cancel.
  */
 
+import { contentLanguage } from "./localization.js";
+import { ownCultureLabel } from "./skill-picker-specializations.js";
+
 const MODULE = "merp-ui";
 const CUSTOM = "__merp_custom__";
 const entry = (value, fr, en = value, children = null) => ({ value, fr, en, children });
@@ -21,58 +24,61 @@ const LORE = Object.freeze({
   ],
   // Organisation after the supplied Creatures of Middle-earth table of contents:
   // chapters 5.0 Animal Glossary and 6.0 Monster Glossary.
-  // This is a hierarchy of *existing* native RMU Creature Lore specialisations.
+  // These are editorial knowledge domains within the native RMU Creature Lore skill.
   // It does NOT create an "Animal Lore" RMU skill or award free ranks.
   // Preserve old technical leaf strings to avoid invalidating saved characters.
   // Extra species/subtypes are MERP-UI specialisations, not book section titles.
   "Creature Lore": [
-    entry("Animal Glossary", "5.0 — Bestiaire animal", "5.0 — Animal Glossary", [
-      entry("Bats and Birds", "5.1 — Chauves-souris et Oiseaux", "5.1 — Bats and Birds"),
-      entry("Water Beasts", "5.2 — Animaux aquatiques", "5.2 — Water Beasts"),
-      entry("Potili (Insects & Spiders)", "5.3 — Potili (Insectes et Araignées)", "5.3 — Potili (Insects & Spiders)"),
-      entry("Rávatsar (Amphibians & Reptiles)", "5.4 — Rávatsar (Amphibiens et Reptiles)", "5.4 — Rávatsar (Amphibians & Reptiles)"),
-      entry("Lassanakûni (Leaf-Eaters)", "5.5 — Lassanakûni (Mangeurs de feuilles)", "5.5 — Lassanakûni (Leaf-Eaters)", [
+    entry("Animal Glossary", "Connaissance des Bêtes", "Beast Lore", [
+      entry("Bats and Birds", "Chauves-souris et Oiseaux", "Bats and Birds"),
+      entry("Water Beasts", "Animaux aquatiques", "Water Beasts"),
+      entry("Potili (Insects & Spiders)", "Potili (Insectes et Araignées)", "Potili (Insects & Spiders)"),
+      entry("Rávatsar (Amphibians & Reptiles)", "Rávatsar (Amphibiens et Reptiles)", "Rávatsar (Amphibians & Reptiles)"),
+      entry("Lassanakûni (Leaf-Eaters)", "Lassanakûni (Mangeurs de feuilles)", "Lassanakûni (Leaf-Eaters)", [
         entry("Leaf-Eaters", "Herbivores — général", "Leaf-Eaters — general"),
         entry("Mumakil", "Mûmakil", "Mûmakil")
       ]),
-      entry("Riding and Draft Animals", "5.6 — Animaux de monte et de trait", "5.6 — Riding and Draft Animals", [
+      entry("Riding and Draft Animals", "Animaux de monte et de trait", "Riding and Draft Animals", [
         entry("Draft Animals", "Animaux de trait — général", "Draft Animals — general"),
         entry("Mearas", "Mearas")
       ]),
-      entry("Apsanakûni (Meat-Eaters)", "5.7 — Apsanakûni (Carnivores)", "5.7 — Apsanakûni (Meat-Eaters)", [
+      entry("Apsanakûni (Meat-Eaters)", "Apsanakûni (Carnivores)", "Apsanakûni (Meat-Eaters)", [
         entry("Meat-Eaters", "Carnivores — général", "Meat-Eaters — general"),
         entry("Wolves", "Loups", "Wolves")
       ]),
-      entry("Other Dangerous Animals", "5.8 — Autres animaux dangereux", "5.8 — Other Dangerous Animals")
+      entry("Other Dangerous Animals", "Autres animaux dangereux", "Other Dangerous Animals")
     ]),
-    entry("Monster Glossary", "6.0 — Bestiaire monstrueux", "6.0 — Monster Glossary", [
-      entry("Demonic Water Monsters", "6.1 — Monstres aquatiques démoniaques", "6.1 — Demonic Water Monsters", [
+    entry("Monster Glossary", "Connaissance des Créatures", "Creature Lore", [
+      entry("Demonic Water Monsters", "Monstres aquatiques démoniaques", "Demonic Water Monsters", [
         entry("Demonic Water Monsters", "Monstres aquatiques démoniaques — général", "Demonic Water Monsters — general"),
         entry("Watcher in the Water", "Guetteur de l’Eau", "Watcher in the Water")
       ]),
-      entry("Animate Plants", "6.2 — Plantes animées", "6.2 — Animate Plants"),
-      entry("Demons", "6.3 — Démons", "6.3 — Demons", [
+      entry("Animate Plants", "Plantes animées", "Animate Plants"),
+      entry("Demons", "Démons", "Demons", [
         entry("Demons", "Démons — général", "Demons — general"),
         entry("Balrogs", "Balrogs"),
         entry("Shadows of Angband", "Ombres d’Angband (MERP/ICE)", "Shadows of Angband (MERP/ICE)")
       ]),
-      entry("Dragons", "6.4 — Dragons", "6.4 — Dragons", [
-        entry("Cave-drakes", "6.4.1 — Dragons des cavernes", "6.4.1 — Cave-drakes"),
-        entry("Cold-drakes", "6.4.2 — Dragons froids", "6.4.2 — Cold-drakes"),
-        entry("Fire-drakes", "6.4.3 — Dragons de feu", "6.4.3 — Fire-drakes"),
-        entry("Water Drakes", "6.4.4 — Dragons des eaux", "6.4.4 — Water Drakes"),
-        entry("Were-worms", "6.4.5 — Vers-garous", "6.4.5 — Were-worms"),
+      entry("Dragons", "Dragons", "Dragons", [
+        entry("Dragons", "Dragons — général", "Dragons — general"),
+        entry("Cave-drakes", "Dragons des cavernes", "Cave-drakes"),
+        entry("Cold-drakes", "Dragons froids", "Cold-drakes"),
+        entry("Fire-drakes", "Dragons de feu", "Fire-drakes"),
+        entry("Water Drakes", "Dragons des eaux", "Water Drakes"),
+        entry("Were-worms", "Vers-garous", "Were-worms"),
         entry("Winged Dragons", "Dragons ailés (spécialisation MERP-UI)", "Winged Dragons (MERP-UI specialization)"),
         entry("Long-worms", "Vers et Dragons rampants (spécialisation MERP-UI)", "Long-worms (MERP-UI specialization)")
       ]),
-      entry("Flying Monsters", "6.5 — Monstres volants", "6.5 — Flying Monsters", [
+      entry("Flying Monsters", "Monstres volants", "Flying Monsters", [
         entry("Flying Monsters", "Monstres volants — général", "Flying Monsters — general"),
         entry("Great Eagles", "Grands Aigles", "Great Eagles")
       ]),
-      entry("Giant Races", "6.6 — Races géantes", "6.6 — Giant Races", [
-        entry("Giants", "6.6.1 — Géants", "6.6.1 — Giants"),
-        entry("Trolls", "6.6.2 — Trolls", "6.6.2 — Trolls", [
+      entry("Giant Races", "Races géantes", "Giant Races", [
+        entry("Giants", "Géants", "Giants"),
+        entry("Trolls", "Trolls", "Trolls", [
+          entry("Trolls", "Trolls — général", "Trolls — general"),
           entry("Cave Trolls", "Trolls des Cavernes"),
+          entry("Forest Trolls", "Trolls des Forêts"),
           entry("Snow Trolls", "Trolls des Neiges"),
           entry("Hill Trolls", "Trolls des Collines"),
           entry("Mountain Trolls", "Trolls des Montagnes"),
@@ -80,12 +86,12 @@ const LORE = Object.freeze({
           entry("Olog-hai", "Olog-hai")
         ])
       ]),
-      entry("Pûkel-creatures", "6.7 — Créatures Pûkel", "6.7 — Pûkel-creatures"),
-      entry("Giant Spiders and Insects", "6.8 — Araignées et Insectes géants", "6.8 — Giant Spiders and Insects", [
+      entry("Pûkel-creatures", "Créatures Pûkel", "Pûkel-creatures"),
+      entry("Giant Spiders and Insects", "Araignées et Insectes géants", "Giant Spiders and Insects", [
         entry("Giant Spiders and Insects", "Araignées et Insectes géants — général", "Giant Spiders and Insects — general"),
         entry("Great Spiders", "Araignées géantes", "Great Spiders")
       ]),
-      entry("Undead Beings", "6.9 — Êtres morts-vivants", "6.9 — Undead Beings", [
+      entry("Undead Beings", "Êtres morts-vivants", "Undead Beings", [
         entry("Undead Beings", "Morts-vivants — général", "Undead Beings — general"),
         entry("Nazgul", "Nazgûl", "Nazgûl"),
         entry("Barrow-wights", "Êtres des Galgals"),
@@ -93,54 +99,111 @@ const LORE = Object.freeze({
         entry("Vampires", "Vampires"),
         entry("Wargs", "Ouargues (classification MERP/ICE)", "Wargs (MERP/ICE classification)"),
         entry("Werewolves", "Loups-garous", "Werewolves")
-      ])
-    ]),
-    // Species not contained in chapters 5 and 6 of the supplied book remain
-    // available, without pretending they are sections from that book.
-    entry("Other Peoples", "Peuples hors de ces deux bestiaires", "Peoples outside these two glossaries", [
-      entry("Orcs", "Orques (Yrch)", "Orcs (Yrch)", [
-        entry("Snaga", "Snaga"),
-        entry("Common Orcs", "Orques communs"),
-        entry("Uruk-hai", "Uruk-hai")
       ]),
-      entry("Half-orcs and Orc-men", "Demi-orques et Hommes-orques")
+      // Existing non-book topics are kept separate from the book families.
+      entry("Other Peoples", "Autres créatures et peuples", "Other Creatures and Peoples", [
+        entry("Orcs", "Orques (Yrch)", "Orcs (Yrch)", [
+          entry("Orcs", "Orques — général", "Orcs — general"),
+          entry("Snaga", "Snaga"),
+          entry("Common Orcs", "Orques communs"),
+          entry("Uruk-hai", "Uruk-hai")
+        ]),
+        entry("Half-orcs and Orc-men", "Demi-orques et Hommes-orques")
+      ])
     ]),
     entry(CUSTOM, "Autre — À définir", "Other — Specify")
   ],
   "Racial Lore": [
     entry("Own Culture", "Culture d’origine", "Own Culture"),
+    entry("Men", "Hommes", "Men", [
+      entry("Men", "Hommes — général", "Men — general"),
+      entry("Covsheknarod — Êluzan", "Covsheknarod — Êluzan", "Covsheknarod — Êluzan"),
+      entry("Dunlendings", "Daen Lintis — Dunlendings", "Daen Lintis — Dunlendings"),
+      entry("Druedain", "Drúedain / Woses — Drughu", "Drúedain / Woses — Drughu"),
+      entry("Gimútéothraim — Éothraim", "Gimútéothraim — Éothraim", "Gimútéothraim — Éothraim"),
+      entry("Hillmen — Men of the Hills", "Hommes des Collines — Hillmen", "Hillmen — Men of the Hills"),
+      entry("Honnin — Suzamatu", "Honnin — Suzamatu", "Honnin — Suzamatu"),
+      entry("Beffraens", "Beffraens", "Beffraens"),
+      entry("Beornings", "Béornides", "Beornings"),
+      entry("Corsairs of Umbar", "Corsaires d’Umbar", "Corsairs of Umbar"),
+      entry("Dorwinrim", "Dorwinrim", "Dorwinrim"),
+      entry("Easterlings", "Orientaux", "Easterlings"),
+      entry("Eriadorians — Country Folk", "Eriadoriens — Ruraux", "Eriadorians — Country Folk"),
+      entry("Eriadorians — Townsfolk", "Eriadoriens — Urbains", "Eriadorians — Townsfolk"),
+      entry("Gondorians", "Gondoriens", "Gondorians"),
+      entry("Gramuz", "Gramuz", "Gramuz"),
+      entry("Haruze", "Haruze", "Haruze"),
+      entry("Northmen", "Hommes du Nord urbanisés", "Urbanised Northmen"),
+      entry("Rohirrim", "Rohirrim", "Rohirrim"),
+      entry("Variags", "Variags", "Variags"),
+      entry("Woodmen", "Hommes des Bois", "Woodmen"),
+      entry("Lossoth", "Lossoth", "Lossoth"),
+      entry("Merimetsästäjät", "Merimetsästäjät", "Merimetsästäjät"),
+      entry("Narodbrijig — Hill People", "Narodbrijig — Peuple des Collines", "Narodbrijig — Hill People"),
+      entry("Rijeshnarod", "Rijeshnarod", "Rijeshnarod"),
+      entry("Eriadorians", "Eriadoriens — général", "Eriadorians — general"),
+      entry("Haradrim", "Haradrim", "Haradrim"),
+    ]),
+    entry("Dunedain", "Dúnedain", "Dúnedain", [
+      entry("Black Númenóreans", "Númenóréens Noirs", "Black Númenóreans"),
+      entry("Dunedain of Gondor", "Dúnedain du Gondor", "Dúnedain of Gondor"),
+      entry("Dunedain of Arnor", "Dúnedain du Royaume Perdu", "Dúnedain of the Lost Kingdom"),
+      entry("Dunedain", "Dúnedain — général", "Dúnedain — general"),
+    ]),
     entry("Elves", "Elfes", "Elves", [
-      entry("Vanyar", "Vanyar"), entry("Noldor", "Noldor"),
-      entry("Teleri", "Teleri"), entry("Sindar", "Sindar"),
-      entry("Nandor", "Nandor"), entry("Silvan Elves", "Elfes sylvains"),
-      entry("Avari", "Avari"), entry("Penni", "Penni")
+      entry("Elves", "Elfes — général", "Elves — general"),
+      entry("Avari", "Avari", "Avari"),
+      entry("Nandor", "Nandor", "Nandor"),
+      entry("Noldor", "Noldor", "Noldor"),
+      entry("Silvan Elves", "Elfes sylvains", "Silvan Elves"),
+      entry("Sindar", "Sindar", "Sindar"),
+      entry("Vanyar", "Vanyar", "Vanyar"),
+      entry("Fuinar", "Fuinar", "Fuinar"),
+      entry("Kuorind — Ûshasai", "Kuorind — Ûshasai", "Kuorind — Ûshasai"),
+      entry("Luindrim — Foredhil / Iaurwaith", "Luindrim — Foredhil / Iaurwaith", "Luindrim — Foredhil / Iaurwaith"),
+      entry("Pêdi — Jashcâi", "Pêdi — Jashcâi", "Pêdi — Jashcâi"),
+      entry("Penni", "Penni", "Penni"),
+      entry("Teleri", "Teleri — Falmari", "Teleri — Falmari"),
     ]),
     entry("Dwarves", "Nains", "Dwarves", [
-      entry("Longbeards (Durin)", "Longues-Barbes (Durin)"),
-      entry("Firebeards (Dwalin)", "Barbes-de-Feu (Dwálin)"),
-      entry("Broadbeams (Thrar)", "Torses-Larges (Thrár)"),
-      entry("House of Bavor", "Maison de Bávor"),
-      entry("House of Thelor", "Maison de Thelór"),
-      entry("House of Druin", "Maison de Drúin"),
-      entry("House of Barin", "Maison de Barin")
-    ]),
-    entry("Men", "Hommes", "Men", [
-      entry("Dunedain of Arnor", "Dúnedain d’Arnor"),
-      entry("Dunedain of Gondor", "Dúnedain du Gondor"),
-      entry("Rohirrim", "Rohirrim"), entry("Beornings", "Béornides"),
-      entry("Northmen", "Hommes du Nord"), entry("Dunlendings", "Dunlendings"),
-      entry("Easterlings", "Orientaux"), entry("Haradrim", "Haradrim"),
-      entry("Druedain", "Drúedain")
+      entry("Dwarves", "Nains — général", "Dwarves — general"),
+      entry("House of Barin", "Maison de Barin — Mèches-Noires", "House of Barin — Blacklocks"),
+      entry("House of Bavor", "Maison de Bávor — Barbes-Raides", "House of Bávor — Stiffbeards"),
+      entry("House of Druin", "Maison de Drúin — Pieds-de-Pierre", "House of Drúin — Stonefoots"),
+      entry("Longbeards (Durin)", "Maison de Durin — Longues-Barbes", "House of Durin — Longbeards"),
+      entry("House of Thelor", "Maison de Thelór — Poings-de-Fer", "House of Thelór — Ironfists"),
+      entry("Houses of Dwálin and Thrár — Firebeards and Broadbeams", "Maisons de Dwálin et de Thrár — Barbes-de-Feu et Torses-Larges", "Houses of Dwálin and Thrár — Firebeards and Broadbeams"),
+      entry("Firebeards (Dwalin)", "Barbes-de-Feu (Dwálin)", "Firebeards (Dwálin)"),
+      entry("Broadbeams (Thrar)", "Torses-Larges (Thrár)", "Broadbeams (Thrár)"),
     ]),
     entry("Hobbits", "Hobbits", "Hobbits", [
-      entry("Harfoots", "Pieds-velus"), entry("Stoors", "Forts"), entry("Fallohides", "Pâles")
+      entry("Hobbits", "Hobbits — général", "Hobbits — general"),
+      entry("Fallohides", "Pâles", "Fallohides"),
+      entry("Harfoots", "Pieds-velus", "Harfoots"),
+      entry("Stoors", "Forts", "Stoors"),
     ]),
-    entry("Orcs", "Orcs", "Orcs", [entry("Common Orcs", "Orcs communs"), entry("Uruk-hai", "Uruk-hai")]),
+    entry("Orcs", "Orcs", "Orcs", [
+      entry("Orcs", "Orcs — général", "Orcs — general"),
+      entry("Common Orcs", "Orcs communs — Yrch", "Common Orcs — Yrch"),
+      entry("Uruk-hai", "Uruk-hai — Grands Orcs", "Uruk-hai — Great Orcs"),
+    ]),
+    entry("Trolls", "Trolls", "Trolls", [
+      entry("Trolls", "Trolls — général", "Trolls — general"),
+      entry("Cave Trolls", "Trolls des Cavernes", "Cave Trolls"),
+      entry("Forest Trolls", "Trolls des Forêts", "Forest Trolls"),
+      entry("Hill Trolls", "Trolls des Collines", "Hill Trolls"),
+      entry("Olog-hai — Black Trolls", "Olog-hai — Trolls Noirs", "Olog-hai — Black Trolls"),
+      entry("Snow Trolls", "Trolls des Neiges", "Snow Trolls"),
+      entry("Stone Trolls", "Trolls de Pierre", "Stone Trolls"),
+    ]),
     entry("Other Peoples", "Autres peuples", "Other Peoples", [
-      entry("Umli", "Umli"), entry("Petty-dwarves", "Petits-Nains"),
-      entry("Half-elves", "Demi-Elfes"), entry("Half-orcs", "Demi-Orcs"),
-      entry("Trolls", "Trolls"), entry(CUSTOM, "Autre — À définir", "Other — Specify")
-    ])
+      entry("Half-orcs", "Demi-Orcs — Perorch / Piryrch", "Half-Orcs — Perorch / Piryrch"),
+      entry("Half-trolls", "Demi-Trolls — Pertorog / Pirtereg", "Half-Trolls — Pertorog / Pirtereg"),
+      entry("Petty-dwarves", "Petits-Nains — Noegyth Nibin", "Petty-dwarves — Noegyth Nibin"),
+      entry("Umli", "Umli", "Umli"),
+      entry("Half-elves", "Demi-Elfes", "Half-elves"),
+    ]),
+    entry(CUSTOM, "Autre — À définir", "Other — Specify")
   ],
   "Region Lore": [
     entry("Starting Regions", "Régions de départ", "Starting Regions", [
@@ -148,7 +211,7 @@ const LORE = Object.freeze({
       entry("Neighboring", "Région voisine", "Neighboring Region")
     ]),
     entry("Eriador", "Eriador et Nord-Ouest", "Eriador and Northwest", [
-      entry("Eriador", "Eriador — général"),
+      entry("Eriador", "Eriador — général", "Eriador — general"),
       entry("Arthedain", "Arthedain"), entry("Cardolan", "Cardolan"),
       entry("Rhudaur", "Rhudaur"), entry("Angmar", "Angmar"),
       entry("The Shire", "La Comté"), entry("Bree-land", "Pays de Bree"),
@@ -156,26 +219,26 @@ const LORE = Object.freeze({
       entry("Eregion", "Eregion / Hollin")
     ]),
     entry("Gondor and Rohan", "Gondor et Rohan", "Gondor and Rohan", [
-      entry("Gondor", "Gondor — général"), entry("Rohan / Calenardhon", "Rohan / Calenardhon"),
+      entry("Gondor", "Gondor — général", "Gondor — general"), entry("Rohan / Calenardhon", "Rohan / Calenardhon"),
       entry("Isengard and Northern Gondor", "Isengard et Gondor septentrional"),
       entry("Belfalas / Dol Amroth", "Belfalas / Dol Amroth"),
       entry("Pelargir / Lebennin", "Pelargir / Lebennin"),
       entry("Southern Gondor", "Gondor méridional")
     ]),
     entry("Rhovanion", "Rhovanion et Montagnes Brumeuses", "Rhovanion and Misty Mountains", [
-      entry("Rhovanion", "Rhovanion — général"),
+      entry("Rhovanion", "Rhovanion — général", "Rhovanion — general"),
       entry("Northern Mirkwood", "Forêt de Grand’Peur septentrionale"),
       entry("Southern Mirkwood", "Forêt de Grand’Peur méridionale"),
       entry("Lothlorien", "Lothlórien"), entry("Moria / Khazad-dum", "Moria / Khazad-dûm"),
       entry("Mount Gundabad", "Mont Gundabad"), entry("Grey Mountains", "Montagnes Grises / Ered Mithrin")
     ]),
     entry("Mordor and the East", "Mordor et l’Est", "Mordor and the East", [
-      entry("Mordor", "Mordor — général"), entry("Gorgoroth", "Gorgoroth"),
+      entry("Mordor", "Mordor — général", "Mordor — general"), entry("Gorgoroth", "Gorgoroth"),
       entry("Minas Ithil / Minas Morgul", "Minas Ithil / Minas Morgul"),
       entry("Rhun", "Rhûn / Mer de Rhûn")
     ]),
     entry("Far South", "Le lointain Sud", "Far South", [
-      entry("Harad", "Harad — général"), entry("Umbar", "Umbar"),
+      entry("Harad", "Harad — général", "Harad — general"), entry("Umbar", "Umbar"),
       entry("Far Harad / Bozisha-Miraz", "Far Harad / Bozisha-Miraz"),
       entry("Greater Harad / Sirayn", "Greater Harad / Sirayn"),
       entry("Ardor", "Ardor (The Court of Ardor)")
@@ -219,10 +282,7 @@ function loreName(skill) {
   for (const key of Object.keys(LORE)) if (norm(key) === s) return key;
   return null;
 }
-function language() {
-  try { return globalThis.MERPUI?.contentLanguage?.() === "fr" ? "fr" : "en"; }
-  catch { return game.i18n?.lang?.startsWith("fr") ? "fr" : "en"; }
-}
+function language() { return contentLanguage() === "fr" ? "fr" : "en"; }
 function label(node) { return node[language()] ?? node.en ?? node.value; }
 function text(fr, en) { return language() === "fr" ? fr : en; }
 function setOptions(skill, key) {
@@ -260,7 +320,15 @@ export function excludeDuplicateReligionInOtherLores(result, app) {
   return result;
 }
 
-function patchOptionsResult(result, app) {
+export function patchOptionsResult(result, app) {
+  const adapt = skill => {
+    const key = loreName(skill);
+    if (!key) return skill;
+    const clone = { ...skill };
+    setOptions(clone, key);
+    return clone;
+  };
+  if (Array.isArray(result?.groups)) return {...result, groups: result.groups.map(group => ({...group, skills: group.skills?.map(adapt) ?? []}))};
   if (!result?.skills || !Array.isArray(result.skills.categories)) return result;
   excludeDuplicateReligionInOtherLores(result, app);
   for (const category of result.skills.categories) {
@@ -275,7 +343,7 @@ function patchOptionsResult(result, app) {
   }
   return result;
 }
-function patchContext(app, data) {
+export function patchContext(app, data) {
   const skill = data?._selectedSkill;
   const key = loreName(skill);
   if (app.__merpLoreSkill !== key) {
@@ -290,7 +358,8 @@ function patchContext(app, data) {
   data._options = options;
   data._hasOptions = options.length > 0;
   if (typeof data._addButtonEnabled === "boolean") data._addButtonEnabled = true;
-  let selected = String(app.__merpLoreSpec ?? app?._response?.specialization ?? app?._enteredSpecialization ?? "");
+  let selected = String(app.__merpLoreSpec ?? app?._enteredSpecialization ?? app?._response?.specialization ?? "");
+  if (selected === "tbd" && !app?._editSkillId && !app.__merpLoreUserCustom) selected = "";
   if (selected && !options.includes(selected) && !app.__merpLoreUserCustom) {
     // An existing Actor may hold a previously valid free-form RMU topic.
     // Keep it editable instead of silently changing it to the first MERP leaf.
@@ -298,6 +367,8 @@ function patchContext(app, data) {
     app.__merpLoreText = selected;
   }
   if (!selected) selected = options[0] ?? "";
+  data._enteredSpecialization = selected;
+  data._enteredSpecializationLocalized = selected;
   app._enteredSpecialization = selected;
   if (app._response && typeof app._response === "object") app._response.specialization = selected;
   if (selected && options.includes(selected)) {
@@ -333,124 +404,127 @@ function writeNative(app, specialization) {
   app._enteredSpecialization = specialization;
   app.__merpLoreSpec = specialization;
   if (app._response && typeof app._response === "object") app._response.specialization = specialization;
-  const skill = app?._selectedSkill;
-  const index = skill?.options?.indexOf(specialization) ?? -1;
+  const options = leaves(LORE[app.__merpLoreSkill] ?? []);
+  const index = options.indexOf(specialization);
   if (index >= 0) app._selectedSpecialIndex = index;
 }
-function optionSelect(nodes, initial) {
+function optionSelect(nodes, initial, app) {
   const select = document.createElement("select");
   select.className = "merp-lore-select";
-  select.style.cssText = "width:100%; margin:4px 0; min-height:34px;";
+  select.style.cssText = "width:100%; min-width:0; min-height:34px;";
   for (const node of nodes) {
     const opt = document.createElement("option");
     opt.value = node.value;
     opt.textContent = label(node);
+    if (node.value === "Own Culture") {
+      const currentLanguage = language();
+      Promise.resolve(ownCultureLabel(app, currentLanguage)).then(name => {
+        if (name && opt.isConnected && language() === currentLanguage) opt.textContent = name;
+      }).catch(() => {});
+    }
     select.append(opt);
   }
   if (nodes.some(x => x.value === initial)) select.value = initial;
   return select;
 }
-function createSelector(app, root, key) {
+function customPath(nodes, path = []) {
+  for (const node of nodes) {
+    const here = [...path, node];
+    if (node.value === CUSTOM || node.value === "tbd") return here;
+    const nested = node.children?.length && customPath(node.children, here);
+    if (nested) return nested;
+  }
+  return null;
+}
+function restoreNative(root) {
+  root.querySelectorAll("[data-merp-lore-native-hidden]").forEach(el => {
+    el.style.display = el.dataset.merpLoreNativeHidden;
+    delete el.dataset.merpLoreNativeHidden;
+  });
+}
+export function createSelector(app, root, key) {
   const old = root.querySelector("[data-merp-lore-picker]");
-  // Every native RMU re-render can replace the whole skills card; do not retain
-  // stale selections from the previous skill when its name changes.
-  if (old?.dataset.skill === key) return;
+  if (old?.dataset.skill === key && old?.dataset.lang === language()) return;
   old?.remove();
-  const host = root.querySelector(".rmu-row-culture-skill, .rmu-row-add-skill")
-    ?? [...root.querySelectorAll(".rmu-card.with-legend")]
-        .find(card => [...card.querySelectorAll("select")].length >= 1)
-    ?? root.querySelector("form") ?? root;
+  restoreNative(root);
+  // Both native RMU templates identify their specialization field with #selections.
+  // Hide ONLY that field, not the native Skill or Category selectors or footer.
+  const native = root.querySelector('#selections');
+  const host = native?.closest('.rmu-field-row');
   if (!host) return;
-
+  const control = native.closest('.rmu-combobox') ?? native;
+  const nativeLabel = host.querySelector('label');
+  for (const el of [control, nativeLabel].filter(Boolean)) {
+    el.dataset.merpLoreNativeHidden = el.style.display;
+    el.style.display = 'none';
+  }
   const panel = document.createElement("div");
   panel.dataset.merpLorePicker = "true";
   panel.dataset.skill = key;
-  panel.style.cssText = "padding:10px 12px; margin:8px 0; border:1px solid var(--color-border-light-tertiary, #a99); border-radius:6px; background:rgba(120,100,65,.06);";
-  const heading = document.createElement("div");
-  heading.style.cssText = "font-weight:700; margin:0 0 6px;";
-  heading.textContent = text("Spécialisation MERP", "MERP specialization");
-  panel.append(heading);
-  const selectors = document.createElement("div");
-  panel.append(selectors);
-  const status = document.createElement("div");
-  status.style.cssText = "margin-top:5px; font-size:.9em; opacity:.85;";
-  panel.append(status);
-
+  panel.dataset.lang = language();
+  panel.style.cssText = "display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:6px 12px;align-items:center;width:100%;min-width:0;flex:1;";
+  host.append(panel);
+  const nodes = LORE[key];
   const persisted = app.__merpLoreSpec ?? "";
-  let path = (Array.isArray(app.__merpLorePath) ? app.__merpLorePath : null)
-    ?? findPath(LORE[key], persisted) ?? [];
-  if (!path.length && app.__merpLoreUserCustom) {
-    const walkCustom = nodes => {
-      for (const node of nodes) {
-        if (node.value === CUSTOM) return [node];
-        if (node.children?.length) {
-          const found = walkCustom(node.children);
-          if (found) return [node, ...found];
-        }
-      }
-      return null;
-    };
-    path = walkCustom(LORE[key]) ?? [];
-  }
-  if (!path.length) {
-    let branch = LORE[key];
-    while (branch?.length) {
-      const node = branch[0]; path.push(node);
-      branch = node.children;
-    }
-  }
+  let path = findPath(nodes, persisted) ?? (app.__merpLoreUserCustom ? customPath(nodes) : null) ?? [];
   let customText = app.__merpLoreText ?? "";
-  function renderLevel(depth) {
-    selectors.replaceChildren();
-    let branch = LORE[key];
-    for (let i = 0; i < Math.max(1, path.length); i++) {
-      if (!Array.isArray(branch) || !branch.length) break;
+  if (!path.length && persisted && persisted !== "tbd") {
+    path = customPath(nodes) ?? [];
+    customText = persisted;
+  }
+  function addRow(caption, field) {
+    const labelEl = document.createElement('label');
+    labelEl.className = 'rmu-label';
+    labelEl.textContent = caption;
+    field.setAttribute('aria-label', caption);
+    panel.append(labelEl,field);
+  }
+  function caption(depth) {
+    if (key === 'Region Lore') return depth === 0 ? text('Région','Region') : text('Sous-région','Subregion');
+    if (key === 'Racial Lore') return depth === 0 ? text('Race / Peuple','Race / People') : text('Culture / Peuple','Culture / People');
+    if (key === 'Creature Lore') return depth === 0 ? text('Domaine de savoir','Knowledge domain') : depth === 1 ? text('Famille','Family') : text('Spécialisation','Specialization');
+    return depth === 0 ? text('Sujet de savoir','Lore topic') : text('Spécialisation','Specialization');
+  }
+  function renderLevel() {
+    panel.replaceChildren();
+    let branch = nodes;
+    for (let i = 0; branch?.length; i++) {
       const optionsAtLevel = branch;
-      const picked = optionsAtLevel.find(n => n.value === path[i]?.value) ?? optionsAtLevel[0];
-      const select = optionSelect(optionsAtLevel, picked.value);
-      select.setAttribute("aria-label", text(`Niveau ${i + 1}`, `Level ${i + 1}`));
-      select.addEventListener("change", () => {
+      const picked = branch.find(n => n.value === path[i]?.value) ?? branch[0];
+      path[i] = picked;
+      const select = optionSelect(branch, picked.value, app);
+      select.addEventListener('change', event => {
+        event.stopPropagation();
         path = path.slice(0,i);
-        const chosen = optionsAtLevel.find(n => n.value === select.value) ?? optionsAtLevel[0];
-        app.__merpLoreUserCustom = chosen.value === CUSTOM;
-        path.push(chosen);
-        app.__merpLoreText = "";
-        customText = "";
-        let next = chosen.children;
-        while (next?.length) { path.push(next[0]); next = next[0].children; }
-        renderLevel(i);
+        path.push(optionsAtLevel.find(n => n.value === select.value) ?? optionsAtLevel[0]);
+        customText = '';
+        renderLevel();
       });
-      selectors.append(select);
+      addRow(caption(i), select);
       branch = picked.children;
-      if (branch?.length && i === path.length - 1) {
-        path.push(branch[0]);
-      }
+      if (!branch?.length) path = path.slice(0,i+1);
     }
+    const selected = path.at(-1);
     app.__merpLorePath = [...path];
-    const selected = path[path.length - 1];
-    if (selected?.value === CUSTOM || selected?.value === "tbd") {
-      const field = document.createElement("input");
-      field.type = "text";
-      field.placeholder = text("Précisez la spécialisation", "Enter specialization");
+    app.__merpLoreUserCustom = selected?.value === CUSTOM || selected?.value === 'tbd';
+    if (app.__merpLoreUserCustom) {
+      const field = document.createElement('input');
+      field.type = 'text';
+      field.placeholder = text('Précisez la spécialisation', 'Enter specialization');
       field.value = customText;
-      field.style.cssText = "width:100%; margin-top:5px;";
-      field.addEventListener("input", () => {
+      field.style.cssText = 'width:100%;min-width:0;';
+      field.addEventListener('input', event => {
+        event.stopPropagation();
         customText = field.value;
         app.__merpLoreText = customText;
-        app.__merpLoreUserCustom = true;
-        const value = customText.trim() || "tbd";
-        writeNative(app, value);
-        status.textContent = text("Spécialisation : ", "Specialization: ") + value;
+        writeNative(app, customText.trim() || 'tbd');
       });
-      selectors.append(field);
+      addRow(text('Sujet personnalisé','Custom topic'),field);
     }
-    app.__merpLoreUserCustom = selected?.value === CUSTOM || selected?.value === "tbd";
-    const value = app.__merpLoreUserCustom ? (customText.trim() || "tbd") : selected?.value;
-    writeNative(app, value);
-    status.textContent = text("Spécialisation : ", "Specialization: ") + (value ?? "");
+    app.__merpLoreText = customText;
+    writeNative(app, app.__merpLoreUserCustom ? customText.trim() || 'tbd' : selected?.value);
   }
-  renderLevel(0);
-  host.append(panel);
+  renderLevel();
 }
 
 function installOn(Proto, tag) {
@@ -497,7 +571,7 @@ Hooks.on("renderApplicationV2", (app, html) => {
     if (!root) return;
     const key = app.__merpLoreSkill;
     const existing = root.querySelector("[data-merp-lore-picker]");
-    if (!key) { existing?.remove(); return; }
+    if (!key) { existing?.remove(); restoreNative(root); return; }
     createSelector(app, root, key);
   } catch (error) {
     console.warn(`${MODULE} | Lore picker render`, error);

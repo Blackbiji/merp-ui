@@ -1,3 +1,4 @@
+import { loadModuleJson, invalidateModuleJson } from "./json-loader.js";
 /**
  * MERP-ui 2.0.18 — Wolf / Warg bilingual sheet presentation (clean V2).
  * The former Actor/Compendium document-writing localiser is RETIRED.
@@ -252,11 +253,6 @@ function queueCreatureNameSync(lang=language()){
 }
 
 
-function escapeHtml(text) {
-  return String(text ?? '').replace(/[&<>"']/g, ch => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[ch]));
-}
 function language() {
   try { return game.settings.get(MODULE, 'contentLanguage') === 'fr' ? 'fr' : 'en'; }
   catch { return 'en'; }
@@ -286,13 +282,12 @@ async function frenchSource(key, actor) {
   if (!task) {
     task = (async () => {
       const path = `modules/${MODULE}/${SOURCE_DIR}/${key}.json`;
-      const url = foundry.utils.getRoute ? foundry.utils.getRoute(path) : path;
-      const response = await fetch(url, {cache:'no-store', credentials:'same-origin'});
-      if (!response.ok) throw Error(`${key} source: HTTP ${response.status}`);
-      const json = await response.json();
+      const json = await loadModuleJson(path, { readOnly: true });
       const result = {description:json?.system?.description,notes:json?.system?.notes};
-      if (!result.description?.includes(`data-merp-ui-creature="${key}"`) || !result.notes)
+      if (!result.description?.includes(`data-merp-ui-creature="${key}"`) || !result.notes) {
+        invalidateModuleJson(path);
         throw Error(`${key}: canonical French Description/Notes missing`);
+      }
       return result;
     })();
     sourceCache.set(key, task);

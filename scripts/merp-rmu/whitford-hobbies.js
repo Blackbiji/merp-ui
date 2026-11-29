@@ -5,6 +5,9 @@
  * until RMU has finished level-zero character creation.
  * RMU remains the rules engine; its own Skill picker resolves specializations.
  */
+import { loadCreationLabels } from "./creation-skill-labels.js";
+import { contentLanguage } from "./localization.js";
+import { readablePickerLabel } from "./skill-picker-specializations.js";
 import { WHITFORD_HOBBY_QUOTAS } from "./whitford-hobby-quotas.js";
 
 const MODULE = "merp-ui";
@@ -29,7 +32,7 @@ const WORDS = {
   fr: {title:"Compétences de loisirs", available:"rangs disponibles", instructions:"Choisissez librement les compétences et leurs spécialisations (2 rangs maximum par spécialisation). Ces rangs sont distincts des 80 PD culturels.",none:"Aucun rang de loisir attribué.", add:"Ajouter une compétence de loisirs", ranks:"Rangs",remove:"Retirer",choose:"Compétence de loisir",next:"Suivant",cancel:"Annuler",missing:"Précisez la spécialisation de cette compétence de loisir.",limit:"Maximum 2 rangs de Hobby par spécialisation.",finish:"Attribuez les {count} rangs de loisir avant de terminer la création.",error:"Impossible d'attribuer ce rang de Hobby.",applyError:"Les rangs de Hobby n'ont pas pu être appliqués complètement. Voir F12."},
   en: {title:"Hobby Skills",available:"ranks remaining",instructions:"Allocate these free ranks to skills and specializations (maximum 2 ranks per specialization). They are separate from the 80 cultural DPs.",none:"No Hobby ranks allocated.",add:"Choose a Hobby skill",ranks:"Ranks",remove:"Remove",choose:"Hobby skill",next:"Next",cancel:"Cancel",missing:"Specify a specialization for this Hobby skill.",limit:"Maximum 2 Hobby ranks per specialization.",finish:"Allocate all {count} Hobby ranks before finishing creation.",error:"Unable to allocate this Hobby rank.",applyError:"Hobby ranks could not all be applied. See F12."}
 };
-const t = k => WORDS[String(game?.i18n?.lang??"fr").startsWith("fr")?"fr":"en"][k];
+const t = k => WORDS[contentLanguage()==="fr"?"fr":"en"][k];
 const applying = new Set();
 let nativeDialog;
 let skillsLib;
@@ -89,9 +92,9 @@ function same(a, b) {
 }
 const escapeHTML = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 function translate(prefix, name) {
-  const key = `${prefix}${name ?? ""}`;
-  const localized = game.i18n.localize(key);
-  return localized !== key ? localized : String(name ?? "");
+  const key = `${prefix}${name ?? ""}${prefix === "RMU.Skills." ? ".Name" : ""}`;
+  const localized = readablePickerLabel(game.i18n.localize(key),contentLanguage());
+  return localized && localized !== key && localized !== "[object Object]" ? localized : String(name ?? "");
 }
 async function loadRmu() {
   const route = s => foundry?.utils?.getRoute?.(s) ?? `/${s}`;
@@ -105,6 +108,8 @@ async function loadRmu() {
 async function pickSkill(culture) {
   const { Skills } = await loadRmu();
   const skills = await Skills.getCachedSkills();
+  const lang = contentLanguage();
+  const labels = await loadCreationLabels(lang);
   const already = elections(culture);
   const seenSkills = new Set();
   const ordered = skills.filter(s => {
@@ -116,10 +121,10 @@ async function pickSkill(culture) {
     .filter(s => !already.some(r => r.skillCategory === s.system.category &&
       r.skillName === s.system.name && !r.specialization))
     .sort((a,b) => {
-      const categoryA = translate("RMU.SkillCategory.", a.system.category);
-      const categoryB = translate("RMU.SkillCategory.", b.system.category);
-      return categoryA.localeCompare(categoryB,game.i18n.lang) ||
-        translate("RMU.Skills.",a.system.name).localeCompare(translate("RMU.Skills.",b.system.name),game.i18n.lang);
+      const categoryA = labels.category(a.system.category);
+      const categoryB = labels.category(b.system.category);
+      return categoryA.localeCompare(categoryB,lang) ||
+        labels.skill(a.system.name).localeCompare(labels.skill(b.system.name),lang);
     });
   if (!ordered.length) return null;
   let category = "";
@@ -129,9 +134,9 @@ async function pickSkill(culture) {
     if(skill.category!==category) {
       if (category) parts.push("</optgroup>");
       category=skill.category;
-      parts.push(`<optgroup label="${escapeHTML(translate("RMU.SkillCategory.",category))}">`);
+      parts.push(`<optgroup label="${escapeHTML(labels.category(category))}">`);
     }
-    parts.push(`<option value="${i}">${escapeHTML(translate("RMU.Skills.",skill.name))}</option>`);
+    parts.push(`<option value="${i}">${escapeHTML(labels.skill(skill.name))}</option>`);
   }
   parts.push("</optgroup>");
   const result=await foundry.applications.api.DialogV2.wait({
@@ -206,9 +211,17 @@ function renderHobbies(sheet) {
   slot.innerHTML = `<div class="merp-whitford-hobbies__head"><strong>${escapeHTML(t("title"))}</strong><span>${remaining} / ${limit} ${escapeHTML(t("available"))}</span></div>
     <p>${escapeHTML(t("instructions"))}</p>
     <div class="merp-whitford-hobbies__list">${rows.length ? rows.map((r,i)=>
-      `<div class="merp-whitford-hobbies__line"><span>${escapeHTML(translate("RMU.SkillCategory.",r.skillCategory))} — ${escapeHTML(translate("RMU.Skills.",r.skillName))}${r.specialization?" : "+escapeHTML(translate("RMU.Specializations.",r.specialization)):""}</span><label>${escapeHTML(t("ranks"))} <span class="merp-whitford-hobbies__spinner"><input type="number" data-hobby-rank="${i}" min="0" max="2" step="1" value="${r.ranks}"></span></label><button type="button" data-hobby-remove="${i}" title="${escapeHTML(t("remove"))}">✕</button></div>`).join("") : `<em>${escapeHTML(t("none"))}</em>`}</div>
+      `<div class="merp-whitford-hobbies__line"><span data-merp-hobby-label="${i}">${escapeHTML(translate("RMU.SkillCategory.",r.skillCategory))} — ${escapeHTML(translate("RMU.Skills.",r.skillName))}${r.specialization?" : "+escapeHTML(translate("RMU.Specializations.",r.specialization)):""}</span><label>${escapeHTML(t("ranks"))} <span class="merp-whitford-hobbies__spinner"><input type="number" data-hobby-rank="${i}" min="0" max="2" step="1" value="${r.ranks}"></span></label><button type="button" data-hobby-remove="${i}" title="${escapeHTML(t("remove"))}">✕</button></div>`).join("") : `<em>${escapeHTML(t("none"))}</em>`}</div>
     <button type="button" class="merp-whitford-hobbies__add" ${remaining ? "" : "disabled"}>+ ${escapeHTML(t("add"))}</button>`;
   table.insertAdjacentElement("afterend",slot);
+  const lang = contentLanguage();
+  loadCreationLabels(lang).then(labels => {
+    if (!slot.isConnected || contentLanguage() !== lang) return;
+    for (const field of slot.querySelectorAll("[data-merp-hobby-label]")) {
+      const r = rows[Number(field.dataset.merpHobbyLabel)];
+      if (r) field.textContent = `${labels.category(r.skillCategory)} — ${labels.skill(r.skillName)}${r.specialization ? " : " + labels.spec(r.skillName,r.specialization) : ""}`;
+    }
+  }).catch(error => console.warn("merp-ui | Hobby labels",error));
   const add = slot.querySelector(".merp-whitford-hobbies__add");
   add?.addEventListener("click",()=>{add.disabled=true;addHobby(sheet,culture).catch(e=>{console.error("merp-ui | Hobby",e);ui.notifications.error(t("error"));}).finally(()=>{if(add.isConnected)add.disabled=false;});});
   for (const field of slot.querySelectorAll("[data-hobby-rank]")) field.addEventListener("change",()=>updateHobby(culture,+field.dataset.hobbyRank,field.value).then(ok=>{if(ok===false) {field.value=elections(culture)[+field.dataset.hobbyRank]?.ranks??0;ui.notifications.warn(t("limit"));}}).catch(console.error));

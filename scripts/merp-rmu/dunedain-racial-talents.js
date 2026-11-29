@@ -1,3 +1,4 @@
+import { loadModuleJson } from "./json-loader.js";
 /**
  * Dúnedain racial talents: bilingual localization with RMU-sized summaries.
  *
@@ -43,12 +44,7 @@ let dataPromise = null;
 
 function sourceEntries() {
   if (!dataPromise) {
-    const path = foundry?.utils?.getRoute ? foundry.utils.getRoute(SOURCE) : SOURCE;
-    dataPromise = fetch(path, { cache: "no-store", credentials: "same-origin" })
-      .then(response => {
-        if (!response.ok) throw new Error(`Dúnedain Talent catalogue: HTTP ${response.status}`);
-        return response.json();
-      })
+    dataPromise = loadModuleJson(SOURCE, { readOnly: true })
       .then(data => new Map((data.items ?? [])
         .filter(entry => keySet.has(entry.key))
         .map(entry => [entry.key, entry])))

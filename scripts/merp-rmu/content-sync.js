@@ -1,3 +1,4 @@
+import { loadModuleJson, invalidateModuleJson, moduleJsonCacheStats } from "./json-loader.js";
 /**
  * MERP-UI: safe source-driven refresh of *existing* Compendium documents.
  * Works after Foundry migrates shipped NeDB seeds to persistent LevelDB:
@@ -15,15 +16,15 @@ import { contentLanguage, localizeManagedDocument } from './localization.js';
 import { localizeJournalDocument } from './content-localization.js';
 import { organizeUpdatedCompendium, queueCompendiumMaintenance } from './compendium-content.js';
 import { equivalentJournalHtml } from './html-equivalence.js';
+import { decodeCompendiumSource, compactSourceCatalogPath, isConsolidatedSourcePath } from './compendium-source-catalog.js';
 
 const MODULE_ID = 'merp-ui';
 const FINGERPRINT_SETTING = 'merpRmuContentSourceFingerprint';
-const MANIFEST_PATH = `modules/${MODULE_ID}/source/compendiums/content-sync-manifest.json`;
 const OPTIONS = { render: false, merpUiCompendiumPackMaintenance: true, merpUiSourceSynchronization: true };
 // Serialize updates instead of sharing an in-flight Promise across languages.
 // In particular a FR request must never silently inherit a running EN sync.
 let synchronizationQueue = Promise.resolve();
-const SYNC_STATE_SCHEMA = 'v2';
+const SYNC_STATE_SCHEMA = 'v4'; // Re-audit saved Compendium labels once after localization repair.
 
 export function registerMerpRmuContentSyncSettings() {
   if (!game.settings.settings.has(`${MODULE_ID}.${FINGERPRINT_SETTING}`)) {
@@ -34,56 +35,162 @@ export function registerMerpRmuContentSyncSettings() {
   }
 }
 
-// CLEAN-42: session-only cache of immutable Compendium source JSON.
-// Never cache Foundry Documents, localized results or mutable World data.
-// Keeping the in-flight Promise also coalesces duplicate requests. Reloading
-// Foundry naturally discards the cache; a changed manifest fingerprint clears
-// it during the same session (for unusual hot-update workflows).
-const sourceJsonCache = new Map();
+// The manifest remains fresh; immutable catalogue data are shared across all
+// MERP-ui runtime consumers. Reconstruction clones each returned document.
 const SOURCE_MANIFEST = 'source/compendiums/content-sync-manifest.json';
+const LANGUAGE_DATA = 'data/merp-rmu/khazad.json';
+const LANGUAGE_PACK = 'merp-rmu-languages';
+const HERB_DATA = 'data/merp-rmu/herbs-v1.json';
+const HERB_PACK = 'merp-rmu-herbs';
 let lastSourceManifestFingerprint = null;
-let sourceJsonCacheHits = 0;
-let sourceJsonCacheMisses = 0;
 
-async function fetchSourceJson(relativePath) {
-  const url = `modules/${MODULE_ID}/${relativePath}`;
-  const route = foundry?.utils?.getRoute ? foundry.utils.getRoute(url) : url;
-  const response = await fetch(route, { cache: 'no-store', credentials: 'same-origin' });
-  if (!response.ok) throw Error(`${relativePath}: HTTP ${response.status}`);
-  return response.json();
+export async function loadCompendiumSourceManifest() {
+  const manifest = await loadModuleJson(SOURCE_MANIFEST, { uncached: true });
+  const fingerprint = manifest?.fingerprint ?? null;
+  if (lastSourceManifestFingerprint !== null && fingerprint !== lastSourceManifestFingerprint) {
+    invalidateModuleJson();
+  }
+  lastSourceManifestFingerprint = fingerprint;
+  return manifest;
 }
 
 async function loadJson(relativePath) {
-  if (!relativePath.startsWith('source/compendiums/')) {
-    throw Error(`Invalid MERP-RMU source path: ${relativePath}`);
+  if (relativePath === SOURCE_MANIFEST) return loadCompendiumSourceManifest();
+  if (!isConsolidatedSourcePath(relativePath)) throw Error(`Invalid MERP-RMU source path: ${relativePath}`);
+  const data = await loadModuleJson(relativePath, { readOnly: true });
+  if (relativePath === LANGUAGE_DATA && !Array.isArray(data?.journals)) {
+    invalidateModuleJson(relativePath);
+    throw Error('Missing consolidated journals');
   }
-  // Always read the small manifest afresh: its release fingerprint is our
-  // invalidation key, and unlike the 455 sources it is fetched only once per sync.
-  if (relativePath === SOURCE_MANIFEST) {
-    const manifest = await fetchSourceJson(relativePath);
-    const fingerprint = manifest?.fingerprint ?? null;
-    if (lastSourceManifestFingerprint !== null &&
-        fingerprint !== lastSourceManifestFingerprint) {
-      sourceJsonCache.clear();
+  if (relativePath === HERB_DATA && (!Array.isArray(data?.items) || !Array.isArray(data?.folders))) {
+    invalidateModuleJson(relativePath);
+    throw Error('Missing consolidated herb items or folders');
+  }
+  return data;
+}
+
+/** Reconstruct the exact published language source envelope from data already
+ * shipped with MERP-ui. Unlike reading the pack as its own authority, this
+ * also repairs stale or missing entries in older worlds. No text is copied
+ * into another file. The release build must verify this mapping against all
+ * canonical language source JSONs before omitting them from distribution. */
+export function languageSourceFromData(data, row) {
+  const matches = (data?.journals ?? []).filter(entry => entry.key === row.key);
+  if (matches.length !== 1 || !row.key.startsWith('langage-')) {
+    throw Error(`Invalid consolidated language source: ${row.key}`);
+  }
+  const entry = matches[0];
+  if (entry.folder !== 'regles-langages' || !Array.isArray(entry.document?.pages)) {
+    throw Error(`Unexpected language journal structure: ${row.key}`);
+  }
+  const localizations = foundry.utils.deepClone(entry.localizations);
+  for (const locale of ['fr', 'en']) {
+    const translation = localizations?.[locale];
+    if (!translation?.name || !Array.isArray(translation.pages) ||
+        translation.pages.length !== entry.document.pages.length) {
+      throw Error(`Incomplete ${locale} language journal: ${row.key}`);
     }
-    lastSourceManifestFingerprint = fingerprint;
-    return manifest;
-  }
-  const cached = sourceJsonCache.get(relativePath);
-  if (cached) {
-    sourceJsonCacheHits++;
-    return cached;
-  }
-  sourceJsonCacheMisses++;
-  const pending = fetchSourceJson(relativePath).catch((error) => {
-    // Failed requests must be retried normally at the next attempt.
-    if (sourceJsonCache.get(relativePath) === pending) {
-      sourceJsonCache.delete(relativePath);
+    for (const page of translation.pages) {
+      if (!page.name || typeof page.text?.content !== 'string') {
+        throw Error(`Incomplete ${locale} language journal page: ${row.key}`);
+      }
+      page.title ??= {};
+      page.title.show = false;
     }
-    throw error;
-  });
-  sourceJsonCache.set(relativePath, pending);
-  return pending;
+  }
+  return {
+    key: entry.key,
+    sourceFile: LANGUAGE_DATA,
+    folderKey: entry.folder,
+    document: foundry.utils.deepClone(entry.document),
+    localizations,
+    compendiumFolderPath: { fr: [], en: [] },
+    compendiumFolderKeyPath: []
+  };
+}
+
+/** Rebuild the canonical Herb source envelope, including the bilingual
+ * folder ancestry (e.g. Poisons > Muscle). The release build must check
+ * exact equality with every individual source before excluding those files. */
+export function herbSourceFromData(data, row) {
+  const matches = (data?.items ?? []).filter(entry => entry.key === row.key);
+  if (matches.length !== 1 || !row.key.startsWith('herb-')) {
+    throw Error(`Invalid consolidated herb source: ${row.key}`);
+  }
+  const entry = matches[0];
+  const provenance = entry.document?.flags?.[MODULE_ID];
+  if (entry.document?.type !== 'herb' || provenance?.key !== row.key || provenance?.collection !== HERB_PACK) {
+    throw Error(`Unexpected herb document structure: ${row.key}`);
+  }
+  for (const locale of ['fr', 'en']) {
+    const translation = entry.localizations?.[locale];
+    if (!translation?.name || typeof translation.system?.notes !== 'string') {
+      throw Error(`Incomplete ${locale} herb localization: ${row.key}`);
+    }
+  }
+  const keys = [];
+  const paths = { fr: [], en: [] };
+  const seen = new Set();
+  if (!entry.folder) throw Error(`Missing herb folder: ${row.key}`);
+  for (let key = entry.folder; key; ) {
+    if (seen.has(key)) throw Error(`Circular herb folder: ${key}`);
+    seen.add(key);
+    const folders = (data?.folders ?? []).filter(folder => folder.key === key);
+    if (folders.length !== 1) throw Error(`Invalid herb folder: ${key}`);
+    const folder = folders[0];
+    keys.unshift(key);
+    for (const locale of ['fr', 'en']) {
+      const name = folder.localizations?.[locale]?.name;
+      if (!name) throw Error(`Incomplete ${locale} herb folder: ${key}`);
+      paths[locale].unshift(name);
+    }
+    key = folder.parent;
+  }
+  return {
+    key: entry.key,
+    sourceFile: HERB_DATA,
+    folderKey: entry.folder,
+    document: foundry.utils.deepClone(entry.document),
+    localizations: foundry.utils.deepClone(entry.localizations),
+    compendiumFolderPath: paths,
+    compendiumFolderKeyPath: keys
+  };
+}
+
+export async function loadCompendiumSource(packDefinition, row) {
+  if (!row?.key || row.file !== `source/compendiums/${packDefinition.name}/${row.key}.json`) {
+    throw Error(`Unexpected compendium source mapping: ${row?.key}`);
+  }
+  if (packDefinition.name === LANGUAGE_PACK) {
+    if (packDefinition.type !== 'JournalEntry' ||
+        row.file !== `source/compendiums/${LANGUAGE_PACK}/${row.key}.json`) {
+      throw Error(`Unexpected language source mapping: ${row.key}`);
+    }
+    return languageSourceFromData(await loadJson(LANGUAGE_DATA), row);
+  }
+  if (packDefinition.name === HERB_PACK) {
+    if (packDefinition.type !== 'Item' ||
+        row.file !== `source/compendiums/${HERB_PACK}/${row.key}.json`) {
+      throw Error(`Unexpected herb source mapping: ${row.key}`);
+    }
+    return herbSourceFromData(await loadJson(HERB_DATA), row);
+  }
+  const path = compactSourceCatalogPath(packDefinition.name);
+  const catalog = await loadJson(path);
+  const source = await decodeCompendiumSource(catalog, packDefinition.name, row.key, loadJson);
+  if ((packDefinition.type === 'JournalEntry') !== Array.isArray(source.document?.pages)) {
+    throw Error(`Unexpected source document type: ${row.key}`);
+  }
+  return source;
+}
+
+/** Shared access for the Introduction and imported journal-folder localizer. */
+export async function loadCompendiumSourceByKey(packName, key) {
+  const manifest = await loadJson(SOURCE_MANIFEST);
+  const pack = manifest.packs?.find(p => p.name === packName);
+  const row = pack?.sources?.find(r => r.key === key);
+  if (!row) throw Error(`Missing compendium source: ${packName}/${key}`);
+  return loadCompendiumSource(pack, row);
 }
 
 function equal(left, right) {
@@ -318,7 +425,7 @@ async function synchronizePack(packDefinition, { language, dryRun, worldJournals
         result.errors.push(`${row.key}: document ID exists but provenance key is different`);
         continue;
       }
-      const source = await loadJson(row.file);
+      const source = await loadCompendiumSource(packDefinition, row);
       if (!id) {
         proposed.push({ create: createDataForSource(source, row, packDefinition.name, language, packDefinition.type) });
         continue;
@@ -528,19 +635,18 @@ export function synchronizeMerpRmuSources(options = {}) {
   const operation = synchronizationQueue.then(() =>
     queueCompendiumMaintenance(async () => {
       const started = performance.now();
-      const hitsBefore = sourceJsonCacheHits;
-      const missesBefore = sourceJsonCacheMisses;
+      const before = moduleJsonCacheStats();
       try {
         return await performSync(request);
       } finally {
         // Diagnostic only: compare the duration and cache misses over successive
         // FR/EN switches in F12. No changes to the synchronization outcome.
-        console.info(`${MODULE_ID} | CLEAN-42 source JSON cache`, {
+        console.info(`${MODULE_ID} | shared module JSON cache`, {
           language: requestedLanguage,
           durationMs: Math.round(performance.now() - started),
-          reused: sourceJsonCacheHits - hitsBefore,
-          loaded: sourceJsonCacheMisses - missesBefore,
-          cachedFiles: sourceJsonCache.size
+          reused: moduleJsonCacheStats().hits - before.hits,
+          loaded: moduleJsonCacheStats().misses - before.misses,
+          cachedFiles: moduleJsonCacheStats().cachedFiles
         });
       }
     })

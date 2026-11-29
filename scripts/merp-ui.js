@@ -4,19 +4,25 @@ import "./merp-rmu/actor-identity-descriptions.js";
 import { buildWebpIconMigrationMap, migrateValueDeep } from "./merp-rmu/icon-path-migration.js";
 import { createMerpAssetCatalog } from "./merp-rmu/asset-catalog.js";
 import { localizeMerpHerbSheet } from "./merp-rmu/herb-sheet-localization.js";
-import { resolveSharedSkill, resolveSharedSkillCategory, loadSharedSkillRegistry, loadSharedSkillCategoryRegistry } from "./skill-registry.js";
-import { contentLanguage, localizeContentValue } from "./merp-rmu/localization.js";
+import { loadCreationLabels } from "./merp-rmu/creation-skill-labels.js";
+import { localizeCreationIdentitiesAndTalents } from "./merp-rmu/creation-identity-labels.js";
+import { localizeActorSkillRows } from "./merp-rmu/actor-skill-display.js";
+import { configuredContentLanguage, contentLanguage, localizeContentValue } from "./merp-rmu/localization.js";
 import { registerSettingsUiLocalizationHooks, rerenderSettingsApplications } from "./merp-rmu/settings-ui-localization.js";
 import { registerMerpUiCoreSettings } from "./merp-rmu/settings-registration.js";
 import { dropcapAsset, observeJournalDropcaps } from "./merp-rmu/journal-dropcaps.js";
 import { scheduleItemSheetMetadataLocalization } from "./merp-rmu/item-sheet-metadata.js";
 import { applyCreationTalentTypography } from "./merp-rmu/creation-talents-typography.js";
 import { localizeDunedainCreationTalentRows } from "./merp-rmu/dunedain-racial-talents.js";
-import { decorateMerpCompendiumBrowser } from "./merp-rmu/compendium-browser-theme.js";
+import { installMerpCompendiumAppearanceRecovery } from "./merp-rmu/compendium-appearance-recovery.js";
 import { decorateMerpLoreTableWindow } from "./merp-rmu/lore-table-window.js";
 
 const MODULE_ID = "merp-ui";
 const CATALOG_PATH = `modules/${MODULE_ID}/assets/catalog.json`;
+
+function installedModuleVersion() {
+  return globalThis.game?.modules?.get(MODULE_ID)?.version ?? "unknown";
+}
 
 const assetCatalog = createMerpAssetCatalog({
   path: CATALOG_PATH,
@@ -25,7 +31,7 @@ const assetCatalog = createMerpAssetCatalog({
 let typographyState = { family: "PragRoman", source: null, loaded: false };
 
 async function resolvePragRomanUrl() {
-  const path = `modules/${MODULE_ID}/fonts/PragRoman.ttf?v=1.6.0-rc.6.1`;
+  const path = `modules/${MODULE_ID}/fonts/PragRoman.ttf?v=${encodeURIComponent(installedModuleVersion())}`;
   return foundry?.utils?.getRoute ? foundry.utils.getRoute(path) : path;
 }
 
@@ -183,128 +189,11 @@ function detectApplicationDocument(app, roots = []) {
 
 
 
-function injectOriginalSkillNameIntoTooltip(tooltipElement, originalName) {
-  if (!(tooltipElement instanceof HTMLElement) || !originalName) return;
-
-  const currentTooltip = String(tooltipElement.dataset.tooltip ?? "").trim();
-  if (!currentTooltip) return;
-
-  const template = document.createElement("template");
-  template.innerHTML = currentTooltip;
-
-  const container =
-    template.content.querySelector(".rmu-tooltip") ??
-    template.content.firstElementChild;
-
-  if (!(container instanceof HTMLElement)) return;
-
-  container.querySelectorAll(".merp-ui-tooltip-original-name").forEach((element) => element.remove());
-
-  const original = document.createElement("div");
-  original.className = "merp-ui-tooltip-original-name";
-  original.textContent = originalName;
-  container.append(original);
-
-  tooltipElement.dataset.tooltip = template.innerHTML;
-  tooltipElement.dataset.merpUiOriginalSkillName = originalName;
-}
-
-async function enhanceSkillTooltipOriginalNames(root) {
-  if (!(root instanceof HTMLElement)) return;
-  if (game.i18n?.lang && !String(game.i18n.lang).toLowerCase().startsWith("fr")) return;
-
-  const rows = root.querySelectorAll("tr[data-rmu-skill-name]");
-
-  for (const row of rows) {
-    const sourceName = String(row.dataset.rmuSkillName ?? "").trim();
-    if (!sourceName) continue;
-
-    const tooltipElement = row.querySelector("td.rmu-filter-field span[data-tooltip]");
-    if (!(tooltipElement instanceof HTMLElement)) continue;
-
-    let originalName = sourceName;
-
-    try {
-      const entry = await resolveSharedSkill({
-        canonicalName: sourceName,
-        name: sourceName,
-        officialUuid: row.dataset.rmuSrcUuid || null
-      });
-      originalName = entry?.canonicalName || sourceName;
-    } catch (error) {
-      console.debug(`${MODULE_ID} | Nom VO introuvable dans le référentiel pour « ${sourceName} »`, error);
-    }
-
-    if (tooltipElement.dataset.merpUiOriginalSkillName === originalName) continue;
-    injectOriginalSkillNameIntoTooltip(tooltipElement, originalName);
-  }
-}
-
-function scheduleSkillTooltipEnhancement(app, html) {
-  const roots = getApplicationRoots(app, html);
-
-  for (const root of roots) {
-    if (!root.classList.contains("merp-ui-actor")) continue;
-
-    const run = () => {
-      enhanceSkillTooltipOriginalNames(root).catch((error) => {
-        console.error(`${MODULE_ID} | Échec de l’ajout du nom VO aux infobulles`, error);
-      });
-    };
-
-    requestAnimationFrame(run);
-    setTimeout(run, 120);
-    setTimeout(run, 450);
-  }
-}
-
-
-function bilingualSkillLabel(frLabel, enLabel) {
-  const fr = String(frLabel ?? "").trim();
-  const en = String(enLabel ?? "").trim();
-  if (!fr) return en;
-  if (!en || fr.localeCompare(en, "fr", { sensitivity: "base" }) === 0) return fr;
-  if (fr.endsWith(`(${en})`)) return fr;
-  return `${fr} (${en})`;
-}
-
-async function enhanceBilingualSkillLabels(root) {
-  if (!(root instanceof HTMLElement)) return;
-  if (game.i18n?.lang && !String(game.i18n.lang).toLowerCase().startsWith("fr")) return;
-
-  const skills = await loadSharedSkillRegistry();
-  const categories = await loadSharedSkillCategoryRegistry();
-
-  for (const row of root.querySelectorAll("tr[data-rmu-skill-name]")) {
-    if (!(row instanceof HTMLElement)) continue;
-    const canonical = String(row.dataset.rmuSkillName ?? "").trim();
-    if (!canonical) continue;
-    const entry = skills.byName.get(canonical.toLowerCase()) ?? null;
-    if (!entry?.name) continue;
-    const target = row.querySelector("td.rmu-filter-field span[data-tooltip], td.rmu-filter-field span, td:nth-child(3)");
-    if (!(target instanceof HTMLElement)) continue;
-    target.textContent = bilingualSkillLabel(entry.name, entry.canonicalName || canonical);
-    target.dataset.merpUiBilingualSkill = "true";
-  }
-
-  for (const row of root.querySelectorAll("tr.rmu-skill-group, tr[data-rmu-skill-group]")) {
-    if (!(row instanceof HTMLElement)) continue;
-    const canonical = String(row.dataset.rmuSkillGroup ?? "").trim();
-    if (!canonical) continue;
-    const entry = categories.byName.get(canonical.toLowerCase()) ?? null;
-    if (!entry?.name) continue;
-    const target = row.querySelector("td:nth-child(3)");
-    if (!(target instanceof HTMLElement)) continue;
-    target.textContent = bilingualSkillLabel(entry.name, entry.canonicalName || canonical);
-    target.dataset.merpUiBilingualCategory = "true";
-  }
-}
-
 function sortRenderedSkillCategories(root) {
   if (!(root instanceof HTMLElement)) return;
-  if (game.i18n?.lang && !String(game.i18n.lang).toLowerCase().startsWith("fr")) return;
+  if (contentLanguage() !== "fr") return;
 
-  for (const tbody of root.querySelectorAll("tbody")) {
+  for (const tbody of root.querySelectorAll(".rmu-skills-table tbody")) {
     const rows = Array.from(tbody.children).filter((el) => el instanceof HTMLTableRowElement);
     const groupIndexes = rows.map((row, i) => row.matches("tr.rmu-skill-group, tr[data-rmu-skill-group]") ? i : -1).filter((i) => i >= 0);
     if (groupIndexes.length < 2) continue;
@@ -314,12 +203,14 @@ function sortRenderedSkillCategories(root) {
       const end = idx + 1 < groupIndexes.length ? groupIndexes[idx + 1] : rows.length;
       const blockRows = rows.slice(start, end);
       const groupRow = blockRows[0];
-      const raw = String(groupRow.dataset.rmuSkillGroup ?? groupRow.textContent ?? "").trim();
+      const raw = String(groupRow.dataset.rmuSkillGroup ?? groupRow.dataset.rmuCategory ?? groupRow.textContent ?? "").trim();
       const label = String(groupRow.querySelector("td:nth-child(3)")?.textContent ?? raw).replace(/\s*\([^)]*\)\s*$/, "").trim();
       return { rows: blockRows, label };
     });
 
     blocks.sort((a, b) => a.label.localeCompare(b.label, "fr", { sensitivity: "base", ignorePunctuation: true }));
+    const ordered = [...prefix, ...blocks.flatMap(block => block.rows)];
+    if (ordered.every((row, i) => rows[i] === row)) continue;
     const frag = document.createDocumentFragment();
     for (const row of prefix) frag.append(row);
     for (const block of blocks) for (const row of block.rows) frag.append(row);
@@ -327,86 +218,22 @@ function sortRenderedSkillCategories(root) {
   }
 }
 
-async function enhanceSkillCategoryTooltips(root) {
-  if (!(root instanceof HTMLElement)) return;
-  if (game.i18n?.lang && !String(game.i18n.lang).toLowerCase().startsWith("fr")) return;
-
-  /*
-   * RMU rend les catégories dans des lignes .rmu-skill-group. Lorsque la valeur
-   * interne de la catégorie est déjà traduite, le système tente parfois de
-   * localiser une clé comme « RMU.SKILLCATEGORY.DISCIPLINE CORPORELLE » et
-   * affiche la clé brute. Nous utilisons donc prioritairement l’attribut
-   * data-rmu-skill-group, puis nettoyons toute clé i18n résiduelle.
-   */
-  const categoryTargets = new Map();
-
-  for (const row of root.querySelectorAll("tr.rmu-skill-group, tr[data-rmu-skill-group]")) {
-    if (!(row instanceof HTMLElement)) continue;
-    const label = row.querySelector("td:nth-child(3)");
-    if (!(label instanceof HTMLElement)) continue;
-    categoryTargets.set(label, String(row.dataset.rmuSkillGroup || label.textContent || ""));
-  }
-
-  const selectors = [
-    "[data-rmu-category-name]",
-    ".rmu-skill-category",
-    ".skill-category",
-    ".category-name"
-  ].join(",");
-
-  for (const element of root.querySelectorAll(selectors)) {
-    if (!(element instanceof HTMLElement)) continue;
-    if (!categoryTargets.has(element)) {
-      categoryTargets.set(element, String(element.dataset.rmuCategoryName || element.textContent || ""));
-    }
-  }
-
-  for (const [element, rawName] of categoryTargets) {
-    const visibleName = String(rawName || element.textContent || "")
-      .replace(/^RMU\.(?:SKILLCATEGORY|CATEGORIES)\./i, "")
-      .replace(/[★☆+−]/g, " ")
-      .replace(/\s+/g, " ")
-      .trim();
-    if (!visibleName) continue;
-
-    let entry = null;
-    try {
-      entry = await resolveSharedSkillCategory({
-        canonicalName: visibleName,
-        name: visibleName
-      });
-    } catch (error) {
-      console.debug(`${MODULE_ID} | Catégorie introuvable dans le référentiel : « ${visibleName} »`, error);
-      continue;
-    }
-    if (!entry) continue;
-
-    /* Remplace aussi les clés i18n brutes par le libellé français validé. */
-    if (entry.name) {
-      element.textContent = bilingualSkillLabel(entry.name, entry.canonicalName);
-      element.dataset.rmuCategoryName = entry.canonicalName;
-    }
-
-    if (!entry.description) continue;
-
-    const original = entry.canonicalName && entry.canonicalName !== entry.name
-      ? `<div class="merp-ui-tooltip-original-name">${entry.canonicalName}</div>`
-      : "";
-    element.dataset.tooltip = `<div class="rmu-tooltip"><div class="merp-ui-category-tooltip-description">${entry.description}</div>${original}</div>`;
-    element.dataset.tooltipDirection = element.dataset.tooltipDirection || "RIGHT";
-    element.dataset.merpUiCategoryTooltip = entry.categoryId;
-    element.classList.add("merp-ui-skill-category-tooltip");
-  }
-}
-function scheduleSkillCategoryTooltipEnhancement(app, html) {
+// Work only on the actual Skills table, not the add-skill dialog. The same
+// routine handles labels, specialisations and tooltips so no render pass can
+// strip the bilingual names restored by another pass.
+const skillDisplayPending = new WeakSet();
+function scheduleActorSkillDisplay(app, html) {
   for (const root of getApplicationRoots(app, html)) {
     if (!root.classList.contains("merp-ui-actor")) continue;
-    const run = () => Promise.all([
-      enhanceSkillCategoryTooltips(root),
-      enhanceBilingualSkillLabels(root)
-    ]).then(() => sortRenderedSkillCategories(root)).catch((error) =>
-      console.error(`${MODULE_ID} | Échec des libellés bilingues / tri des catégories`, error)
-    );
+    if (!root.querySelector(".rmu-skills-table")) continue;
+    const run = () => {
+      if (!root.isConnected || skillDisplayPending.has(root)) return;
+      skillDisplayPending.add(root);
+      localizeActorSkillRows(root, contentLanguage()).then(() => {
+        if (contentLanguage() === "fr") sortRenderedSkillCategories(root);
+      }).catch(error => console.warn(`${MODULE_ID} | Localisation des compétences`, error))
+        .finally(() => skillDisplayPending.delete(root));
+    };
     requestAnimationFrame(run);
     setTimeout(run, 150);
     setTimeout(run, 500);
@@ -439,16 +266,8 @@ function applyThemeClass(app, html) {
 
   if (detection.isActor) {
     scheduleRmuActorNeutralization(app, html);
-    scheduleSkillTooltipEnhancement(app, html);
-  scheduleSkillCategoryTooltipEnhancement(app, html);
-    requestAnimationFrame(() => {
-      for (const root of getApplicationRoots(app, html)) {
-        enhanceSkillTooltipOriginalNames(root).catch((error) => {
-          console.error(`${MODULE_ID} | Échec de l’ajout du nom VO aux infobulles`, error);
-        });
-      }
-      polishRmuActorFirstPage(app, html);
-    });
+    scheduleActorSkillDisplay(app, html);
+    requestAnimationFrame(() => polishRmuActorFirstPage(app, html));
 
     console.debug(`${MODULE_ID} | Thème Actor appliqué`, {
       app: app?.constructor?.name,
@@ -459,65 +278,13 @@ function applyThemeClass(app, html) {
 }
 
 
-const CREATION_STATIC_TRANSLATIONS = new Map([
-  ["Composition & Performance Art", "Composition et Arts de la Scène"],
-  ["Crafting & Vocation", "Artisanat et Vocation"],
-  ["Melee Weapons", "Armes de Mêlée"],
-  ["Ranged Weapons", "Armes à Distance"],
-  ["Shield", "Bouclier"],
-  ["Unarmed", "Combat à Mains Nues"],
-  ["Languages", "Langues"],
-  ["Other Lores", "Autres Connaissances"],
-  ["Base", "Basique"],
-  ["Open", "Ouverte"],
-  ["Closed", "Fermée"],
-  ["Arcane", "Arcanique"],
-  ["Restricted", "Restreinte"],
-  ["Magical Ritual", "Rituel Magique"],
-  ["Own Region", "Région d’origine"],
-  ["Own", "Propre région"],
-  ["Neighboring", "Région voisine"]
-]);
-
-let creationTranslationMapsPromise = null;
 const creationObservers = new WeakMap();
 
-async function getCreationTranslationMaps() {
-  if (!creationTranslationMapsPromise) {
-    creationTranslationMapsPromise = Promise.all([
-      globalThis.MERPUI?.skills?.load?.() ?? import("./skill-registry.js").then((m) => m.loadSharedSkillRegistry()),
-      globalThis.MERPUI?.skillCategories?.load?.() ?? import("./skill-registry.js").then((m) => m.loadSharedSkillCategoryRegistry())
-    ]).then(([skills, categories]) => {
-      const exact = new Map(CREATION_STATIC_TRANSLATIONS);
-      for (const entry of skills.bySkillId.values()) {
-        if (!entry.name) continue;
-        const label = bilingualSkillLabel(entry.name, entry.canonicalName);
-        exact.set(entry.canonicalName, label);
-        for (const alias of entry.aliases ?? []) exact.set(alias, label);
-      }
-      for (const entry of categories.byCategoryId.values()) {
-        if (!entry.name) continue;
-        const label = bilingualSkillLabel(entry.name, entry.canonicalName);
-        exact.set(entry.canonicalName, label);
-        for (const alias of entry.aliases ?? []) exact.set(alias, label);
-      }
-      return exact;
-    }).catch((error) => {
-      creationTranslationMapsPromise = null;
-      throw error;
-    });
-  }
-  return creationTranslationMapsPromise;
-}
-
-function cleanCreationLabel(value) {
-  return String(value ?? "")
-    .replace(/^RMU\.(?:SKILLCATEGORY|SKILL|SKILLS|CATEGORIES)\./i, "")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
 function isLikelyCharacterCreationApplication(app, root) {
+  if (root.querySelector?.(".rmu-character-creation-main, .rmu-culture-rank-selection-table")) return true;
+  // The finished Actor sheet contains Race/Culture/Profession and skill terms too.
+  // Its skills have their own bilingual decorator; never run the broad wizard walker there.
+  if (root.querySelector?.(".rmu-skills-table")) return false;
   const signature = [
     app?.constructor?.name,
     app?.options?.id,
@@ -554,32 +321,14 @@ function markCreationTalentTables(root) {
   }
 }
 
-function translateCreationText(raw, translations) {
-  const original = String(raw ?? "");
-  const leading = original.match(/^\s*/)?.[0] ?? "";
-  const trailing = original.match(/\s*$/)?.[0] ?? "";
-  const core = cleanCreationLabel(original);
-  if (!core) return original;
-
-  const direct = translations.get(core);
-  if (direct) return `${leading}${direct}${trailing}`;
-
-  /* Cas « Nom : spécialisation » sans modifier la valeur technique sous-jacente. */
-  const colon = core.match(/^([^:]+):(.*)$/);
-  if (colon) {
-    const head = translations.get(cleanCreationLabel(colon[1]));
-    if (head) return `${leading}${head} :${colon[2]}${trailing}`;
-  }
-
-  return original;
-}
-
 async function localizeCharacterCreationRoot(app, root) {
   if (!(root instanceof HTMLElement)) return;
   if (!isLikelyCharacterCreationApplication(app, root)) return;
+  const language = configuredContentLanguage();
   markCreationTalentTables(root);
   try {
-    await localizeDunedainCreationTalentRows(root, contentLanguage());
+    await localizeDunedainCreationTalentRows(root, language);
+    await localizeCreationIdentitiesAndTalents(app, root, language);
   } catch (error) {
     console.warn(`${MODULE_ID} | Localisation des Talents dúnedain indisponible`, error);
   }
@@ -601,15 +350,17 @@ async function localizeCharacterCreationRoot(app, root) {
     creationObservers.set(root, observer);
   }
 
-  if (game.i18n?.lang && !String(game.i18n.lang).toLowerCase().startsWith("fr")) return;
-
-  const translations = await getCreationTranslationMaps();
+  const translations = await loadCreationLabels(language);
+  const bilingualRows = await loadCreationLabels(language, { bilingual: true });
+  if (!root.isConnected || configuredContentLanguage() !== language) return;
   root.classList.add("merp-ui-character-creation-localized");
 
   /* Les valeurs, data-* et noms techniques ne sont jamais modifiés. */
   for (const option of root.querySelectorAll("option")) {
-    const translated = translateCreationText(option.textContent, translations);
+    if (option.closest("[data-merp-lore-picker], .merp-whitford-hobbies, .rmu-skills-table")) continue;
+    const translated = translations.text(option.textContent);
     if (translated !== option.textContent) {
+      if (!option.hasAttribute("value")) option.setAttribute("value",option.value);
       option.textContent = translated;
       option.dataset.merpUiLocalized = "true";
     }
@@ -619,7 +370,7 @@ async function localizeCharacterCreationRoot(app, root) {
     acceptNode(node) {
       const parent = node.parentElement;
       if (!parent) return NodeFilter.FILTER_REJECT;
-      if (parent.closest("script, style, textarea, option, input, [contenteditable='true']")) {
+      if (parent.closest("script, style, textarea, option, input, [contenteditable='true'], [data-merp-lore-picker], .merp-whitford-hobbies, .rmu-skills-table, .rmu-header-name-label, .rmu-spec-skill-label, .rmu-spec-detail-title, .merp-ui-creation-talents-table tr[data-item-id], [data-rmu-talent-category]")) {
         return NodeFilter.FILTER_REJECT;
       }
       return node.nodeValue?.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
@@ -629,18 +380,22 @@ async function localizeCharacterCreationRoot(app, root) {
   const nodes = [];
   while (walker.nextNode()) nodes.push(walker.currentNode);
   for (const node of nodes) {
-    const translated = translateCreationText(node.nodeValue, translations);
+    const kind = node.parentElement?.closest(".rmu-culture-rank-selection-table tbody tr")
+      ? (node.parentElement.closest("tr").hasAttribute("data-rmu-culture-skill-index") ? "skill" : "category")
+      : "auto";
+    const translated = (kind === "auto" ? translations : bilingualRows).text(node.nodeValue, kind);
     if (translated !== node.nodeValue) node.nodeValue = translated;
   }
 
   for (const select of root.querySelectorAll("select")) {
+    if (select.closest("[data-merp-lore-picker], .merp-whitford-hobbies, .rmu-skills-table")) continue;
     const opts = Array.from(select.options ?? []);
     if (opts.length < 3) continue;
     const categoryHits = opts.filter((o) => /RMU\.SkillCategory\.|Animaux|Vigilance|Artisanat|Connaissances|Manipulation de Pouvoir|Power Manipulation/i.test(`${o.value} ${o.textContent}`)).length;
     if (categoryHits < Math.max(2, Math.floor(opts.length / 3))) continue;
     const placeholder = opts.filter((o) => !o.value || o.disabled);
     const sortable = opts.filter((o) => o.value && !o.disabled);
-    sortable.sort((a, b) => String(a.textContent ?? "").localeCompare(String(b.textContent ?? ""), "fr", { sensitivity: "base", ignorePunctuation: true }));
+    sortable.sort((a, b) => String(a.textContent ?? "").localeCompare(String(b.textContent ?? ""), language, { sensitivity: "base", ignorePunctuation: true }));
     const ordered = [...placeholder, ...sortable];
     // Reparenting an <option> emits childList mutations. Reappending options
     // already in order retriggers our MutationObserver on every animation frame.
@@ -1219,7 +974,7 @@ Hooks.once("ready", async () => {
 
   globalThis.MERPUI = {
     ...(globalThis.MERPUI ?? {}),
-    version: () => "1.6.0-rc.6.1",
+    version: installedModuleVersion,
     catalog: () => foundry.utils.deepClone(assetCatalog.current()),
     reload: async () => {
       await assetCatalog.load({ refresh: true });
@@ -1252,7 +1007,7 @@ Hooks.once("ready", async () => {
     })
   };
 
-  console.log(`${MODULE_ID} | Framework 1.2.7 chargé — PragRoman ${typographyState.loaded ? "active" : "en échec"}`);
+  console.log(`${MODULE_ID} | Version ${installedModuleVersion()} chargée — PragRoman ${typographyState.loaded ? "active" : "en échec"}`);
 
   // Skip obsolete PNG-to-WebP migration when no WebP icons exist.
   const hasWebpIcons = (assetCatalog.current()?.assets?.icons ?? [])
@@ -1388,6 +1143,7 @@ function polishMerpSpecialSkillIntertitles(item, root) {
   return count;
 }
 
+const itemIntertitlePasses = new WeakMap();
 function localizeRmuItemSheetChrome(app, html) {
   const roots = getApplicationRoots(app, html);
   const application = detectApplicationDocument(app, roots);
@@ -1397,7 +1153,13 @@ function localizeRmuItemSheetChrome(app, html) {
   if (!root) return;
   scheduleItemSheetMetadataLocalization(root, contentLanguage, application.document);
   // Item rich-text editors may appear after the initial render.
-  const restyle = () => polishMerpSpecialSkillIntertitles(application.document, root);
+  // A new render supersedes pending typography passes for the same window.
+  const pass = {};
+  itemIntertitlePasses.set(app, pass);
+  const restyle = () => {
+    if (itemIntertitlePasses.get(app) !== pass || !root.isConnected) return;
+    polishMerpSpecialSkillIntertitles(application.document, root);
+  };
   requestAnimationFrame(restyle);
   setTimeout(restyle, 140);
   setTimeout(restyle, 420);
@@ -1423,13 +1185,9 @@ Hooks.on("updateSetting", (setting) => {
 });
 
 
-// RC5 — Apply the Journal-inspired theme only to our own Compendium packs.
-function themeMerpCompendiumWindow(app, html) {
-  decorateMerpCompendiumBrowser(app, getApplicationRoots(app, html), game?.packs);
-}
-Hooks.on("renderApplicationV2", themeMerpCompendiumWindow);
-Hooks.on("renderApplication", themeMerpCompendiumWindow);
-Hooks.on("renderCompendium", themeMerpCompendiumWindow);
+// One guarded owner for Compendium appearance, also installed by the content
+// entry point independently of this visual entry point.
+installMerpCompendiumAppearanceRecovery();
 
 // Restore the same parchment, PragRoman and ink treatment to the native
 // RollTable *document window*. Browser theming alone does not style it.

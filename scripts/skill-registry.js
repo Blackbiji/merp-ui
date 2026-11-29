@@ -1,3 +1,4 @@
+import { loadModuleJson, moduleJsonRoute, invalidateModuleJson } from "./merp-rmu/json-loader.js";
 const MODULE_ID = "merp-ui";
 const DEFAULT_LOCALE = "fr";
 const skillCache = new Map();
@@ -13,10 +14,7 @@ export function normalizeSkillKey(value) {
 }
 
 async function fetchCatalog(relativePath, { refresh = false } = {}) {
-  const route = foundry?.utils?.getRoute ? foundry.utils.getRoute(relativePath) : relativePath;
-  const response = await fetch(route, { cache: refresh ? "no-store" : "default" });
-  if (!response.ok) throw new Error(`MERP-UI : catalogue introuvable (${response.status}) : ${route}`);
-  return { raw: await response.json(), path: route };
+  return { raw: await loadModuleJson(relativePath, { refresh }), path: moduleJsonRoute(relativePath) };
 }
 
 export async function loadSharedSkillRegistry({ locale = DEFAULT_LOCALE, refresh = false } = {}) {
@@ -75,6 +73,11 @@ export async function loadSharedSkillCategoryRegistry({ locale = DEFAULT_LOCALE,
 }
 
 export function clearSharedSkillRegistryCache(locale = null) {
+  // Preserve the public clearCache contract, including the shared raw JSON.
+  for (const key of locale ? [locale] : new Set([...skillCache.keys(), ...categoryCache.keys(), DEFAULT_LOCALE])) {
+    invalidateModuleJson(`translations/skills/skills.${key}.json`);
+    invalidateModuleJson(`translations/skill-categories/categories.${key}.json`);
+  }
   if (locale) {
     skillCache.delete(locale);
     categoryCache.delete(locale);

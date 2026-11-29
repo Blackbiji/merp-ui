@@ -1,3 +1,4 @@
+import { htmlRoot as rootElement } from "./runtime-utils.js";
 import { contentLanguage } from "./localization.js";
 
 const MODULE_ID = "merp-ui";
@@ -64,12 +65,6 @@ const SETTINGS = {
   professionCompatibility: "whitfordProfessionCompatibility"
 };
 
-function rootElement(html) {
-  if (html instanceof HTMLElement) return html;
-  if (html?.[0] instanceof HTMLElement) return html[0];
-  if (html?.element instanceof HTMLElement) return html.element;
-  return null;
-}
 
 function settingControl(root, settingKey) {
   const full = `${MODULE_ID}.${settingKey}`;

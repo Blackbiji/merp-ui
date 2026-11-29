@@ -1,3 +1,4 @@
+import { loadModuleJson } from "./json-loader.js";
 /** MERP-ui 2.0.21 test patch: native RMU skill picker choices and bilingual labels.
  * Lists are dialog-local; never write source Items, Actor Items or compendiums.
  * Native specialization values are not translated when stored by RMU.
@@ -238,15 +239,11 @@ export async function installSkillPickerSpecializations(){
 }
 const cultureAliases=new Set(["own culture","culture d'origine","propre culture","culture propre"]);
 export const isOwnCulture=value=>cultureAliases.has(norm(value));
-let indexPromise;
 async function identityIndex(){
-  if(!indexPromise)indexPromise=(async()=>{
-    const p="modules/merp-ui/data/merp-rmu/identity-localizations.json";
-    const response=await fetch(foundry?.utils?.getRoute?.(p)??p);
-    if(!response.ok)throw Error(`HTTP ${response.status}`);
-    return (await response.json()).entries??[];
-  })().catch(()=>{indexPromise=null;return [];});
-  return indexPromise;
+  try {
+    const data = await loadModuleJson("data/merp-rmu/identity-localizations.json", { readOnly: true });
+    return data.entries ?? [];
+  } catch { return []; }
 }
 export function cultureLabelFromIndex(actor,entries,lang){
   const items=Array.from(actor?.items??[]).filter(i=>i?.type==="culture");

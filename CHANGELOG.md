@@ -1,5 +1,14 @@
 # MERP-ui — Changelog
 
+## 2.0.23 — Technical optimisation and localisation (29 November 2026)
+
+- Consolidate the nine synchronised Compendium source families without losing bilingual or Age-specific data; retain all eleven native packs and preserve existing document IDs.
+- Omit 455 individual source files and editorial creature Lore material from the installable distribution; keep them in the development repository.
+- Share JSON loading and caching, remove unused private code, factor equivalent utilities, eliminate redundant render hooks and consolidate duplicate CSS declarations.
+- Improve bilingual skill names, localised specialisations and language names, skill tooltips, creation selectors, identity names, racial talent labels and header readability.
+- Regenerate and verify compact source catalogues during release builds. Validate candidate ZIPs without publishing; publish only an explicitly requested stable version after all checks pass.
+- Preserve README, NOTICE and LICENSE; replace historical documentation with two current guides.
+
 ## 2.0.22 — Middle-earth skill specialisations, Lore selectors and sheet header (29 November 2026)
 
 - Localise and curate the skill specialisation menus for MERP-ui using the RMU 1.4.103 Core Law reference. Remove unsuitable modern or setting-inappropriate suggestions; retain manual specialisation entry and existing Actor skills.

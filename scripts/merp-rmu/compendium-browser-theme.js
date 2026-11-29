@@ -3,12 +3,10 @@
  * Supports Foundry V13 and V14's differing Compendium application props.
  * Does not alter document content, pack state or folder interactions.
  */
+import { readableText as text } from "./runtime-utils.js";
 const PACK_PREFIXES = ["merp-ui.merp-rmu-", "merp-ui.merp-ui-"];
 const THEME_CLASS = "merp-ui-compendium-browser";
 
-function text(value) {
-  return typeof value === "string" ? value.trim() : "";
-}
 
 function packId(value) {
   if (typeof value === "string") return value;

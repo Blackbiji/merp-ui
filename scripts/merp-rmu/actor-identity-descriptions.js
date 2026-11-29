@@ -5,7 +5,8 @@
  * in the Actor or changes game rules / the Actor's embedded Item documents.
  * Foundry V14 / RMU 1.4.99, validated by the author.
  */
-import { contentLanguage } from "./localization.js";
+import { readableText } from "./runtime-utils.js";
+import { binaryContentLanguage as lang } from "./localization.js";
 
 const MODULE_ID = "merp-ui";
 const TYPES = Object.freeze({
@@ -28,7 +29,6 @@ if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", attachStyle, { once: true });
 } else attachStyle();
 
-function lang() { return contentLanguage() === "fr" ? "fr" : "en"; }
 function getRoot(app, html) {
   // ApplicationV2 render hooks can pass partial content. Prefer the full app.
   const element = app?.element?.[0] ?? app?.element;
@@ -49,9 +49,6 @@ function ageFor(item) {
     const configured = Number(game.settings.get(MODULE_ID, "campaignAge"));
     return configured >= 1 && configured <= 4 ? String(configured) : "3";
   } catch { return "3"; }
-}
-function readableText(value) {
-  return typeof value === "string" ? value.trim() : "";
 }
 function localizedSummary(base, localized, language) {
   const patch = localized?.[language] ?? {};

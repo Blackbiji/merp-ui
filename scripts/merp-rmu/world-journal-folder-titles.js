@@ -1,4 +1,5 @@
 import { contentLanguage } from "./localization.js";
+import { loadCompendiumSource, loadCompendiumSourceManifest } from "./content-sync.js";
 import { folderParentId } from "./content-folders.js";
 import { localizedCompendiumLabel } from "./compendium-content.js";
 
@@ -7,31 +8,18 @@ import { localizedCompendiumLabel } from "./compendium-content.js";
 // This bridge preserves Folder IDs and never edits JournalEntry contents.
 const MODULE_ID = "merp-ui";
 const RULES_PACK = "merp-rmu-rules";
-const MANIFEST_PATH = "source/compendiums/content-sync-manifest.json";
 let knownRulesFolders = null;
-
-function moduleRoute(path) {
-  const url = `modules/${MODULE_ID}/${path}`;
-  return foundry?.utils?.getRoute?.(url) ?? url;
-}
-
-async function sourceJson(path) {
-  const response = await fetch(moduleRoute(path), {
-    cache: "no-store", credentials: "same-origin"
-  });
-  if (!response.ok) throw Error(`HTTP ${response.status}: ${path}`);
-  return response.json();
-}
 
 /** Load the canonical FR/EN names from the very same source files as LevelDB. */
 export async function sourceRulesFolderTitles() {
   if (knownRulesFolders) return knownRulesFolders;
-  const manifest = await sourceJson(MANIFEST_PATH);
-  const definitions = manifest?.packs?.find(p => p.name === RULES_PACK)?.sources ?? [];
+  const manifest = await loadCompendiumSourceManifest();
+  const pack = manifest?.packs?.find(p => p.name === RULES_PACK);
+  const definitions = pack?.sources ?? [];
   const byKey = new Map();
 
   for (const ref of definitions) {
-    const source = await sourceJson(ref.file);
+    const source = await loadCompendiumSource(pack, ref);
     const keys = source.compendiumFolderKeyPath ?? [];
     const translations = source.compendiumFolderPath ?? {};
     const french = translations.fr ?? [];

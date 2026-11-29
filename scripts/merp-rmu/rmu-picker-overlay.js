@@ -4,7 +4,10 @@
  * les listeners RMU, les acteurs ou les compendiums.
  */
 import { loadSharedSkillRegistry, loadSharedSkillCategoryRegistry } from "../skill-registry.js";
-import { contentLanguage } from "./localization.js";
+import { configuredContentLanguage } from "./localization.js";
+import { localizeIdentityPicker } from "./creation-identity-labels.js";
+import { loadLanguageSpecializationLabels, isLanguageSpecializationSkill } from "./language-skill-labels.js";
+import { nativeRmuLabels } from "./creation-skill-labels.js";
 import {
   readablePickerLabel, pickerSkillKey, skillPickerName, specializationLabel,
   preparedPickerContext, ownCultureLabel, isOwnCulture
@@ -80,7 +83,7 @@ function add(map, source, translation) {
 function isFrench() {
   // Match the selected MERP-RMU editorial language, even when Foundry's UI
   // language differs. Using OR here left translated picker chrome stuck in FR.
-  return contentLanguage() === "fr";
+  return configuredContentLanguage() === "fr";
 }
 async function dictionary() {
   if (!dictionaryPromise) dictionaryPromise = (async () => {
@@ -103,17 +106,15 @@ async function dictionary() {
     // Fill missing translations from the official RMU French language resource,
     // without changing Foundry's active UI language or mutating RMU itself.
     try {
-      const path = foundry?.utils?.getRoute?.("systems/rmu/lang/fr.json") ?? "systems/rmu/lang/fr.json";
-      const response = await fetch(path);
-      if (response.ok) {
-        const json = await response.json();
-        for (const [raw, translated] of Object.entries(json?.RMU?.Skills ?? {})) {
+      const json = await nativeRmuLabels("fr");
+      {
+        for (const [raw, translated] of Object.entries(json?.Skills ?? {})) {
           if (!names.has(normalize(raw))) add(names, raw, translated);
         }
-        for (const [raw, translated] of Object.entries(json?.RMU?.SkillCategory ?? {})) {
+        for (const [raw, translated] of Object.entries(json?.SkillCategory ?? {})) {
           if (!cats.has(normalize(raw))) add(cats, raw, translated);
         }
-        for (const [raw, translated] of Object.entries(json?.RMU?.Specializations ?? {})) {
+        for (const [raw, translated] of Object.entries(json?.Specializations ?? {})) {
           add(specs, raw, translated);
         }
       }
@@ -130,11 +131,9 @@ async function dictionary() {
     }
     const specsEn = new Map();
     try {
-      const path = foundry?.utils?.getRoute?.("systems/rmu/lang/en.json") ?? "systems/rmu/lang/en.json";
-      const response = await fetch(path);
-      if (response.ok) {
-        const json = await response.json();
-        for (const [raw, value] of Object.entries(json?.RMU?.Specializations ?? {})) {
+      const json = await nativeRmuLabels("en");
+      {
+        for (const [raw, value] of Object.entries(json?.Specializations ?? {})) {
           const fr = specs.get(normalize(raw));
           const en = readablePickerLabel(value, "en");
           if (fr && en && !ambiguous.has(normalize(fr))) specsEn.set(normalize(fr),en);
@@ -228,9 +227,11 @@ function ownCultureOption(opt, name, lang) {
   }
   return false;
 }
-function localizeSkillMenus(root, app, dict, lang, cultureName) {
+function localizeSkillMenus(root, app, dict, lang, cultureName, languageSpec) {
   const context = preparedPickerContext(app) ?? {key: pickerSkillKey(app?._selectedSkill),options:app?._selectedSkill?.options??[]};
   const key = context.key;
+  const activeSkill = context.skill ?? app?._selectedSkill;
+  const isLanguage = isLanguageSpecializationSkill(activeSkill);
   // Never relabel a spell list or a different skill's specialization from a
   // coincidental shared word in the glossary. Scope translations to the picker.
   for (const select of root.querySelectorAll("select")) {
@@ -243,8 +244,10 @@ function localizeSkillMenus(root, app, dict, lang, cultureName) {
       else if (specMatch && !skillMatch) kind = "spec";
     }
     for (const opt of options) {
-      if (ownCultureOption(opt,cultureName,lang)) continue;
       if (select.closest("[data-merp-lore-picker]")) continue;
+      if (ownCultureOption(opt,cultureName,lang)) continue;
+      const languageLabel = isLanguage && kind === "spec" ? languageSpec(activeSkill, /^\d+$/.test(opt.value) ? context.options?.[Number(opt.value)] : opt.value) ?? languageSpec(activeSkill,opt.textContent) : null;
+      if (languageLabel) {setOptionLabel(opt,languageLabel); continue;}
       const label = nativeOptionLabel(opt,key,kind,context,lang);
       if (label) {setOptionLabel(opt,label); continue;}
       if (lang === "fr") {
@@ -274,7 +277,7 @@ function localizeSkillMenus(root, app, dict, lang, cultureName) {
     }
     const index = /^\d+$/.test(raw) ? Number(raw) : -1;
     const indexed = index >= 0 && index < context.options.length ? context.options[index] : null;
-    const label = key && (specializationLabel(key,indexed ?? raw,lang) ?? specializationLabel(key,shown,lang));
+    const label = (isLanguage ? languageSpec(activeSkill,indexed ?? raw) ?? languageSpec(activeSkill,shown) : null) ?? (key && (specializationLabel(key,indexed ?? raw,lang) ?? specializationLabel(key,shown,lang)));
     if (label) {
       replacePlainText(opt,label);
       originalComboOptions.set(opt,{raw,value:opt.dataset?.value,label});
@@ -291,12 +294,18 @@ function localizeSkillMenus(root, app, dict, lang, cultureName) {
     const fr=specializationLabel(key,current,"fr"), en=specializationLabel(key,current,"en");
     if(label && [current,fr,en].includes(input.value) && input.value!==label)input.value=label;
   }
+  if(input && current && isLanguage && input.closest(".rmu-combobox")) {
+    const label = languageSpec(activeSkill,current);
+    // RMU's click handler keeps its response and data-value untouched. Do not
+    // overwrite an in-progress free-text entry or an unrecognised language.
+    if (label && (input.value === current || languageSpec(activeSkill,input.value) === label) && input.value !== label) input.value = label;
+  }
   if(input && isOwnCulture(current) && cultureName)input.value=cultureName;
 
 }
-function localizeControls(root, dict, app, lang, cultureName) {
+function localizeControls(root, dict, app, lang, cultureName, languageSpec) {
   const isSkillDialog = root.classList.contains("rmu-add-untrained-skill-dialog") || root.classList.contains("rmu-culture-skill-dialog");
-  if (isSkillDialog) localizeSkillMenus(root, app, dict, lang, cultureName);
+  if (isSkillDialog) localizeSkillMenus(root, app, dict, lang, cultureName, languageSpec);
   else if (lang === "fr") {
     for (const select of root.querySelectorAll("select")) {
       const field = select.name;
@@ -366,16 +375,18 @@ async function decorate(app, html) {
     const label = fr ? CHROME.get(source) : ({"Races communes":"Common races", "Races restreintes":"Restricted races"}[source]);
     if (label) replacePlainText(heading, label);
   }
+  const identityType = {"rmu-pick-race-dialog":"race", "rmu-pick-culture-dialog":"culture", "rmu-pick-profession-dialog":"profession"}[type];
+  if (identityType) await localizeIdentityPicker(root, identityType, fr ? "fr" : "en");
   const skillDialog = type === "rmu-add-untrained-skill-dialog" || type === "rmu-culture-skill-dialog";
   if (!fr && !skillDialog) return;
   const lang = fr ? "fr" : "en";
-  const [dict, cultureName] = await Promise.all([dictionary().catch(error => {
+  const [dict, cultureName, languageSpec] = await Promise.all([dictionary().catch(error => {
     console.warn("merp-ui | Skill label dictionary unavailable", error);
     return {names:new Map(),cats:new Map(),specs:new Map(),specsEn:new Map()};
-  }), skillDialog ? ownCultureLabel(app, lang) : null]);
+  }), skillDialog ? ownCultureLabel(app, lang) : null, skillDialog ? loadLanguageSpecializationLabels(lang).catch(error => {console.warn("merp-ui | Language labels",error);return ()=>null;}) : ()=>null]);
   // A modal might have closed while dictionaries were loading.
   if (!root.isConnected || isFrench() !== fr) return;
-  localizeControls(root, dict, app, lang, cultureName);
+  localizeControls(root, dict, app, lang, cultureName, languageSpec);
 }
 function register(app, html) {
   const root = getRoot(app, html);
@@ -1090,31 +1101,6 @@ else Hooks.once("ready", installCulturePickerCompatibility);
  * exists in the other tab: players can still explicitly choose RMU Core Law.
  */
 // CLEAN-41 — World option: strict documented compatibility by default.
-function decorateWhitfordProfessionNote(root, app) {
-  if (!root?.classList?.contains("rmu-pick-profession-dialog")) return;
-  const scope = app?._contextData?.merpUiProfessionCompatibility;
-  const existing = root.querySelector(".merp-ui-profession-compat-note");
-  if (!scope || !professionCompatibilityEnabled()) { existing?.remove(); return; }
-  const specialGender = ["culture-human-variags", "culture-hillmen", "culture-drughu",
-    "culture-common-orcs", "culture-uruk-hai"].includes(scope.cultureKey);
-  const fr = isFrench();
-  const text = specialGender
-    ? (fr
-      ? "Professions selon Whitford (race et culture). Certaines traditions réservent une profession à un sexe : vérification par le Meneur. Dérogation possible dans les paramètres du module."
-      : "Whitford race/culture professions. Some traditions have gender-specific requirements: GM review required. The GM may override this in module settings.")
-    : (fr
-      ? "Professions compatibles avec la race et la culture selon Whitford. Le Meneur peut désactiver le filtre dans les paramètres du module."
-      : "Professions compatible with this race and culture (Whitford). The GM may disable this filter in module settings.");
-  let note = existing;
-  if (!note) {
-    const list = root.querySelector(".rmu-spec-skill-list");
-    if (!list) return;
-    note = document.createElement("p");
-    note.className = "merp-ui-profession-compat-note";
-    list.before(note);
-  }
-  if (note.textContent !== text) note.textContent = text;
-}
 
 const PROFESSION_COMPAT_SETTING = "whitfordProfessionCompatibility";
 function registerProfessionCompatibilitySetting() {

@@ -1,3 +1,4 @@
+import { loadModuleJson } from "./json-loader.js";
 /**
  * MERP-UI bilingual RMU Item-sheet metadata renderer, clean rebuild.
  * Only text nodes and presentation attributes inside an Item window are edited.
@@ -368,20 +369,14 @@ export function translateItemWindowTitle(value, language = "en") {
 }
 
 let dictionariesPromise;
-function resourcePath(path) {
-  const local = `modules/merp-ui/${path}`;
-  return globalThis.foundry?.utils?.getRoute?.(local) ?? local;
-}
 
 /** The same-origin JSON dictionaries bundled with the module are authoritative. */
 export function loadItemSheetCategoryMaps() {
   if (dictionariesPromise) return dictionariesPromise;
   dictionariesPromise = Promise.all([
-    fetch(resourcePath("translations/skill-categories/categories.fr.json"), { cache: "force-cache" }),
-    fetch(resourcePath("translations/skills/skills.fr.json"), { cache: "force-cache" })
-  ]).then(async responses => {
-    if (responses.some(response => !response.ok)) throw new Error("Local skill dictionary unavailable");
-    const [categories, skills] = await Promise.all(responses.map(response => response.json()));
+    loadModuleJson("translations/skill-categories/categories.fr.json", { readOnly: true }),
+    loadModuleJson("translations/skills/skills.fr.json", { readOnly: true })
+  ]).then(([categories, skills]) => {
     const categoryEn = new Map(), categoryFr = new Map();
     const skillEn = new Map(), skillFr = new Map();
     for (const [english, entry] of Object.entries(categories)) {

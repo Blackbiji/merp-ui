@@ -1,3 +1,4 @@
+import { loadModuleJson, loadMerpRmuData } from "./json-loader.js";
 import { rmuRealmSpellListIcon } from "./spell-list-utils.js";
 import {
   contentLanguage,
@@ -24,16 +25,10 @@ import {
 
 const MODULE_ID = "merp-ui";
 const ROOT_FOLDER = "MERP-RMU";
-const DATA_PATH = `modules/${MODULE_ID}/data/merp-rmu/khazad.json`;
 const NON_RMU_DATA_PATH = `modules/${MODULE_ID}/data/merp-rmu/non-rmu-spell-lists.json`;
 const NATIVE_SPELL_TRANSLATIONS_PATH =
   `modules/${MODULE_ID}/data/merp-rmu/native-spell-translations.json`;
 
-async function loadMerpRmuData() {
-  const response = await fetch(DATA_PATH, { cache: "no-store", credentials: "same-origin" });
-  if (!response.ok) throw new Error(`Unable to load ${DATA_PATH}: ${response.status}`);
-  return response.json();
-}
 
 export { rmuRealmSpellListIcon } from "./spell-list-utils.js";
 
@@ -46,23 +41,11 @@ export function applyRmuRealmSpellListIcon(document) {
 
 
 export async function loadNonRmuSpellListData() {
-  const route = foundry?.utils?.getRoute ? foundry.utils.getRoute(NON_RMU_DATA_PATH) : NON_RMU_DATA_PATH;
-  const response = await fetch(route, { cache: "no-store", credentials: "same-origin" });
-  if (!response.ok) throw new Error(`Listes MERP-RMU non-RMU introuvables : HTTP ${response.status}`);
-  return response.json();
+  return loadModuleJson(NON_RMU_DATA_PATH);
 }
 
-let nativeSpellTranslationsCache = null;
-
 export async function loadNativeSpellTranslations() {
-  if (nativeSpellTranslationsCache) return nativeSpellTranslationsCache;
-  const route = foundry?.utils?.getRoute
-    ? foundry.utils.getRoute(NATIVE_SPELL_TRANSLATIONS_PATH)
-    : NATIVE_SPELL_TRANSLATIONS_PATH;
-  const response = await fetch(route, { cache: "no-store" });
-  if (!response.ok) throw new Error(`Impossible de charger les traductions des sorts RMU natifs (${response.status})`);
-  nativeSpellTranslationsCache = await response.json();
-  return nativeSpellTranslationsCache;
+  return loadModuleJson(NATIVE_SPELL_TRANSLATIONS_PATH);
 }
 
 export function applyNativeSpellTranslationOverlay(document, sourceListName, translations, language = contentLanguage()) {

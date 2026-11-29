@@ -14,6 +14,17 @@ export function contentLanguage() {
   }
 }
 
+/** UI displays follow the saved selection, not a temporary maintenance override. */
+export function configuredContentLanguage() {
+  try { return game.settings.get(MODULE_ID, "contentLanguage") === "fr" ? "fr" : "en"; }
+  catch (_error) { return "fr"; }
+}
+
+/** Normalized two-language UI value (non-French values fall back to English). */
+export function binaryContentLanguage() {
+  return contentLanguage() === "fr" ? "fr" : "en";
+}
+
 export async function withContentLanguage(language, callback) {
   const normalized = language === "en" ? "en" : "fr";
   const previous = contentLanguageOverride;

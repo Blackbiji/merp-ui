@@ -1,3 +1,4 @@
+import { loadModuleJson } from "./json-loader.js";
 import {
   contentLanguage,
   localizeManagedDocument
@@ -39,9 +40,7 @@ export function registerMerpRmuHerbsSettings() {
 }
 
 export async function loadMerpRmuHerbData() {
-  const response = await fetch(MERP_HERBS_PATH, { cache: "no-store" });
-  if (!response.ok) throw new Error(`Unable to load ${MERP_HERBS_PATH}: ${response.status}`);
-  return response.json();
+  return loadModuleJson(MERP_HERBS_PATH);
 }
 
 export function localizedHerbJournalName(data, language = contentLanguage()) {
@@ -396,5 +395,4 @@ export async function installMerpRmuHerbs({ force = false, notify = false } = {}
 }
 
 
-let contentLanguageRefreshQueue = Promise.resolve();
 

@@ -1,19 +1,22 @@
 {
   "name": "merp-ui",
-  "version": "2.0.22",
+  "version": "2.0.23",
   "private": true,
   "type": "module",
   "scripts": {
+    "generate:sources": "python3 tools/publication/build-compendium-source-catalogs.py . data/merp-rmu/compendium-sources",
+    "verify:sources": "node tools/publication/verify-compendium-source-catalogs.mjs",
     "validate:release": "node .github/ci/validate-release.mjs",
     "test:identity": "node --test tests/identity-compaction.test.mjs",
-    "build:release": "node tools/publication/build-release.mjs",
+    "build:release": "npm run generate:sources && npm run package:release",
     "test:ui": "node --test tests/creation-talents.test.mjs",
     "test:talent-sheet": "node --test tests/talents-sheet-compact.test.mjs",
     "test:racial-size": "node --test tests/native-racial-size.test.mjs",
     "compact:packs:offline": "node tools/publication/rebuild-compendiums-2.0.13.mjs",
     "test:creatures": "node --test tests/creatures-of-middle-earth-folders.test.mjs",
     "test:creature-lore": "node --test tests/creature-lore-single-table.test.mjs tests/creature-lore-window.test.mjs tests/creature-2019-regression.test.mjs",
-    "verify:foundry-pack": "node tools/publication/verify-foundry-embedded.mjs"
+    "verify:foundry-pack": "node tools/publication/verify-foundry-embedded.mjs",
+    "package:release": "node tools/publication/build-release.mjs"
   },
   "optionalDependencies": {
     "classic-level": "^2.0.0"

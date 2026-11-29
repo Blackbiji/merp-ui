@@ -1,3 +1,4 @@
+import { loadMerpRmuData } from "./merp-rmu/json-loader.js";
 import { installSkillPickerSpecializations } from "./merp-rmu/skill-picker-specializations.js";
 import { installMerpLoreSelectors } from "./merp-rmu/lore-selectors.js";
 import { registerCreationLoreGuidance } from "./merp-rmu/creation-lore-guidance.js";
@@ -20,13 +21,9 @@ import {
   ensureItemFolder,
   ensureJournalFolder,
   folderParentId,
-  localizedFolderAliases,
-  localizedFolderName,
   repairLanguagesJournalFolderName
 } from "./merp-rmu/content-folders.js";
 import {
-  applyManagedJournalLocalization,
-  localizeJournalDocument,
   refreshManagedDatasetLocalization,
   rerenderLocalizedDirectories
 } from "./merp-rmu/content-localization.js";
@@ -34,12 +31,6 @@ import {
   deduplicateWorldSpellLists
 } from "./merp-rmu/spell-list-migrations.js";
 import {
-  removeExactImportedSpellListDuplicates,
-  spellListSignature,
-  spellListSystemFingerprint
-} from "./merp-rmu/spell-list-utils.js";
-import {
-  normalizeCampaignLanguageKey,
   syncCultureLanguagesForActor,
   syncCultureLanguagesForAllActors,
   syncRmuCampaignLanguages
@@ -49,16 +40,8 @@ import {
   registerMerpRmuHerbsSettings
 } from "./merp-rmu/herbs.js";
 import {
-  aliasesForManagedItem,
-  buildJournalLinkAliases,
-  buildManagedLinkAliases,
-  findManagedItem,
   linkManagedDescriptions,
   linkManagedJournalPages,
-  managedItems,
-  managedJournals,
-  prepareDocumentData,
-  prepareJournalData,
   upsertManagedItem,
   upsertManagedJournal
 } from "./merp-rmu/managed-content.js";
@@ -67,12 +50,10 @@ import {
   forceProfessionDescriptions,
   loadProfessionDescriptionData,
   normalizeEmbeddedProfessionTechnicalKey,
-  professionDescriptionDefinitions,
   repairActorProfessionTechnicalKeys,
   upsertConfiguredNativeProfessions
 } from "./merp-rmu/professions.js";
 import {
-  applyRmuRealmSpellListIcon,
   loadNonRmuSpellListData,
   nonRmuSpellListEntries,
   refreshNonRmuWorldSpellListLocalization,
@@ -126,14 +107,11 @@ import {
   resetWelcomeChat
 } from "./merp-rmu/welcome-chat.js";
 import {
-  cloneRmuDocument,
   exposeRmuAdapterApi,
-  findRmuCompendiumDocument,
   getRmuCompendiumIndex
 } from "./merp-rmu/rmu-adapter.js";
 import { registerCreationRestrictionHooks } from "./merp-rmu/creation-adapter.js";
 import {
-  expectedProfessionTechnicalKey,
   filterLimitedBaseSpellListChoices,
   installMerpPrimeStatHelper,
   merpPrimeStatsForProfession,
@@ -145,12 +123,6 @@ import { installMerpCompendiumAppearanceRecovery } from "./merp-rmu/compendium-a
 import { registerSettingsUiLocalizationHooks, rerenderSettingsApplications } from "./merp-rmu/settings-ui-localization.js";
 import {
   contentLanguage,
-  flattenLocalizationUpdate,
-  localizeManagedDocument,
-  localizeManagedSpellListDocument,
-  localizedDocumentPatch,
-  localizedPatchNeedsUpdate,
-  localizedSpellListPatch,
   withContentLanguage
 } from "./merp-rmu/localization.js";
 
@@ -173,7 +145,6 @@ installMerpCompendiumAppearanceRecovery();
 registerWelcomeChatHooks();
 // Register the settings window localizer even if the visual module entry point fails.
 registerSettingsUiLocalizationHooks();
-const DATA_PATH = `modules/${MODULE_ID}/data/merp-rmu/khazad.json`;
 const MERP_INTRODUCTION_SETTING = "merpRmuIntroductionVersion";
 const MERP_INTRODUCTION_LANGUAGE_SETTING = "merpRmuIntroductionLanguage";
 
@@ -189,12 +160,6 @@ const PROFESSION_DESCRIPTION_LANGUAGE_SETTING = "merpRmuProfessionDescriptionLan
 const PROFESSION_DESCRIPTION_SETTING = "merpRmuProfessionDescriptionVersion";
 const MERP_SPECIAL_POWER_SKILLS_SETTING = "merpRmuSpecialPowerSkillsVersion";
 
-async function loadMerpRmuData() {
-  const route = foundry?.utils?.getRoute ? foundry.utils.getRoute(DATA_PATH) : DATA_PATH;
-  const response = await fetch(route, { cache: "no-store", credentials: "same-origin" });
-  if (!response.ok) throw new Error(`Données MERP-RMU introuvables : HTTP ${response.status}`);
-  return response.json();
-}
 
 async function pruneManagedItems(validKeys) {
   const obsolete = game.items.filter((item) =>
@@ -1830,31 +1795,6 @@ function merpUiJournalUsesInlineTitles(journal) {
 }
 
 
-async function hideManagedMerpRmuJournalPageTitles({ notify = false } = {}) {
-  if (!game.user?.isGM || game.system?.id !== "rmu") return { skipped: true, reason: "not-gm-or-rmu" };
-  let journals = 0;
-  let pages = 0;
-  for (const journal of game.journal ?? []) {
-    if (!merpUiJournalUsesInlineTitles(journal)) continue;
-    const updates = [];
-    for (const page of journal.pages ?? []) {
-      if (page.title?.show === false) continue;
-      updates.push({ _id: page.id, "title.show": false });
-    }
-    if (!updates.length) continue;
-    await journal.updateEmbeddedDocuments("JournalEntryPage", updates, {
-      render: false,
-      merpUiHidePageTitles: true
-    });
-    journals += 1;
-    pages += updates.length;
-  }
-  if (pages) ui.journal?.render?.(true);
-  if (notify) ui.notifications.info(`MERP UI : titres de page masqués par défaut sur ${pages} page(s).`);
-  const result = { journals, pages };
-  console.log(`${MODULE_ID} | Titres de pages MERP-RMU`, result);
-  return result;
-}
 
 // Apply the presentation rule to new managed pages before Foundry persists them.
 Hooks.on("preCreateJournalEntryPage", (page, data, options) => {

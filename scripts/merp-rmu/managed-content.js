@@ -3,7 +3,6 @@ import { localizeManagedDocument } from "./localization.js";
 import { localizeJournalDocument } from "./content-localization.js";
 
 const MODULE_ID = "merp-ui";
-const ROOT_FOLDER = "MERP-RMU";
 
 export function findManagedItem(key) {
   return game.items.find((item) =>

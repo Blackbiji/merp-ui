@@ -1,3 +1,4 @@
+import { loadModuleJson, loadMerpRmuData } from "./json-loader.js";
 import { contentLanguage, localizeManagedDocument } from "./localization.js";
 import { folderParentId } from "./content-folders.js";
 import { cloneRmuDocument, findRmuCompendiumDocument } from "./rmu-adapter.js";
@@ -6,15 +7,9 @@ import { upsertManagedItem } from "./managed-content.js";
 
 const MODULE_ID = "merp-ui";
 const ROOT_FOLDER = "MERP-RMU";
-const DATA_PATH = `modules/${MODULE_ID}/data/merp-rmu/khazad.json`;
 const PROFESSION_DESCRIPTIONS_PATH =
   `modules/${MODULE_ID}/data/merp-rmu/profession-descriptions.json`;
 
-async function loadMerpRmuData() {
-  const response = await fetch(DATA_PATH, { cache: "no-store", credentials: "same-origin" });
-  if (!response.ok) throw new Error(`Unable to load ${DATA_PATH}: ${response.status}`);
-  return response.json();
-}
 
 const PROFESSION_DESCRIPTION_ALIASES = new Map([
   ["fighter", ["Guerrier", "Fighter"]],
@@ -40,9 +35,7 @@ const PROFESSION_DESCRIPTION_ALIASES = new Map([
 ]);
 
 export async function loadProfessionDescriptionData() {
-  const response = await fetch(PROFESSION_DESCRIPTIONS_PATH, { cache: "no-store" });
-  if (!response.ok) throw new Error(`Unable to load ${PROFESSION_DESCRIPTIONS_PATH}: ${response.status}`);
-  return response.json();
+  return loadModuleJson(PROFESSION_DESCRIPTIONS_PATH);
 }
 
 export function professionDescriptionDefinitions(descriptionData) {

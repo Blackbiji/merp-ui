@@ -1,3 +1,5 @@
+import { actorCultureName as merpActorCultureName } from "./runtime-utils.js";
+import { loadModuleJson } from "./json-loader.js";
 import {
   contentLanguage,
   localizeManagedDocument,
@@ -104,9 +106,7 @@ export function installMerpSpecialPowerSkillTranslations() {
 // schema installer so adding/editing these skills can never rewrite Professions).
 // ---------------------------------------------------------------------------
 export async function loadMerpSpecialPowerSkillData() {
-  const response = await fetch(MERP_SPECIAL_POWER_SKILLS_PATH, { cache: "no-store" });
-  if (!response.ok) throw new Error(`Unable to load ${MERP_SPECIAL_POWER_SKILLS_PATH}: ${response.status}`);
-  return response.json();
+  return loadModuleJson(MERP_SPECIAL_POWER_SKILLS_PATH);
 }
 
 export function merpSpecialSkillKey(item) {
@@ -117,9 +117,7 @@ export function merpActorRaceName(actor) {
   return [...(actor?.items ?? [])].find((item) => item.type === "race")?.name ?? "";
 }
 
-export function merpActorCultureName(actor) {
-  return [...(actor?.items ?? [])].find((item) => item.type === "culture")?.name ?? "";
-}
+export { merpActorCultureName };
 
 export function isMerpElfActor(actor) {
   return /elf|elfe|quendi/i.test(merpActorRaceName(actor));

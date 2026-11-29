@@ -1,8 +1,7 @@
+import { folderParentId as parentId } from "./content-folders.js";
+import { actorCultureName } from "./runtime-utils.js";
+import { loadModuleJson } from "./json-loader.js";
 import { rmuRealmSpellListIcon } from "./spell-list-utils.js";
-import {
-  cloneRmuDocument,
-  findRmuCompendiumDocument
-} from "./rmu-adapter.js";
 import {
   contentLanguage,
   flattenLocalizationUpdate,
@@ -17,20 +16,13 @@ const MODULE_ID = "merp-ui";
 const ROOT_FOLDER = "MERP-RMU";
 const DATA_PATH = `modules/${MODULE_ID}/data/merp-rmu/honnin-priest-beta-v1.json`;
 const VERSION_SETTING = "merpRmuHonninPriestBetaVersion";
-const NON_RMU_PACK_ID = "world.merp-rmu-spell-lists";
 
 
 
 async function loadData() {
-  const route = foundry?.utils?.getRoute ? foundry.utils.getRoute(DATA_PATH) : DATA_PATH;
-  const response = await fetch(route, { cache: "no-store", credentials: "same-origin" });
-  if (!response.ok) throw new Error(`Données bêta du Prêtre Honnin introuvables : HTTP ${response.status}`);
-  return response.json();
+  return loadModuleJson(DATA_PATH);
 }
 
-function parentId(folder) {
-  return folder?.folder?.id ?? folder?.folder ?? null;
-}
 
 async function ensureItemFolder(name, parent = null) {
   const wantedParent = parent?.id ?? parent ?? null;
@@ -59,9 +51,6 @@ function managedKey(document) {
   return document?.getFlag?.(MODULE_ID, "key") ?? document?.flags?.[MODULE_ID]?.key ?? null;
 }
 
-function actorCultureName(actor) {
-  return [...(actor?.items ?? [])].find((item) => item.type === "culture")?.name ?? "";
-}
 
 function localizedFolderPath(entry) {
   return entry?.folderLocalizations?.[contentLanguage()]
@@ -114,94 +103,7 @@ function prepareSpellListDocument(entry) {
   return doc;
 }
 
-async function cloneNativeBaseList(def) {
-  const sourceDocument = await findRmuCompendiumDocument("rmu-spell-law.spell-lists", {
-    name: def.sourceName,
-    type: "spell-list",
-    fields: ["name", "type", "system.name", "system.profession", "system.realms", "system.listType"],
-    predicate: (entry) =>
-      entry.type === "spell-list" &&
-      (entry.system?.name === def.sourceName || entry.name === def.sourceName) &&
-      (!def.sourceProfession || entry.system?.profession === def.sourceProfession)
-  });
-  if (!sourceDocument) throw new Error(`Liste RMU source introuvable : ${def.sourceName}`);
-  const doc = cloneRmuDocument(sourceDocument);
 
-  const localized = def.localizations?.[contentLanguage()] ?? null;
-  const visibleName = localized?.name ?? def.sourceName;
-  doc.name = visibleName;
-  doc.system = foundry.utils.deepClone(doc.system ?? {});
-  doc.system.name = visibleName;
-  doc.system.book = "MERP-RMU — Bêta / RMU Spell Law";
-  doc.system.listType = "Base";
-  doc.system.realms = "Channeling";
-  doc.system.profession = "Honnin Priest";
-  doc.system.label = visibleName;
-  if (localized?.system) {
-    doc.system = foundry.utils.mergeObject(
-      doc.system,
-      foundry.utils.deepClone(localized.system),
-      { inplace: false, overwrite: true, recursive: true }
-    );
-  }
-  if (Array.isArray(doc.system.spells)) {
-    doc.system.spells = doc.system.spells.map((spell) => ({
-      ...spell,
-      spellList: visibleName,
-      listType: "Base",
-      profession: "Honnin Priest"
-    }));
-  }
-  doc.flags = foundry.utils.mergeObject(doc.flags ?? {}, {
-    [MODULE_ID]: {
-      key: def.key,
-      collection: "honnin-beta",
-      beta: true,
-      compendiumManaged: true,
-      source: { type: "rmu-native-clone", sourceName: def.sourceName, sourceProfession: def.sourceProfession ?? null }
-    }
-  }, { inplace: false, overwrite: true, recursive: true });
-  return doc;
-}
-
-async function ensureSpellLists(data) {
-  let created = 0;
-  let updated = 0;
-
-  // Only the three Honnin-specific Lists are MERP-RMU world Items.
-  // Animal Mastery, Herb Mastery and Nature's Lore remain native Spell Law lists.
-  for (const entry of data.spellLists ?? []) {
-    const folder = await ensureItemFolderPath(localizedFolderPath(entry));
-    const document = prepareSpellListDocument(entry);
-    document.folder = folder.id;
-    document.flags = foundry.utils.mergeObject(document.flags ?? {}, {
-      [MODULE_ID]: {
-        key: entry.key,
-        collection: "honnin-beta",
-        customSpellList: true,
-        nativeRMU: false
-      }
-    }, { inplace: false, overwrite: true, recursive: true });
-
-    const existing = game.items.find((item) =>
-      item.type === "spell-list" &&
-      managedKey(item) === entry.key &&
-      item.getFlag?.(MODULE_ID, "collection") === "honnin-beta"
-    );
-
-    if (!existing) {
-      await Item.create(document, { renderSheet: false, merpUiHonninBetaInstall: true });
-      created += 1;
-    } else {
-      const update = foundry.utils.deepClone(document);
-      delete update.type;
-      delete update._id;
-      await existing.update(update, { render: false, merpUiHonninBetaInstall: true });
-      updated += 1;
-    }
-  }
-  return { created, updated, expected: (data.spellLists ?? []).length, source: "world" };
-}
 
 async function syncEmbeddedProfession(sourceProfession) {
   let updated = 0;

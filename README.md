@@ -1,10 +1,12 @@
-# MERP-ui 2.0.22
+# MERP-ui 2.0.23
 
 **MERP-UI** is a free, unofficial, non-commercial English/French module for **Foundry Virtual Tabletop**, designed to bring Middle-earth-oriented content to the **Rolemaster Unified (RMU)** system. RMU remains the rules engine: MERP-UI provides supplemental content, presentation and localization rather than replacing RMU.
 
-> **Rights and naming.** **Rolemaster Unified (RMU)** is a copyrighted and trademarked property of **Iron Crown Enterprises Ltd (ICE)**. **MERP-RMU** is used purely as a **descriptive title**, without any intention of challenging ICE's rights. This is an **unofficial** fan add-on: it is not authorised, licensed, affiliated with or endorsed by ICE or by Tolkien/Middle-earth rights holders. ICE's rights in RMU do not constitute permission to use Middle-earth material. See [NOTICE.md](NOTICE.md) and the [next-release rights checklist](docs/RIGHTS-CHECKLIST-NEXT-RELEASE.md).
+> **Rights and naming.** **Rolemaster Unified (RMU)** is a copyrighted and trademarked property of **Iron Crown Enterprises Ltd (ICE)**. **MERP-RMU** is used purely as a **descriptive title**, without any intention of challenging ICE's rights. This is an **unofficial** fan add-on: it is not authorised, licensed, affiliated with or endorsed by ICE or by Tolkien/Middle-earth rights holders. ICE's rights in RMU do not constitute permission to use Middle-earth material. See [NOTICE.md](NOTICE.md).
 
-**Release:** 2.0.22 (29 November 2026). Bilingual Middle-earth skill specialisation menus, unified Lore selectors, culture-aware labels and improved character sheet header readability. The eleven native Foundry Compendiums and prior fixes are retained.
+**Release:** 2.0.23 — technical optimisation and localisation fixes. The eleven native Foundry Compendiums and prior content are retained.
+
+**Documentation:** [User guide (FR/EN)](docs/USER-GUIDE.md) · [Developer guide](docs/DEVELOPER-GUIDE.md)
 
 ## 2.0.22 — Middle-earth skill specialisations, Lore selectors and sheet header (29 November 2026)
 
@@ -69,7 +71,7 @@ The 2.0.15 tests verified the number of logical LevelDB entries, but **did not v
 
 The Wolf's approved GM biography has been **moved without rewriting** from the public Description into the native **Notes** field, alongside a CSS correction for overlapping UUID link decorations. Its Description keeps the player-readable introduction and Racial/Cultural/Region/Historic Lore controls. The Warg retains his Bio-style Notes and three Lore controls.
 
-**Prerelease only:** official Foundry extraction and CI validation reduce packaging errors, but a live Foundry V14 GM/player test remains necessary. Rights checklist and pending British-English Warg Racial Lore remain open.
+**Prerelease only:** official Foundry extraction and CI validation reduce packaging errors, but a live Foundry V14 GM/player test remains necessary. Third-party rights notices remain applicable; British-English Warg Racial Lore remains pending.
 
 ## Test preview 2.0.15 — corrections to the clean-World bestiary
 
@@ -88,7 +90,7 @@ The Wolf's approved GM biography has been **moved without rewriting** from the p
 - **Warg language coverage:** 60 cultures have FR/EN texts; all 32 regions have French, and the Arthedain English text is a review-pending draft. The new 12 Racial Lore variants are **French only**, pending English translation and further editorial review.
 - **World Actor binding:** a Creature Actor named `Wolf`, `Wolves`, `Loup`, `Loups`, `Warg`, `Wargs`, `Ouargue` or `Ouargues` imported into the test World is linked to its Lore flags by the GM. For renamed Actors, use `game.merpUiLore.activateWolf(actor)` or `game.merpUiLore.activateWarg(actor)`. The UI provides a temporary Lore offer panel if the native sheet has no specific Lore rows.
 - **Test status:** Foundry V14 + RMU 1.4.99 gameplay and permissions require live checks with a GM and player. Automated offline checks are not a substitute for Foundry runtime tests. Do not use this candidate to migrate a production World.
-- **Rights:** copyright notices and the open third-party rights checklist are included; preview publication does **not** mean all third-party content has received redistribution permission.
+- **Rights:** copyright notices are included; preview publication does **not** mean all third-party content has received redistribution permission.
 
 ## What's new in 2.0.13
 
@@ -230,9 +232,9 @@ For manual installation, download the official release archive `merp-ui-2.0.9.zi
 
 ## Developer notes
 
-The installed ZIP contains runtime JavaScript, styles, editorial sources and nine prebuilt LevelDB Compendiums. Development-only build scripts, old NeDB seed files and `package.json` are deliberately excluded. In the development repository, `npm run validate:release` checks the distribution metadata, packaged Compendiums, source references, and bilingual Race descriptions.
+The installed ZIP contains runtime JavaScript, styles, consolidated source catalogues and eleven prebuilt LevelDB Compendiums. Development-only build scripts, old NeDB seed files and `package.json` are deliberately excluded. In the development repository, `npm run validate:release` checks the distribution metadata, packaged Compendiums, source references, and bilingual Race descriptions.
 
-The canonical editorial sources are under `source/compendiums/`. For deeper information about source synchronization, see [source/README.md](source/README.md). MERP-UI does not replace the RMU system's own rules, professions or magical effects.
+The canonical editorial sources remain under `source/compendiums/` in the development repository. The reduced distribution keeps the source manifests and reconstructs individual source documents from consolidated datasets and generated lossless recipes. For deeper information about source synchronization, see [source/README.md](source/README.md). MERP-UI does not replace the RMU system's own rules, professions or magical effects.
 
 ## Licences, credits and non-commercial use
 
@@ -241,6 +243,6 @@ MERP-UI is an **unofficial, free, non-commercial fan project** by **Jean-Brice G
 The bundled **PragRoman**, **Initials TFB**, and **Ornaments Labels and Frames** fonts are used for this non-commercial project and are **not covered by the project's MIT licence**. Other artwork, interface assets and fonts likewise retain any applicable separate rights. See [NOTICE.md](NOTICE.md) for attribution and limitations. Original module code and third-party materials must not be treated as a single MIT-licensed work.
 
 
-The fan project's free status is **not** a blanket licence to reuse earlier ICE MERP publications or Tolkien-related materials. Any adaptations, translations, maps, illustrations or other third-party content require individual review before publication. Permission from an individual adventure author does not cover the wider setting or other parties' rights. See the [release rights checklist](docs/RIGHTS-CHECKLIST-NEXT-RELEASE.md) before packaging or publishing another version.
+The fan project's free status is **not** a blanket licence to reuse earlier ICE MERP publications or Tolkien-related materials. Any adaptations, translations, maps, illustrations or other third-party content require individual review before publication. Permission from an individual adventure author does not cover the wider setting or other parties' rights. Review the applicable rights before packaging or publishing another version.
 
 Issue tracker: https://github.com/Blackbiji/merp-ui/issues

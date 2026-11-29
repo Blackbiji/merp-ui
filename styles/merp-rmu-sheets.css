@@ -975,10 +975,6 @@ nav.sheet-tabs.tabs.rmu-text-action.rmu-gap-x-4.rmu-pt-2 {
 
   column-gap: 0 !important;
   row-gap: 2px !important;
-  gap: 2px 0 !important;
-
-  box-sizing: border-box !important;
-  overflow: visible !important;
 }
 
 /* Les onglets gardent leur fonctionnement et restent entièrement cliquables. */
@@ -990,7 +986,6 @@ nav.sheet-tabs.tabs.rmu-text-action.rmu-gap-x-4.rmu-pt-2
   max-width: 38px !important;
   margin-left: 1px !important;
   margin-right: 1px !important;
-  box-sizing: border-box !important;
 }
 
 /*
@@ -1151,7 +1146,6 @@ nav.sheet-tabs.tabs.rmu-text-action.rmu-gap-x-4.rmu-pt-2
   display: flex !important;
   align-items: center !important;
   justify-content: flex-end !important;
-  line-height: 1 !important;
 }
 
 /* Harmonisation typographique de l'en-tête Actor */
@@ -1194,14 +1188,9 @@ nav.sheet-tabs.tabs.rmu-text-action.rmu-gap-x-4.rmu-pt-2
 .rmu-appv2-sheet.rmu-actor-sheet.merp-ui-actor
 .merp-ui-level-change-button {
   font-size: .92rem !important;
-  line-height: 1.05 !important;
   min-height: 43px !important;
   height: 43px !important;
   padding: 4px 8px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
 }
 
 /* Traits supplémentaires : labels et valeurs sur une même échelle */
@@ -1228,7 +1217,6 @@ nav.sheet-tabs.tabs.rmu-text-action.rmu-gap-x-4.rmu-pt-2
 .merp-ui-trait-label {
   font-size: var(--merp-trait-label-size) !important;
   line-height: 1.12 !important;
-  font-weight: 600 !important;
   color: #303030 !important;
   opacity: 1 !important;
   white-space: normal !important;
@@ -1294,7 +1282,6 @@ nav.sheet-tabs.tabs.rmu-text-action.rmu-gap-x-4.rmu-pt-2
   height: 20px !important;
   border: 1px solid #b3b3b3 !important;
   background: #eeeeee !important;
-  box-sizing: border-box !important;
 }
 
 .rmu-appv2-sheet.rmu-actor-sheet.merp-ui-actor
@@ -1364,7 +1351,6 @@ nav.sheet-tabs.tabs.rmu-text-action.rmu-gap-x-4.rmu-pt-2
 
 .rmu-appv2-sheet.rmu-actor-sheet.merp-ui-actor
 .merp-ui-level-change-button {
-  font-size: .70rem !important;
   min-height: 30px !important;
   height: 30px !important;
   padding: 2px 5px !important;
@@ -1561,25 +1547,14 @@ nav.sheet-tabs.tabs.rmu-text-action.rmu-gap-x-4.rmu-pt-2
 .rmu-appv2-sheet.rmu-actor-sheet.merp-ui-actor
 .merp-ui-level-change-button {
   width: 100% !important;
-  min-width: 0 !important;
   max-width: 100% !important;
   height: 100% !important;
   min-height: 0 !important;
   max-height: none !important;
 
   margin: 0 !important;
-  padding: 2px 6px !important;
-  box-sizing: border-box !important;
-
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
 
   font-size: .70rem !important;
-  line-height: 1.05 !important;
-  text-align: center !important;
-  white-space: normal !important;
-  overflow: hidden !important;
 }
 
 /* Son conteneur ne doit pas ajouter de padding ou de hauteur parasite. */
@@ -1618,7 +1593,6 @@ nav.sheet-tabs.tabs.rmu-text-action.rmu-gap-x-4.rmu-pt-2
 .merp-ui-level-change-button {
   width: calc(100% - 18px) !important;
   max-width: calc(100% - 18px) !important;
-  min-width: 0 !important;
 
   height: 34px !important;
   min-height: 34px !important;
@@ -1626,18 +1600,9 @@ nav.sheet-tabs.tabs.rmu-text-action.rmu-gap-x-4.rmu-pt-2
 
   margin: 4px 9px !important;
   padding: 2px 6px !important;
-
-  box-sizing: border-box !important;
   align-self: center !important;
 
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-
   font-size: .68rem !important;
-  line-height: 1.05 !important;
-  text-align: center !important;
-  white-space: normal !important;
   overflow: hidden !important;
 }
 
@@ -2778,4 +2743,64 @@ html body.game.system-rmu.theme-dark {
   color: #202020 !important;
   -webkit-text-fill-color: #202020 !important;
   text-shadow: none !important;
+}
+
+/* MERP-ui 2.0.22 hotfix — reserve space for the native level value.
+ * Only the first (Level) row of the right-hand header stats column.
+ */
+.rmu-appv2-sheet.rmu-actor-sheet.merp-ui-actor
+.sheet-header > .rmu-header-grid > .rmu-header-stats-col:last-child
+> .rmu-header-stat-row:first-child {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(32px, auto) !important;
+  align-items: center !important;
+  min-width: 0 !important;
+  overflow: visible !important;
+}
+.rmu-appv2-sheet.rmu-actor-sheet.merp-ui-actor
+.sheet-header > .rmu-header-grid > .rmu-header-stats-col:last-child
+> .rmu-header-stat-row:first-child > .label {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+}
+.rmu-appv2-sheet.rmu-actor-sheet.merp-ui-actor
+.sheet-header > .rmu-header-grid > .rmu-header-stats-col:last-child
+> .rmu-header-stat-row:first-child > :not(.label) {
+  min-width: 32px !important;
+  width: auto !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+  text-align: right !important;
+  overflow: visible !important;
+}
+
+/* 2.0.23 test — native combat training allocation, creation only. */
+.rmu-appv2-sheet.rmu-actor-sheet.merp-ui-actor .rmu-character-creation-main .rmu-row-training-group {
+  grid-template-columns: minmax(5rem, 25%) minmax(0, 1fr) auto !important;
+  gap: 8px !important;
+  align-items: center !important;
+  background: #eeeeea !important;
+  padding: 3px 5px !important;
+  border-radius: 3px;
+}
+.rmu-appv2-sheet.rmu-actor-sheet.merp-ui-actor .rmu-character-creation-main .rmu-row-training-group :is(label, span) {
+  color: #202020 !important;
+  -webkit-text-fill-color: #202020 !important;
+  text-shadow: none !important;
+}
+.rmu-appv2-sheet.rmu-actor-sheet.merp-ui-actor .rmu-character-creation-main .rmu-row-training-group select.rmu-select-professional-combat-training {
+  color: #202020 !important;
+  -webkit-text-fill-color: #202020 !important;
+  background: #f1eee8 !important;
+  border: 1px solid #91836d !important;
+  min-width: 0 !important;
+  min-height: 30px !important;
+  text-shadow: none !important;
+}
+.rmu-appv2-sheet.rmu-actor-sheet.merp-ui-actor .rmu-character-creation-main .rmu-row-training-group select.rmu-select-professional-combat-training option {
+  background: #f1eee8 !important;
+  color: #202020 !important;
+  -webkit-text-fill-color: #202020 !important;
 }

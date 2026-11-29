@@ -1,6 +1,5 @@
 import { folderParentId } from "./content-folders.js";
 
-const MODULE_ID = "merp-ui";
 const ROOT_FOLDER = "MERP-RMU";
 
 export async function removeEmptyLegacyTalentsFlawsFolder() {

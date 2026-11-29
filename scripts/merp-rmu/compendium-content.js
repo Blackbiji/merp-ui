@@ -1,3 +1,5 @@
+import { htmlRoot } from "./runtime-utils.js";
+import { loadModuleJson, invalidateModuleJson } from "./json-loader.js";
 import {
   contentLanguage,
   localizeManagedDocument
@@ -802,12 +804,6 @@ export function synchronizeCompendiumLibraries(options = {}) {
   return queueCompendiumMaintenance(() => synchronizeCompendiumLibrariesNow(options));
 }
 
-function htmlRoot(html) {
-  if (html instanceof HTMLElement) return html;
-  if (html?.[0] instanceof HTMLElement) return html[0];
-  if (html?.element instanceof HTMLElement) return html.element;
-  return null;
-}
 
 export function localizedCompendiumLabel(packName, language = contentLanguage()) {
   const effectiveLanguage = language === "fr" ? "fr" : "en";
@@ -1284,11 +1280,6 @@ export function registerCompendiumContentHooks() {
   Hooks.on("renderCompendium", (app, html) => {
     localizeOpenCompendiumTitle(app, html);
 
-    const collection =
-      app?.collection?.collection ??
-      app?.document?.compendium?.collection ??
-      app?.options?.collection ??
-      null;
   });
 
   // A new Actor may arrive with pre-embedded MERP identities (including
@@ -1350,25 +1341,14 @@ export function registerCompendiumContentHooks() {
  * the Honnin Priest), so completed character sheets were not all translated.
  * Loading this one compact index avoids reading all Compendium documents.
  */
-let actorIdentityTranslationsPromise = null;
 async function actorIdentityTranslations() {
-  if (!actorIdentityTranslationsPromise) {
-    const file = `modules/${MODULE_ID}/data/merp-rmu/identity-localizations.json`;
-    const url = foundry?.utils?.getRoute ? foundry.utils.getRoute(file) : file;
-    actorIdentityTranslationsPromise = fetch(url, {
-      credentials: "same-origin", cache: "no-store"
-    }).then(response => {
-      if (!response.ok) throw new Error(`Identity translations: HTTP ${response.status}`);
-      return response.json();
-    }).then(data => {
-      if (!Array.isArray(data?.entries)) throw new Error("Invalid identity translation index");
-      return data.entries;
-    }).catch(error => {
-      actorIdentityTranslationsPromise = null;
-      throw error;
-    });
+  const path = `modules/${MODULE_ID}/data/merp-rmu/identity-localizations.json`;
+  const data = await loadModuleJson(path, { readOnly: true });
+  if (!Array.isArray(data?.entries)) {
+    invalidateModuleJson(path);
+    throw new Error("Invalid identity translation index");
   }
-  return actorIdentityTranslationsPromise;
+  return data.entries;
 }
 
 /**

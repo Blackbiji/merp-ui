@@ -1,3 +1,5 @@
+import { actorCultureName } from "./runtime-utils.js";
+import { loadModuleJson } from "./json-loader.js";
 import {
   contentLanguage,
   localizeManagedDocument
@@ -18,14 +20,8 @@ const VERSION_SETTING = "merpRmuTalentsFlawsVersion";
 const LANGUAGE_SETTING = "merpRmuTalentsFlawsLanguage";
 const COLLECTION = "merp-rmu-talents-flaws-v2";
 
-function route(path) {
-  return foundry?.utils?.getRoute ? foundry.utils.getRoute(path) : path;
-}
-
 async function loadData() {
-  const response = await fetch(route(DATA_PATH), { cache: "no-store", credentials: "same-origin" });
-  if (!response.ok) throw new Error(`Unable to load ${DATA_PATH}: ${response.status}`);
-  return response.json();
+  return loadModuleJson(DATA_PATH);
 }
 
 function worldFolders() {
@@ -99,9 +95,6 @@ function actorRaceName(actor) {
   return races.length === 1 ? races[0].name : "";
 }
 
-function actorCultureName(actor) {
-  return [...(actor?.items ?? [])].find((item) => item.type === "culture")?.name ?? "";
-}
 
 /**
  * RMU can grant the free race Talents BEFORE committing the replacement Race

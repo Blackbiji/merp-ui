@@ -5,7 +5,7 @@
  * native dialog response; the native dialog still handles Add/Cancel.
  */
 
-import { contentLanguage } from "./localization.js";
+import { binaryContentLanguage as language } from "./localization.js";
 import { ownCultureLabel } from "./skill-picker-specializations.js";
 
 const MODULE = "merp-ui";
@@ -282,7 +282,6 @@ function loreName(skill) {
   for (const key of Object.keys(LORE)) if (norm(key) === s) return key;
   return null;
 }
-function language() { return contentLanguage() === "fr" ? "fr" : "en"; }
 function label(node) { return node[language()] ?? node.en ?? node.value; }
 function text(fr, en) { return language() === "fr" ? fr : en; }
 function setOptions(skill, key) {
@@ -419,7 +418,7 @@ function optionSelect(nodes, initial, app) {
     if (node.value === "Own Culture") {
       const currentLanguage = language();
       Promise.resolve(ownCultureLabel(app, currentLanguage)).then(name => {
-        if (name && opt.isConnected && language() === currentLanguage) opt.textContent = name;
+        if (name && opt.isConnected && language() === currentLanguage) opt.textContent = `${node[currentLanguage]} — ${name}`;
       }).catch(() => {});
     }
     select.append(opt);

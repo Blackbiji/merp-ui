@@ -1,3 +1,4 @@
+import { loadMerpRmuData } from "./json-loader.js";
 /**
  * MERP-UI — Local, licensed Spell Law -> MERP-RMU hybrid list materialization.
  *
@@ -16,7 +17,6 @@ const MODULE_ID = 'merp-ui';
 const MERP_PACK = `${MODULE_ID}.merp-rmu-spell-lists`;
 const RMU_PACK = 'rmu-spell-law.spell-lists';
 const HYBRID_PROFESSIONS = new Set(['Sorcier', 'Vracara', 'Kekhavra', 'Wegech']);
-const DATA_PATH = `modules/${MODULE_ID}/data/merp-rmu/khazad.json`;
 const SCHEMA_VERSION = 1;
 
 function hash(value, seed = 2166136261) {
@@ -163,13 +163,13 @@ export async function synchronizeNativeHybridSpellLists({
       report.errors.push(`Missing compendium: ${!sourcePack ? RMU_PACK : MERP_PACK}`);
       return report;
     }
-    const route = foundry.utils.getRoute ? foundry.utils.getRoute(DATA_PATH) : DATA_PATH;
-    const response = await fetch(route, { cache: 'no-store', credentials: 'same-origin' });
-    if (!response.ok) {
-      report.errors.push(`Unable to load hybrid definitions: HTTP ${response.status}`);
+    let data;
+    try { data = await loadMerpRmuData(); }
+    catch (error) {
+      report.errors.push(`Unable to load hybrid definitions: ${error.message}`);
       return report;
     }
-    const definitions = selectHybridNativeListDefinitions(await response.json());
+    const definitions = selectHybridNativeListDefinitions(data);
     report.definitions = definitions.length;
     if (!definitions.length) return report;
 

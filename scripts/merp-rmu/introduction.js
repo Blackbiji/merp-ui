@@ -1,4 +1,6 @@
+import { loadModuleJson } from "./json-loader.js";
 import { contentLanguage } from "./localization.js";
+import { loadCompendiumSourceByKey } from "./content-sync.js";
 import { equivalentJournalHtml } from "./html-equivalence.js";
 import {
   ensureJournalFolder,
@@ -19,10 +21,7 @@ const MERP_INTRODUCTION_SETTING = "merpRmuIntroductionVersion";
 const MERP_INTRODUCTION_LANGUAGE_SETTING = "merpRmuIntroductionLanguage";
 
 export async function loadMerpRmuIntroductionData() {
-  const route = foundry?.utils?.getRoute ? foundry.utils.getRoute(MERP_INTRODUCTION_PATH) : MERP_INTRODUCTION_PATH;
-  const response = await fetch(route, { cache: "no-store", credentials: "same-origin" });
-  if (!response.ok) throw new Error(`Unable to load ${MERP_INTRODUCTION_PATH}: ${response.status}`);
-  return response.json();
+  return loadModuleJson(MERP_INTRODUCTION_PATH);
 }
 
 export async function installMerpRmuIntroduction({ force = false, notify = false } = {}) {
@@ -109,21 +108,10 @@ export async function installMerpRmuIntroduction({ force = false, notify = false
 // 1.6 RC1 — Synchronize the Introduction after the NeDB seed has already
 // been migrated to a persistent LevelDB Compendium. Updating the seed JSON
 // alone cannot update a Compendium or an imported World Journal.
-const MERP_INTRODUCTION_COMPENDIUM_SOURCE_PATH =
-  `modules/${MODULE_ID}/source/compendiums/merp-rmu-rules/merp-rmu-introduction.json`;
 const MERP_INTRODUCTION_COMPENDIUM_ID = `${MODULE_ID}.merp-rmu-rules`;
 
 async function loadIntroductionCompendiumSource() {
-  const route = foundry?.utils?.getRoute
-    ? foundry.utils.getRoute(MERP_INTRODUCTION_COMPENDIUM_SOURCE_PATH)
-    : MERP_INTRODUCTION_COMPENDIUM_SOURCE_PATH;
-  const response = await fetch(route, { cache: "no-store", credentials: "same-origin" });
-  if (!response.ok) {
-    throw new Error(
-      `Unable to load ${MERP_INTRODUCTION_COMPENDIUM_SOURCE_PATH}: ${response.status}`
-    );
-  }
-  return response.json();
+  return loadCompendiumSourceByKey("merp-rmu-rules", "merp-rmu-introduction");
 }
 
 function introductionUpdatePlan(journal, source, language, targetVersion, {

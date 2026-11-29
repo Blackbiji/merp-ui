@@ -1,4 +1,3 @@
-const MODULE_ID = "merp-ui";
 
 // Shared pure helpers for Spell List identity/comparison.
 // These are runtime utilities, not migration logic.

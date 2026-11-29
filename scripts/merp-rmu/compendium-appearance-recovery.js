@@ -1,10 +1,9 @@
 /**
- * RC5 — independent recovery of the validated MERP-RMU Compendium appearance.
+ * Single guarded owner of the validated MERP-RMU Compendium appearance.
  *
- * The original decorator in compendium-browser-theme.js is deliberately
- * left untouched. MERP-RMU's content entry point is already initialized in
- * installations where the visual entry point fails, so it can provide a
- * fallback for the parchment, Minas Tirith banner, and folder styling.
+ * Both entry points install these hooks through the same guard. The content
+ * entry point still provides recovery if the visual entry point fails.
+ * The original decorator remains unchanged.
  * This code does not update documents, packs, languages, or game settings.
  */
 import { decorateMerpCompendiumBrowser } from "./compendium-browser-theme.js";
@@ -17,9 +16,11 @@ function rootsFor(app, html) {
     if (value?.element?.nodeType === 1) roots.add(value.element);
     // RMU render hooks may pass only the inner form, while the visible title
     // and frame headings live in the surrounding Foundry application.
-    const element = value?.[0]?.nodeType === 1 ? value[0] : value;
-    const window = element?.closest?.(".application, .window-app");
-    if (window?.nodeType === 1) roots.add(window);
+    const candidates = [value, value?.[0], value?.element];
+    for (const element of candidates) {
+      const window = element?.closest?.(".application, .window-app");
+      if (window?.nodeType === 1) roots.add(window);
+    }
   };
   collect(html);
   collect(app?.element);
@@ -40,11 +41,18 @@ export function installMerpCompendiumAppearanceRecovery() {
 
   installItemLabelFallback();
 
+  const pending = new WeakMap();
   const apply = (app, html) => {
     if (!applyMerpCompendiumAppearance(app, html)) return;
-    // Keep styling when Foundry V14 replaces the outer window DOM.
-    globalThis.queueMicrotask?.(() => applyMerpCompendiumAppearance(app));
-    globalThis.requestAnimationFrame?.(() => applyMerpCompendiumAppearance(app));
+    // Apply immediately for every actual render. Only obsolete deferred passes
+    // are skipped; the latest render keeps both V14 replacement-DOM retries.
+    const pass = {};
+    pending.set(app, pass);
+    const retry = () => {
+      if (pending.get(app) === pass) applyMerpCompendiumAppearance(app);
+    };
+    globalThis.queueMicrotask?.(retry);
+    globalThis.requestAnimationFrame?.(retry);
   };
 
   Hooks.on("renderApplicationV2", apply);
@@ -86,6 +94,7 @@ function itemForSheet(app) {
     candidate?.constructor?.documentName === "Item"
   ) ?? null;
 }
+const itemTranslationPasses = new WeakMap();
 function translateItemWindow(app, html = null) {
   const roots = rootsFor(app, html);
   const windowRoot = roots.find(element => element.matches?.(".application, .window-app"))
@@ -98,8 +107,12 @@ function translateItemWindow(app, html = null) {
   // Translate only a known Item-window header; never generic Foundry windows.
   if (!item && !ITEM_TITLE_PATTERN.test(String(heading?.textContent ?? ""))) return;
 
+  const pass = {};
+  itemTranslationPasses.set(app, pass);
   getItemTranslationServices().then(({translate, getLanguage}) => {
+    if (itemTranslationPasses.get(app) !== pass) return;
     const apply = () => {
+      if (itemTranslationPasses.get(app) !== pass) return;
       // Re-evaluate the current DOM root: V2 replaces its element during render.
       const current = rootsFor(app, null);
       const root = current.find(element => element.matches?.(".application, .window-app"))

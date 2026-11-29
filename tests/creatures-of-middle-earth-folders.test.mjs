@@ -74,7 +74,12 @@ test('Existing RMU Creature Lore specialisations survive the reorganisation',()=
   for(const old of previous)
     assert.equal(block.split('entry("'+old+'",').length-1,1,
       'Legacy technical specialization changed: '+old);
-  assert.ok(block.includes('Peoples outside these two glossaries'));
+  // 2.0.22: the author-approved UI groups these topics under Creature Lore,
+  // while retaining all legacy technical species specialisations above.
+  assert.ok(block.includes('entry("Animal Glossary", "Connaissance des Bêtes", "Beast Lore", ['));
+  assert.ok(block.includes('entry("Monster Glossary", "Connaissance des Créatures", "Creature Lore", ['));
+  assert.ok(block.includes('entry("Other Peoples", "Autres créatures et peuples", "Other Creatures and Peoples", ['));
+  assert.doesNotMatch(block, /entry\("[^"]+", "\d+\.\d+\s*[—–-]/u);
 });
 
 test('Taxonomy deliberately places original Creature Actors and leaves RMU skills unchanged',()=>{

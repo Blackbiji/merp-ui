@@ -1,3 +1,4 @@
+import { sameJsonValue, isAbsentDerivedItemAlias } from "./compendium-diff.js";
 import { loadModuleJson, invalidateModuleJson, moduleJsonCacheStats } from "./json-loader.js";
 /**
  * MERP-UI: safe source-driven refresh of *existing* Compendium documents.
@@ -24,7 +25,7 @@ const OPTIONS = { render: false, merpUiCompendiumPackMaintenance: true, merpUiSo
 // Serialize updates instead of sharing an in-flight Promise across languages.
 // In particular a FR request must never silently inherit a running EN sync.
 let synchronizationQueue = Promise.resolve();
-const SYNC_STATE_SCHEMA = 'v4'; // Re-audit saved Compendium labels once after localization repair.
+const SYNC_STATE_SCHEMA = 'v5'; // Re-audit once after derived identity / HTML comparison repair.
 
 export function registerMerpRmuContentSyncSettings() {
   if (!game.settings.settings.has(`${MODULE_ID}.${FINGERPRINT_SETTING}`)) {
@@ -194,22 +195,23 @@ export async function loadCompendiumSourceByKey(packName, key) {
 }
 
 function equal(left, right) {
-  return JSON.stringify(left) === JSON.stringify(right);
+  return sameJsonValue(left, right);
 }
 
 function isObject(v) { return v !== null && typeof v === 'object' && !Array.isArray(v); }
 
 /** Create narrow patches, preserving data outside the MERP-RMU source schema. */
-function addChangedLeaves(patch, prefix, current, wanted) {
-  // RMU Item descriptions are HTML, just like Journal page contents.
+function addChangedLeaves(patch, prefix, current, wanted, itemType) {
+  // RMU Item descriptions and managed Herb notes are HTML, just like Journal page contents.
   // Foundry normalizes harmless serialization details (<br /> -> <br>,
   // & -> &amp;). Compare rendered HTML, otherwise Magician is rewritten
   // on every EN synchronization even when the description is unchanged.
   // Keep strict comparisons for all other Item fields, especially rules data.
-  if (prefix === 'system.description' && equivalentJournalHtml(current, wanted)) return;
+  if ((prefix === 'system.description' || (prefix === 'system.notes' && itemType === 'herb')) &&
+      equivalentJournalHtml(current, wanted)) return;
   if (isObject(wanted)) {
     for (const [key, value] of Object.entries(wanted)) {
-      addChangedLeaves(patch, `${prefix}.${key}`, current?.[key], value);
+      addChangedLeaves(patch, `${prefix}.${key}`, current?.[key], value, itemType);
     }
   } else if (!equal(current, wanted)) {
     patch[prefix] = wanted;
@@ -223,15 +225,13 @@ function plannedItemUpdate(document, source, language) {
   if (current.name !== localized.name) patch.name = localized.name;
   if (localized.img != null && current.img !== localized.img) patch.img = localized.img;
   if (localized.system) {
-    // RMU Culture Items do not persist the editorial system.culture field.
-    // Writing it on every refresh produces sixty false post-write mismatches.
-    // Keep all supported RMU fields, descriptions and localised document names.
+    // Only skip known derived aliases absent from the persisted Item.
+    // Do not suppress real fields on earlier supported RMU versions.
     const supportedSystem = { ...localized.system };
-    if (localized.type === 'culture' &&
-        !Object.prototype.hasOwnProperty.call(current.system ?? {}, 'culture')) {
-      delete supportedSystem.culture;
+    for (const key of Object.keys(supportedSystem)) {
+      if (isAbsentDerivedItemAlias(current, `system.${key}`)) delete supportedSystem[key];
     }
-    addChangedLeaves(patch, 'system', current.system ?? {}, supportedSystem);
+    addChangedLeaves(patch, 'system', current.system ?? {}, supportedSystem, localized.type);
   }
   // v2.0.5: synchronize only the approved race-match metadata. Previously
   // plannedItemUpdate copied system and names but never flags; existing
@@ -600,8 +600,8 @@ async function performSync({ force = false, dryRun = false, worldJournals = fals
   const totalErrors = results.reduce((n, r) => n + (r.errors?.length ?? 0), 0);
   const changed = results.reduce((n, r) => n + (r.changed ?? 0), 0);
   const created = results.reduce((n, r) => n + (r.created ?? 0), 0);
-  const outcome = { fingerprint: manifest.fingerprint, language: effectiveLanguage, dryRun, changed, created, errors: totalErrors, obsoleteSpellList, packs: results };
-  if (!dryRun && !worldJournals && !selected && !totalErrors) {
+  const outcome = { auditRevision: SYNC_STATE_SCHEMA, fingerprint: manifest.fingerprint, language: effectiveLanguage, dryRun, changed, created, errors: totalErrors, obsoleteSpellList, packs: results };
+  if (!dryRun && !worldJournals && !selected && !totalErrors && previous !== installedRevision) {
     await game.settings.set(MODULE_ID, FINGERPRINT_SETTING, installedRevision);
   }
   if (notify && ui?.notifications) {

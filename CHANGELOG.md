@@ -1,5 +1,15 @@
 # MERP-ui — Changelog
 
+## 2.0.24 — Performance, localisation and Creature Lore (3 December 2026)
+
+- Avoid redundant compendium writes during initialisation and language changes; improve comparisons of derived RMU fields, HTML and metadata.
+- Faster loading observed in Foundry. All 455 source-managed documents audited successfully in English and French, with zero pending changes, creations or errors.
+- Add 60 English Warg Racial Lore narratives for all 12 races and 12 Gamemaster notes; all 1,055 Wolf and Warg Lore results are available in both languages.
+- Unify bilingual Warg Lore metadata while preserving existing French content, historical English narratives, document IDs and roll ranges. Arthedain remains marked for editorial review.
+- Improve Shadow, Corruption and Lore chat localisation and button readability; clarify campaign-language synchronisation diagnostics.
+- Rebuild and compact the eleven native compendiums as part of release validation. Existing RMU mechanics are unchanged.
+
+
 ## 2.0.23 — Technical optimisation and localisation (29 November 2026)
 
 - Consolidate the nine synchronised Compendium source families without losing bilingual or Age-specific data; retain all eleven native packs and preserve existing document IDs.

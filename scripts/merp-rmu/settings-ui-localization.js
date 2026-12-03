@@ -51,6 +51,11 @@ const OPTIONS = {
   }
 };
 
+/** Reuse the settings vocabulary in chat without depending on core UI language. */
+export function magicOptionLabel(group, value, language) {
+  return OPTIONS[group]?.[language]?.[value] ?? String(value ?? "");
+}
+
 const SETTINGS = {
   contentLanguage: "contentLanguage",
   themeEnabled: "themeEnabled",

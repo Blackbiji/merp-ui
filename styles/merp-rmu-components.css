@@ -344,9 +344,41 @@ html body.game.system-rmu.theme-dark {
 .merp-rmu-magic-card h3 { margin: 0 0 0.45rem; }
 .merp-rmu-magic-card p { margin: 0.3rem 0; }
 .merp-rmu-shadow-alert { font-weight: 700; }
-.merp-rmu-corruption-check {
-  margin-top: 0.45rem;
+.chat-message .merp-rmu-magic-card button.merp-rmu-corruption-check {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: .45em;
   width: 100%;
+  height: auto !important;
+  min-height: 2rem;
+  margin-top: .45rem;
+  padding: .4em .55em !important;
+  line-height: 1.25 !important;
+  white-space: normal !important;
+  font-weight: 700;
+  color: #fff7ec !important;
+  background: #663b35 !important;
+  border: 1px solid #bd9382 !important;
+  border-radius: 4px;
+  text-shadow: none !important;
+}
+.chat-message .merp-rmu-magic-card button.merp-rmu-corruption-check :is(i,span) {
+  color: inherit !important;
+}
+.chat-message .merp-rmu-magic-card button.merp-rmu-corruption-check span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.chat-message .merp-rmu-magic-card button.merp-rmu-corruption-check:not(:disabled):is(:hover,:focus-visible) {
+  color: #fff7ec !important;
+  background: #814a40 !important;
+  outline: 2px solid #d5b9a2;
+  outline-offset: 1px;
+}
+.chat-message .merp-rmu-magic-card button.merp-rmu-corruption-check:disabled {
+  opacity: .7;
+  cursor: wait;
 }
 
 /* MERP-RMU — Corruption on RMU Actor Conditions tab */

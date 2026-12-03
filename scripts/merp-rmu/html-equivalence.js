@@ -1,26 +1,42 @@
-/**
- * Compare Journal HTML as Foundry's browser stores it.
- * HTML parsing normalizes equivalent serializations such as <br /> / <br>
- * and a literal & / &amp;.  Textual or structural changes still differ.
- *
- * Do not change the source text: normalize only for comparison, so a real
- * update always writes the authored source to the document.
- */
+/** Compare HTML fragments without altering authored text. Use an inert
+ * native template first: Foundry saves fragments, not complete HTML pages.
+ * Fall back to DOMParser in environments without an HTML document. */
 export function equivalentJournalHtml(stored, source) {
   if (stored === source) return true;
   if (typeof stored !== 'string' || typeof source !== 'string') return false;
-  // In Foundry the browser's native DOMParser is always available.  Keep
-  // the conservative strict comparison in offline test environments.
-  if (typeof DOMParser === 'undefined') return false;
-
-  const parser = new DOMParser();
-  const canonical = (html) => {
-    const dom = parser.parseFromString(
+  const normalizeStyles = root => {
+    for (const element of root.querySelectorAll('[style]')) {
+      const css = element.style?.cssText;
+      if (css) element.setAttribute('style', css);
+    }
+  };
+  const canonicalTemplate = html => {
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    normalizeStyles(template.content);
+    return template.innerHTML;
+  };
+  const canonicalDocument = html => {
+    const dom = new DOMParser().parseFromString(
       `<div data-merp-ui-html-compare="1">${html}</div>`, 'text/html'
     );
-    return dom.querySelector('[data-merp-ui-html-compare]')?.innerHTML;
+    const root = dom.querySelector('[data-merp-ui-html-compare]');
+    if (!root || root.parentNode !== dom.body || dom.body.childNodes.length !== 1) return undefined;
+    normalizeStyles(root);
+    return root.innerHTML;
   };
-  const left = canonical(stored);
-  const right = canonical(source);
-  return left !== undefined && right !== undefined && left === right;
+  // Avoid guessing about strings if neither native parser is available.
+  // The fragment comparison preserves tags, attributes, and text; real edits
+  // must still trigger a write. No whitespace or punctuation stripping.
+  if (typeof document !== 'undefined' && document.createElement) {
+    try { return canonicalTemplate(stored) === canonicalTemplate(source); }
+    catch (_) { /* use the independent parser below */ }
+  }
+  if (typeof DOMParser !== 'undefined') {
+    try {
+      const left = canonicalDocument(stored), right = canonicalDocument(source);
+      return left !== undefined && right !== undefined && left === right;
+    } catch (_) { return false; }
+  }
+  return false;
 }

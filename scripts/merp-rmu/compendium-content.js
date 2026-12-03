@@ -1,3 +1,5 @@
+import { sameJsonValue, isAbsentDerivedItemAlias } from "./compendium-diff.js";
+import { equivalentJournalHtml } from "./html-equivalence.js";
 import { htmlRoot } from "./runtime-utils.js";
 import { loadModuleJson, invalidateModuleJson } from "./json-loader.js";
 import {
@@ -685,43 +687,83 @@ async function organizeCompendiumPack(pack, language) {
   });
 }
 
-async function localizeCompendiumPack(pack, language) {
-  if (!pack) return { skipped: true, reason: "missing-pack" };
-
-  return withUnlockedPack(pack, async () => {
-    const index = await pack.getIndex({
-      fields: ["name", "flags.merp-ui.compendiumLocalizations"]
-    });
-
-    let updated = 0;
-    for (const entry of index) {
-      const localizations =
-        entry.flags?.[MODULE_ID]?.compendiumLocalizations ?? {};
-      if (!localizations || !Object.keys(localizations).length) continue;
-
-      const document = await pack.getDocument(entry._id);
-      const source = document.toObject();
-      const localized = pack.documentName === "JournalEntry"
-        ? localizeJournalDocument(source, localizations, language)
-        : localizeManagedDocument(source, localizations, language);
-
-      if (pack.documentName === "JournalEntry") {
-        for (const page of localized.pages ?? []) {
-          page.title ??= {};
-          page.title.show = false;
-        }
+/** Plan only actual localized changes; do not write an entire persisted
+ * Item (including large bilingual flags) or a Journal's unchanged pages.
+ * The input is toObject() data, never a prepared RMU DataModel. */
+export function planCompendiumLocaleUpdate(source, localizations, language, documentName) {
+  const patch = {};
+  const pages = [];
+  if (!localizations?.[language]) return { patch, pages };
+  if (documentName === "JournalEntry") {
+    const localized = localizeJournalDocument(source, localizations, language);
+    if (source.name !== localized.name) patch.name = localized.name;
+    const count = Math.min(source.pages?.length ?? 0, localizations[language].pages?.length ?? 0);
+    for (let i = 0; i < count; i++) {
+      const current = source.pages[i];
+      const wanted = localized.pages[i];
+      // Independent settings guide and user-added pages have their own owner.
+      if (current.flags?.[MODULE_ID]?.settingsGuidePage) continue;
+      if (!current._id) throw Error(`Missing embedded JournalEntryPage ID: ${source.name}`);
+      const update = { _id: current._id };
+      if (current.name !== wanted.name) update.name = wanted.name;
+      if (wanted.text?.content != null && !equivalentJournalHtml(current.text?.content, wanted.text.content)) {
+        update["text.content"] = wanted.text.content;
       }
-
-      await document.update(updatePayload(localized), {
-        render: false,
-        diff: false,
-        recursive: true,
-        merpUiCompendiumPackMaintenance: true
-      });
-      updated += 1;
+      if (current.title?.show !== false) update["title.show"] = false;
+      if (Object.keys(update).length > 1) pages.push(update);
     }
+  } else {
+    const localized = updatePayload(localizeManagedDocument(source, localizations, language));
+    const add = (path, current, wanted) => {
+      if (sameJsonValue(current, wanted)) return;
+      if ((path === "system.description" || (path === "system.notes" && source.type === "herb")) &&
+          equivalentJournalHtml(current, wanted)) return;
+      if (isAbsentDerivedItemAlias(source, path)) return;
+      if (wanted !== null && typeof wanted === "object" && !Array.isArray(wanted)) {
+        for (const [key, value] of Object.entries(wanted)) {
+          add(`${path}.${key}`, current?.[key], value);
+        }
+      } else {
+        patch[path] = wanted;
+      }
+    };
+    for (const [key, value] of Object.entries(localized)) add(key, source[key], value);
+  }
+  return { patch, pages };
+}
 
-    return { pack: pack.collection, updated, language };
+export async function localizeCompendiumPack(pack, language) {
+  if (!pack) return { skipped: true, reason: "missing-pack" };
+  const index = await pack.getIndex({
+    fields: ["name", "flags.merp-ui.compendiumLocalizations"]
+  });
+  const proposed = [];
+  let scanned = 0;
+  for (const entry of index) {
+    const localizations = entry.flags?.[MODULE_ID]?.compendiumLocalizations;
+    if (!localizations?.[language]) continue;
+    const document = await pack.getDocument(entry._id);
+    if (!document) throw Error(`Missing compendium document: ${pack.collection}/${entry._id}`);
+    const plan = planCompendiumLocaleUpdate(document.toObject(), localizations, language, pack.documentName);
+    scanned++;
+    if (Object.keys(plan.patch).length || plan.pages.length) proposed.push({ document, plan });
+  }
+  const result = { pack: pack.collection, scanned, updated: 0, pageUpdates: 0, language };
+  // No unlock, write, or relock in a same-language pass with no changes.
+  if (!proposed.length) return result;
+  return withUnlockedPack(pack, async () => {
+    const options = { render: false, merpUiCompendiumPackMaintenance: true };
+    for (const { document, plan } of proposed) {
+      if (Object.keys(plan.patch).length) await document.update(plan.patch, options);
+      if (plan.pages.length) {
+        const parent = await pack.getDocument(document.id);
+        if (!parent) throw Error(`Missing JournalEntry after update: ${document.id}`);
+        await JournalEntryPage.updateDocuments(plan.pages, { ...options, parent });
+      }
+      result.updated++;
+      result.pageUpdates += plan.pages.length;
+    }
+    return result;
   });
 }
 
@@ -797,6 +839,13 @@ async function synchronizeCompendiumLibrariesNow({
     );
   }
 
+  console.info(`${MODULE_ID} | Compendium localization writes`, {
+    language: effectiveLanguage,
+    scanned: results.reduce((n, r) => n + (r.localized?.scanned ?? 0), 0),
+    updated: results.reduce((n, r) => n + (r.localized?.updated ?? 0), 0),
+    pageUpdates: results.reduce((n, r) => n + (r.localized?.pageUpdates ?? 0), 0),
+    packs: results.map(r => ({ pack: r.pack, ...r.localized }))
+  });
   return { language: effectiveLanguage, packs: results };
 }
 

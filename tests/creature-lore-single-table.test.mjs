@@ -8,6 +8,7 @@ const outcomes=['absoluteFailure','failure','partialSuccess','success','absolute
 const source=JSON.parse(readFileSync('source/creature-lore/warg-v2.0.12.json','utf8'));
 const french=JSON.parse(readFileSync('source/creature-lore/warg-fr-v1.json','utf8'));
 const racial=JSON.parse(readFileSync('source/creature-lore/drafts/warg-racial-fr-structured.json','utf8'));
+const approved=JSON.parse(readFileSync('data/merp-rmu/warg-racial-lore-en.json','utf8'));
 const normalized=val=>createHash('sha256').update(val).digest('hex');
 const expectedEnglish=new Map(source.results.map(row=>[
   row.loreKey+'/'+(row.regionKey??row.cultureKey)+'/'+row.outcome,row.text
@@ -45,6 +46,9 @@ test('Two private RollTables and exactly one table per creature',()=>{
     doc.results.every(id=>typeof id==='string'&&id.length===16),
     'Native RollTable must reference separate TableResult rows');
   assert.equal(doc.type===undefined||doc.type==='RollTable',true);
+  assert.equal(doc.flags['merp-ui'].creatureLoreTable.gmOnly,true);
+  assert.equal(doc.flags['merp-ui'].creatureLoreTable.schemaVersion,3);
+  assert.deepEqual(doc.flags['merp-ui'].creatureLoreTable.locales,{fr:true,en:true});
  }
 });
 
@@ -68,8 +72,7 @@ test('Every result is linked to its species and one of four Lore families',()=>{
     assert.ok(outcomes.includes(f.outcome));
     assert.equal(doc.description.length>200,true);
     const variant=f.loreKind==='racial'?f.raceKey:
-      f.loreKind==='cultural'?f.cultureKey:
-      f.loreKind==='region'?(f.regionKey??'*'):'*';
+      f.loreKind==='cultural'?f.cultureKey:f.loreKind==='region'?(f.regionKey??'*'):'*';
     assert.ok(variant);
     const key=f.loreKind+'/'+variant+'/'+f.outcome;
     assert.ok(!unique.has(key),'Repeated result '+creature+'/'+key);
@@ -101,8 +104,7 @@ test('Wolf all 535 results are bilingual; 32 regions, 12 races, 61 cultures and 
  for(const {doc} of wolf){
   const f=doc.flags['merp-ui'].creatureLoreEntry;
   const v=f.loreKind==='racial'?f.raceKey:
-    f.loreKind==='cultural'?f.cultureKey:
-    f.loreKind==='region'?f.regionKey:'*';
+    f.loreKind==='cultural'?f.cultureKey:f.loreKind==='region'?f.regionKey:'*';
   groups[f.loreKind].add(v);
   assert.ok(f.localizations?.fr?.text?.length>150);
   assert.ok(f.localizations?.en?.text?.length>150);
@@ -146,7 +148,7 @@ test('French 60 cultures and 32 regions are complete and private GM notes remain
  assert.equal(rows.filter(x=>x.doc.flags['merp-ui'].creatureLoreEntry.regionKey==='region-arthedain').length,5);
 });
 
-test('Twelve authentic Racial Lore sources are French only until EN translation is approved',()=>{
+test('Twelve Racial Lore sources retain authentic French and author-approved English',()=>{
  assert.equal(racial.groups.length,12);
  const rows=entries.filter(x=>x.doc.flags['merp-ui'].creatureLoreEntry.creatureKey==='warg'
    &&x.doc.flags['merp-ui'].creatureLoreEntry.loreKind==='racial');
@@ -154,11 +156,43 @@ test('Twelve authentic Racial Lore sources are French only until EN translation 
  assert.equal(new Set(rows.map(x=>x.doc.flags['merp-ui'].creatureLoreEntry.raceKey)).size,12);
  for(const {doc} of rows){
   const f=doc.flags['merp-ui'].creatureLoreEntry;
+  const original=racial.groups.find(g=>g.raceKey===f.raceKey);
+  const translation=approved.groups[f.raceKey];
   assert.ok(f.localizations.fr.text.length>500);
+  assert.equal(f.localizations.fr.text,original.outcomes[f.outcome]);
+  assert.equal(f.localizations.fr.gmNote,original.gmNote);
+  assert.equal(f.localizations.en.text,translation.outcomes[f.outcome].text);
+  assert.equal(f.localizations.en.gmNote,translation.gmNote);
+  assert.equal(doc._id,translation.outcomes[f.outcome].resultId);
+  assert.equal(doc.description,f.localizations.en.text);
+  assert.equal(f.gmNote,f.localizations.en.gmNote);
   assert.ok(f.gmNote?.length>100);
-  assert.equal(f.englishTranslationStatus,'not-available');
+  assert.equal(f.englishTranslationStatus,'available');
+  assert.equal(f.englishEditorialStatus,'approved');
   assert.ok(['approved','pending-author-final-review'].includes(f.editorialStatus));
  }
+});
+
+test('All 520 Warg results have explicit French and English narratives and GM notes',()=>{
+ const rows=entries.filter(x=>x.doc.flags['merp-ui'].creatureLoreEntry.creatureKey==='warg');
+ assert.equal(rows.length,520);
+ let arthedain=0;
+ for(const {doc} of rows){
+  const f=doc.flags['merp-ui'].creatureLoreEntry;
+  assert.equal(f.schemaVersion,3);
+  assert.ok(f.localizations.fr.text&&f.localizations.fr.gmNote);
+  assert.ok(f.localizations.en.text&&f.localizations.en.gmNote);
+  assert.equal(doc.description,f.localizations.en.text);
+  assert.equal(f.gmNote,f.localizations.en.gmNote);
+  assert.equal(f.englishTranslationStatus,'available');
+  assert.equal(f.reliability,['absoluteFailure','failure'].includes(f.outcome)?'errone':'exact');
+  if(f.regionKey==='region-arthedain'){
+   assert.equal(f.editorialStatus,'pending-English-translation-review');
+   assert.notEqual(f.localizations.en.gmNote,f.localizations.fr.gmNote);
+   arthedain++;
+  }
+ }
+ assert.equal(arthedain,5);
 });
 
 test('The compendium includes the two validated user-provided Creature Actor sources',()=>{

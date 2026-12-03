@@ -1,3 +1,4 @@
+import { sameJsonValue } from "./compendium-diff.js";
 import { loadModuleJson } from "./json-loader.js";
 import { contentLanguage } from "./localization.js";
 import { loadCompendiumSourceByKey } from "./content-sync.js";
@@ -150,7 +151,7 @@ function introductionUpdatePlan(journal, source, language, targetVersion, {
   }
   if (compendium || journal.getFlag?.(MODULE_ID, "compendiumPack")) {
     const previous = journal.getFlag?.(MODULE_ID, "compendiumLocalizations") ?? {};
-    if (JSON.stringify(previous) !== JSON.stringify(source.localizations)) {
+    if (!sameJsonValue(previous, source.localizations)) {
       update[`flags.${MODULE_ID}.compendiumLocalizations`] = source.localizations;
     }
   }

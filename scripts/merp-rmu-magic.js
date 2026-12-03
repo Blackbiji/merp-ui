@@ -1,3 +1,7 @@
+import { configuredContentLanguage } from "./merp-rmu/localization.js";
+import { magicOptionLabel } from "./merp-rmu/settings-ui-localization.js";
+
+const tr = (fr, en) => configuredContentLanguage() === "fr" ? fr : en;
 const MODULE_ID = "merp-ui";
 const FLAG_SCOPE = MODULE_ID;
 
@@ -86,43 +90,53 @@ const SHADOW_TABLE = Object.freeze({
 const SHADOW_RESULTS = Object.freeze({
   Nothing: {
     fr: "Rien",
-    description: "Aucune conséquence supplémentaire n’est déclenchée par le second jet."
+    description: "Aucune conséquence supplémentaire n’est déclenchée par le second jet.",
+    descriptionEn: "No further consequence is triggered by the second roll."
   },
   Sighting: {
     fr: "Observation",
-    description: "Les forces maléfiques de la zone savent qu’un sort a été lancé et connaissent la direction générale du lanceur. Cela peut déclencher une poursuite, ou une alerte générale dans les Terres/Bastions de l’Ombre."
+    description: "Les forces maléfiques de la zone savent qu’un sort a été lancé et connaissent la direction générale du lanceur. Cela peut déclencher une poursuite, ou une alerte générale dans les Terres/Bastions de l’Ombre.",
+    descriptionEn: "Evil forces in the area know that a spell has been cast and know the caster’s general direction. This may trigger pursuit or a general alert in Shadow Lands or Shadow Holds."
   },
   Spotting: {
     fr: "Localisation",
-    description: "Comme Sighting, mais au moins une force maléfique connaît la direction exacte et la distance approximative jusqu’au lanceur."
+    description: "Comme Observation, mais au moins une force maléfique connaît la direction exacte et la distance approximative jusqu’au lanceur.",
+    descriptionEn: "As Sighting, but at least one evil force knows the exact direction and approximate distance to the caster."
   },
   Creature: {
     fr: "Créature",
-    description: "Une créature maléfique proche ressent le sort et commence à poursuivre, traquer, attaquer ou tenter une embuscade contre le lanceur."
+    description: "Une créature maléfique proche ressent le sort et commence à poursuivre, traquer, attaquer ou tenter une embuscade contre le lanceur.",
+    descriptionEn: "A nearby evil creature senses the spell and begins to pursue, track, attack or attempt to ambush the caster."
   },
   Patrol: {
     fr: "Patrouille",
-    description: "Comme Spotting, et au moins une patrouille maléfique organisée commence à poursuivre, traquer, attaquer ou tendre une embuscade au lanceur."
+    description: "Comme Localisation, et au moins une patrouille maléfique organisée commence à poursuivre, traquer, attaquer ou tendre une embuscade au lanceur.",
+    descriptionEn: "As Spotting, and at least one organised evil patrol begins to pursue, track, attack or ambush the caster."
   },
   Ambush: {
     fr: "Embuscade",
-    description: "Comme Spotting, et au moins une force maléfique est déjà en position de tenter de préparer une embuscade."
+    description: "Comme Localisation, et au moins une force maléfique est déjà en position de tenter de préparer une embuscade.",
+    descriptionEn: "As Spotting, and at least one evil force is already in a position to attempt to prepare an ambush."
   },
   "Army Unit": {
     fr: "Unité militaire",
-    description: "Comme Patrol, et au moins une force maléfique importante et organisée est en position d’attaquer directement le lanceur."
+    description: "Comme Patrouille, et au moins une force maléfique importante et organisée est en position d’attaquer directement le lanceur.",
+    descriptionEn: "As Patrol, and at least one substantial, organised evil force is in a position to attack the caster directly."
   },
   Kidnapping: {
     fr: "Enlèvement",
-    description: "Comme Spotting, et au moins une des forces qui a ressenti le sort tentera de capturer le lanceur."
+    description: "Comme Localisation, et au moins une des forces qui a ressenti le sort tentera de capturer le lanceur.",
+    descriptionEn: "As Spotting, and at least one of the forces that sensed the spell will attempt to capture the caster."
   },
   Assassin: {
     fr: "Assassin",
-    description: "Comme Spotting, et au moins une des forces qui a ressenti le sort est un assassin maléfique qui tentera de tuer le lanceur."
+    description: "Comme Localisation, et au moins une des forces qui a ressenti le sort est un assassin maléfique qui tentera de tuer le lanceur.",
+    descriptionEn: "As Spotting, and at least one of the forces that sensed the spell is an evil assassin who will attempt to kill the caster."
   },
   Special: {
     fr: "Spécial",
-    description: "Une réaction spéciale de l’Ombre est déclenchée. Le MJ détermine la force ou l’agent approprié à la région et aux circonstances, conformément aux indications de la table."
+    description: "Une réaction spéciale de l’Ombre est déclenchée. Le MJ détermine la force ou l’agent approprié à la région et aux circonstances, conformément aux indications de la table.",
+    descriptionEn: "A special reaction from the Shadow is triggered. The GM determines the appropriate force or agent for the region and circumstances, in accordance with the table."
   }
 });
 
@@ -209,10 +223,10 @@ function enhanceSpellDialog(app, renderedHtml = null) {
     const spell = app.spell;
     const info = getFastCastingCommandWord(spell, select.value);
     if (spell?.isInstantaneous) {
-      note.innerHTML = `<strong>MERP-RMU — Mot de Commandement.</strong> Sort instantané : l’incantation peut prendre la forme d’un mot unique.`;
+      note.innerHTML = `${tr("<strong>MERP-RMU — Mot de Commandement.</strong> Sort instantané : l’incantation peut prendre la forme d’un mot unique.", "<strong>MERP-RMU — Word of Command.</strong> Instantaneous spell: the incantation may take the form of a single word.")}`;
       note.hidden = false;
     } else if (info.active) {
-      note.innerHTML = `<strong>MERP-RMU — Phrase de Commandement.</strong> Ce lancement en ${info.ap} PA (${info.penalty}) est interprété comme une Parole de Commandement, de cinq mots maximum.`;
+      note.innerHTML = `${tr(`<strong>MERP-RMU — Phrase de Commandement.</strong> Ce lancement en ${info.ap} PA (${info.penalty}) est interprété comme une Parole de Commandement, de cinq mots maximum.`, `<strong>MERP-RMU — Phrase of Command.</strong> Casting in ${info.ap} AP (${info.penalty}) is treated as a Phrase of Command of no more than five words.`)}`;
       note.hidden = false;
     } else {
       note.hidden = true;
@@ -281,28 +295,26 @@ async function createShadowCard({ message, actor, spell, roll, riskFactor, ageMo
   const period = setting(SETTINGS.agePeriod) ?? "midThird";
   const commandWord = message.getFlag(FLAG_SCOPE, "commandWord");
   const resultCode = resultCodeFromMessage(message);
-  const outcome = resultCode > 0 ? "JLS réussi" : resultCode === 0 ? "JLS nul" : "Échec de JLS";
+  const outcome = resultCode > 0 ? tr("JLS réussi", "Successful SCR") : resultCode === 0 ? tr("JLS nul", "Null SCR") : tr("Échec de JLS", "Failed SCR");
   const commandHtml = commandWord?.active
-    ? `<p><strong>${escapeHtml(commandWord.label)} :</strong> ${commandWord.form === "word" ? "mot unique" : `${commandWord.ap} PA, ${commandWord.penalty}`}</p>`
+    ? `<p><strong>${commandWord.form === "word" ? tr("Mot de Commandement", "Word of Command") : tr("Phrase de Commandement", "Phrase of Command")} :</strong> ${commandWord.form === "word" ? tr("mot unique", "single word") : `${commandWord.ap} ${tr("PA", "AP")}, ${commandWord.penalty}`}</p>`
     : "";
   const consequenceInfo = SHADOW_RESULTS[consequence] ?? null;
-  const consequenceLabel = consequenceInfo
-    ? `${consequence} — ${consequenceInfo.fr}`
-    : (consequence ?? "—");
+  const consequenceLabel = consequenceInfo ? tr(consequenceInfo.fr, consequence) : (consequence ?? "—");
   const consequenceHtml = detected
-    ? `<p class="merp-rmu-shadow-alert"><strong>L’Ombre a perçu l’usage de la magie.</strong></p>
-       <p>Second jet — Spell Use Risk Chart : <strong>${consequenceRoll?.total ?? "—"}</strong> — <strong>${escapeHtml(consequenceLabel)}</strong> (${escapeHtml(REGION_LABELS[region] ?? region)}).</p>
-       ${consequenceInfo ? `<p><strong>Conséquence :</strong> ${escapeHtml(consequenceInfo.description)}</p>` : ""}`
-    : `<p><strong>Aucune détection par l’Ombre.</strong> Aucun second jet de conséquence.</p>`;
+    ? `<p class="merp-rmu-shadow-alert"><strong>${tr("L’Ombre a perçu l’usage de la magie.", "The Shadow has sensed the use of magic.")}</strong></p>
+       <p>${tr("Second jet — Table des risques de l’usage de la magie", "Second roll — Spell Use Risk Chart")} : <strong>${consequenceRoll?.total ?? "—"}</strong> — <strong>${escapeHtml(consequenceLabel)}</strong> (${escapeHtml(magicOptionLabel("region", region, configuredContentLanguage()))}).</p>
+       ${consequenceInfo ? `<p><strong>${tr("Conséquence", "Consequence")} :</strong> ${escapeHtml(tr(consequenceInfo.description, consequenceInfo.descriptionEn))}</p>` : ""}`
+    : `<p><strong>${tr("Aucune détection par l’Ombre.", "No detection by the Shadow.")}</strong> ${tr("Aucun second jet de conséquence.", "No second consequence roll.")}</p>`;
   const manualCorruption = !isSorcerySpell(spell)
-    ? `<button type="button" class="merp-rmu-corruption-check" data-source-message-id="${message.id}"><i class="fas fa-skull"></i> Tester la Corruption (usage corrupteur)</button>`
+    ? `<button type="button" class="merp-rmu-corruption-check" data-source-message-id="${escapeHtml(message.id)}"><i class="fas fa-skull" aria-hidden="true"></i> <span>${tr("Tester la Corruption (usage corrupteur)", "Test Corruption (corrupting use)")}</span></button>`
     : "";
 
   const content = `<section class="merp-rmu-magic-card">
-    <h3>MERP-RMU — Risque d’attirer l’Ombre</h3>
-    <p><strong>${escapeHtml(actor?.name ?? "Lanceur")}</strong> — ${escapeHtml(spell?._translatedName ?? spell?.name ?? "Sort")} (${escapeHtml(spell?.spellType ?? "?")}, niv. ${Number(spell?.level ?? 0)})</p>
-    <p>${outcome}. Type ${escapeHtml(spell?.spellType ?? "?")} : ${riskFactor >= 0 ? "+" : ""}${riskFactor}; période : ${ageModifier >= 0 ? "+" : ""}${ageModifier}; activité : ${escapeHtml(activity)}.</p>
-    <p>Jet de Risque : <strong>${roll.total}</strong> ${detected ? "≥ 100" : "< 100"}.</p>
+    <h3>MERP-RMU — ${tr("Risque d’attirer l’Ombre", "Risk of Attracting the Shadow")}</h3>
+    <p><strong>${escapeHtml(actor?.name ?? tr("Lanceur", "Caster"))}</strong> — ${escapeHtml(spell?._translatedName ?? spell?.name ?? tr("Sort", "Spell"))} (${escapeHtml(spell?.spellType ?? "?")}, ${tr("niv.", "lvl.")} ${Number(spell?.level ?? 0)})</p>
+    <p>${outcome}. Type ${escapeHtml(spell?.spellType ?? "?")} : ${riskFactor >= 0 ? "+" : ""}${riskFactor}; ${tr("période", "period")} : ${ageModifier >= 0 ? "+" : ""}${ageModifier}; ${tr("activité", "activity")} : ${escapeHtml(magicOptionLabel("shadowActivity", activity, configuredContentLanguage()))}.</p>
+    <p>${tr("Jet de Risque", "Risk Roll")} : <strong>${roll.total}</strong> ${detected ? "≥ 100" : "&lt; 100"}.</p>
     ${commandHtml}
     ${consequenceHtml}
     ${manualCorruption}
@@ -397,10 +409,10 @@ async function runCorruptionCheck(actor, spell, { sorcery = false, sourceMessage
 
   const content = `<section class="merp-rmu-magic-card merp-rmu-corruption-card">
     <h3>MERP-RMU — Corruption</h3>
-    <p><strong>${escapeHtml(actor.name)}</strong> — ${escapeHtml(spell._translatedName ?? spell.name)}${sorcery ? " — <strong>Sorcellerie</strong>" : ""}</p>
-    <p>Modificateurs : type ${type} ${typeMod >= 0 ? "+" : ""}${typeMod}; ${sorcery ? "Sorcellerie -15; " : ""}PC actuels -${currentCP}; bonus racial ${racialBonus >= 0 ? "+" : ""}${racialBonus}; 3×Em ${emMod >= 0 ? "+" : ""}${emMod}; niveau d’attaque ${attackLevelPenalty}.</p>
-    <p>RR de Corruption (adaptation RMU, seuil 50) : <strong>${roll.total}</strong> — ${margin >= 0 ? `réussite de ${margin}` : `échec de ${Math.abs(margin)}`}.</p>
-    <p>Points de Corruption : <strong>${delta >= 0 ? "+" : ""}${delta}</strong> → total <strong>${nextCP}</strong>${sorcererDouble && delta > 0 ? " (Sorcier : gain de Corruption ×2 pour la Sorcellerie)" : ""}.</p>
+    <p><strong>${escapeHtml(actor.name)}</strong> — ${escapeHtml(spell._translatedName ?? spell.name)}${sorcery ? ` — <strong>${tr("Sorcellerie", "Sorcery")}</strong>` : ""}</p>
+    <p>${tr("Modificateurs", "Modifiers")} : type ${escapeHtml(type)} ${typeMod >= 0 ? "+" : ""}${typeMod}; ${sorcery ? tr("Sorcellerie -15; ", "Sorcery -15; ") : ""}${tr("PC actuels", "Current CP")} -${currentCP}; ${tr("bonus racial", "racial bonus")} ${racialBonus >= 0 ? "+" : ""}${racialBonus}; 3×Em ${emMod >= 0 ? "+" : ""}${emMod}; ${tr("niveau d’attaque", "attack level")} ${attackLevelPenalty}.</p>
+    <p>${tr("JR de Corruption (adaptation RMU, seuil 50)", "Corruption RR (RMU adaptation, target 50)")} : <strong>${roll.total}</strong> — ${margin >= 0 ? `${tr("réussite de", "success by")} ${margin}` : `${tr("échec de", "failure by")} ${Math.abs(margin)}`}.</p>
+    <p>${tr("Points de Corruption", "Corruption Points")} : <strong>${delta >= 0 ? "+" : ""}${delta}</strong> → total <strong>${nextCP}</strong>${sorcererDouble && delta > 0 ? tr(" (Sorcier : gain de Corruption ×2 pour la Sorcellerie)", " (Sorcerer: Corruption gain ×2 for Sorcery)") : ""}.</p>
   </section>`;
 
   await ChatMessage.create({
@@ -551,12 +563,12 @@ function findBleedingRow(root) {
 
 function corruptionStatusLabel(points) {
   const cp = Math.max(0, Number(points) || 0);
-  if (cp >= 100) return "Corrompu";
-  if (cp >= 75) return "Très élevée";
-  if (cp >= 50) return "Élevée";
-  if (cp >= 25) return "Marquée";
-  if (cp > 0) return "Faible";
-  return "Aucune";
+  if (cp >= 100) return tr("Corrompu", "Corrupted");
+  if (cp >= 75) return tr("Très élevée", "Very high");
+  if (cp >= 50) return tr("Élevée", "High");
+  if (cp >= 25) return tr("Marquée", "Marked");
+  if (cp > 0) return tr("Faible", "Low");
+  return tr("Aucune", "None");
 }
 
 function injectCorruptionRow(root, actor) {
@@ -572,11 +584,11 @@ function injectCorruptionRow(root, actor) {
     <input class="rmu-spinner merp-rmu-corruption-spinner"
            type="number" min="0" max="999" step="1"
            value="${points}" ${actor.isOwner ? "" : "disabled"}
-           aria-label="Points de Corruption MERP-RMU">
+           aria-label="${tr("Points de Corruption MERP-RMU", "MERP-RMU Corruption Points")}">
     <label class="rmu-label merp-rmu-corruption-label">
-      Corruption (PC)
+      ${tr("Corruption (PC)", "Corruption (CP)")}
       <i class="rmu-info-mdi rmu-mdi rmu-mdi-info-circle"
-         data-tooltip="Points de Corruption MERP-RMU. À 100 PC ou plus, le personnage est considéré comme maléfique pour les effets qui ciblent le Mal."></i>
+         data-tooltip="${tr("Points de Corruption MERP-RMU. À 100 PC ou plus, le personnage est considéré comme maléfique pour les effets qui ciblent le Mal.", "MERP-RMU Corruption Points. At 100 CP or more, the character is considered evil for effects that target Evil.")}"></i>
       <span class="merp-rmu-corruption-status">${escapeHtml(corruptionStatusLabel(points))}</span>
     </label>`;
 
@@ -592,7 +604,7 @@ function injectCorruptionRow(root, actor) {
       await actor.setFlag(FLAG_SCOPE, "corruptionPoints", value);
     } catch (error) {
       console.error(`${MODULE_ID} | Impossible de modifier les Points de Corruption`, error);
-      ui.notifications.error("MERP-RMU : impossible de modifier les Points de Corruption.");
+      ui.notifications.error(tr("MERP-RMU : impossible de modifier les Points de Corruption.", "MERP-RMU: unable to change Corruption Points."));
     }
   });
   return true;
@@ -725,7 +737,7 @@ function bindMagicChatButtons(message, html) {
       const source = game.messages.get(sourceId);
       const actor = actorFromMessage(source);
       const spell = spellFromMessage(source);
-      if (!actor || !spell) return ui.notifications.warn("MERP-RMU : contexte du sort introuvable.");
+      if (!actor || !spell) return ui.notifications.warn(tr("MERP-RMU : contexte du sort introuvable.", "MERP-RMU: spell context not found."));
       button.disabled = true;
       try {
         await runCorruptionCheck(actor, spell, { sorcery: false, sourceMessageId: sourceId });

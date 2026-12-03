@@ -1,3 +1,7 @@
+import { configuredContentLanguage } from './localization.js';
+import { loadModuleJson } from './json-loader.js';
+import { resolveLoreNarrative, needsWargRacialTranslation } from './creature-lore-localizations.js';
+const tr = (fr, en) => configuredContentLanguage() === 'fr' ? fr : en;
 import { installCreatureActorLocalisation } from './creature-localization.js';
 installCreatureActorLocalisation();
 /**
@@ -18,6 +22,33 @@ const OUTCOMES = Object.freeze([
   ['partialSuccess','Réussite partielle'], ['success','Réussite'],
   ['absoluteSuccess','Réussite absolue']
 ]);
+const LORE_LABELS = Object.freeze({region:'Connaissance Régionale',historic:'Connaissance Historique',racial:'Connaissance des Races'});
+const loreLabel = key => tr(LORE_LABELS[key] ?? key, LORE[key]?.label ?? key);
+const OUTCOME_EN = Object.freeze({absoluteFailure:'Absolute failure',failure:'Failure',partialSuccess:'Partial success',success:'Success',absoluteSuccess:'Absolute success'});
+const outcomeLabel = key => tr(OUTCOMES.find(([k])=>k===key)?.[1] ?? key, OUTCOME_EN[key] ?? key);
+const familyLabel = key => ({region:tr('Région','Region'),historic:tr('Histoire','History'),racial:tr('Race','Race'),cultural:tr('Culture','Culture')})[key] ?? key;
+const reliabilityLabel = key => ({exact:tr('Exact','Accurate'),errone:tr('Erroné','Incorrect')})[key] ?? key;
+const specializationDisplay = (key, value) => {
+  const normal = String(value??'').trim().toLowerCase().replace(/’/g,"'");
+  if(key==='region' && ['own','own region',"région d'origine",'propre région'].includes(normal)) return tr('Région d’origine','Own region');
+  if(key==='racial' && ['own culture',"culture d'origine"].includes(normal)) return tr('Culture d’origine','Own culture');
+  return value;
+};
+// Metadata labels are display-only: the variant key stored in flags is unchanged.
+async function variantDisplay(meta, key) {
+  if(key==='*') return tr('Général','General');
+  if(meta.regionKey) return tr(meta.regionLabelFr??meta.regionLabel,meta.regionLabel) ?? key;
+  if(meta.raceKey || meta.cultureKey) {
+    if(key==='culture-half-elves')return tr('Demi-Elfes','Half-elves');
+    try {
+      const catalogue=await loadModuleJson('data/merp-rmu/identity-localizations.json',{readOnly:true});
+      const identity=catalogue.entries.find(e=>e.keys.includes(key));
+      if(identity) return identity.names[configuredContentLanguage()] ?? key;
+    } catch(error) {console.warn('[merp-ui] Lore identity label',error);}
+    return tr(meta.raceLabel??meta.cultureLabelFr,meta.raceLabelEn??meta.cultureLabel) ?? meta.raceLabel ?? meta.cultureLabelFr ?? key;
+  }
+  return key;
+}
 const inFlight = new Set();
 // Tracks only the messages authored by this client during the active native RMU roll.
 // Serialize native roll creation per client and keep correlation tokens private.
@@ -28,6 +59,8 @@ const norm = s=>String(s??'').trim().toLocaleLowerCase('fr');
 const narrativeHTML = value=>String(value??'').split(/\n\s*\n/)
   .map(paragraph=>paragraph.trim()).filter(Boolean)
   .map(paragraph=>'<p><em>'+escapeHTML(paragraph)+'</em></p>').join('');
+
+const gmNoteHTML = value=>escapeHTML(value).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
 
 const flag = (doc,key)=>doc?.flags?.[MODULE_ID]?.creatureLoreChat?.[key];
 const loreFlags = data=>({[MODULE_ID]:{creatureLoreChat:data}});
@@ -56,7 +89,7 @@ function specialOf(item) {return String(item?.system?.specialization??item?.spec
 const LORE_SKILL_ALIASES=Object.freeze({
   historic:['historic lore','historical lore','connaissance historique','connaissances historiques'],
   region:['region lore','connaissance régionale','connaissances régionales'],
-  racial:['racial lore','connaissance raciale','connaissances raciales']
+  racial:['racial lore','connaissance raciale','connaissances raciales','connaissance des races']
 });
 function matchesLoreName(value,loreKey){
   const name=norm(value);
@@ -94,10 +127,10 @@ function choicesForUser(loreKey='region') {
   }
   const assigned=game.user.character?.id;
   output.sort((a,b)=>Number(b.actorId===assigned)-Number(a.actorId===assigned)
-    || a.actorName.localeCompare(b.actorName,'fr') || a.itemName.localeCompare(b.itemName,'fr'));
+    || a.actorName.localeCompare(b.actorName,loreLanguage()) || a.itemName.localeCompare(b.itemName,loreLanguage()));
   return output;
 }
-async function chooseOption({title,lead,items,name='choice',ok='Valider',foot=''}) {
+async function chooseOption({title,lead,items,name='choice',ok=tr('Valider', 'Confirm'),foot=''}) {
   if(!items.length) return null;
   const options=items.map((x,i)=>`<option value="${i}">${escapeHTML(x.label)}</option>`).join('');
   const form=await foundry.applications.api.DialogV2.input({
@@ -115,24 +148,24 @@ async function chooseOption({title,lead,items,name='choice',ok='Valider',foot=''
 }
 async function publishOffer(actor,loreKey='region',familyHint=null) {
   if(familyHint && !(loreKey==='racial'&&['racial','cultural'].includes(familyHint)))
-    throw new Error('Catégorie de Racial Lore invalide.');
-  if(!game.user.isGM) return warn('Seul le Meneur peut proposer une connaissance.');
+    throw new Error(tr('Catégorie de Racial Lore invalide.', 'Invalid Racial Lore category.'));
+  if(!game.user.isGM) return warn(tr('Seul le Meneur peut proposer une connaissance.', 'Only the GM may offer a Lore check.'));
   if(!currentCreature(actor) || !actor.flags?.['merp-ui']?.creatureLore?.lore?.[loreKey]) {
-    return warn('Aucune connaissance MERP-UI de ce type n’est déclarée sur cette créature.');
+    return warn(tr('Aucune connaissance MERP-UI de ce type n’est déclarée sur cette créature.', 'No MERP-UI Lore of this kind is defined for this creature.'));
   }
   const requestId=foundry.utils.randomID(24);
   let privateRef=null;
   try {
     privateRef=await ChatMessage.create({author:game.user.id,speaker:neutralSpeaker(),whisper:gmIds(),
-      content:`<p><strong>MERP-UI · Référence privée</strong> — ${escapeHTML(actor.name)}, ${escapeHTML(LORE[loreKey].label)}.</p>`,
+      content:`<p><strong>${tr('MERP-UI · Référence privée', 'MERP-UI · Private reference')}</strong> — ${escapeHTML(actor.name)}, ${escapeHTML(loreLabel(loreKey))}.</p>`,
       flags:loreFlags({kind:'private-reference',requestId,sourceActorUuid:actor.uuid,creatureKey:actor.flags['merp-ui'].creatureLore.key,loreKey,familyHint})});
     const offer=await ChatMessage.create({author:game.user.id,speaker:neutralSpeaker(),
       content:`<section class="merp-lore-chat-card" data-merp-lore-request="${requestId}">
-        <header>MERP-UI · Appel aux connaissances</header>
-        <p>Tu peux faire appel à tes connaissances : <strong>${escapeHTML(LORE[loreKey].label)}</strong>.</p>
-        <button class="merp-lore-chat-roll" type="button">🎲 Lancer un jet secret RMU</button></section>`,
+        <header>${tr('MERP-UI · Appel aux connaissances', 'MERP-UI · Call for knowledge')}</header>
+        <p>${tr('Tu peux faire appel à tes connaissances :', 'You may draw upon your knowledge:')} <strong>${escapeHTML(loreLabel(loreKey))}</strong>.</p>
+        <button class="merp-lore-chat-roll" type="button">${tr('🎲 Lancer un jet secret RMU', '🎲 Make a secret RMU roll')}</button></section>`,
       flags:loreFlags({kind:'public-offer',requestId,loreKey})});
-    ui.notifications.info('Demande Lore publiée : '+LORE[loreKey].label);
+    ui.notifications.info(tr('Demande Lore publiée : ', 'Lore request published: ')+loreLabel(loreKey));
     return offer;
   } catch(e){if(privateRef)try{await privateRef.delete();}catch{};fail(e,'publication');return null;}
 }
@@ -140,49 +173,49 @@ function findMessage(kind,requestId,predicate=()=>true){
   return game.messages.contents.find(m=>flag(m,'kind')===kind&&flag(m,'requestId')===requestId&&predicate(m));
 }
 async function playerBlindRoll(offer) {
-  if(!isOffer(offer))return warn('Carte Lore non reconnue comme émise par un MJ.');
+  if(!isOffer(offer))return warn(tr('Carte Lore non reconnue comme émise par un MJ.', 'This Lore card is not recognised as a GM offer.'));
   const requestId=flag(offer,'requestId'),loreKey=flag(offer,'loreKey');
   const eligible=choicesForUser(loreKey);
   if(!eligible.length){
     await foundry.applications.api.DialogV2.prompt({
-      window:{title:'Personnage et connaissance — compétence introuvable'},
-      content:`<p>Aucun des personnages que tu contrôles ne dispose d’une compétence RMU <strong>${escapeHTML(LORE[loreKey].skill)}</strong> identifiable.</p><p>Vérifie le nom et la spécialisation de cette compétence sur la fiche du personnage. Aucun jet n’a été lancé.</p>`,
-      ok:{label:'Compris'},rejectClose:false
+      window:{title:tr('Personnage et connaissance — compétence introuvable', 'Character and knowledge — skill not found')},
+      content:tr(`<p>Aucun des personnages que tu contrôles ne dispose d’une compétence RMU <strong>${escapeHTML(loreLabel(loreKey))}</strong> identifiable.</p><p>Vérifie le nom et la spécialisation de cette compétence sur la fiche du personnage. Aucun jet n’a été lancé.</p>`, `<p>None of the characters you control has an identifiable RMU <strong>${escapeHTML(loreLabel(loreKey))}</strong> skill.</p><p>Check the skill name and specialisation on the character sheet. No roll has been made.</p>`),
+      ok:{label:tr('Compris', 'Understood')},rejectClose:false
     });
     return;
   }
-  const choice=await chooseOption({title:'Personnage et connaissance',lead:'Sélectionne un personnage que tu contrôles et une spécialisation présente sur sa fiche.',
-    items:eligible.map(x=>({...x,label:`${x.actorName} — ${x.itemName}${x.specialization?' / '+x.specialization:''}`})),
-    ok:'🎲 Lancer le jet RMU secret',foot:'Ton jet RMU est effectué ici, mais le résultat du chat est réservé au Meneur (mode blind).'});
+  const choice=await chooseOption({title:tr('Personnage et connaissance', 'Character and knowledge'),lead:tr('Sélectionne un personnage que tu contrôles et une spécialisation présente sur sa fiche.', 'Select a character you control and a specialisation on their sheet.'),
+    items:eligible.map(x=>({...x,label:`${x.actorName} — ${loreLabel(loreKey)}${x.specialization?' / '+specializationDisplay(loreKey,x.specialization):''}`})),
+    ok:tr('🎲 Lancer le jet RMU secret', '🎲 Make the secret RMU roll'),foot:tr('Ton jet RMU est effectué ici, mais le résultat du chat est réservé au Meneur (mode blind).', 'Your RMU roll is made here, but the chat result is visible only to the GM (blind mode).')});
   if(!choice)return;
   const actor=game.actors.get(choice.actorId),item=actor?.items?.get(choice.itemId);
   if(!actor?.isOwner||!isSkill(item,loreKey)||(!specialOf(item)&&choice.specialization&& !item.system?.specializations?.length)){
-    return warn('Choix de compétence non autorisé ou modifié.');
+    return warn(tr('Choix de compétence non autorisé ou modifié.', 'Skill choice is no longer authorised or has changed.'));
   }
   const userId=game.user.id;
   // A visible acknowledgement is created BEFORE the native roll; it contains no result.
   // Prevents repeated clicks without needing a blind message visible to its author.
   const existing=findMessage('player-request',requestId,m=>authorId(m)===userId&&flag(m,'actorId')===actor.id);
-  if(existing)return warn('Un jet a déjà été engagé pour ce personnage et cette invitation.');
+  if(existing)return warn(tr('Un jet a déjà été engagé pour ce personnage et cette invitation.', 'A roll has already been started for this character and invitation.'));
   const pending=`${requestId}:${userId}:${actor.id}`;
   if(inFlight.has(pending))return;
   inFlight.add(pending);
   let started=null;
   try{
     const api=game.system?.api;
-    if(typeof api?.rmuTokenSkillAction!=='function')throw new Error('API native RMU indisponible.');
+    if(typeof api?.rmuTokenSkillAction!=='function')throw new Error(tr('API native RMU indisponible.', 'Native RMU API unavailable.'));
     // Do not create a "started" message until the actual skill is known.
     const derived=await derivedSkillFor(actor,item,choice.specialization);
     const token=canvas?.tokens?.placeables?.find(t=>t.actor?.id===actor.id&&t.actor?.isOwner)??null;
     started=await ChatMessage.create({author:userId,speaker:neutralSpeaker(),
       whisper:[...new Set([...gmIds(),userId])],
       content:`<section class="merp-lore-chat-card merp-lore-pending" data-merp-lore-request="${requestId}">
-        <header>MERP-UI · Consultation engagée</header>
-        <p>${escapeHTML(actor.name)} — ${escapeHTML(LORE[loreKey].label)}${choice.specialization?' / '+escapeHTML(choice.specialization):''}</p>
-        <p>Le jet est adressé au Meneur. Tu recevras les connaissances de ton personnage par message privé.</p></section>`,
+        <header>${tr('MERP-UI · Consultation engagée', 'MERP-UI · Lore check started')}</header>
+        <p>${escapeHTML(actor.name)} — ${escapeHTML(loreLabel(loreKey))}${choice.specialization?' / '+escapeHTML(specializationDisplay(loreKey,choice.specialization)):''}</p>
+        <p>${tr('Le jet est adressé au Meneur. Tu recevras les connaissances de ton personnage par message privé.', 'The roll is sent to the GM. Your character’s knowledge will be delivered in a private message.')}</p></section>`,
       flags:loreFlags({kind:'player-request',requestId,actorId:actor.id,skillItemId:item.id,
         specialization:choice.specialization,loreKey})});
-    if(!started)throw new Error('Impossible de publier la demande de jet.');
+    if(!started)throw new Error(tr('Impossible de publier la demande de jet.', 'Unable to publish the roll request.'));
     // Actual RMU roll happens on the player's client. The guard makes every native
     // ChatMessage created synchronously within this API call blind BEFORE creation.
     const guarded=await rollNativeBlind(async ()=>api.rmuTokenSkillAction(token,derived,{
@@ -196,9 +229,9 @@ async function playerBlindRoll(offer) {
       m.blind && m.whisper.length>0 && m.whisper.every(id=>gmIds().includes(id)));
     const outcome=suggestedOutcome(guarded.value);
     await sendGMResult(started,outcome,localConfirmation,
-      guarded.messages.length ? null : 'Carte aveugle non visible depuis le client joueur : contrôle à réaliser côté MJ.',
+      guarded.messages.length ? null : tr('Carte aveugle non visible depuis le client joueur : contrôle à réaliser côté MJ.', 'Blind card not visible on the player client: the GM must check it.'),
       guarded.messages.map(m=>m.id).filter(Boolean),guarded.rollToken);
-    ui.notifications.info('Jet secret effectué. Les connaissances seront communiquées par message privé.');
+    ui.notifications.info(tr('Jet secret effectué. Les connaissances seront communiquées par message privé.', 'Secret roll completed. Knowledge will be sent in a private message.'));
   } catch(e){
     fail(e,'jet secret joueur');
     if(started)try{await sendGMResult(started,null,false,e?.message??String(e));}catch(err){fail(err,'compte rendu au MJ');}
@@ -213,7 +246,7 @@ async function playerBlindRoll(offer) {
  */
 async function rollNativeBlind(rollFn){
   const token=foundry.utils.randomID(24);
-  if(safeRolls.size)throw new Error('Un autre jet secret MERP-UI est déjà engagé sur ce client.');
+  if(safeRolls.size)throw new Error(tr('Un autre jet secret MERP-UI est déjà engagé sur ce client.', 'Another secret MERP-UI roll is already in progress on this client.'));
   safeRolls.add(token);
   let previousMode;
   const sent=new Map();
@@ -253,22 +286,22 @@ async function rollNativeBlind(rollFn){
     Hooks.off('createChatMessage',captured);
     try{if(modeChanged)await game.settings.set('core','messageMode',previousMode);}catch(e){
       console.error(`[${MODULE_ID}] Impossible de restaurer core.messageMode`,e);
-      warn('Le mode de chat précédent n’a pas pu être restauré.');
+      warn(tr('Le mode de chat précédent n’a pas pu être restauré.', 'The previous chat mode could not be restored.'));
     }
     safeRolls.delete(token);
   }
 }
 async function sendGMResult(started,suggested,verified,error,nativeMessageIds=[],rollToken=null){
   const info=flag(started,'requestId');
-  if(!info||!LORE[flag(started,'loreKey')])throw new Error('Référence de demande invalide.');
+  if(!info||!LORE[flag(started,'loreKey')])throw new Error(tr('Référence de demande invalide.', 'Invalid request reference.'));
   // For the GM only. The result category is stored only in a blind GM message.
   // A conscientious GM still verifies the suggested category against the native RMU card.
   await ChatMessage.create({author:game.user.id,speaker:neutralSpeaker(),
     ...ChatMessage.applyMode({
       content:`<section class="merp-lore-chat-card merp-lore-gm-request" data-merp-lore-request="${escapeHTML(info)}">
-        <header>MJ · Jet de Lore effectué</header>
-        <p>Le Meneur vérifie la carte RMU aveugle et consulte le compendium pour transmettre le résultat narratif au joueur. Si RMU ne fournit pas de degré reconnaissable, utilise le contrôle ci-dessous.</p>
-        <button class="merp-lore-gm-review" type="button">MJ · Vérifier / envoyer la connaissance</button></section>`,
+        <header>${tr('MJ · Jet de Lore effectué', 'GM · Lore roll completed')}</header>
+        <p>${tr('Le Meneur vérifie la carte RMU aveugle et consulte le compendium pour transmettre le résultat narratif au joueur. Si RMU ne fournit pas de degré reconnaissable, utilise le contrôle ci-dessous.', 'The GM checks the blind RMU roll card and consults the compendium to send the narrative result to the player. If RMU does not provide a recognisable outcome, use the control below.')}</p>
+        <button class="merp-lore-gm-review" type="button">${tr('MJ · Vérifier / envoyer la connaissance', 'GM · Review / send knowledge')}</button></section>`,
       flags:loreFlags({kind:'player-roll-complete',requestId:info,
         playerRequestId:started.id,actorId:flag(started,'actorId'),
         skillItemId:flag(started,'skillItemId'),specialization:flag(started,'specialization'),
@@ -281,11 +314,11 @@ async function sendGMResult(started,suggested,verified,error,nativeMessageIds=[]
 }
 async function sourceFor(requestId) {
   const privateRef=findMessage('private-reference',requestId,m=>gmAuthored(m));
-  if(!privateRef || !/^[A-Za-z0-9]{16,32}$/.test(requestId||'')) throw new Error('Référence MJ introuvable.');
+  if(!privateRef || !/^[A-Za-z0-9]{16,32}$/.test(requestId||'')) throw new Error(tr('Référence MJ introuvable.', 'GM reference not found.'));
   const sourceUuid=flag(privateRef,'sourceActorUuid');
   const creature=await fromUuid(sourceUuid);
-  if(!currentCreature(creature)) throw new Error('Créature de la demande indisponible.');
-  if(creature.flags['merp-ui'].creatureLore.key!==flag(privateRef,'creatureKey'))throw new Error('Référence de créature incohérente.');
+  if(!currentCreature(creature)) throw new Error(tr('Créature de la demande indisponible.', 'Requested creature unavailable.'));
+  if(creature.flags['merp-ui'].creatureLore.key!==flag(privateRef,'creatureKey'))throw new Error(tr('Référence de créature incohérente.', 'Inconsistent creature reference.'));
   return {creature,loreKey:flag(privateRef,'loreKey'),familyHint:flag(privateRef,'familyHint')??null};
 }
 function skillMatches(derived,embedded,specialization) {
@@ -296,15 +329,15 @@ function skillMatches(derived,embedded,specialization) {
   return Boolean((id&&id===embedded.id) || (technicalMatch&&specialOf(derived)===specialization));
 }
 async function derivedSkillFor(actor,item,specialization){
-  if(typeof actor.hudDeriveExtendedData!=='function')throw new Error('RMU hudDeriveExtendedData() absent.');
+  if(typeof actor.hudDeriveExtendedData!=='function')throw new Error(tr('RMU hudDeriveExtendedData() absent.', 'RMU hudDeriveExtendedData() is missing.'));
   await actor.hudDeriveExtendedData();
   const skills=actor.system?._skills;
-  if(!Array.isArray(skills))throw new Error('actor.system._skills ne contient pas le tableau attendu.');
+  if(!Array.isArray(skills))throw new Error(tr('actor.system._skills ne contient pas le tableau attendu.', 'actor.system._skills does not contain the expected array.'));
   const matches=skills.filter(v=>skillMatches(v,item,specialization));
   if(matches.length===1)return matches[0];
   const exact=matches.filter(v=>specialOf(v)===specialization);
   if(exact.length===1)return exact[0];
-  throw new Error('Impossible de sélectionner le skill RMU exact : '+item.name+' / '+specialization);
+  throw new Error(tr('Impossible de sélectionner le skill RMU exact : ', 'Unable to select the exact RMU skill: ')+item.name+' / '+specialization);
 }
 function flattenCandidates(resolved){
   const values=[];const visited=new WeakSet();
@@ -346,35 +379,26 @@ function cultureCandidates(actor){
 // A single private RollTable per creature; keep all Lore kinds inside it.
 async function getCreatureTable(creatureKey){
   const pack=game.packs.get(LORE_PACK);
-  if(!pack||pack.documentName!=='RollTable')throw new Error('Compendium Creature Lore introuvable.');
+  if(!pack||pack.documentName!=='RollTable')throw new Error(tr('Compendium Creature Lore introuvable.', 'Creature Lore compendium not found.'));
   const tables=(await pack.getDocuments()).filter(t=>rawLore(t).creatureKey===creatureKey);
   if(tables.length!==1||rawLore(tables[0]).loreKey!=='all')
-    throw new Error('Une RollTable unique est requise pour '+creatureKey);
+    throw new Error(tr('Une RollTable unique est requise pour ', 'A single RollTable is required for ')+creatureKey);
   const table=await pack.getDocument(tables[0].id);
-  if(!table)throw new Error('Table de Lore inaccessible.');
+  if(!table)throw new Error(tr('Table de Lore inaccessible.', 'Lore table unavailable.'));
   return table;
 }
 const loreFamily = result=>{
   const meta=rawLore(result);
   return meta.loreKind??(meta.loreKey==='racial'&&meta.cultureKey?.startsWith('culture-')?'cultural':meta.loreKey);
 };
-const loreLanguage=()=>{
-  let selected=null;
-  try{selected=globalThis.MERPUI?.contentLanguage?.();}catch{}
-  return selected==='fr'||selected==='en'?selected:
-    game.i18n?.lang?.startsWith('fr')?'fr':'en';
-};
-function translatedLore(entry){
-  const meta=rawLore(entry),lang=loreLanguage();
-  // Warg major-race English was not approved in 2.0.18. Do not invent a
-  // translation or interrupt the GM workflow: deliver the existing French.
-  const frenchFallback=lang==='en'&&meta.englishTranslationStatus==='not-available';
-  const translated=meta.localizations?.[frenchFallback?'fr':lang];
-  if(frenchFallback&&!(typeof translated?.text==='string'&&translated.text.trim()))
-    throw new Error('Le texte français de ce Warg Racial Lore est introuvable.');
-  return {text:translated?.text??entry.description,
-    gmNote:translated?.gmNote??meta.gmNote,
-    fallbackLanguage:frenchFallback?'fr':null};
+const loreLanguage=()=>configuredContentLanguage();
+async function translatedLore(entry){
+  const meta=rawLore(entry), lang=loreLanguage();
+  // Only legacy untranslated Warg racial entries require the approved catalogue.
+  // A rebuilt, fully bilingual pack resolves directly from its native flags.
+  const catalogue=lang==='en' && needsWargRacialTranslation(meta)
+    ? await loadModuleJson('data/merp-rmu/warg-racial-lore-en.json',{readOnly:true}) : null;
+  return resolveLoreNarrative(meta,entry.description,lang,catalogue,entry.id??entry._id);
 }
 async function getTableEntries(creatureKey,loreKey,variantKey='*',family=null){
   const table=await getCreatureTable(creatureKey);
@@ -410,7 +434,7 @@ async function pickRacialVariant(actor,creatureKey,specialization,{automatic=fal
   for(const result of table.results){
     const meta=rawLore(result);
     if(meta.loreKey!=='racial')continue;
-    if(loreFamily(result)==='racial')races.set(meta.raceKey??'*',meta.raceLabel??meta.raceKey??'Général');
+    if(loreFamily(result)==='racial')races.set(meta.raceKey??'*',meta.raceLabel??meta.raceKey??tr('Général', 'General'));
     if(loreFamily(result)==='cultural'&&meta.cultureKey?.startsWith('culture-'))
       cultures.set(meta.cultureKey,meta.cultureLabelFr??meta.cultureKey);
   }
@@ -434,16 +458,16 @@ async function pickRacialVariant(actor,creatureKey,specialization,{automatic=fal
   }
   if(creatureKey==='wolf'&&races.has('*')&&automatic)return {kind:'racial',key:'*'};
   if(automatic)return null;
-  const choices=[
-    ...[...races].map(([key,label])=>({key:'racial:'+key,label:'Race — '+label})),
-    ...[...cultures].map(([key,label])=>({key:'cultural:'+key,label:'Culture — '+label+
-      (ownedCulture.includes(key)?' (du personnage)':'')}))
-  ].sort((a,b)=>a.label.localeCompare(b.label,'fr'));
-  if(!choices.length)throw new Error('Aucune variante raciale ou culturelle.');
+  const choices=(await Promise.all([
+    ...[...races].map(async ([key,label])=>({key:'racial:'+key,label:'Race — '+await variantDisplay({raceKey:key,raceLabel:label},key)})),
+    ...[...cultures].map(async ([key,label])=>({key:'cultural:'+key,label:'Culture — '+await variantDisplay({cultureKey:key,cultureLabelFr:label},key)+
+      (ownedCulture.includes(key)?tr(' (du personnage)', ' (character’s own)'):'')}))
+  ])).sort((a,b)=>a.label.localeCompare(b.label,loreLanguage()));
+  if(!choices.length)throw new Error(tr('Aucune variante raciale ou culturelle.', 'No racial or cultural variant.'));
   const selected=await chooseOption({
-    title:'Racial Lore — Race ou culture',
-    lead:'Confirme le domaine effectivement étudié par la compétence du personnage.',
-    items:choices,ok:'Continuer'});
+    title:tr('Connaissance des Races — Race ou culture', 'Racial Lore — Race or culture'),
+    lead:tr('Confirme le domaine effectivement étudié par la compétence du personnage.', 'Confirm the field actually studied by the character.'),
+    items:choices,ok:tr('Continuer', 'Continue')});
   if(!selected)return null;
   const i=selected.key.indexOf(':');
   return {kind:selected.key.slice(0,i),key:selected.key.slice(i+1)};
@@ -463,7 +487,7 @@ async function pickCreatureRegion(creatureKey,specialization,{automatic=false}={
     if(meta.regionKey && !regions.has(meta.regionKey))
       regions.set(meta.regionKey,{key:meta.regionKey,label:(loreLanguage()==='fr'?meta.regionLabelFr:null)||meta.regionLabel||meta.regionKey});
   }
-  const options=[...regions.values()].sort((a,b)=>a.label.localeCompare(b.label,'en'));
+  const options=[...regions.values()].sort((a,b)=>a.label.localeCompare(b.label,loreLanguage()));
   if(options.length!==32)throw new Error(creatureKey+' Region Lore: 32 regional variants expected.');
   const normalise=value=>norm(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'')
     .replace(/^region lore\s*[:\/\-]?\s*/,'').trim();
@@ -477,20 +501,20 @@ async function pickCreatureRegion(creatureKey,specialization,{automatic=false}={
   if(matches.length===1)return matches[0].key;
   if(automatic)return null;
   const chosen=await chooseOption({
-    title:'Region Lore — '+(creatureKey==='wolf'?'Loup':'Warg'),lead:'Sélectionne le territoire correspondant au savoir du personnage.',
-    items:options,ok:'Consulter la région',
-    foot:'Cette sélection ne modifie pas le résultat du jet RMU.'
+    title:loreLabel('region')+' — '+(creatureKey==='wolf'?tr('Loup','Wolf'):tr('Ouargue','Warg')),lead:tr('Sélectionne le territoire correspondant au savoir du personnage.', 'Select the territory corresponding to the character’s knowledge.'),
+    items:options,ok:tr('Consulter la région', 'Consult region'),
+    foot:tr('Cette sélection ne modifie pas le résultat du jet RMU.', 'This selection does not change the RMU roll result.')
   });
   return chosen?.key??null;
 }
 
 async function pickOutcome(resolved){
   const preferred=suggestedOutcome(resolved);
-  const choices=OUTCOMES.map(([key,label])=>({key,label:(key===preferred?'★ ':'')+label}));
+  const choices=OUTCOMES.map(([key,label])=>({key,label:(key===preferred?'★ ':'')+outcomeLabel(key)}));
   choices.sort((a,b)=>Number(b.key===preferred)-Number(a.key===preferred));
-  return (await chooseOption({title:'Degré RMU constaté',
-    lead:preferred?'Vérifie le résultat proposé ci-dessous sur la carte RMU MJ.':'Lis la carte de jet RMU (MJ) et sélectionne son véritable degré.',
-    items:choices,ok:'Consulter la table',foot:'Ce choix ne relance aucun dé. Il confirme uniquement le résultat du jet existant.'}))?.key??null;
+  return (await chooseOption({title:tr('Degré RMU constaté', 'Confirmed RMU outcome'),
+    lead:preferred?tr('Vérifie le résultat proposé ci-dessous sur la carte RMU MJ.', 'Check the suggested outcome against the GM’s RMU card.'):tr('Lis la carte de jet RMU (MJ) et sélectionne son véritable degré.', 'Read the GM’s RMU roll card and select its actual outcome.'),
+    items:choices,ok:tr('Consulter la table', 'Consult table'),foot:tr('Ce choix ne relance aucun dé. Il confirme uniquement le résultat du jet existant.', 'This choice does not reroll the dice. It only confirms the existing roll outcome.')}))?.key??null;
 }
 /**
  * The receiving GM checks that native RMU messages exist and are actually blind.
@@ -504,12 +528,12 @@ function nativeRollDiagnostics(complete,started){
   const viaToken=typeof token==='string'&&token.length>=16
     ?game.messages.contents.filter(m=>flag(m,'nativeRollToken')===token):[];
   const native=[...new Map([...viaIds,...viaToken].map(m=>[m.id,m])).values()];
-  if(!native.length)return {verified:false,native,reason:'la carte du jet secret est introuvable côté MJ (marqueur de corrélation absent)'};
+  if(!native.length)return {verified:false,native,reason:tr('la carte du jet secret est introuvable côté MJ (marqueur de corrélation absent)', 'the secret roll card cannot be found on the GM client (missing correlation marker)')};
   if(native.some(m=>!m.blind || !Array.from(m.whisper??[]).length
     ||Array.from(m.whisper??[]).some(id=>!gmIds().includes(id))))
-    return {verified:false,native,reason:'une carte RMU n’est pas blind/GM-only'};
+    return {verified:false,native,reason:tr('une carte RMU n’est pas blind/GM-only', 'an RMU card is not blind/GM-only')};
   if(native.some(m=>authorId(m)!==authorId(started)))
-    return {verified:false,native,reason:'les auteurs du jet et de la demande ne correspondent pas'};
+    return {verified:false,native,reason:tr('les auteurs du jet et de la demande ne correspondent pas', 'the roll and request authors do not match')};
   return {verified:true,native,reason:'ok'};
 }
 function confirmedOutcome(complete,started,{automatic=false}={}) {
@@ -537,29 +561,29 @@ function primaryActiveGM() {
 async function gmReview(complete,{automatic=false}={}) {
   if(!game.user.isGM)return false;
   if(flag(complete,'kind')!=='player-roll-complete'){
-    if(!automatic)warn('Ce message ne correspond pas à un jet Lore achevé.');
+    if(!automatic)warn(tr('Ce message ne correspond pas à un jet Lore achevé.', 'This message is not a completed Lore roll.'));
     return false;
   }
   const requestId=flag(complete,'requestId'),loreKey=flag(complete,'loreKey');
   const started=findMessage('player-request',requestId,m=>m.id===flag(complete,'playerRequestId'));
-  if(!started)throw new Error('Demande du joueur introuvable.');
-  if(authorId(complete)!==authorId(started))throw new Error('Auteur du compte rendu incohérent.');
+  if(!started)throw new Error(tr('Demande du joueur introuvable.', 'Player request not found.'));
+  if(authorId(complete)!==authorId(started))throw new Error(tr('Auteur du compte rendu incohérent.', 'Report author does not match.'));
   const requester=game.users.get(authorId(started));
-  if(!requester||!LORE[loreKey])throw new Error('Demandeur ou compétence inconnu.');
+  if(!requester||!LORE[loreKey])throw new Error(tr('Demandeur ou compétence inconnu.', 'Unknown requester or skill.'));
   const offer=findMessage('public-offer',requestId,m=>isOffer(m)&&flag(m,'loreKey')===loreKey);
-  if(!offer)throw new Error('Invitation du Meneur introuvable.');
+  if(!offer)throw new Error(tr('Invitation du Meneur introuvable.', 'GM invitation not found.'));
   const source=await sourceFor(requestId);
-  if(source.loreKey!==loreKey)throw new Error('La référence d’origine ne correspond pas.');
+  if(source.loreKey!==loreKey)throw new Error(tr('La référence d’origine ne correspond pas.', 'The original reference does not match.'));
   const actor=game.actors.get(flag(started,'actorId'));
   const item=actor?.items?.get(flag(started,'skillItemId'));
   const specialization=flag(started,'specialization')??'';
   if(!actor||actor.type==='Creature'||!item||!isSkill(item,loreKey)||!actor.testUserPermission(requester,'OWNER'))
-    throw new Error('Personnage ou compétence du joueur invalide.');
-  if(specialOf(item)&&specialOf(item)!==specialization)throw new Error('Spécialisation incohérente.');
+    throw new Error(tr('Personnage ou compétence du joueur invalide.', 'Invalid player character or skill.'));
+  if(specialOf(item)&&specialOf(item)!==specialization)throw new Error(tr('Spécialisation incohérente.', 'Inconsistent specialisation.'));
   const already=findMessage('gm-review',requestId,m=>flag(m,'playerRequestId')===started.id);
   if(already){
     if(!automatic){
-      if(findMessage('player-reveal',requestId,m=>flag(m,'recipientUserId')===requester.id))warn('Le message narratif a déjà été transmis.');
+      if(findMessage('player-reveal',requestId,m=>flag(m,'recipientUserId')===requester.id))warn(tr('Le message narratif a déjà été transmis.', 'The narrative message has already been sent.'));
       else await gmReveal(already);
     }
     return true;
@@ -569,7 +593,7 @@ async function gmReview(complete,{automatic=false}={}) {
   // Check the GM-visible native roll directly, including recipient and author.
   const nativeCheck=nativeRollDiagnostics(complete,started);
   if(!nativeCheck.verified){
-    if(!automatic)warn('Aucune carte RMU aveugle ne correspond de façon sûre à cette demande : '+nativeCheck.reason);
+    if(!automatic)warn(tr('Aucune carte RMU aveugle ne correspond de façon sûre à cette demande : ', 'No blind RMU card can be securely matched to this request: ')+nativeCheck.reason);
     else console.warn(`[${MODULE_ID}] Envoi suspendu : ${nativeCheck.reason}`,{requestId,completionId:complete.id});
     return false;
   }
@@ -602,28 +626,30 @@ async function gmReview(complete,{automatic=false}={}) {
     const found=results.filter(r=>rawLore(r).outcome===outcome);
     if(found.length!==1){
       if(automatic){console.warn(`[${MODULE_ID}] MP non envoyé : table sans résultat unique.`,{requestId,loreKey,family,variantKey,outcome,count:found.length});return false;}
-      throw new Error(`Aucune entrée unique : ${family}/${variantKey}/${outcome} (${found.length}).`);
+      throw new Error(`${tr('Aucune entrée unique','No unique entry')}: ${family}/${variantKey}/${outcome} (${found.length}).`);
     }
-    const entry=found[0],meta=rawLore(entry),narrative=translatedLore(entry);
+    const entry=found[0],meta=rawLore(entry),narrative=await translatedLore(entry);
+    const variantName=await variantDisplay(meta,variantKey);
     const review=await ChatMessage.create({author:game.user.id,speaker:neutralSpeaker(),
       ...ChatMessage.applyMode({
         content:`<section class="merp-lore-chat-card merp-lore-review" data-merp-lore-request="${requestId}">
-          <header>MJ · Résultat de Lore (privé)</header>
-          <p>${escapeHTML(actor.name)} · ${escapeHTML(LORE[loreKey].label)} / ${escapeHTML(specialization)}</p>
-          <p><strong>Degré RMU :</strong> ${escapeHTML(outcome)} · <strong>Variante :</strong> ${escapeHTML(family+' / '+variantKey)}</p>
-          <p><strong>Fiabilité :</strong> ${escapeHTML(meta.reliability)} · ${escapeHTML(narrative.gmNote)}</p>
-          ${narrative.fallbackLanguage==='fr'?'<p><strong>Langue :</strong> texte français original, traduction anglaise du Warg Racial Lore en attente de validation.</p>':''}
+          <header>${tr('MJ · Résultat de Lore (privé)', 'GM · Lore result (private)')}</header>
+          <p>${escapeHTML(actor.name)} · ${escapeHTML(loreLabel(loreKey))} / ${escapeHTML(specializationDisplay(loreKey,specialization))}</p>
+          <p><strong>${tr('Degré RMU :', 'RMU outcome:')}</strong> ${escapeHTML(outcomeLabel(outcome))} · <strong>${tr('Variante :', 'Variant:')}</strong> ${escapeHTML(familyLabel(family)+' / '+variantName)}</p>
+          <p><strong>${tr('Fiabilité :', 'Reliability:')}</strong> ${escapeHTML(reliabilityLabel(meta.reliability))} · ${gmNoteHTML(narrative.gmNote)}</p>
+          ${narrative.fallbackLanguage==='fr'?'<p><strong>Language:</strong> original French text; English translation of Warg Racial Lore pending approval.</p>':''}
+          ${narrative.gmNoteFallbackLanguage==='fr'&&narrative.fallbackLanguage!=='fr'?'<p><strong>GM note:</strong> French original; English translation pending.</p>':''}
           ${narrativeHTML(narrative.text)}
-          <button class="merp-lore-gm-reveal" type="button">MJ · Vérifier / envoyer le MP narratif</button></section>`,
+          <button class="merp-lore-gm-reveal" type="button">${tr('MJ · Vérifier / envoyer le MP narratif', 'GM · Review / send narrative PM')}</button></section>`,
         flags:loreFlags({kind:'gm-review',requestId,playerRequestId:started.id,recipientId:requester.id,actorId:actor.id,
           loreKey,outcome,family,variantKey,text:narrative.text,reliability:meta.reliability,tableUuid:table.uuid})
       },'blind')
     });
-    if(!review)throw new Error('Impossible de créer la carte privée du Meneur.');
+    if(!review)throw new Error(tr('Impossible de créer la carte privée du Meneur.', 'Unable to create the GM’s private card.'));
     // Only the narrative paragraph reaches the player. No outcome, table level,
     // reliability or source UUID in content or in the message's public flags.
     await gmReveal(review);
-    ui.notifications.info('Lore : connaissance transmise par MP, sans résultat ni fiabilité.');
+    ui.notifications.info(tr('Lore : connaissance transmise par MP, sans résultat ni fiabilité.', 'Lore: knowledge sent by private message, without outcome or reliability.'));
     return true;
   }finally{inFlight.delete(key);}
 }
@@ -631,13 +657,13 @@ async function gmReveal(review){
   if(!game.user.isGM||flag(review,'kind')!=='gm-review'||!gmAuthored(review))return;
   const requestId=flag(review,'requestId'),recipientId=flag(review,'recipientId');
   if(!findMessage('player-request',requestId,m=>m.id===flag(review,'playerRequestId')))
-    throw new Error('Demande d’origine introuvable.');
+    throw new Error(tr('Demande d’origine introuvable.', 'Original request not found.'));
   if(findMessage('player-reveal',requestId,m=>gmAuthored(m)&&flag(m,'recipientUserId')===recipientId))
-    return warn('Cette connaissance a déjà été transmise.');
+    return warn(tr('Cette connaissance a déjà été transmise.', 'This knowledge has already been sent.'));
   const text=flag(review,'text');
-  if(typeof text!=='string'||!text.trim())throw new Error('Texte narratif manquant.');
+  if(typeof text!=='string'||!text.trim())throw new Error(tr('Texte narratif manquant.', 'Narrative text missing.'));
   const recipient=game.users.get(recipientId);
-  if(!recipient)throw new Error('Joueur destinataire introuvable.');
+  if(!recipient)throw new Error(tr('Joueur destinataire introuvable.', 'Recipient player not found.'));
   await ChatMessage.create({author:game.user.id,speaker:neutralSpeaker(),
     whisper:[...new Set([...gmIds(),recipient.id])],blind:false,
     // NO header, name, degree, success/failure, table reference or reliability.
@@ -666,9 +692,10 @@ function addButtons(app,html){
     if(!button){
       button=document.createElement('button');
       button.type='button';button.className='merp-lore-propose';
-      button.textContent='🎲 Proposer un jet';
       entry.append(' ',button);
     }
+    const buttonLabel=tr('🎲 Proposer un jet', '🎲 Offer a roll');
+    if(button.textContent!==buttonLabel)button.textContent=buttonLabel;
     if(button.dataset.merpLoreBound==='1')continue;
     button.dataset.merpLoreBound='1';button.draggable=true;
     button.addEventListener('click',event=>{
@@ -691,12 +718,12 @@ function addButtons(app,html){
       panel.className='merp-ui-lore-offer-panel';
       panel.style.cssText='padding:8px;margin:8px 0;border:1px solid var(--color-border-light-tertiary,#999);border-radius:4px';
       const heading=document.createElement('strong');
-      heading.textContent='MERP-UI · Creature Lore';
+      heading.textContent=tr('MERP-UI · Connaissance des Créatures','MERP-UI · Creature Lore');
       panel.append(heading);
       for(const key of active){
         const button=document.createElement('button');
         button.type='button';button.className='merp-lore-propose';
-        button.textContent='🎲 '+LORE[key].label+' · Proposer un jet';
+        button.textContent='🎲 '+loreLabel(key)+tr(' · Proposer un jet', ' · Offer a roll');
         button.addEventListener('click',event=>{
           event.preventDefault();event.stopPropagation();void publishOffer(actor,key);
         });
@@ -730,7 +757,7 @@ function onChatClick(e){
   if(!isOfferBtn&&!game.user.isGM)return;
   const kind=isOfferBtn?'public-offer':isReviewBtn?'player-roll-complete':'gm-review';
   const msg=clickedMessage(b,kind);
-  if(!msg)return warn('Message d’origine introuvable. Recharge le chat.');
+  if(!msg)return warn(tr('Message d’origine introuvable. Recharge le chat.', 'Original message not found. Reload the chat.'));
   const fn=isOfferBtn?playerBlindRoll:isReviewBtn?gmReview:gmReveal;
   void fn(msg).catch(err=>fail(err,kind));
 }
@@ -745,13 +772,13 @@ Hooks.once('init',()=>{
  * commercial RMU Actors. Names are exact to avoid false identification.
  */
 async function enableLoreActor(actor,creatureKey){
-  if(!game.user.isGM)throw new Error('Seul le Meneur peut activer Creature Lore.');
+  if(!game.user.isGM)throw new Error(tr('Seul le Meneur peut activer Creature Lore.', 'Only the GM can activate Creature Lore.'));
   if(typeof actor==='string')actor=game.actors.get(actor);
-  if(!actor||actor.type!=='Creature')throw new Error('Un Actor RMU Creature est requis.');
-  if(!['wolf','warg'].includes(creatureKey))throw new Error('Créature Lore inconnue.');
+  if(!actor||actor.type!=='Creature')throw new Error(tr('Un Actor RMU Creature est requis.', 'An RMU Creature Actor is required.'));
+  if(!['wolf','warg'].includes(creatureKey))throw new Error(tr('Créature Lore inconnue.', 'Unknown Lore creature.'));
   const prev=actor.flags?.['merp-ui']?.creatureLore??{};
   if(prev.key&&prev.key!==creatureKey)
-    throw new Error('Cette créature possède déjà une autre identité Lore.');
+    throw new Error(tr('Cette créature possède déjà une autre identité Lore.', 'This creature already has a different Lore identity.'));
   const lore=creatureKey==='wolf'
     ?{racial:true,region:true,historic:true}
     :{racial:true,region:true};

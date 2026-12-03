@@ -34,13 +34,18 @@ jobs:
           node tools/publication/build-creature-actors.mjs
           node tools/publication/consolidate-creature-lore.mjs
           node tools/publication/upgrade-wolf-lore-bilingual-2.0.18.mjs
+          node tools/publication/normalize-warg-lore.mjs
           npm run compact:packs:offline
       - name: Validate creature Actors, Lore buttons and bestiary folders
         run: npm run test:creatures
       - name: Verify RollTables and all Lore families
-        run: npm run test:creature-lore
+        run: |
+          npm run test:creature-lore
+          node --test tests/warg-lore-normalization.test.mjs
       - name: Official Foundry CLI extraction and reconstruction
         run: npm run verify:foundry-pack
+      - name: Verify idempotent compendium synchronisation
+        run: node --test tests/compendium-noop.test.mjs
       - name: JavaScript syntax
         run: find scripts tools/publication .github/ci -type f \( -name '*.js' -o -name '*.mjs' \) -print0 | xargs -0 -n 1 node --check
       - name: Identity compaction regression tests

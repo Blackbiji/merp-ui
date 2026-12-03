@@ -1,3 +1,4 @@
+import { sameJsonValue } from "./compendium-diff.js";
 import { contentLanguage } from "./localization.js";
 import { getRmuCompendiumIndex } from "./rmu-adapter.js";
 
@@ -200,6 +201,7 @@ export async function syncRmuCampaignLanguages(
   let renamed = 0;
   let flagsUpgraded = 0;
   let duplicatesRemoved = 0;
+  let updated = 0;
 
   const managed = [];
 
@@ -226,7 +228,7 @@ export async function syncRmuCampaignLanguages(
       ).length;
     }
 
-    managed.push({
+    const next = {
       ...base,
       name: generatedLanguage.name,
       spoken: generatedLanguage.spoken,
@@ -237,7 +239,9 @@ export async function syncRmuCampaignLanguages(
         ...(base.flags ?? {}),
         ...(generatedLanguage.flags ?? {})
       }
-    });
+    };
+    if (group.length && !sameJsonValue(base, next)) updated++;
+    managed.push(next);
   }
 
   // Languages unrelated to MERP-UI are never collapsed or rewritten.
@@ -253,7 +257,7 @@ export async function syncRmuCampaignLanguages(
   );
 
   const changed =
-    JSON.stringify(existing) !== JSON.stringify(merged);
+    !sameJsonValue(existing, merged);
 
   if (changed) {
     await game.settings.set("rmu", "languages", merged);
@@ -269,7 +273,9 @@ export async function syncRmuCampaignLanguages(
     generated: generated.length,
     existing: existing.length,
     added: added.length,
-    updated: generated.length - added.length,
+    updated,
+    matched: generated.length - added.length,
+    unchanged: generated.length - added.length - updated,
     renamed,
     flagsUpgraded,
     duplicatesRemoved,

@@ -7,7 +7,6 @@ const wolf = JSON.parse(read('source/creatures/actors/wolf.json'));
 const warg = JSON.parse(read('source/creatures/actors/warg.json'));
 const script = read('scripts/merp-rmu/creature-lore.js');
 const locale = read('scripts/merp-rmu/creature-localization.js');
-const sync = read('scripts/merp-rmu/content-sync.js');
 const module = JSON.parse(read('module.json'));
 
 test('the working creature localiser remains installed across release versions', () => {
@@ -23,10 +22,29 @@ test('the working creature localiser remains installed across release versions',
   assert.ok(locale.includes('function refreshOpenSheets'));
   assert.ok(!locale.includes('original creature localiser'));
 });
-test('Culture post-write audit skips unsupported RMU editorial field only', () => {
-  assert.ok(sync.includes("localized.type === 'culture'"));
-  assert.ok(sync.includes('delete supportedSystem.culture;'));
-  assert.ok(sync.includes("addChangedLeaves(patch, 'system', current.system ?? {}, supportedSystem)"));
+test('Culture post-write audit skips unsupported RMU editorial field only', async () => {
+  const {planSourceDocumentUpdate} = await import('../scripts/merp-rmu/content-sync.js');
+  const previous = globalThis.foundry;
+  globalThis.foundry = {utils: {deepClone: structuredClone}};
+  try {
+    const source = {key:'culture-test', document:{name:'Culture', type:'culture', system:{
+      culture:'Canonical culture', description:'New description', cultureRanks:{Test:2}
+    }}};
+    const row = {key:source.key, hash:'test'};
+    const current = {name:'Culture', type:'culture', system:{description:'Old description', cultureRanks:{Test:1}}, flags:{}};
+    const plan = system => planSourceDocumentUpdate(
+      {toObject:()=>({...current,system}), name:current.name, flags:current.flags},
+      source,row,'merp-rmu-cultures','en'
+    ).patch;
+    const absent = plan(current.system);
+    assert.ok(!Object.hasOwn(absent,'system.culture'));
+    assert.equal(absent['system.description'],'New description');
+    assert.equal(absent['system.cultureRanks.Test'],2);
+    assert.equal(plan({...current.system,culture:'Legacy'})['system.culture'],'Canonical culture');
+  } finally {
+    if (previous === undefined) delete globalThis.foundry;
+    else globalThis.foundry = previous;
+  }
 });
 test('Wolf/Warg share image and token artwork, preserving Warg combat token settings', () => {
   assert.equal(warg.img,wolf.img);

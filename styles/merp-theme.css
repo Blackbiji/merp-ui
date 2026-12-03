@@ -12,6 +12,14 @@
   --merp-header-alt: #e7e7e7;
   --merp-rule: #8a8a8a;
   --merp-link: #6f5423;
+  --merp-ink-soft: #383838;
+  --merp-line: #aaaaaa;
+  --merp-line-soft: #bcbcbc;
+  --merp-line-strong: #777777;
+  --merp-table-head: #dedede;
+  --merp-title-ink: #222222;
+  --merp-title-start: #dedede;
+  --merp-title-end: #c9c9c9;
 }
 
 /* Journaux */
@@ -60,9 +68,10 @@
   .journal-entry.merp-ui,
   .application.journal-entry.merp-ui
 ) .window-header {
-  color: #222 !important;
-  background: linear-gradient(#dedede, #c9c9c9) !important;
-  border-bottom: 1px solid #888 !important;
+  --button-text-color: var(--merp-title-ink);
+  color: var(--merp-title-ink) !important;
+  background: linear-gradient(var(--merp-title-start), var(--merp-title-end)) !important;
+  border-bottom: 1px solid var(--merp-line-strong) !important;
 }
 
 :is(
@@ -71,7 +80,7 @@
   .merp-ui.journal-entry,
   .merp-ui.application.journal-entry
 ) .window-title {
-  color: #222 !important;
+  color: var(--merp-title-ink) !important;
   font-size: 1.22rem;
   line-height: 1.1;
 }
@@ -89,7 +98,7 @@
 ) {
   color: var(--merp-ink) !important;
   background: var(--merp-sidebar) !important;
-  border-color: #b7b7b7 !important;
+  border-color: var(--merp-line-soft) !important;
 }
 
 :is(
@@ -124,7 +133,7 @@
 ) {
   color: var(--merp-ink) !important;
   background: var(--merp-header) !important;
-  border: 1px solid #aaa !important;
+  border: 1px solid var(--merp-line) !important;
   border-radius: 3px;
 }
 
@@ -140,8 +149,8 @@
   padding: .42rem .65rem .36rem;
   color: var(--merp-ink) !important;
   background: var(--merp-header) !important;
-  border: 1px solid #aaa !important;
-  border-bottom: 2px solid #777 !important;
+  border: 1px solid var(--merp-line) !important;
+  border-bottom: 2px solid var(--merp-line-strong) !important;
   border-radius: 2px;
   font-size: 1.38rem;
 }
@@ -176,7 +185,7 @@
   color: var(--merp-ink) !important;
   background: transparent !important;
   border: 0 !important;
-  border-bottom: 1px solid #b0b0b0 !important;
+  border-bottom: 1px solid var(--merp-line-soft) !important;
   font-size: 1.02rem;
   font-weight: 600;
   line-height: 1.20;
@@ -196,7 +205,7 @@
   font-size: 0.99rem;
   font-weight: 600;
   line-height: 1.22;
-  color: #2b2b2b !important;
+  color: var(--merp-ink) !important;
   text-shadow: none !important;
 }
 
@@ -224,7 +233,7 @@
 ) h5 {
   margin: .72rem 0 .32rem;
   padding: .12rem 0 .12rem .44rem;
-  color: #383838 !important;
+  color: var(--merp-ink-soft) !important;
   background: transparent !important;
   border: 0 !important;
   border-left: 2px solid var(--merp-rule) !important;
@@ -244,7 +253,7 @@
 ) h6 {
   margin: .56rem 0 .28rem;
   padding: .08rem 0;
-  color: #3e3e3e !important;
+  color: var(--merp-ink-soft) !important;
   background: transparent !important;
   border: 0 !important;
   font-size: 0.93rem;
@@ -267,7 +276,7 @@
   height: 0 !important;
   margin: .85rem 0 !important;
   border: 0 !important;
-  border-top: 2px solid #777777 !important;
+  border-top: 2px solid var(--merp-line-strong) !important;
   opacity: 1 !important;
   background: transparent !important;
 }
@@ -322,7 +331,7 @@
   .merp-ui.application.journal-entry
 ) table {
   color: var(--merp-ink) !important;
-  background: #fff !important;
+  background: var(--merp-paper) !important;
   border-collapse: collapse;
 }
 
@@ -333,7 +342,7 @@
   .merp-ui.application.journal-entry
 ) table th {
   color: var(--merp-ink) !important;
-  background: #dedede !important;
+  background: var(--merp-table-head) !important;
 }
 
 :is(
@@ -343,7 +352,7 @@
   .merp-ui.application.journal-entry
 ) table :is(th, td) {
   padding: .34rem .48rem;
-  border-bottom: 1px solid #c7c7c7;
+  border-bottom: 1px solid var(--merp-line-soft);
 }
 
 :is(
@@ -352,22 +361,9 @@
   .merp-ui.journal-entry,
   .merp-ui.application.journal-entry
 ) :is(input, textarea, select) {
-  color: #222 !important;
-  background: #fff !important;
-  border-color: #aaa !important;
-}
-
-/* Actors/Items : aucun thème de Journal forcé. */
-:is(
-  .merp-ui.actor-sheet,
-  .merp-ui.item-sheet,
-  .actor-sheet.merp-ui,
-  .item-sheet.merp-ui,
-  .application.actor.merp-ui,
-  .application.item.merp-ui
-) .window-content {
-  font-size: .91rem;
-  line-height: 1.4;
+  color: var(--merp-ink) !important;
+  background: var(--merp-paper) !important;
+  border-color: var(--merp-line) !important;
 }
 
 /* Les contrôles restent intégralement natifs. */
@@ -623,593 +619,10 @@
 
 
 /* ------------------------------------------------------------------------- */
-/* MERP UI 0.8.3 — Thème gris pour les fiches Actor                         */
-/* ------------------------------------------------------------------------- */
-
-:root {
-  --merp-actor-bg: #ececec;
-  --merp-actor-panel: #f7f7f7;
-  --merp-actor-panel-alt: #dddddd;
-  --merp-actor-header: #cfcfcf;
-  --merp-actor-header-dark: #b9b9b9;
-  --merp-actor-border: #8d8d8d;
-  --merp-actor-border-soft: #b9b9b9;
-  --merp-actor-ink: #202020;
-  --merp-actor-muted: #656565;
-  --merp-actor-accent: #7a7a7a;
-  --merp-actor-hover: #e4e4e4;
-  --merp-actor-selected: #d2d2d2;
-}
-
-/* Fenêtre générale */
-:is(
-  .merp-ui.actor-sheet,
-  .actor-sheet.merp-ui,
-  .application.actor.merp-ui,
-  [data-document-class="Actor"].merp-ui
-) {
-  color: var(--merp-actor-ink);
-}
-
-:is(
-  .merp-ui.actor-sheet,
-  .actor-sheet.merp-ui,
-  .application.actor.merp-ui,
-  [data-document-class="Actor"].merp-ui
-) .window-content {
-  color: var(--merp-actor-ink) !important;
-  background:
-    linear-gradient(
-      180deg,
-      var(--merp-actor-bg),
-      #e5e5e5
-    ) !important;
-}
-
-/* Barre de titre */
-:is(
-  .merp-ui.actor-sheet,
-  .actor-sheet.merp-ui,
-  .application.actor.merp-ui,
-  [data-document-class="Actor"].merp-ui
-) .window-header {
-  color: #222 !important;
-  background: linear-gradient(
-    var(--merp-actor-header),
-    var(--merp-actor-header-dark)
-  ) !important;
-  border-bottom: 1px solid #7c7c7c !important;
-}
-
-:is(
-  .merp-ui.actor-sheet,
-  .actor-sheet.merp-ui,
-  .application.actor.merp-ui,
-  [data-document-class="Actor"].merp-ui
-) .window-title {
-  color: #222 !important;
-  font-family: var(--merp-font) !important;
-}
-
-/* En-tête de fiche */
-:is(
-  .merp-ui.actor-sheet,
-  .actor-sheet.merp-ui,
-  .application.actor.merp-ui,
-  [data-document-class="Actor"].merp-ui
-) :is(
-  .sheet-header,
-  header.sheet-header,
-  .actor-header,
-  .profile-header
-) {
-  color: var(--merp-actor-ink) !important;
-  background: linear-gradient(
-    180deg,
-    #dddddd,
-    #c8c8c8
-  ) !important;
-  border: 1px solid var(--merp-actor-border) !important;
-  border-radius: 3px;
-  box-shadow: none !important;
-}
-
-/* Panneaux principaux */
-:is(
-  .merp-ui.actor-sheet,
-  .actor-sheet.merp-ui,
-  .application.actor.merp-ui,
-  [data-document-class="Actor"].merp-ui
-) :is(
-  .sheet-body,
-  .sheet-content,
-  .tab.active,
-  .details,
-  .description,
-  .biography,
-  .notes,
-  .characteristics,
-  .attributes,
-  .skills,
-  .skill-list,
-  .items-list,
-  .item-list,
-  .equipment,
-  .combat,
-  .spells,
-  .effects
-) {
-  color: var(--merp-actor-ink) !important;
-  background-color: transparent;
-}
-
-/* Titres de sections */
-:is(
-  .merp-ui.actor-sheet,
-  .actor-sheet.merp-ui,
-  .application.actor.merp-ui,
-  [data-document-class="Actor"].merp-ui
-) :is(
-  .section-title,
-  .category-title,
-  .group-title,
-  .list-header,
-  .items-header,
-  h1,
-  h2,
-  h3
-) {
-  color: var(--merp-actor-ink) !important;
-  background: var(--merp-actor-panel-alt) !important;
-  border-color: var(--merp-actor-border) !important;
-  box-shadow: none !important;
-  text-shadow: none !important;
-}
-
-:is(
-  .merp-ui.actor-sheet,
-  .actor-sheet.merp-ui,
-  .application.actor.merp-ui,
-  [data-document-class="Actor"].merp-ui
-) h1 {
-  padding: .38rem .58rem .32rem;
-  border: 1px solid var(--merp-actor-border) !important;
-  border-bottom: 2px solid #777 !important;
-  border-radius: 2px;
-}
-
-:is(
-  .merp-ui.actor-sheet,
-  .actor-sheet.merp-ui,
-  .application.actor.merp-ui,
-  [data-document-class="Actor"].merp-ui
-) h2 {
-  padding: .28rem .48rem .22rem;
-  border: 0 !important;
-  border-left: 4px solid var(--merp-actor-accent) !important;
-}
-
-/* Onglets */
-:is(
-  .merp-ui.actor-sheet,
-  .actor-sheet.merp-ui,
-  .application.actor.merp-ui,
-  [data-document-class="Actor"].merp-ui
-) :is(
-  nav.tabs,
-  .tabs,
-  .sheet-tabs
-) {
-  color: var(--merp-actor-ink) !important;
-  background: #d9d9d9 !important;
-  border-color: var(--merp-actor-border) !important;
-}
-
-:is(
-  .merp-ui.actor-sheet,
-  .actor-sheet.merp-ui,
-  .application.actor.merp-ui,
-  [data-document-class="Actor"].merp-ui
-) :is(
-  nav.tabs,
-  .tabs,
-  .sheet-tabs
-) :is(a, button, .item) {
-  color: var(--merp-actor-ink) !important;
-  background: transparent !important;
-  border-color: transparent !important;
-  text-shadow: none !important;
-}
-
-:is(
-  .merp-ui.actor-sheet,
-  .actor-sheet.merp-ui,
-  .application.actor.merp-ui,
-  [data-document-class="Actor"].merp-ui
-) :is(
-  nav.tabs,
-  .tabs,
-  .sheet-tabs
-) :is(a, button, .item):hover {
-  background: var(--merp-actor-hover) !important;
-}
-
-:is(
-  .merp-ui.actor-sheet,
-  .actor-sheet.merp-ui,
-  .application.actor.merp-ui,
-  [data-document-class="Actor"].merp-ui
-) :is(
-  nav.tabs,
-  .tabs,
-  .sheet-tabs
-) :is(.active, [aria-selected="true"]) {
-  color: #111 !important;
-  background: var(--merp-actor-selected) !important;
-  border-bottom-color: #666 !important;
-}
-
-/* Listes, compétences, objets et lignes */
-:is(
-  .merp-ui.actor-sheet,
-  .actor-sheet.merp-ui,
-  .application.actor.merp-ui,
-  [data-document-class="Actor"].merp-ui
-) :is(
-  .item,
-  .skill,
-  .skill-row,
-  .item-row,
-  .attribute,
-  .characteristic,
-  .effect,
-  tr
-) {
-  color: var(--merp-actor-ink) !important;
-  border-color: var(--merp-actor-border-soft) !important;
-}
-
-:is(
-  .merp-ui.actor-sheet,
-  .actor-sheet.merp-ui,
-  .application.actor.merp-ui,
-  [data-document-class="Actor"].merp-ui
-) :is(
-  .item,
-  .skill,
-  .skill-row,
-  .item-row,
-  .attribute,
-  .characteristic,
-  .effect
-):nth-child(odd) {
-  background: rgba(0, 0, 0, .025) !important;
-}
-
-:is(
-  .merp-ui.actor-sheet,
-  .actor-sheet.merp-ui,
-  .application.actor.merp-ui,
-  [data-document-class="Actor"].merp-ui
-) :is(
-  .item,
-  .skill,
-  .skill-row,
-  .item-row,
-  .attribute,
-  .characteristic,
-  .effect
-):hover {
-  background: rgba(0, 0, 0, .055) !important;
-}
-
-/* Tableaux */
-:is(
-  .merp-ui.actor-sheet,
-  .actor-sheet.merp-ui,
-  .application.actor.merp-ui,
-  [data-document-class="Actor"].merp-ui
-) table {
-  color: var(--merp-actor-ink) !important;
-  background: var(--merp-actor-panel) !important;
-  border-color: var(--merp-actor-border) !important;
-}
-
-:is(
-  .merp-ui.actor-sheet,
-  .actor-sheet.merp-ui,
-  .application.actor.merp-ui,
-  [data-document-class="Actor"].merp-ui
-) table th {
-  color: var(--merp-actor-ink) !important;
-  background: var(--merp-actor-panel-alt) !important;
-}
-
-/* Champs */
-:is(
-  .merp-ui.actor-sheet,
-  .actor-sheet.merp-ui,
-  .application.actor.merp-ui,
-  [data-document-class="Actor"].merp-ui
-) :is(
-  input,
-  textarea,
-  select
-) {
-  color: #222 !important;
-  background: #fafafa !important;
-  border-color: #9d9d9d !important;
-  box-shadow: none !important;
-}
-
-:is(
-  .merp-ui.actor-sheet,
-  .actor-sheet.merp-ui,
-  .application.actor.merp-ui,
-  [data-document-class="Actor"].merp-ui
-) :is(
-  input,
-  textarea,
-  select
-):focus {
-  border-color: #666 !important;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, .16) !important;
-}
-
-/* Boutons textuels : gris neutre */
-:is(
-  .merp-ui.actor-sheet,
-  .actor-sheet.merp-ui,
-  .application.actor.merp-ui,
-  [data-document-class="Actor"].merp-ui
-) button:not([class*="fa-"]) {
-  color: #222;
-  background: linear-gradient(#eeeeee, #d8d8d8);
-  border-color: #999;
-  box-shadow: none;
-}
-
-/* Suppression des principaux bleus du système RMU */
-:is(
-  .merp-ui.actor-sheet,
-  .actor-sheet.merp-ui,
-  .application.actor.merp-ui,
-  [data-document-class="Actor"].merp-ui
-) :is(
-  [class*="blue"],
-  [class*="primary"],
-  .selected,
-  .highlight,
-  .active-row
-) {
-  --color-bg-btn: var(--merp-actor-panel-alt);
-  --color-bg-option: var(--merp-actor-panel-alt);
-  --color-border-highlight: var(--merp-actor-border);
-  --color-text-hyperlink: var(--merp-link);
-}
-
-/* Les icônes et contrôles restent natifs */
-:is(
-  .merp-ui.actor-sheet,
-  .actor-sheet.merp-ui,
-  .application.actor.merp-ui,
-  [data-document-class="Actor"].merp-ui
-) :is(
-  .window-controls,
-  .header-control,
-  .window-control,
-  i,
-  svg,
-  [class^="fa-"],
-  [class*=" fa-"]
-) {
-  font-family: inherit;
-}
-
-
-/* ------------------------------------------------------------------------- */
-/* MERP UI 0.8.4 — Palette grise directe pour RMU                           */
-/* ------------------------------------------------------------------------- */
-
-:is(
-  .rmu.sheet.actor,
-  .rmu.actor.sheet,
-  .rmu.actor-sheet,
-  .rmu-actor-sheet,
-  .rmu.sheet.creature,
-  .rmu.creature-sheet,
-  .rmu-creature-sheet,
-  .application.rmu.actor,
-  .application.rmu-actor,
-  [data-application-part="actor"],
-  [data-document-name="Actor"],
-  [data-document-type="Actor"]
-) {
-  --rmu-color-primary: #777 !important;
-  --rmu-color-secondary: #999 !important;
-  --rmu-color-accent: #666 !important;
-  --rmu-color-bg-primary: #ececec !important;
-  --rmu-color-bg-secondary: #d8d8d8 !important;
-  --color-bg-btn: #dedede !important;
-  --color-bg-option: #e4e4e4 !important;
-  --color-border-highlight: #888 !important;
-  --color-text-hyperlink: #5f5f5f !important;
-  color: var(--merp-actor-ink) !important;
-}
-
-:is(
-  .rmu.sheet.actor,
-  .rmu.actor.sheet,
-  .rmu.actor-sheet,
-  .rmu-actor-sheet,
-  .rmu.sheet.creature,
-  .rmu.creature-sheet,
-  .rmu-creature-sheet,
-  .application.rmu.actor,
-  .application.rmu-actor,
-  [data-application-part="actor"],
-  [data-document-name="Actor"],
-  [data-document-type="Actor"]
-) .window-content {
-  color: var(--merp-actor-ink) !important;
-  background: linear-gradient(#eeeeee, #e2e2e2) !important;
-}
-
-:is(
-  .rmu.sheet.actor,
-  .rmu.actor.sheet,
-  .rmu.actor-sheet,
-  .rmu-actor-sheet,
-  .rmu.sheet.creature,
-  .rmu.creature-sheet,
-  .rmu-creature-sheet,
-  .application.rmu.actor,
-  .application.rmu-actor,
-  [data-application-part="actor"],
-  [data-document-name="Actor"],
-  [data-document-type="Actor"]
-) .window-header {
-  color: #222 !important;
-  background: linear-gradient(#d6d6d6, #bfbfbf) !important;
-  border-bottom: 1px solid #7e7e7e !important;
-}
-
-:is(
-  .rmu.sheet.actor,
-  .rmu.actor.sheet,
-  .rmu.actor-sheet,
-  .rmu-actor-sheet,
-  .rmu.sheet.creature,
-  .rmu.creature-sheet,
-  .rmu-creature-sheet,
-  .application.rmu.actor,
-  .application.rmu-actor,
-  [data-application-part="actor"],
-  [data-document-name="Actor"],
-  [data-document-type="Actor"]
-) :is(
-  .sheet-header,
-  .actor-header,
-  .profile-header,
-  .section-title,
-  .category-title,
-  .group-title,
-  .list-header,
-  .items-header,
-  .header-row,
-  .category-header,
-  .skill-category,
-  thead
-) {
-  color: #222 !important;
-  background: #d6d6d6 !important;
-  border-color: #8b8b8b !important;
-  text-shadow: none !important;
-  box-shadow: none !important;
-}
-
-:is(
-  .rmu.sheet.actor,
-  .rmu.actor.sheet,
-  .rmu.actor-sheet,
-  .rmu-actor-sheet,
-  .rmu.sheet.creature,
-  .rmu.creature-sheet,
-  .rmu-creature-sheet,
-  .application.rmu.actor,
-  .application.rmu-actor,
-  [data-application-part="actor"],
-  [data-document-name="Actor"],
-  [data-document-type="Actor"]
-) :is(
-  nav.tabs,
-  .tabs,
-  .sheet-tabs
-) {
-  color: #222 !important;
-  background: #d9d9d9 !important;
-  border-color: #8d8d8d !important;
-}
-
-:is(
-  .rmu.sheet.actor,
-  .rmu.actor.sheet,
-  .rmu.actor-sheet,
-  .rmu-actor-sheet,
-  .rmu.sheet.creature,
-  .rmu.creature-sheet,
-  .rmu-creature-sheet,
-  .application.rmu.actor,
-  .application.rmu-actor,
-  [data-application-part="actor"],
-  [data-document-name="Actor"],
-  [data-document-type="Actor"]
-) :is(
-  .item,
-  .skill,
-  .skill-row,
-  .item-row,
-  .attribute,
-  .characteristic,
-  .effect,
-  tbody tr
-) {
-  color: #222 !important;
-  background-color: #f4f4f4 !important;
-  border-color: #b8b8b8 !important;
-}
-
-:is(
-  .rmu.sheet.actor,
-  .rmu.actor.sheet,
-  .rmu.actor-sheet,
-  .rmu-actor-sheet,
-  .rmu.sheet.creature,
-  .rmu.creature-sheet,
-  .rmu-creature-sheet,
-  .application.rmu.actor,
-  .application.rmu-actor,
-  [data-application-part="actor"],
-  [data-document-name="Actor"],
-  [data-document-type="Actor"]
-) :is(
-  .item,
-  .skill,
-  .skill-row,
-  .item-row,
-  .attribute,
-  .characteristic,
-  .effect,
-  tbody tr
-):nth-child(even) {
-  background-color: #e9e9e9 !important;
-}
-
-:is(
-  .rmu.sheet.actor,
-  .rmu.actor.sheet,
-  .rmu.actor-sheet,
-  .rmu-actor-sheet,
-  .rmu.sheet.creature,
-  .rmu.creature-sheet,
-  .rmu-creature-sheet,
-  .application.rmu.actor,
-  .application.rmu-actor,
-  [data-application-part="actor"],
-  [data-document-name="Actor"],
-  [data-document-type="Actor"]
-) :is(input, textarea, select) {
-  color: #222 !important;
-  background: #fafafa !important;
-  border-color: #999 !important;
-}
-
-
-/* ------------------------------------------------------------------------- */
 
 /*
- * PragRoman et texte clair dans les répertoires Foundry.
- * Les icônes et contrôles restent natifs.
+ * PragRoman et texte clair dans les répertoires Foundry, hors réglages et chat
+ * (le chat suit merp-typography.css). Les icônes et contrôles restent natifs.
  */
 
 :is(
@@ -1243,7 +656,7 @@
   label,
   input[type="search"],
   input[type="text"]
-) {
+):not(#settings *, #chat *) {
   font-family: var(--merp-font) !important;
   color: #f2f2f2 !important;
 }

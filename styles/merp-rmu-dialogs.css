@@ -1,14 +1,18 @@
-/* MERP-UI RC5 : habillage limité aux pop-ups RMU de sélection et de compétences. */
+/* MERP-UI RC5 : habillage limité aux pop-ups RMU de sélection et de compétences.
+ * Couleurs du thème RMU actif, titre et intertitres partagés avec les journaux (merp-rmu-sheets.css). */
 .application.merp-ui-rmu-picker {
-  --merp-dialog-paper: #f4f0e6;
-  --merp-dialog-paper-alt: #e7dfd0;
-  --merp-dialog-ink: #29241e;
-  --merp-dialog-border: #a38b68;
-  --merp-dialog-accent: #80613b;
-  --merp-dialog-selected: #d8c8a9;
+  --merp-dialog-paper: var(--merp-picker-paper, var(--rmu-background-card));
+  --merp-dialog-paper-alt: var(--merp-picker-paper-alt, var(--rmu-background-card-wrapper));
+  --merp-dialog-ink: var(--merp-picker-ink, var(--rmu-text));
+  --merp-dialog-border: var(--merp-picker-border, var(--rmu-border));
+  --merp-dialog-accent: var(--merp-picker-accent, var(--rmu-action-background));
+  --merp-dialog-selected: var(--merp-picker-selected, var(--rmu-table-row-selected));
+  --merp-dialog-header-start: var(--merp-title-start);
+  --merp-dialog-header-end: var(--merp-title-end);
+  --merp-dialog-heading: var(--merp-header);
 }
 .application.merp-ui-rmu-picker .window-header {
-  background: linear-gradient(180deg,#e4dac7,#cdbd9f) !important;
+  background: linear-gradient(180deg, var(--merp-dialog-header-start), var(--merp-dialog-header-end)) !important;
   color: var(--merp-dialog-ink) !important;
   border-bottom: 2px solid var(--merp-dialog-accent) !important;
 }
@@ -85,9 +89,9 @@
   display: block;
   margin: 0.4rem 0 0.18rem;
   padding: 0.35rem 0.55rem;
-  background: #e3d6be;
-  border-bottom: 1px solid var(--merp-dialog-border, #a38b68);
-  color: var(--merp-dialog-ink, #29241e);
+  background: var(--merp-dialog-heading);
+  border-bottom: 1px solid var(--merp-dialog-border);
+  color: var(--merp-dialog-ink);
   font-family: var(--merp-font, Georgia, serif);
   font-size: 0.88rem;
   font-weight: 700;
@@ -109,9 +113,9 @@
   display: block;
   margin: 0.4rem 0 0.18rem;
   padding: 0.35rem 0.55rem;
-  background: #e3d6be;
-  border-bottom: 1px solid var(--merp-dialog-border, #a38b68);
-  color: var(--merp-dialog-ink, #29241e);
+  background: var(--merp-dialog-heading);
+  border-bottom: 1px solid var(--merp-dialog-border);
+  color: var(--merp-dialog-ink);
   font-family: var(--merp-font, Georgia, serif);
   font-size: 0.88rem;
   font-weight: 700;
@@ -134,13 +138,13 @@
 ) {
   font-size: 12px !important;
   line-height: 1.22 !important;
-  color: var(--merp-dialog-ink, #29241e) !important;
+  color: var(--merp-dialog-ink) !important;
 }
 .application.merp-ui-rmu-picker.rmu-pick-culture-dialog .rmu-spec-detail :is(h1, h2, h3) {
   margin: 0.46rem 0 0.15rem !important;
   padding: 0 !important;
-  color: var(--merp-dialog-ink, #29241e) !important;
-  -webkit-text-fill-color: var(--merp-dialog-ink, #29241e) !important;
+  color: var(--merp-dialog-ink) !important;
+  -webkit-text-fill-color: var(--merp-dialog-ink) !important;
   font-size: 13px !important;
   line-height: 1.16 !important;
   font-weight: 700 !important;
@@ -453,8 +457,8 @@
   line-height: 1.14 !important;
 }
 
-/* Chat Foundry : en-tête du message + cartes RMU après jet. */
-:is(#chat-log,#chat-messages) .chat-message :is(
+/* En-tête des messages RMU et MERP-UI (merp-typography.css) ; les autres gardent Foundry. */
+:is(#chat-log,#chat-messages) .chat-message:has([class*="rmu-"], [class*="merp-"]) :is(
   .message-sender,
   .message-metadata,
   .message-timestamp,
@@ -588,7 +592,7 @@
   [class*="chat-notification"],
   [class*="message-popup"],
   [class*="message-popout"]
-) :is(.message-header, .message-sender, .message-metadata, .message-timestamp, .title, .header) {
+) .chat-message:has([class*="rmu-"], [class*="merp-"]) :is(.message-header, .message-sender, .message-metadata, .message-timestamp, .title, .header) {
   font-family: var(--merp-font, "PragRoman", Georgia, serif) !important;
   font-size: 0.84rem !important;
 }
@@ -596,8 +600,8 @@
 /* RC5 follow-up — petit titre du résultat flottant après jet               */
 /* ------------------------------------------------------------------------- */
 
-/* En-tête des cartes/messages RMU, y compris hors du panneau de chat. */
-.chat-message :is(
+/* En-tête des cartes/messages RMU et MERP-UI, y compris hors du panneau de chat. */
+.chat-message:has([class*="rmu-"], [class*="merp-"]) :is(
   .message-header,
   .message-sender,
   .message-metadata,
@@ -605,7 +609,7 @@
   .flavor-text,
   .whisper-to
 ),
-.chat-popout :is(
+.chat-popout .chat-message:has([class*="rmu-"], [class*="merp-"]) :is(
   .message-header,
   .message-sender,
   .message-metadata,
@@ -613,7 +617,7 @@
   .flavor-text,
   .whisper-to
 ),
-:is(.application, .window-app) :is(
+:is(.application, .window-app) .chat-message:has([class*="rmu-"], [class*="merp-"]) :is(
   .message-header,
   .message-sender,
   .message-metadata,
@@ -622,19 +626,12 @@
   font-family: var(--merp-font, "PragRoman", Georgia, serif) !important;
 }
 
-.chat-message .message-sender,
-.chat-popout .message-sender,
-:is(.application, .window-app) .message-sender {
+.chat-message:has([class*="rmu-"], [class*="merp-"]) .message-sender {
   font-size: 0.86rem !important;
   line-height: 1.12 !important;
 }
 
-.chat-message .message-timestamp,
-.chat-popout .message-timestamp,
-:is(.application, .window-app) .message-timestamp,
-.chat-message .message-metadata,
-.chat-popout .message-metadata,
-:is(.application, .window-app) .message-metadata {
+.chat-message:has([class*="rmu-"], [class*="merp-"]) :is(.message-timestamp, .message-metadata) {
   font-size: 0.8rem !important;
   line-height: 1.08 !important;
 }
@@ -681,12 +678,10 @@
   white-space: nowrap;
 }
 
-/* CLEAN-02 (essai) — texte d'ambiance des jets Foundry / RMU.
+/* CLEAN-02 (essai) — texte d'ambiance des jets RMU et MERP-UI.
    Uniquement .flavor-text : ne modifie pas les titres, les valeurs et les descriptions.
    Taille relative pour suivre le reglage typographique de l'interface. */
-:is(#chat-log, #chat-messages, #chat-popout, .chat-popout, .chat-sidebar)
-.chat-message .flavor-text,
-.chat-message .message-content .flavor-text {
+.chat-message:has([class*="rmu-"], [class*="merp-"]) .flavor-text {
   font-size: 0.75rem !important;
   line-height: 1.25 !important;
 }
@@ -706,6 +701,12 @@
  * Aucun rang, flag ou Item RMU n'est touché.
  * L'adjacence est garantie par renderHobbies() (insertAdjacentElement afterend).
  */
+/* Catégories de compétences culturelles en gras : PragRoman n'a pas de graisse grasse
+ * et Chrome n'en synthétise pas, d'où un trait fin. */
+.rmu-appv2-sheet .rmu-culture-rank-selection-table b {
+  -webkit-text-stroke: 0.35px currentColor;
+}
+
 .rmu-appv2-sheet .rmu-culture-skill-elections-table:has(+ .merp-whitford-hobbies) {
   flex: 0 0 clamp(225px, 34vh, 315px) !important;
   height: clamp(225px, 34vh, 315px) !important;

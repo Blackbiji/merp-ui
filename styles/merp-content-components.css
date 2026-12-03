@@ -137,7 +137,7 @@
   height: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
-  color: #202020 !important;
+  color: var(--merp-ink) !important;
   font-family: "Initials TFB", Georgia, "Times New Roman", serif !important;
   font-size: var(--merp-dropcap-size) !important;
   font-weight: 400 !important;
@@ -175,7 +175,7 @@
 }
 
 .merp-ui-journal {
-  --merp-readaloud-ink: #202020;
+  --merp-readaloud-ink: var(--merp-ink);
 }
 
 /* Ignore GM secrets, embedded content, editors, and explicitly excluded blocks. */
@@ -267,7 +267,7 @@
  * after rendering, the typography helper measures the neighbouring INSTRUCTIONS
  * frame and applies the same font size via inline CSS !important. */
 .merp-ui-creation-talents-table :is(h1, h2, h3, h4, h5, h6) {
-  color: #232323 !important;
+  color: var(--rmu-text-strong) !important;
   text-shadow: none !important;
   background: transparent !important;
   opacity: 1 !important;
@@ -289,7 +289,7 @@
   vertical-align: top;
 }
 .merp-ui-creation-talents-table td :is(p, li) {
-  color: #272727 !important;
+  color: var(--rmu-text) !important;
   font-size: 16px !important;
   line-height: 1.38 !important;
   text-shadow: none !important;
@@ -424,6 +424,13 @@
   --merp-c-ink: #27221d;
   --merp-c-folder: #dcd8d0;
   --merp-c-line: #c6bfb5;
+  --merp-c-hover: rgba(218,210,197,.60);
+  --merp-c-selected: #d7d0c6;
+  --merp-c-mark: #927451;
+  --merp-c-input: #f8f5ef;
+  --merp-c-input-ink: #28211c;
+  --merp-c-input-line: #b0a79b;
+  --merp-c-placeholder: #73685e;
   --merp-c-font: var(--merp-font, "PragRoman", Georgia, serif);
   --merp-c-art: url("../assets/compendium-minas-tirith-banner.jpg");
   font-family: var(--merp-c-font) !important;
@@ -587,14 +594,14 @@
 ) {
   height: 34px !important;
   min-height: 34px !important;
-  color: #28211c !important;
-  background: #f8f5ef !important;
-  border: 1px solid #b0a79b !important;
+  color: var(--merp-c-input-ink) !important;
+  background: var(--merp-c-input) !important;
+  border: 1px solid var(--merp-c-input-line) !important;
   font: 400 14px/1.2 var(--merp-c-font) !important;
   text-shadow: none !important;
 }
 .merp-ui-compendium-browser :is(.directory-header,.compendium-search)
-:is(input[type="search"],input[type="text"])::placeholder { color:#73685e !important; }
+:is(input[type="search"],input[type="text"])::placeholder { color: var(--merp-c-placeholder) !important; }
 /* Remove the spacer/margins Foundry inserts between search and list, without
  * interfering with the scroll area or native folder/document operations. */
 .merp-ui-compendium-browser :is(.directory-content,.directory-list,.compendium-list,.folder-list) {
@@ -702,11 +709,11 @@
   flex: 0 0 var(--merp-c-thumb-size) !important;
 }
 .merp-ui-compendium-browser :is(.directory-item,.compendium-entry,.document):hover {
-  background: rgba(218,210,197,.60) !important;
+  background: var(--merp-c-hover) !important;
 }
 .merp-ui-compendium-browser :is(.directory-item.active,.directory-item.selected,.compendium-entry.active,.compendium-entry.selected) {
-  background: #d7d0c6 !important;
-  box-shadow: inset 3px 0 0 #927451 !important;
+  background: var(--merp-c-selected) !important;
+  box-shadow: inset 3px 0 0 var(--merp-c-mark) !important;
 }
 .merp-ui-compendium-browser :is(a.document-link,a.entry-name,.directory-item a:not(.control)):focus-visible {
   outline:2px solid #846138 !important; outline-offset:2px;
@@ -959,7 +966,7 @@
  * Display-only: preserve native RMU edit controls and mechanical columns. */
 .rmu-talent-desc-row > .rmu-talent-desc.merp-ui-talent-enhanced {
   font: 400 13px/1.3 "PragRoman", Georgia, serif !important;
-  color: #242424 !important;
+  color: var(--rmu-text) !important;
   overflow-wrap: anywhere;
   max-width: 100%;
 }
@@ -969,7 +976,7 @@
 .rmu-talent-desc-row > .rmu-talent-desc.merp-ui-talent-enhanced > .merp-ui-talent-preview {
   display: block;
   font: 400 13px/1.3 "PragRoman", Georgia, serif !important;
-  color: #242424 !important;
+  color: var(--rmu-text) !important;
   overflow-wrap: anywhere;
 }
 .rmu-talent-desc-row > .rmu-talent-desc.merp-ui-talent-enhanced > .merp-ui-talent-toggle {
@@ -984,13 +991,13 @@
   border: none !important;
   box-shadow: none !important;
   font: 600 12px/1.25 "PragRoman", Georgia, serif !important;
-  color: #24394e !important;
+  color: var(--rmu-text-hyperlink) !important;
   cursor: pointer !important;
   text-decoration: underline !important;
   text-underline-offset: .15em !important;
 }
 .rmu-talent-desc-row > .rmu-talent-desc.merp-ui-talent-enhanced > .merp-ui-talent-toggle:hover {
-  color: #0c1823 !important;
+  color: var(--rmu-text-strong) !important;
 }
 
 /* Bestiary and Lore packs share the existing MERP-UI compendium typography. */

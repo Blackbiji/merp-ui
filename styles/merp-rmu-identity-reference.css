@@ -8,8 +8,8 @@
   gap: 8px;
   padding: 4px 10px;
   margin: 0 0 4px;
-  background: #e5e5e5;
-  border-block: 1px solid #b8b8b8;
+  background: var(--rmu-background-card-wrapper);
+  border-block: 1px solid var(--rmu-border);
 }
 .rmu-appv2-sheet .merp-ui-identity-reference-button,
 .merp-ui-actor .merp-ui-identity-reference-button {
@@ -19,15 +19,15 @@
   min-height: 26px;
   padding: 3px 9px;
   border-radius: 5px;
-  border: 1px solid #999;
-  background: #f6f6f6;
-  color: #202020;
+  border: 1px solid var(--rmu-input-border);
+  background: var(--rmu-background-card);
+  color: var(--rmu-text);
   font: inherit;
   font-size: 12px;
   cursor: pointer;
 }
 .rmu-appv2-sheet .merp-ui-identity-reference-button:hover,
-.merp-ui-actor .merp-ui-identity-reference-button:hover { background: #d7dfe4; }
+.merp-ui-actor .merp-ui-identity-reference-button:hover { background: var(--rmu-table-row-selected); }
 .merp-ui-identity-reference-dialog .merp-ui-identity-reference-body {
   max-height: min(70vh, 680px);
   overflow: auto;

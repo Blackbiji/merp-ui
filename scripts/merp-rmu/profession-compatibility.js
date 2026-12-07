@@ -64,6 +64,7 @@ const CULTURAL_DENY = Object.freeze({
   "culture-human-northmen-urban": new Set(["barbarian"]),
   "culture-human-rohirrim": new Set(["barbarian"]),
   "culture-human-haruze": new Set(["barbarian"]),
+  "culture-human-urdwan": new Set(["barbarian"]),
   "culture-half-orcs": new Set(["barbarian"])
 });
 const DRUGHU = new Set(["barbarian", "layman", "rogue", "ranger", "drughan"]);

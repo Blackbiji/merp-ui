@@ -1,5 +1,14 @@
 # MERP-ui — Changelog
 
+## 2.0.25 — The cultures of the South (7 December 2026)
+
+- Add twelve cultural profiles for eleven southern peoples, 36 historical variants and six language references; 72 cultures and 40 language entries in total.
+- Extend cultural skills, Lore, languages and hobby options; audit 80 DP cultural budgets. Add the optional Fear of the Open Sea flaw (−5 DP).
+- Add French and British-English cultural descriptions and twelve racial summaries, framed introductory texts, geographic picker groups and wrapping long labels.
+- Restore bilingual specialisation labels on character sheets while preserving technical values, existing IDs and racial mechanics.
+- Rebuild all eleven native packs and validate 474 synchronised sources, culture compatibility, geography and bilingual presentation.
+- See the [complete bilingual release notes](https://github.com/Blackbiji/merp-ui/releases/tag/v2.0.25).
+
 ## 2.0.24 — Performance, localisation and Creature Lore (3 December 2026)
 
 - Avoid redundant compendium writes during initialisation and language changes; improve comparisons of derived RMU fields, HTML and metadata.

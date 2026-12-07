@@ -18,7 +18,19 @@ const LORE = Object.freeze({
     entry("First Age", "Premier Âge"),
     entry("Second Age", "Deuxième Âge"),
     entry("Third Age", "Troisième Âge"),
+    entry("Fourth Age", "Quatrième Âge"),
     entry("Regional History", "Histoire régionale", "Regional History", [
+      entry("History of Near Harad", "Histoire du Proche Harad", "History of Near Harad"),
+      entry("History of Far Harad", "Histoire du Lointain Harad", "History of Far Harad"),
+      entry("History of Sirayn", "Histoire de Sirayn", "History of Sirayn"),
+      entry("History of Tûl Harar", "Histoire de Tûl Harar", "History of Tûl Harar"),
+      entry("History of Mûmakan", "Histoire du Mûmakan", "History of Mûmakan"),
+      entry("History of Koronande", "Histoire de Koronande", "History of Koronande"),
+      entry("History of Hathor", "Histoire de Hathor", "History of Hathor"),
+      entry("History of Geshaan", "Histoire de Geshaan", "History of Geshaan"),
+      entry("History of Tantûrak", "Histoire de Tantûrak", "History of Tantûrak"),
+      entry("Court of Ardor", "Cour d’Ardor", "Court of Ardor"),
+      entry("Fall of Ardinaak", "Chute d’Ardinaak", "Fall of Ardinaak"),
       entry("tbd", "À définir", "To be determined")
     ])
   ],
@@ -117,11 +129,11 @@ const LORE = Object.freeze({
     entry("Own Culture", "Culture d’origine", "Own Culture"),
     entry("Men", "Hommes", "Men", [
       entry("Men", "Hommes — général", "Men — general"),
-      entry("Covsheknarod — Êluzan", "Covsheknarod — Êluzan", "Covsheknarod — Êluzan"),
+      entry("Covsheknarod — Êluzan", "Haradrim du désert — Covsheknarod", "Desert Haradrim — Covsheknarod"),
       entry("Dunlendings", "Daen Lintis — Dunlendings", "Daen Lintis — Dunlendings"),
       entry("Druedain", "Drúedain / Woses — Drughu", "Drúedain / Woses — Drughu"),
       entry("Gimútéothraim — Éothraim", "Gimútéothraim — Éothraim", "Gimútéothraim — Éothraim"),
-      entry("Hillmen — Men of the Hills", "Hommes des Collines — Hillmen", "Hillmen — Men of the Hills"),
+      entry("Hillmen — Men of the Hills", "Hommes des Collines du Rhudaur", "Hill-men of Rhudaur"),
       entry("Honnin — Suzamatu", "Honnin — Suzamatu", "Honnin — Suzamatu"),
       entry("Beffraens", "Beffraens", "Beffraens"),
       entry("Beornings", "Béornides", "Beornings"),
@@ -132,23 +144,34 @@ const LORE = Object.freeze({
       entry("Eriadorians — Townsfolk", "Eriadoriens — Urbains", "Eriadorians — Townsfolk"),
       entry("Gondorians", "Gondoriens", "Gondorians"),
       entry("Gramuz", "Gramuz", "Gramuz"),
-      entry("Haruze", "Haruze", "Haruze"),
+      entry("Haruze", "Haradrim du Proche Harad — Haruze", "Haradrim of Near Harad — Haruze"),
       entry("Northmen", "Hommes du Nord urbanisés", "Urbanised Northmen"),
       entry("Rohirrim", "Rohirrim", "Rohirrim"),
       entry("Variags", "Variags", "Variags"),
       entry("Woodmen", "Hommes des Bois", "Woodmen"),
       entry("Lossoth", "Lossoth", "Lossoth"),
       entry("Merimetsästäjät", "Merimetsästäjät", "Merimetsästäjät"),
-      entry("Narodbrijig — Hill People", "Narodbrijig — Peuple des Collines", "Narodbrijig — Hill People"),
-      entry("Rijeshnarod", "Rijeshnarod", "Rijeshnarod"),
+      entry("Narodbrijig — Hill People", "Haradrim des collines — Narodbrijig", "Hill Haradrim — Narodbrijig"),
+      entry("Rijeshnarod", "Haradrim des cités — Rijeshnarod", "Urban Haradrim — Rijeshnarod"),
       entry("Eriadorians", "Eriadoriens — général", "Eriadorians — general"),
       entry("Haradrim", "Haradrim", "Haradrim"),
+      entry("Urdwan", "Urdwan", "Urdwan"),
+      entry("Ayten", "Ayten", "Ayten"),
+      entry("Yatali-gan", "Yatali-gan", "Yatali-gan"),
+      entry("Danak", "Danak", "Danak"),
+      entry("Sirani", "Sirani", "Sirani"),
+      entry("Harani", "Harani", "Harani"),
+      entry("Mûmakani", "Mûmakani", "Mûmakani"),
+      entry("Kirani", "Kirani", "Kirani"),
+      entry("Hathorians", "Hathoriens", "Hathorians"),
+      entry("Hill-men of Dûshera", "Hommes des Collines de Dûshera", "Hill-men of Dûshera"),
     ]),
     entry("Dunedain", "Dúnedain", "Dúnedain", [
       entry("Black Númenóreans", "Númenóréens Noirs", "Black Númenóreans"),
       entry("Dunedain of Gondor", "Dúnedain du Gondor", "Dúnedain of Gondor"),
       entry("Dunedain of Arnor", "Dúnedain du Royaume Perdu", "Dúnedain of the Lost Kingdom"),
       entry("Dunedain", "Dúnedain — général", "Dúnedain — general"),
+      entry("Tantûraki", "Tantûraki"),
     ]),
     entry("Elves", "Elfes", "Elves", [
       entry("Elves", "Elfes — général", "Elves — general"),
@@ -238,10 +261,55 @@ const LORE = Object.freeze({
       entry("Rhun", "Rhûn / Mer de Rhûn")
     ]),
     entry("Far South", "Le lointain Sud", "Far South", [
-      entry("Harad", "Harad — général", "Harad — general"), entry("Umbar", "Umbar"),
-      entry("Far Harad / Bozisha-Miraz", "Far Harad / Bozisha-Miraz"),
-      entry("Greater Harad / Sirayn", "Greater Harad / Sirayn"),
-      entry("Ardor", "Ardor (The Court of Ardor)")
+      entry("Harad", "Harad — général", "Harad — general"),
+      entry("Near Harad", "Proche Harad", "Near Harad", [
+        entry("Near Harad", "Proche Harad — général", "Near Harad — general"),
+        entry("Umbar", "Umbar"), entry("Harnen", "Harnen"), entry("Ode Pezar", "Ode Pezar")
+      ]),
+      entry("Far Harad", "Lointain Harad", "Far Harad", [
+        entry("Far Harad / Bozisha-Miraz", "Lointain Harad / Bozisha-Miraz", "Far Harad / Bozisha-Miraz")
+      ]),
+      entry("Greater Harad", "Grand Harad", "Greater Harad", [
+        entry("Greater Harad / Sirayn", "Grand Harad / Sirayn", "Greater Harad / Sirayn"),
+        entry("Sirayn", "Sirayn", "Sirayn"),
+        entry("Tûl Isra", "Tûl Isra", "Tûl Isra"),
+        entry("Tûl Harar", "Tûl Harar", "Tûl Harar"),
+        entry("Tûr Betark", "Tûr Betark", "Tûr Betark"),
+        entry("Sára Bask", "Sára Bask", "Sára Bask"),
+        entry("Chennacatt", "Chennacatt", "Chennacatt"),
+        entry("Kirmlesra", "Kirmlesra", "Kirmlesra"),
+        entry("Sîresha", "Sîresha", "Sîresha"),
+        entry("Maudar", "Maudar", "Maudar"),
+        entry("Rîntark", "Rîntark", "Rîntark"),
+        entry("Nárad-dûm", "Nárad-dûm", "Nárad-dûm"),
+        entry("Tyarett", "Tyarett", "Tyarett"),
+        entry("Tartaust", "Tartaust", "Tartaust"),
+        entry("Baud Selen", "Baud Selen", "Baud Selen"),
+        entry("Rask", "Rask", "Rask"),
+        entry("Charnesra", "Charnesra", "Charnesra"),
+        entry("Bay of Ormal", "Baie d’Ormal", "Bay of Ormal"), entry("Yellow Mountains", "Montagnes Jaunes", "Yellow Mountains")
+      ]),
+      entry("Mumakan and Far South", "Mûmakan et Extrême Sud", "Mûmakan and Far South", [
+        entry("Ardor", "Ardor (The Court of Ardor)", "Ardor (The Court of Ardor)"),
+        entry("Mûmakan", "Mûmakan", "Mûmakan"),
+        entry("Tuktan", "Tuktan", "Tuktan"),
+        entry("Koronande", "Koronande", "Koronande"),
+        entry("Hathor", "Hathor", "Hathor"),
+        entry("Dûshera", "Dûshera", "Dûshera"),
+        entry("Geshaan", "Geshaan", "Geshaan"),
+        entry("Tantûrak", "Tantûrak", "Tantûrak"),
+        entry("Taaliraan", "Taaliraan", "Taaliraan"),
+        entry("Korlan", "Korlan", "Korlan"),
+        entry("Tauronde", "Tauronde", "Tauronde"),
+        entry("Tanith", "Tanith", "Tanith"),
+        entry("Sarûl", "Sarûl", "Sarûl"),
+        entry("Ardinaak", "Ardinaak", "Ardinaak"),
+        entry("Amaru", "Amaru", "Amaru"),
+        entry("Pel Dûshera", "Pel Dûshera", "Pel Dûshera"),
+        entry("Ty-Ar-Rana", "Ty-Ar-Rana", "Ty-Ar-Rana"),
+        entry("Gaven", "Gaven", "Gaven"),
+        entry("Bay of Usakan", "Baie d’Usakan", "Bay of Usakan"), entry("Usakal Forest", "Forêt d’Usakal", "Usakal Forest")
+      ])
     ]),
     entry(CUSTOM, "Autre région — À définir", "Other Region — Specify")
   ],
@@ -254,15 +322,68 @@ const LORE = Object.freeze({
   ],
   "Religion/Philosophy": [
     entry("Eru and the Valar", "Eru et les Valar"),
-    entry("Spiritual Traditions", "Traditions spirituelles des peuples"),
+    entry("Spiritual Traditions", "Traditions spirituelles des peuples", "Spiritual Traditions", [
+      entry("Spiritual Traditions", "Traditions spirituelles — général", "Spiritual Traditions — general"),
+      entry("Ayten Religious Traditions", "Traditions religieuses des Ayten", "Ayten Religious Traditions"),
+      entry("Tarat Balazayn", "Tarat Balazayn", "Tarat Balazayn"),
+      entry("Spirits of Sára Bask", "Esprits de Sára Bask", "Spirits of Sára Bask"),
+      entry("Danak Ancestral Traditions", "Traditions ancestrales des Danak", "Danak Ancestral Traditions"),
+      entry("Tayee Faith", "Foi du Tayee", "Tayee Faith"),
+      entry("Kirani Spiritual Traditions", "Traditions spirituelles des Kirani", "Kirani Spiritual Traditions"),
+      entry("Hathorian Spiritual Traditions", "Traditions spirituelles des Hathoriens", "Hathorian Spiritual Traditions"),
+      entry("Dûshera Religious Traditions", "Traditions religieuses de Dûshera", "Dûshera Religious Traditions"),
+      entry("Númenórean Spiritual Traditions", "Traditions spirituelles númenóréennes", "Númenórean Spiritual Traditions")
+    ]),
     entry("Cult of Morgoth", "Culte de Morgoth"),
     entry("Cult of Sauron", "Culte de Sauron"),
-    entry("Specific Cults", "Cultes particuliers"),
+    entry("Specific Cults", "Cultes particuliers", "Specific Cults", [
+      entry("Specific Cults", "Cultes particuliers — général", "Specific Cults — general"),
+      entry("Worship of Ladnoca", "Culte de Ladnoca", "Worship of Ladnoca"),
+      entry("Worship of Dân Kalû and Tû Kâlu", "Culte de Dân Kalû et Tû Kâlu", "Worship of Dân Kalû and Tû Kâlu"),
+      entry("Worship of Saubaiz", "Culte de Saubaiz", "Worship of Saubaiz"),
+      entry("Worship of Azain", "Culte d’Azain", "Worship of Azain"),
+      entry("Worship of Amaav", "Culte d’Amaav", "Worship of Amaav")
+    ]),
     entry(CUSTOM, "Autre — À définir", "Other — Specify")
   ]
 });
 
 export const MERP_LORE = LORE;
+
+/** Read the SAME editorial leaf labels used by the hierarchical picker.
+ * RMU stores the canonical leaf value, never the translated display text.
+ * A parent heading, a custom sentinel or another skill's value is not a leaf.
+ */
+const loreLabelIndex = new Map();
+const labelKey = value => String(value ?? "").normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
+for (const [skill, nodes] of Object.entries(LORE)) {
+  const canonical = new Map(), aliases = new Map();
+  function visit(entries) {
+    for (const node of entries) {
+      if (node.children?.length) { visit(node.children); continue; }
+      if (node.value === CUSTOM) continue;
+      canonical.set(labelKey(node.value), node);
+      for (const label of [node.fr, node.en]) {
+        const key = labelKey(label);
+        if (!key) continue;
+        const previous = aliases.get(key);
+        if (!aliases.has(key)) aliases.set(key, node);
+        else if (previous?.value !== node.value) aliases.set(key, null);
+      }
+    }
+  }
+  visit(nodes);
+  loreLabelIndex.set(labelKey(skill), {canonical, aliases});
+}
+loreLabelIndex.set("religion/philosophy lore", loreLabelIndex.get("religion/philosophy"));
+export function loreSpecializationLabel(skillName, value, lang) {
+  const index = loreLabelIndex.get(labelKey(skillName));
+  if (!index) return null;
+  const key = labelKey(value);
+  const node = index.canonical.get(key) ?? index.aliases.get(key);
+  return node?.[lang === "fr" ? "fr" : "en"] ?? null;
+}
+
 
 function leaves(nodes, values = []) {
   for (const node of nodes) {

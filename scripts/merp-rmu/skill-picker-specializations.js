@@ -67,9 +67,9 @@ const definitions = {
     row("Valet","Valet"), row("Herbalist","Herboriste"), row("Messenger","Messager"), row("Stablehand","Palefrenier"), row("Ferryman","Passeur")
   ]},
   "Animal Handling": {fr:"Dressage", aliases:["Soins aux animaux","Manutention des Animaux","Manipulation des animaux","Dresser les animaux"], rows:[
-    row("Horse","Cheval"),row("Camel","Chameau"),row("Cattle","Bovins"),row("Dog","Chien"),row("Elephant","Éléphant (Mûmak)"),row("Pig","Porc"),row("Poultry","Volailles"),row("Sheep","Mouton"),row("Goat","Chèvre"),row("Pony","Poney"),row("Donkey","Âne"),row("Mule","Mulet"),row("Falcon","Faucon")
+    row("Horse","Cheval"),row("Camel","Chameau"),row("Cattle","Bovins"),row("Dog","Chien"),row("Elephant","Éléphant (Mûmak)","Mûmak","Mumak","Mûmakil"),row("Pig","Porc"),row("Poultry","Volailles"),row("Sheep","Mouton"),row("Goat","Chèvre"),row("Pony","Poney"),row("Donkey","Âne"),row("Mule","Mulet"),row("Falcon","Faucon")
   ]},
-  Riding: {fr:"Équitation", rows:[row("Horse","Cheval"),row("Boar","Sanglier"),row("Camel","Chameau"),row("Elephant","Éléphant (Mûmak)"),row("Giant Eagle","Grand Aigle"),row("Wolf","Loup"),row("Warg","Ouargue"),row("Pony","Poney"),row("Mule","Mulet"),row("Donkey","Âne")]},
+  Riding: {fr:"Équitation", rows:[row("Horse","Cheval"),row("Boar","Sanglier"),row("Camel","Chameau"),row("Elephant","Éléphant (Mûmak)","Mûmak","Mumak","Mûmakil"),row("Giant Eagle","Grand Aigle"),row("Wolf","Loup"),row("Warg","Ouargue"),row("Pony","Poney"),row("Mule","Mulet"),row("Donkey","Âne")]},
   Culinary: {fr:"Art Culinaire", aliases:["Cuisine"], rows:[row("Cook","Cuisinier"),row("Brewer","Brasseur"),row("Sommelier","Sommelier"),row("Butcher","Boucher"),row("Cheese maker","Fromager"),row("Baker","Boulanger"),row("Winemaker","Vigneron")]},
   "Fabric Craft": {fr:"Artisanat Textile", aliases:["Travail des textiles"], rows:[row("Spinster","Fileuse / Fileur"),row("Dyer","Teinturier"),row("Tailor","Tailleur"),row("Weaver","Tisserand"),row("Seamstress","Couturière / Couturier"),row("Tapestry knotter","Tapissier"),row("Hatter","Chapelier"),row("Rope braider","Cordier")]},
   Leathercraft: {fr:"Travail du Cuir", aliases:["Artisanat du cuir"], rows:[row("Tanner","Tanneur"),row("Leather worker","Maroquinier"),row("Saddler","Sellier"),row("Cobbler","Cordonnier"),row("Tent maker","Fabricant de tentes"),row("Armorer","Armurier","Armourer"),row("Girdler","Ceinturier")]},
@@ -252,6 +252,8 @@ export function cultureLabelFromIndex(actor,entries,lang){
   const flags=item.flags?.["merp-ui"]??{};
   const keys=[flags.canonicalKey,flags.key,flags.compendiumSourceKey].filter(Boolean);
   const cultures=entries.filter(e=>e.type==="culture");
+  // The Kirani profiles have different adolescent training, not separate peoples.
+  if(keys.some(k=>/^culture-human-kirani-(tuktan|koronande)(?:-age-[1-4])?$/.test(k)))return "Kirani";
   const matches=cultures.filter(e=>Object.values(e.names??{}).some(n=>norm(n)===norm(name)));
   const keyed=cultures.filter(e=>e.keys?.some(k=>keys.includes(k)));
   const names=new Set((keyed.length?keyed:matches).map(e=>e.names?.[lang]).filter(Boolean));

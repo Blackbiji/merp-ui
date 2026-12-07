@@ -1,10 +1,10 @@
-# MERP-ui 2.0.23
+# MERP-ui 2.0.25
 
 **MERP-UI** is a free, unofficial, non-commercial English/French module for **Foundry Virtual Tabletop**, designed to bring Middle-earth-oriented content to the **Rolemaster Unified (RMU)** system. RMU remains the rules engine: MERP-UI provides supplemental content, presentation and localization rather than replacing RMU.
 
 > **Rights and naming.** **Rolemaster Unified (RMU)** is a copyrighted and trademarked property of **Iron Crown Enterprises Ltd (ICE)**. **MERP-RMU** is used purely as a **descriptive title**, without any intention of challenging ICE's rights. This is an **unofficial** fan add-on: it is not authorised, licensed, affiliated with or endorsed by ICE or by Tolkien/Middle-earth rights holders. ICE's rights in RMU do not constitute permission to use Middle-earth material. See [NOTICE.md](NOTICE.md).
 
-**Release:** 2.0.23 — technical optimisation and localisation fixes. The eleven native Foundry Compendiums and prior content are retained.
+**Release:** 2.0.25 — The cultures of the South. Twelve new cultural profiles, 36 historical variants, six language references, bilingual racial summaries and improved character creation. The eleven native Foundry Compendiums and prior content are retained. See the [bilingual release notes](https://github.com/Blackbiji/merp-ui/releases/tag/v2.0.25).
 
 **Documentation:** [User guide (FR/EN)](docs/USER-GUIDE.md) · [Developer guide](docs/DEVELOPER-GUIDE.md)
 

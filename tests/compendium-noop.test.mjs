@@ -30,7 +30,7 @@ const apply=(doc,plan)=>{
 const empty=p=>assert.deepEqual(p,{patch:{},pages:[]});
 const manifest=JSON.parse(readFileSync('source/compendiums/content-sync-manifest.json','utf8'));
 let count=0,switches=0,changed=0,pageChanges=0;
-test('all 455 actual catalogue records: same-locale no-op, FR/EN/FR convergence, stable IDs and flags',async()=>{
+test('all 474 actual catalogue records: same-locale no-op, FR/EN/FR convergence, stable IDs and flags',async()=>{
  for(const pack of manifest.packs){
   for(const row of pack.sources){
    const s=await loadCompendiumSource(pack,row);
@@ -61,7 +61,7 @@ test('all 455 actual catalogue records: same-locale no-op, FR/EN/FR convergence,
    count++;
   }
  }
- assert.equal(count,455);console.log({count,switches,changed,pageChanges});
+ assert.equal(count,474);console.log({count,switches,changed,pageChanges});
 });
 test('object key order is irrelevant; arrays, absent values, and values remain significant',()=>{
  assert.ok(sameJsonValue({a:1,b:[{x:1,y:2}]},{b:[{y:2,x:1}],a:1}));
@@ -100,7 +100,7 @@ test('source sync does not rewrite reordered metadata',async()=>{
  data.system.description='A genuine editorial change';assert.ok(Object.hasOwn(planSourceDocumentUpdate(d,s,row,pack.name,'fr').patch,'system.description'));
 });
 
-test('RMU derived Item identities: source sync and locale sync converge with absent persisted aliases across all 455 sources',async()=>{
+test('RMU derived Item identities: source sync and locale sync converge with absent persisted aliases across all 474 sources',async()=>{
  const alias={race:'race',culture:'culture',profession:'profession',skill:'name',talent:'name'};
  let checked=0,omitted=0;
  for(const pack of manifest.packs){
@@ -125,7 +125,7 @@ test('RMU derived Item identities: source sync and locale sync converge with abs
    checked++;
   }
  }
- assert.equal(checked,455);assert.ok(omitted>=126);console.log({checked,omitted,sourcePasses:checked*3});
+ assert.equal(checked,474);assert.ok(omitted>=126);console.log({checked,omitted,sourcePasses:checked*3});
 });
 test('persisted identity fields and spell-list profession remain meaningful',async()=>{
  const {isAbsentDerivedItemAlias}=await import(resolve(root,'scripts/merp-rmu/compendium-diff.js'));
@@ -144,11 +144,66 @@ test('campaign languages: actual updates rather than matched entries; no duplica
  const source=JSON.parse(readFileSync('data/merp-rmu/khazad.json','utf8'));
  let current=[{name:'Custom language',spoken:true,flags:{custom:1}}],writes=0;
  globalThis.game={user:{isGM:true},system:{id:'rmu'},settings:{get:()=>clone(current),set:async(a,b,v)=>{writes++;current=clone(v);}}};
- const fr=await syncRmuCampaignLanguages(source,{language:'fr'});assert.equal(fr.added,34);assert.equal(fr.updated,0);assert.equal(writes,1);
- const repeat=await syncRmuCampaignLanguages(source,{language:'fr'});assert.equal(repeat.updated,0);assert.equal(repeat.unchanged,34);assert.equal(repeat.changed,false);assert.equal(writes,1);
+ const fr=await syncRmuCampaignLanguages(source,{language:'fr'});assert.equal(fr.added,40);assert.equal(fr.updated,0);assert.equal(writes,1);
+ const repeat=await syncRmuCampaignLanguages(source,{language:'fr'});assert.equal(repeat.updated,0);assert.equal(repeat.unchanged,40);assert.equal(repeat.changed,false);assert.equal(writes,1);
  current=current.map(x=>Object.fromEntries(Object.entries(x).reverse()));
  assert.equal((await syncRmuCampaignLanguages(source,{language:'fr'})).changed,false);assert.equal(writes,1);
  const en=await syncRmuCampaignLanguages(source,{language:'en'});assert.ok(en.updated>0);assert.equal(writes,2);
  const again=await syncRmuCampaignLanguages(source,{language:'en'});assert.equal(again.updated,0);assert.equal(again.changed,false);assert.equal(writes,2);
  assert.deepEqual(current.find(x=>x.name==='Custom language'),{name:'Custom language',spoken:true,flags:{custom:1}});
+});
+
+test('Culture picker covers every canonical culture with the correct race', async()=>{
+ const pack=manifest.packs.find(p=>p.name==='merp-rmu-cultures');
+ const picker=readFileSync('scripts/merp-rmu/rmu-picker-overlay.js','utf8');
+ const block=picker.match(/const MERP_CULTURE_RACE_BY_DOCUMENT_ID = Object\.freeze\(\{([\s\S]*?)\}\);/);
+ assert.ok(block,'Culture picker compatibility map missing');
+ const entries=[...block[1].matchAll(/"([^"]+)": "(race-[^"]+)"/g)].map(m=>[m[1],m[2]]);
+ const actual=new Map(entries);
+ assert.equal(actual.size,entries.length,'Duplicate picker ID');
+ assert.equal(actual.size,pack.sources.length,'Picker must cover the complete culture manifest');
+ const counts=new Map();
+ for(const row of pack.sources){
+  const source=await loadCompendiumSource(pack,row);
+  const race=source.document.flags['merp-ui'].raceCanonicalKey;
+  assert.ok(race,row.key);
+  assert.equal(actual.get(row.id),race,row.key);
+  counts.set(race,(counts.get(race)??0)+1);
+ }
+ assert.equal(counts.get('race-humans'),35);
+ assert.equal(counts.get('race-dunedain'),4);
+});
+
+test('Geographic picker groups match the complete publication classification',()=>{
+ const pack=manifest.packs.find(p=>p.name==='merp-rmu-cultures');
+ const picker=readFileSync('scripts/merp-rmu/rmu-picker-overlay.js','utf8');
+ const block=picker.match(/const MERP_HUMAN_CULTURE_REGIONS = Object\.freeze\((\[[\s\S]*?\])\);/);
+ assert.ok(block);
+ const groups=JSON.parse(block[1]);
+ const stage=JSON.parse(readFileSync('tools/publication/southern-cultures-work.json','utf8'));
+ const ids=new Map(pack.sources.map(row=>[row.key,row.id]));
+ assert.deepEqual(groups,stage.regions.map(([slug,fr,en,keys])=>[slug,fr,en,keys.map(key=>ids.get(key))]));
+ const all=groups.flatMap(group=>group[3]);
+ assert.equal(all.length,35);
+ assert.equal(new Set(all).size,35);
+});
+test('Validated racial and new cultural summaries carry one bilingual heading each',async()=>{
+ const stage=JSON.parse(readFileSync('tools/publication/southern-cultures-work.json','utf8'));
+ const culturalKeys=new Set(stage.profiles.map(p=>p.key));
+ let checked=0;
+ for(const pack of manifest.packs.filter(p=>['merp-rmu-races','merp-rmu-cultures'].includes(p.name))){
+  for(const row of pack.sources){
+   if(pack.name==='merp-rmu-cultures'&&!culturalKeys.has(row.key))continue;
+   const source=await loadCompendiumSource(pack,row);
+   for(const lang of ['fr','en']){
+    const html=source.localizations[lang].system.description;
+    assert.equal((html.match(/class="merp-rmu-creation-summary"/g)||[]).length,1,row.key+' '+lang);
+    const heading=html.match(/<h2 class="merp-rmu-summary-heading">([^<]+)<\/h2>/);
+    assert.ok(heading,row.key+' '+lang);
+    assert.ok(heading[1].endsWith(lang==='fr'?' en quelques lignes':' at a Glance'),row.key+' '+lang);
+    checked++;
+   }
+  }
+ }
+ assert.equal(checked,48);
 });

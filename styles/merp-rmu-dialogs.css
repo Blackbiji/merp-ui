@@ -750,3 +750,64 @@
     max-height: 118px !important;
   }
 }
+
+/* MERP-UI creation summaries: editorial block shared by the picker, reference
+   dialog and native Item sheets. Explicit ink keeps the parchment readable in
+   both Foundry themes. No change to the authored long description. */
+.merp-rmu-creation-summary {
+  box-sizing: border-box;
+  display: block;
+  margin: 0.6em 0 0.9em !important;
+  padding: 0.75em 0.9em !important;
+  border: 1px solid #aa9676 !important;
+  border-radius: 3px;
+  background: #e9dfca !important;
+  color: #302a21 !important;
+  -webkit-text-fill-color: #302a21 !important;
+}
+.merp-rmu-creation-summary :is(p, em, strong, span, li, h2) {
+  color: #302a21 !important;
+  -webkit-text-fill-color: #302a21 !important;
+}
+.merp-rmu-creation-summary > h2.merp-rmu-summary-heading,
+.application.merp-ui-rmu-picker .rmu-spec-detail .merp-rmu-creation-summary > h2.merp-rmu-summary-heading,
+.merp-ui-identity-reference-dialog .merp-rmu-creation-summary > h2.merp-rmu-summary-heading {
+  margin: 0 0 0.55em !important;
+  padding: 0 0 0.35em !important;
+  border: 0 !important;
+  border-bottom: 1px solid #bca889 !important;
+  color: #745531 !important;
+  -webkit-text-fill-color: #745531 !important;
+  font-family: var(--merp-font, Georgia, serif) !important;
+  font-size: 1.15em !important;
+  line-height: 1.2 !important;
+  font-weight: 700 !important;
+}
+.merp-rmu-creation-summary > p:last-child {
+  margin-bottom: 0 !important;
+}
+.merp-rmu-creation-summary > p:last-child > em {
+  color: #745531 !important;
+  -webkit-text-fill-color: #745531 !important;
+}
+/* Long culture names wrap naturally without modifying native selectable rows
+   or their UUIDs. Scope to the culture picker only. */
+.application.merp-ui-rmu-picker.rmu-pick-culture-dialog .rmu-spec-skill-item {
+  height: auto !important;
+  min-height: 2.2em;
+  flex-shrink: 0;
+}
+.application.merp-ui-rmu-picker.rmu-pick-culture-dialog .rmu-spec-skill-item :is(.rmu-spec-skill-label, .rmu-spec-skill-name) {
+  min-width: 0;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  overflow-wrap: anywhere;
+  display: block;
+  -webkit-line-clamp: unset !important;
+}
+/* The original race title inherited a pale foreground on a pale background. */
+.application.merp-ui-rmu-picker.rmu-pick-race-dialog .rmu-spec-detail :is(h1,h2,h3) {
+  color: var(--merp-dialog-ink,#29241e) !important;
+  -webkit-text-fill-color: var(--merp-dialog-ink,#29241e) !important;
+}

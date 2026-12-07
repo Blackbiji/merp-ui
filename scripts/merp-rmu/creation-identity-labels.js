@@ -29,7 +29,7 @@ function unique(map,key,value) {
 }
 function aliases(names) {
   const {source,fr,en}=names;
-  return [source,fr,en,fr&&en?`${fr} (${en})`:null,fr&&en?`${en} (${fr})`:null].filter(Boolean);
+  return [source,fr,en,...(Array.isArray(names.legacy)?names.legacy:[]),fr&&en?`${fr} (${en})`:null,fr&&en?`${en} (${fr})`:null].filter(Boolean);
 }
 export function buildCreationIdentityIndex(identityData, manifest, talentData, fr={}, en={}, racialEnglish={}) {
   const keyMap=new Map(), uuidMap=new Map(), talentKeys=new Map(), native=new Map();

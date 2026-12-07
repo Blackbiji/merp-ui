@@ -764,6 +764,121 @@ const MERP_CULTURE_GROUP_EN = Object.freeze({
   "race-trolls": "Troll cultures",
   "race-umli": "Umli cultures"
 });
+// Geographic groups mirror the publication-stage regional classification.
+// CI cross-checks each ID against the generated manifest.
+const MERP_HUMAN_CULTURE_REGIONS = Object.freeze([
+  [
+    "eriador",
+    "Humains — Eriador",
+    "Humans — Eriador",
+    [
+      "AT4kBQOLpcx4lgqN",
+      "G1x81j3LmKIMekuO",
+      "QCe0JdmwKGQdiijd",
+      "AwLyAhIAPABR53qo",
+      "4kBEFh8jxaYv36Vr"
+    ]
+  ],
+  [
+    "rhovanion",
+    "Humains — Rhovanion",
+    "Humans — Rhovanion",
+    [
+      "kVTXvP0jdolL5aYF",
+      "TubVoNyFLatTbbfG",
+      "7GWMOY0MnGX62wzk",
+      "OwIZDDkDkHYvap8Y",
+      "RfZKgvwPbxgFrsax"
+    ]
+  ],
+  [
+    "gondor-rohan",
+    "Humains — Gondor et Rohan",
+    "Humans — Gondor and Rohan",
+    [
+      "jbOuzV6dmXz4wpZD",
+      "VR5WGK6joWFEhsGE",
+      "PZtshvv99J9f2MJM"
+    ]
+  ],
+  [
+    "far-north",
+    "Humains — Grand Nord",
+    "Humans — Far North",
+    [
+      "0teQd5tG7D5c1r3Q",
+      "0B0FbZdZugbtCmQY"
+    ]
+  ],
+  [
+    "east",
+    "Humains — Rhûn et Orient",
+    "Humans — Rhûn and East",
+    [
+      "JTLVogvuUN1UAtom",
+      "Zy0kOZoUGopGoZ78",
+      "XU5DuXd2u5u7ozDi"
+    ]
+  ],
+  [
+    "near-harad",
+    "Humains — Proche Harad",
+    "Humans — Near Harad",
+    [
+      "5ShJBFUu0gbp2KIc",
+      "pkZrtHlEqKYQVwJq",
+      "55f642db4b3a6c0d"
+    ]
+  ],
+  [
+    "far-harad",
+    "Humains — Lointain Harad",
+    "Humans — Far Harad",
+    [
+      "d93hNPa9vZ5SYoF1",
+      "QDewryFiqou5mnkb",
+      "9XRMiJVRJEQO4YDG"
+    ]
+  ],
+  [
+    "greater-harad",
+    "Humains — Grand Harad",
+    "Humans — Greater Harad",
+    [
+      "95db77a5214172fd",
+      "8bc4056c199c820b",
+      "7cfca51d0b2941f1",
+      "942bd84515bd52d8",
+      "05840ec956bc297c"
+    ]
+  ],
+  [
+    "far-south",
+    "Humains — Extrême Sud",
+    "Humans — Far South",
+    [
+      "c3MJoRFe7M6Iutpk",
+      "f7a72312ce76ea81",
+      "62c3f07981a1693e",
+      "3dd2bde2f5e76b09",
+      "400e3ba4e169ea9e",
+      "189075f6e8f2a925"
+    ]
+  ]
+]);
+const merpHumanCultureRegionById = new Map(
+  MERP_HUMAN_CULTURE_REGIONS.flatMap(([slug, , , ids]) => ids.map(id => [id, "region-"+slug]))
+);
+const MERP_CULTURE_DISPLAY_ORDER = MERP_CULTURE_GROUP_ORDER.flatMap(group =>
+  group === "race-humans" ? MERP_HUMAN_CULTURE_REGIONS.map(([slug]) => "region-"+slug) : [group]
+);
+function merpCultureDisplayGroup(row) {
+  const race = merpCultureGroup(row);
+  if (race !== "race-humans") return race;
+  const id = String(row.uuid).split(".").at(-1);
+  return merpHumanCultureRegionById.get(id) ?? race;
+}
+
 const merpCultureGroupsByUuid = new Map();
 
 /** A bounded race-name fallback for historical Petits-Nains variants.
@@ -882,11 +997,11 @@ function compatibleMerpCultureRows(rows, raceKey) {
   // Sort only the already-filtered MERP culture rows; their UUIDs, names,
   // sources and native click handlers are never modified.
   relevant.sort((a, b) => {
-    const x = MERP_CULTURE_GROUP_ORDER.indexOf(merpCultureGroup(a));
-    const y = MERP_CULTURE_GROUP_ORDER.indexOf(merpCultureGroup(b));
+    const x = MERP_CULTURE_DISPLAY_ORDER.indexOf(merpCultureDisplayGroup(a));
+    const y = MERP_CULTURE_DISPLAY_ORDER.indexOf(merpCultureDisplayGroup(b));
     return x - y; // native RMU sorted order remains stable within each group
   });
-  for (const row of relevant) merpCultureGroupsByUuid.set(row.uuid, merpCultureGroup(row));
+  for (const row of relevant) merpCultureGroupsByUuid.set(row.uuid, merpCultureDisplayGroup(row));
   return relevant;
 }
 
@@ -903,7 +1018,9 @@ function decorateMerpCultureGroups(root) {
     for (const heading of headings) heading.remove();
     return;
   }
-  const labels = isFrench() ? MERP_CULTURE_GROUP_FR : MERP_CULTURE_GROUP_EN;
+  const french = isFrench();
+  const labels = {...(french ? MERP_CULTURE_GROUP_FR : MERP_CULTURE_GROUP_EN),
+    ...Object.fromEntries(MERP_HUMAN_CULTURE_REGIONS.map(([slug, fr, en]) => ["region-"+slug, french ? fr : en]))};
   const firstRows = new Map();
   for (const item of list.querySelectorAll(":scope > .rmu-spec-skill-item[data-uuid]")) {
     const group = merpCultureGroupsByUuid.get(item.dataset.uuid);

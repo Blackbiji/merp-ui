@@ -252,6 +252,8 @@ export function cultureLabelFromIndex(actor,entries,lang){
   const flags=item.flags?.["merp-ui"]??{};
   const keys=[flags.canonicalKey,flags.key,flags.compendiumSourceKey].filter(Boolean);
   const cultures=entries.filter(e=>e.type==="culture");
+  // The Kirani profiles have different adolescent training, not separate peoples.
+  if(keys.some(k=>/^culture-human-kirani-(tuktan|koronande)(?:-age-[1-4])?$/.test(k)))return "Kirani";
   const matches=cultures.filter(e=>Object.values(e.names??{}).some(n=>norm(n)===norm(name)));
   const keyed=cultures.filter(e=>e.keys?.some(k=>keys.includes(k)));
   const names=new Set((keyed.length?keyed:matches).map(e=>e.names?.[lang]).filter(Boolean));

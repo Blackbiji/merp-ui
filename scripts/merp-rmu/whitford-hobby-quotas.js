@@ -67,4 +67,16 @@ export const WHITFORD_HOBBY_QUOTAS = Object.freeze({
   "culture-teleri": 8, // adaptation
   "culture-umli": 12,
   "culture-uruk-hai": 10,
+  "culture-human-urdwan": 12,
+  "culture-human-ayten": 12, // adaptation MERP-UI
+  "culture-human-yatali-gan": 12, // adaptation MERP-UI
+  "culture-human-danak": 12, // adaptation MERP-UI
+  "culture-human-sirani": 12, // adaptation MERP-UI
+  "culture-human-harani": 12, // adaptation MERP-UI
+  "culture-human-mumakani": 12, // adaptation MERP-UI
+  "culture-human-kirani-tuktan": 12, // adaptation MERP-UI
+  "culture-human-kirani-koronande": 12, // adaptation MERP-UI
+  "culture-human-hathorian": 12, // adaptation MERP-UI
+  "culture-human-dushera-hillmen": 12, // adaptation MERP-UI
+  "culture-dunedain-tanturaki": 12, // adaptation MERP-UI
 });

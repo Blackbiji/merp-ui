@@ -173,3 +173,37 @@ test('Culture picker covers every canonical culture with the correct race', asyn
  assert.equal(counts.get('race-humans'),35);
  assert.equal(counts.get('race-dunedain'),4);
 });
+
+test('Geographic picker groups match the complete publication classification',()=>{
+ const pack=manifest.packs.find(p=>p.name==='merp-rmu-cultures');
+ const picker=readFileSync('scripts/merp-rmu/rmu-picker-overlay.js','utf8');
+ const block=picker.match(/const MERP_HUMAN_CULTURE_REGIONS = Object\.freeze\((\[[\s\S]*?\])\);/);
+ assert.ok(block);
+ const groups=JSON.parse(block[1]);
+ const stage=JSON.parse(readFileSync('tools/publication/southern-cultures-work.json','utf8'));
+ const ids=new Map(pack.sources.map(row=>[row.key,row.id]));
+ assert.deepEqual(groups,stage.regions.map(([slug,fr,en,keys])=>[slug,fr,en,keys.map(key=>ids.get(key))]));
+ const all=groups.flatMap(group=>group[3]);
+ assert.equal(all.length,35);
+ assert.equal(new Set(all).size,35);
+});
+test('Validated racial and new cultural summaries carry one bilingual heading each',async()=>{
+ const stage=JSON.parse(readFileSync('tools/publication/southern-cultures-work.json','utf8'));
+ const culturalKeys=new Set(stage.profiles.map(p=>p.key));
+ let checked=0;
+ for(const pack of manifest.packs.filter(p=>['merp-rmu-races','merp-rmu-cultures'].includes(p.name))){
+  for(const row of pack.sources){
+   if(pack.name==='merp-rmu-cultures'&&!culturalKeys.has(row.key))continue;
+   const source=await loadCompendiumSource(pack,row);
+   for(const lang of ['fr','en']){
+    const html=source.localizations[lang].system.description;
+    assert.equal((html.match(/class="merp-rmu-creation-summary"/g)||[]).length,1,row.key+' '+lang);
+    const heading=html.match(/<h2 class="merp-rmu-summary-heading">([^<]+)<\/h2>/);
+    assert.ok(heading,row.key+' '+lang);
+    assert.ok(heading[1].endsWith(lang==='fr'?' en quelques lignes':' at a Glance'),row.key+' '+lang);
+    checked++;
+   }
+  }
+ }
+ assert.equal(checked,48);
+});

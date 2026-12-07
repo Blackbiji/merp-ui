@@ -1,0 +1,1572 @@
+{
+  "schemaVersion": 1,
+  "baseline": "2.0.24",
+  "editorialStatus": "mechanical-workbench; exact full bilingual descriptions and race summaries must be integrated before release",
+  "costs": [
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    1,
+    1,
+    0,
+    1,
+    1,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3
+  ],
+  "profiles": [
+    {
+      "slug": "urdwan",
+      "fr": "Haradrim nomades du Proche Harad — Urdwan",
+      "en": "Nomadic Haradrim of Near Harad — Urdwan",
+      "lore": "Urdwan",
+      "region": "near-harad",
+      "ref": "Whitford Bates, MERP Character Creation Using RMSS/RMFRP v2.5, pp. 60–61",
+      "r": [
+        1,
+        4,
+        2,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        0,
+        3,
+        0,
+        0,
+        5,
+        2,
+        3,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "lang": [
+        {
+          "name": "Haradaic",
+          "spoken": 8,
+          "written": 8
+        },
+        {
+          "name": "Westron",
+          "spoken": 6,
+          "written": 6
+        },
+        {
+          "name": "Apysaic",
+          "spoken": 6,
+          "written": 4
+        }
+      ],
+      "max": [
+        {
+          "name": "Haradaic",
+          "spoken": 10,
+          "written": 10
+        },
+        {
+          "name": "Westron",
+          "spoken": 10,
+          "written": 10
+        },
+        {
+          "name": "Apysaic",
+          "spoken": 8,
+          "written": 8
+        },
+        {
+          "name": "Varadja",
+          "spoken": 6,
+          "written": 6
+        }
+      ],
+      "sf": "Nomades du Proche Harad, les Urdwan parcourent les terres arides avec leurs chevaux, leurs chameaux et leurs caravanes. Cavaliers accomplis, guides expérimentés et voyageurs endurants, ils accordent une grande importance à la famille, à l'honneur et à l'indépendance. Leur connaissance des déserts et leur familiarité avec les routes commerciales en font d'excellents éclaireurs, négociants et aventuriers.",
+      "se": "Nomads of Near Harad, the Urdwan travel across arid lands with their horses, camels and caravans. Accomplished riders, experienced guides and resilient travellers, they place great importance upon family, honour and independence. Their knowledge of deserts and familiarity with trade routes make them excellent scouts, merchants and adventurers.",
+      "tf": "Indépendance · Endurance · Loyauté · Vigilance · Fierté · Sens de l’honneur",
+      "te": "Independence · Endurance · Loyalty · Vigilance · Pride · Sense of honour",
+      "spec": {
+        "Animal": [
+          "Horse",
+          "Camel"
+        ],
+        "Environmental — Survival": [
+          "Desert",
+          "Oasis"
+        ],
+        "Environmental — Navigation": [
+          "Stars",
+          "Caravan Routes"
+        ],
+        "Crafting & Vocation": [
+          "Caravaner",
+          "Guide",
+          "Herdsman"
+        ]
+      },
+      "key": "culture-human-urdwan",
+      "race": "race-humans",
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "hobby": 12,
+      "budget": 80
+    },
+    {
+      "slug": "ayten",
+      "fr": "Ayten — Les nomades de Sirayn",
+      "en": "Ayten — The Nomads of Sirayn",
+      "lore": "Ayten",
+      "region": "greater-harad",
+      "ref": "Greater Harad, ICE 3111, pp. 15–16",
+      "r": [
+        2,
+        4,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        2,
+        2,
+        1,
+        2,
+        2,
+        0,
+        3,
+        0,
+        0,
+        3,
+        2,
+        3,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "lang": [
+        {
+          "name": "Apysaic",
+          "spoken": 8,
+          "written": 2
+        },
+        {
+          "name": "Tazinain",
+          "spoken": 5,
+          "written": 0
+        }
+      ],
+      "max": [
+        {
+          "name": "Apysaic",
+          "spoken": 10,
+          "written": 10
+        },
+        {
+          "name": "Tazinain",
+          "spoken": 8,
+          "written": 8
+        },
+        {
+          "name": "Haradaic",
+          "spoken": 8,
+          "written": 6
+        },
+        {
+          "name": "Westron",
+          "spoken": 6,
+          "written": 6
+        }
+      ],
+      "sf": "Pasteurs nomades du Grand Harad, les Ayten parcourent les plaines et les montagnes de Sirayn au rythme des saisons. Organisés en sept grands clans matriarcaux, ils sont d'excellents cavaliers, profondément attachés à leur liberté et résolument opposés à l'esclavage. Leur solidarité, leur endurance et leur connaissance des terres sauvages en font de remarquables voyageurs, éclaireurs et protecteurs.",
+      "se": "Nomadic herders of Greater Harad, the Ayten roam the plains and mountains of Sirayn with the changing seasons. Organised into seven great matriarchal clans, they are accomplished riders, deeply devoted to freedom and resolutely opposed to slavery. Their solidarity, endurance and knowledge of the wilderness make them remarkable travellers, scouts and protectors.",
+      "tf": "Liberté · Solidarité · Endurance · Honneur · Indépendance · Sens des responsabilités",
+      "te": "Freedom · Solidarity · Endurance · Honour · Independence · Sense of responsibility",
+      "spec": {
+        "Animal": [
+          "Horse",
+          "Camel",
+          "Goat",
+          "Cattle"
+        ],
+        "Environmental — Survival": [
+          "Mountains",
+          "Desert",
+          "Plains"
+        ],
+        "Environmental — Navigation": [
+          "Stars",
+          "Land Routes"
+        ],
+        "Crafting & Vocation": [
+          "Shepherd",
+          "Herdsman",
+          "Weaver",
+          "Guide"
+        ],
+        "Combat Training — Melee Weapons": [
+          "Swords"
+        ],
+        "Combat Training — Ranged Weapons": [
+          "Bows",
+          "Javelins"
+        ]
+      },
+      "key": "culture-human-ayten",
+      "race": "race-humans",
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "hobby": 12,
+      "budget": 80
+    },
+    {
+      "slug": "yatali-gan",
+      "fr": "Yatali-gan — Le peuple de la forêt de Sára Bask",
+      "en": "Yatali-gan — The Forest People of Sára Bask",
+      "lore": "Yatali-gan",
+      "region": "greater-harad",
+      "ref": "Greater Harad, ICE 3111, pp. 16–17",
+      "r": [
+        0,
+        0,
+        3,
+        3,
+        0,
+        1,
+        0,
+        0,
+        1,
+        2,
+        1,
+        2,
+        0,
+        0,
+        4,
+        0,
+        0,
+        2,
+        2,
+        3,
+        2,
+        0,
+        3,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        3
+      ],
+      "lang": [
+        {
+          "name": "Yatali-gan",
+          "spoken": 8,
+          "written": 0
+        }
+      ],
+      "max": [
+        {
+          "name": "Yatali-gan",
+          "spoken": 10,
+          "written": 0
+        },
+        {
+          "name": "Tazinain",
+          "spoken": 4,
+          "written": 2
+        },
+        {
+          "name": "Apysaic",
+          "spoken": 4,
+          "written": 2
+        }
+      ],
+      "sf": "Lointains parents des Drúedain, les Yatali-gan habitent les profondeurs de la forêt de Sára Bask. Chasseurs, cueilleurs et herboristes accomplis, ils entretiennent des liens spirituels profonds avec la nature et les esprits de leurs ancêtres. Discrets, observateurs et protecteurs de leurs traditions, ils possèdent une connaissance exceptionnelle du monde forestier et constituent de remarquables guides, pisteurs et guérisseurs.",
+      "se": "Distant kindred of the Drúedain, the Yatali-gan inhabit the depths of the Sára Bask forest. Accomplished hunters, gatherers and herbalists, they maintain profound spiritual bonds with nature and the spirits of their ancestors. Discreet, perceptive and protective of their traditions, they possess exceptional knowledge of the woodland realm and make remarkable guides, trackers and healers.",
+      "tf": "Discrétion · Observation · Prudence · Spiritualité · Patience · Attachement à la nature",
+      "te": "Stealth · Perception · Caution · Spirituality · Patience · Affinity with Nature",
+      "spec": {
+        "Environmental — Survival": [
+          "Forest"
+        ],
+        "Crafting & Vocation": [
+          "Hunter",
+          "Herbalist",
+          "Woodworker",
+          "Basketmaker"
+        ],
+        "Combat Training — Melee Weapons": [
+          "Spears",
+          "Clubs"
+        ],
+        "Combat Training — Ranged Weapons": [
+          "Blowguns",
+          "Spears"
+        ]
+      },
+      "key": "culture-human-yatali-gan",
+      "race": "race-humans",
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "hobby": 12,
+      "budget": 80
+    },
+    {
+      "slug": "danak",
+      "fr": "Danak — Les Gardiens des Montagnes du Tûr Betark",
+      "en": "Danak — The Guardians of the Tûr Betark Mountains",
+      "lore": "Danak",
+      "region": "greater-harad",
+      "ref": "Greater Harad, ICE 3111, pp. 17–18",
+      "r": [
+        2,
+        0,
+        2,
+        2,
+        1,
+        1,
+        0,
+        0,
+        2,
+        1,
+        2,
+        3,
+        1,
+        0,
+        3,
+        0,
+        0,
+        3,
+        3,
+        3,
+        2,
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "lang": [
+        {
+          "name": "Danak",
+          "spoken": 8,
+          "written": 2
+        },
+        {
+          "name": "Tazinain",
+          "spoken": 4,
+          "written": 0
+        }
+      ],
+      "max": [
+        {
+          "name": "Danak",
+          "spoken": 10,
+          "written": 6
+        },
+        {
+          "name": "Tazinain",
+          "spoken": 8,
+          "written": 6
+        },
+        {
+          "name": "Apysaic",
+          "spoken": 6,
+          "written": 4
+        },
+        {
+          "name": "Khuzdul",
+          "spoken": 2,
+          "written": 0
+        }
+      ],
+      "sf": "Lointains descendants des Hommes du Nord, les Danak habitent les hautes vallées des Montagnes Jaunes. Chasseurs, bergers et montagnards accomplis, ils accordent une importance profonde à l'harmonie de la nature, à la mémoire de leurs ancêtres et à la solidarité familiale. Intègres, hospitaliers et paisibles, ils deviennent de courageux défenseurs lorsque leur liberté ou celle d'autrui est menacée.",
+      "se": "Distant descendants of the Northmen, the Danak inhabit the high valleys of the Yellow Mountains. Accomplished hunters, shepherds and mountaineers, they place profound importance upon harmony with nature, ancestral remembrance and family solidarity. Upright, hospitable and peace-loving, they become courageous defenders whenever their freedom or that of others is threatened.",
+      "tf": "Intégrité · Hospitalité · Harmonie · Spiritualité · Courage · Respect des ancêtres",
+      "te": "Integrity · Hospitality · Harmony · Spirituality · Courage · Reverence for Ancestors",
+      "spec": {
+        "Animal": [
+          "Sheep",
+          "Goat"
+        ],
+        "Environmental — Survival": [
+          "Mountains",
+          "Forest"
+        ],
+        "Crafting & Vocation": [
+          "Shepherd",
+          "Hunter",
+          "Herbalist",
+          "Farmer"
+        ],
+        "Composition & Performance Art": [
+          "Song",
+          "Dance"
+        ],
+        "Combat Training — Melee Weapons": [
+          "Swords",
+          "Spears"
+        ],
+        "Combat Training — Ranged Weapons": [
+          "Bows"
+        ]
+      },
+      "key": "culture-human-danak",
+      "race": "race-humans",
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "hobby": 12,
+      "budget": 80
+    },
+    {
+      "slug": "sirani",
+      "fr": "Sirani — Les peuples des cités fluviales de Sirayn",
+      "en": "Sirani — The Peoples of the Riverine Cities of Sirayn",
+      "lore": "Sirani",
+      "region": "greater-harad",
+      "ref": "Greater Harad, ICE 3111, pp. 19–21",
+      "r": [
+        0,
+        0,
+        2,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        2,
+        5,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        3,
+        3,
+        2,
+        4,
+        1,
+        1,
+        0,
+        0,
+        0,
+        3,
+        2,
+        5,
+        0,
+        0
+      ],
+      "lang": [
+        {
+          "name": "Tazinain",
+          "spoken": 8,
+          "written": 2
+        },
+        {
+          "name": "Apysaic",
+          "spoken": 4,
+          "written": 2
+        }
+      ],
+      "max": [
+        {
+          "name": "Tazinain",
+          "spoken": 10,
+          "written": 10
+        },
+        {
+          "name": "Apysaic",
+          "spoken": 8,
+          "written": 8
+        },
+        {
+          "name": "Haradaic",
+          "spoken": 8,
+          "written": 6
+        },
+        {
+          "name": "Westron",
+          "spoken": 6,
+          "written": 6
+        }
+      ],
+      "sf": "Héritiers d'une ancienne civilisation du Grand Harad, les Sirani habitent de riches cités fluviales réputées pour leur commerce, leur artisanat et leurs traditions savantes. Ingénieux, raffinés et familiers des échanges entre les peuples, ils excellent dans la négociation, les arts et les connaissances. Leur société, partagée entre prospérité et oppression, offre de nombreuses possibilités d'aventure et de quête de liberté.",
+      "se": "Heirs to an ancient civilisation of Greater Harad, the Sirani inhabit prosperous riverine cities renowned for their commerce, craftsmanship and scholarly traditions. Resourceful, sophisticated and accustomed to dealings between peoples, they excel in negotiation, the arts and learning. Their society, divided between prosperity and oppression, offers numerous opportunities for adventure and the pursuit of freedom.",
+      "tf": "Ingéniosité · Raffinement · Érudition · Ambition · Diplomatie · Sens du commerce",
+      "te": "Resourcefulness · Refinement · Scholarship · Ambition · Diplomacy · Commercial Acumen",
+      "spec": {
+        "Animal": [
+          "Mûmak",
+          "Horse"
+        ],
+        "Environmental — Survival": [
+          "Urban",
+          "Farmland"
+        ],
+        "Crafting & Vocation": [
+          "Scribe",
+          "Merchant",
+          "Administrator",
+          "Weaver",
+          "Engineer",
+          "Bowyer"
+        ],
+        "Lore — Other Lores": [
+          "Law",
+          "History",
+          "Hydraulic Engineering"
+        ],
+        "Social — Influence": [
+          "Diplomacy",
+          "Bargaining"
+        ]
+      },
+      "key": "culture-human-sirani",
+      "race": "race-humans",
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "hobby": 12,
+      "budget": 80
+    },
+    {
+      "slug": "harani",
+      "fr": "Harani — Le peuple du port libre de Tûl Harar",
+      "en": "Harani — The People of the Free Port of Tûl Harar",
+      "lore": "Harani",
+      "region": "greater-harad",
+      "ref": "Greater Harad, ICE 3111, pp. 22–24, 39–40",
+      "r": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        4,
+        3,
+        3,
+        0,
+        0,
+        0,
+        7,
+        3,
+        3,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        2,
+        2,
+        2,
+        4,
+        0,
+        0
+      ],
+      "lang": [
+        {
+          "name": "Tazinain",
+          "spoken": 8,
+          "written": 4
+        },
+        {
+          "name": "Apysaic",
+          "spoken": 5,
+          "written": 2
+        },
+        {
+          "name": "Haradaic",
+          "spoken": 4,
+          "written": 2
+        }
+      ],
+      "max": [
+        {
+          "name": "Tazinain",
+          "spoken": 10,
+          "written": 10
+        },
+        {
+          "name": "Apysaic",
+          "spoken": 8,
+          "written": 8
+        },
+        {
+          "name": "Haradaic",
+          "spoken": 8,
+          "written": 8
+        },
+        {
+          "name": "Adúnaic",
+          "spoken": 6,
+          "written": 6
+        },
+        {
+          "name": "Sindarin",
+          "spoken": 6,
+          "written": 6
+        },
+        {
+          "name": "Westron",
+          "spoken": 6,
+          "written": 6
+        }
+      ],
+      "sf": "Héritiers des traditions maritimes haradrim, númenóréennes et elfiques, les Harani habitent le grand port libre de Tûl Harar. Navigateurs, marchands et artisans accomplis, ils sont familiers des langues étrangères et des échanges entre les civilisations. Curieux, entreprenants et profondément attachés à leur indépendance, ils constituent d'excellents explorateurs, diplomates et aventuriers des mers.",
+      "se": "Heirs to Haradrim, Númenórean and Elven maritime traditions, the Harani inhabit the great free port of Tûl Harar. Accomplished sailors, merchants and craftsmen, they are familiar with foreign languages and exchanges between civilisations. Curious, enterprising and deeply attached to their independence, they make excellent explorers, diplomats and seafaring adventurers.",
+      "tf": "Curiosité · Ouverture d'esprit · Indépendance · Ingéniosité · Esprit d'entreprise · Goût de l'aventure",
+      "te": "Curiosity · Open-mindedness · Independence · Resourcefulness · Enterprise · Adventurous Spirit",
+      "spec": {
+        "Environmental — Piloting": [
+          "Sea-going Vessel",
+          "River Boat"
+        ],
+        "Environmental — Navigation": [
+          "Stars",
+          "Coastal Waters"
+        ],
+        "Crafting & Vocation": [
+          "Sailor",
+          "Shipwright",
+          "Merchant",
+          "Cartographer",
+          "Interpreter"
+        ],
+        "Social — Influence": [
+          "Diplomacy"
+        ]
+      },
+      "key": "culture-human-harani",
+      "race": "race-humans",
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "hobby": 12,
+      "budget": 80
+    },
+    {
+      "slug": "mumakani",
+      "fr": "Mûmakani — Les peuples des grandes plaines du Mûmakan",
+      "en": "Mûmakani — The Peoples of the Great Plains of Mûmakan",
+      "lore": "Mûmakani",
+      "region": "far-south",
+      "ref": "The Court of Ardor, ICE 2500, pp. 14, 16",
+      "r": [
+        3,
+        3,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        2,
+        2,
+        1,
+        2,
+        1,
+        0,
+        3,
+        0,
+        0,
+        3,
+        2,
+        3,
+        2,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "lang": [
+        {
+          "name": "Haradaic",
+          "spoken": 8,
+          "written": 0
+        },
+        {
+          "name": "Apysaic",
+          "spoken": 3,
+          "written": 0
+        }
+      ],
+      "max": [
+        {
+          "name": "Haradaic",
+          "spoken": 10,
+          "written": 6
+        },
+        {
+          "name": "Apysaic",
+          "spoken": 6,
+          "written": 4
+        },
+        {
+          "name": "Kirani",
+          "spoken": 4,
+          "written": 0
+        }
+      ],
+      "sf": "Peuples semi-nomades de l'extrême Sud, les Mûmakani parcourent les grandes plaines et les forêts au sein de vastes communautés tribales. Réputés pour leur maîtrise des gigantesques Mûmakil, ils accordent une grande importance aux liens familiaux, aux traditions ancestrales et à leur indépendance. Endurants, fiers et familiers des terres sauvages, ils constituent d'excellents guerriers, guides et conducteurs d'animaux.",
+      "se": "Semi-nomadic peoples of the Far South, the Mûmakani roam vast plains and forests within extensive tribal communities. Renowned for their mastery of the gigantic Mûmakil, they place great importance upon family bonds, ancestral traditions and independence. Resilient, proud and accustomed to the wilderness, they make excellent warriors, guides and animal handlers.",
+      "tf": "Fierté · Endurance · Indépendance · Loyauté familiale · Courage · Affinité avec les animaux",
+      "te": "Pride · Endurance · Independence · Family Loyalty · Courage · Affinity with Animals",
+      "spec": {
+        "Animal": [
+          "Mûmak",
+          "Horse",
+          "Cattle"
+        ],
+        "Environmental — Survival": [
+          "Plains",
+          "Forest"
+        ],
+        "Crafting & Vocation": [
+          "Animal Handler",
+          "Herdsman",
+          "Hunter",
+          "Guide"
+        ],
+        "Combat Training — Melee Weapons": [
+          "Spears",
+          "Swords"
+        ]
+      },
+      "key": "culture-human-mumakani",
+      "race": "race-humans",
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "hobby": 12,
+      "budget": 80
+    },
+    {
+      "slug": "kirani-tuktan",
+      "fr": "Kirani — Tuktan",
+      "en": "Kirani — Tuktan",
+      "lore": "Kirani",
+      "region": "far-south",
+      "ref": "The Court of Ardor, ICE 2500, pp. 14, 16",
+      "r": [
+        0,
+        0,
+        2,
+        3,
+        0,
+        1,
+        0,
+        0,
+        1,
+        3,
+        1,
+        6,
+        1,
+        0,
+        3,
+        1,
+        0,
+        3,
+        2,
+        3,
+        2,
+        1,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "lang": [
+        {
+          "name": "Kirani",
+          "spoken": 8,
+          "written": 4
+        },
+        {
+          "name": "Sindarin",
+          "spoken": 4,
+          "written": 2
+        }
+      ],
+      "max": [
+        {
+          "name": "Kirani",
+          "spoken": 10,
+          "written": 10
+        },
+        {
+          "name": "Sindarin",
+          "spoken": 8,
+          "written": 6
+        },
+        {
+          "name": "Silvan",
+          "spoken": 8,
+          "written": 4
+        },
+        {
+          "name": "Hathorian",
+          "spoken": 4,
+          "written": 2
+        }
+      ],
+      "sf": "Grands, gracieux et particulièrement longévifs, les Kirani habitent les forêts de Tuktan et les cités de la république de Koronande. Étroitement liés aux Elfes et fidèles à leur vénération d'Eru, ils excellent dans l'artisanat, l'archerie et les échanges commerciaux. Leur sens de l'harmonie, leur discipline et leur ouverture d'esprit en font de remarquables artisans, diplomates et aventuriers.",
+      "se": "Tall, graceful and remarkably long-lived, the Kirani inhabit the forests of Tuktan and the cities of the Republic of Koronande. Closely associated with the Elves and devoted to the worship of Eru, they excel in craftsmanship, archery and commerce. Their sense of harmony, discipline and open-mindedness make them remarkable craftsmen, diplomats and adventurers.",
+      "tf": "Grâce · Discipline · Harmonie · Curiosité · Raffinement · Sens des responsabilités",
+      "te": "Grace · Discipline · Harmony · Curiosity · Refinement · Sense of Responsibility",
+      "introFr": "Les Kirani de Tuktan grandissent au sein de communautés forestières réputées pour leurs archers, leurs fabricants d’arcs et leurs artisans du bois.",
+      "introEn": "The Kirani of Tuktan grow up in forest communities renowned for their archers, bowyers and woodworkers.",
+      "spec": {
+        "Environmental — Survival": [
+          "Forest"
+        ],
+        "Crafting & Vocation": [
+          "Bowyer",
+          "Woodworker",
+          "Carpenter",
+          "Hunter",
+          "Fletcher"
+        ],
+        "Combat Training — Ranged Weapons": [
+          "Bows"
+        ],
+        "Lore — Other Lores": [
+          "Forest Lore"
+        ]
+      },
+      "key": "culture-human-kirani-tuktan",
+      "race": "race-humans",
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "hobby": 12,
+      "budget": 80
+    },
+    {
+      "slug": "kirani-koronande",
+      "fr": "Kirani — Koronande",
+      "en": "Kirani — Koronande",
+      "lore": "Kirani",
+      "region": "far-south",
+      "ref": "The Court of Ardor, ICE 2500, pp. 14, 16",
+      "r": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        2,
+        2,
+        4,
+        2,
+        2,
+        1,
+        1,
+        0,
+        6,
+        2,
+        3,
+        2,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1,
+        2,
+        2,
+        3,
+        0,
+        0
+      ],
+      "lang": [
+        {
+          "name": "Kirani",
+          "spoken": 8,
+          "written": 6
+        },
+        {
+          "name": "Sindarin",
+          "spoken": 5,
+          "written": 4
+        },
+        {
+          "name": "Hathorian",
+          "spoken": 3,
+          "written": 2
+        }
+      ],
+      "max": [
+        {
+          "name": "Kirani",
+          "spoken": 10,
+          "written": 10
+        },
+        {
+          "name": "Sindarin",
+          "spoken": 8,
+          "written": 8
+        },
+        {
+          "name": "Silvan",
+          "spoken": 6,
+          "written": 6
+        },
+        {
+          "name": "Hathorian",
+          "spoken": 8,
+          "written": 6
+        },
+        {
+          "name": "Adúnaic",
+          "spoken": 6,
+          "written": 6
+        }
+      ],
+      "sf": "Grands, gracieux et particulièrement longévifs, les Kirani habitent les forêts de Tuktan et les cités de la république de Koronande. Étroitement liés aux Elfes et fidèles à leur vénération d'Eru, ils excellent dans l'artisanat, l'archerie et les échanges commerciaux. Leur sens de l'harmonie, leur discipline et leur ouverture d'esprit en font de remarquables artisans, diplomates et aventuriers.",
+      "se": "Tall, graceful and remarkably long-lived, the Kirani inhabit the forests of Tuktan and the cities of the Republic of Koronande. Closely associated with the Elves and devoted to the worship of Eru, they excel in craftsmanship, archery and commerce. Their sense of harmony, discipline and open-mindedness make them remarkable craftsmen, diplomats and adventurers.",
+      "tf": "Grâce · Discipline · Harmonie · Curiosité · Raffinement · Sens des responsabilités",
+      "te": "Grace · Discipline · Harmony · Curiosity · Refinement · Sense of Responsibility",
+      "introFr": "Les Kirani de Koronande grandissent dans une république urbaine et maritime où le commerce, les arts et la coopération avec les Elfes façonnent la vie quotidienne.",
+      "introEn": "The Kirani of Koronande grow up in an urban and maritime republic where commerce, the arts and cooperation with the Elves shape everyday life.",
+      "spec": {
+        "Environmental — Piloting": [
+          "Sea-going Vessel",
+          "River Boat"
+        ],
+        "Environmental — Navigation": [
+          "Stars",
+          "Coastal Waters"
+        ],
+        "Crafting & Vocation": [
+          "Merchant",
+          "Scribe",
+          "Administrator",
+          "Shipwright",
+          "Woodworker"
+        ],
+        "Lore — Other Lores": [
+          "Law",
+          "History"
+        ],
+        "Social — Influence": [
+          "Diplomacy"
+        ]
+      },
+      "key": "culture-human-kirani-koronande",
+      "race": "race-humans",
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "hobby": 12,
+      "budget": 80
+    },
+    {
+      "slug": "hathorian",
+      "fr": "Hathoriens — Les peuples des rivages méridionaux de Hathor",
+      "en": "Hathorians — The Peoples of the Southern Shores of Hathor",
+      "lore": "Hathorians",
+      "region": "far-south",
+      "ref": "The Court of Ardor, ICE 2500, pp. 14–16",
+      "r": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        1,
+        0,
+        2,
+        2,
+        1,
+        3,
+        0,
+        0,
+        1,
+        2,
+        1,
+        3,
+        2,
+        3,
+        1,
+        0,
+        2,
+        3,
+        0,
+        2,
+        3,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "lang": [
+        {
+          "name": "Hathorian",
+          "spoken": 8,
+          "written": 4
+        },
+        {
+          "name": "Kirani",
+          "spoken": 4,
+          "written": 2
+        }
+      ],
+      "max": [
+        {
+          "name": "Hathorian",
+          "spoken": 10,
+          "written": 10
+        },
+        {
+          "name": "Kirani",
+          "spoken": 8,
+          "written": 6
+        },
+        {
+          "name": "Sindarin",
+          "spoken": 6,
+          "written": 4
+        }
+      ],
+      "sf": "Vigoureux, longévifs et profondément épris des plaisirs de l'existence, les Hathoriens habitent les rivages de l'extrême Sud. Athlètes accomplis, guerriers audacieux et remarquables guérisseurs, ils apprécient les défis, les réjouissances et l'entretien du corps. Leur tempérament chaleureux et aventureux contraste avec une étonnante crainte de la haute mer, faisant d'eux des compagnons aussi enthousiastes qu'imprévisibles.",
+      "se": "Vigorous, long-lived and deeply fond of life's pleasures, the Hathorians inhabit the shores of the Far South. Accomplished athletes, daring warriors and remarkable healers, they delight in challenges, festivities and physical well-being. Their warm and adventurous temperament contrasts with a surprising fear of the open sea, making them companions as enthusiastic as they are unpredictable.",
+      "tf": "Joie de vivre · Audace · Vitalité · Sociabilité · Coquetterie · Témérité",
+      "te": "Joy of Life · Boldness · Vitality · Sociability · Vanity · Recklessness",
+      "spec": {
+        "Crafting & Vocation": [
+          "Healer",
+          "Herbalist",
+          "Weaver",
+          "Dyer",
+          "Brewer",
+          "Fisherman"
+        ],
+        "Environmental — Survival": [
+          "Coastal",
+          "Farmland"
+        ],
+        "Combat Training — Melee Weapons": [
+          "Swords"
+        ],
+        "Combat Training — Ranged Weapons": [
+          "Bows"
+        ]
+      },
+      "key": "culture-human-hathorian",
+      "race": "race-humans",
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "hobby": 12,
+      "budget": 80
+    },
+    {
+      "slug": "dushera-hillmen",
+      "fr": "Hommes des Collines de Dûshera",
+      "en": "Hill-men of Dûshera",
+      "lore": "Hill-men of Dûshera",
+      "region": "far-south",
+      "ref": "The Court of Ardor, ICE 2500, pp. 15–16",
+      "r": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        1,
+        0,
+        3,
+        0,
+        0,
+        2,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "lang": [
+        {
+          "name": "Dûshera",
+          "spoken": 8,
+          "written": 0
+        }
+      ],
+      "max": [
+        {
+          "name": "Dûshera",
+          "spoken": 10,
+          "written": 4
+        },
+        {
+          "name": "Kirani",
+          "spoken": 6,
+          "written": 4
+        },
+        {
+          "name": "Sindarin",
+          "spoken": 4,
+          "written": 2
+        }
+      ],
+      "sf": "Descendants de l'ancien royaume de Geshaan, les Hommes des Collines de Dûshera vivent dans de modestes communautés agricoles de l'extrême Sud. Robustes, persévérants et attachés à leurs traditions, ils portent la mémoire déformée d'une civilisation autrefois prospère. Leur prudence et leurs croyances ancestrales peuvent dissimuler une profonde curiosité pour le monde extérieur et les secrets de leur passé.",
+      "se": "Descendants of the ancient kingdom of Geshaan, the Hill-men of Dûshera inhabit modest farming communities in the Far South. Sturdy, persevering and devoted to their traditions, they bear the distorted memory of a once prosperous civilisation. Their caution and ancestral beliefs may conceal a profound curiosity about the wider world and the secrets of their past.",
+      "tf": "Persévérance · Prudence · Frugalité · Méfiance · Attachement aux traditions · Résilience",
+      "te": "Perseverance · Caution · Frugality · Distrust · Traditionalism · Resilience",
+      "spec": {
+        "Animal": [
+          "Cattle",
+          "Sheep",
+          "Goat"
+        ],
+        "Crafting & Vocation": [
+          "Farmer",
+          "Herder",
+          "Carpenter",
+          "Weaver"
+        ],
+        "Environmental — Survival": [
+          "Hills",
+          "Farmland",
+          "Swamp"
+        ],
+        "Lore — Other Lores": [
+          "Local History",
+          "Folklore"
+        ]
+      },
+      "key": "culture-human-dushera-hillmen",
+      "race": "race-humans",
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "hobby": 12,
+      "budget": 80
+    },
+    {
+      "slug": "tanturaki",
+      "fr": "Tantûraki — Les héritiers de Númenor aux confins du Sud",
+      "en": "Tantûraki — Heirs of Númenor at the World's Southern Reaches",
+      "lore": "Tantûraki",
+      "region": "dunedain",
+      "race": "race-dunedain",
+      "ref": "The Court of Ardor, ICE 2500, pp. 15–16",
+      "r": [
+        0,
+        0,
+        2,
+        0,
+        2,
+        1,
+        0,
+        0,
+        2,
+        1,
+        0,
+        4,
+        3,
+        3,
+        1,
+        0,
+        0,
+        5,
+        3,
+        3,
+        1,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1,
+        2,
+        1,
+        2,
+        0,
+        0
+      ],
+      "lang": [
+        {
+          "name": "Adúnaic",
+          "spoken": 8,
+          "written": 6
+        },
+        {
+          "name": "Kirani",
+          "spoken": 4,
+          "written": 2
+        }
+      ],
+      "max": [
+        {
+          "name": "Adúnaic",
+          "spoken": 10,
+          "written": 10
+        },
+        {
+          "name": "Kirani",
+          "spoken": 8,
+          "written": 6
+        },
+        {
+          "name": "Sindarin",
+          "spoken": 6,
+          "written": 6
+        },
+        {
+          "name": "Haradaic",
+          "spoken": 6,
+          "written": 6
+        },
+        {
+          "name": "Westron",
+          "spoken": 6,
+          "written": 6
+        }
+      ],
+      "sf": "Descendants des anciens colons númenóréens, les Tantûraki ont établi un puissant royaume maritime dans l'extrême Sud. Navigateurs, artisans et guerriers accomplis, ils demeurent profondément attachés à leur prestigieux héritage. Leur fierté, leur discipline et leur ambition peuvent toutefois se transformer en orgueil, tandis que la corruption de leur monarchie confronte chacun à un choix entre les traditions de Westernesse et les séductions de la puissance.",
+      "se": "Descendants of ancient Númenórean settlers, the Tantûraki have established a powerful maritime kingdom in the Far South. Accomplished sailors, craftsmen and warriors, they remain deeply attached to their prestigious heritage. Their pride, discipline and ambition may nevertheless become arrogance, whilst the corruption of their monarchy confronts each individual with a choice between the traditions of Westernesse and the temptations of power.",
+      "tf": "Fierté · Discipline · Ambition · Ingéniosité · Attachement à l'héritage · Orgueil",
+      "te": "Pride · Discipline · Ambition · Resourcefulness · Devotion to Heritage · Arrogance",
+      "spec": {
+        "Environmental — Piloting": [
+          "Sea-going Vessel",
+          "River Boat"
+        ],
+        "Environmental — Navigation": [
+          "Stars",
+          "Coastal Waters"
+        ],
+        "Crafting & Vocation": [
+          "Shipwright",
+          "Sailor",
+          "Architect",
+          "Officer",
+          "Administrator",
+          "Cartographer"
+        ],
+        "Lore — Other Lores": [
+          "History",
+          "Genealogy",
+          "Law"
+        ],
+        "Combat Training — Melee Weapons": [
+          "Swords",
+          "Polearms"
+        ]
+      },
+      "key": "culture-dunedain-tanturaki",
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "hobby": 12,
+      "budget": 80
+    }
+  ],
+  "languageDefs": [
+    {
+      "key": "langage-tazinain",
+      "name": "Tazinain",
+      "fr": "Tazinaïn",
+      "en": "Tazinain",
+      "status": "attested",
+      "ref": "Greater Harad, p. 19",
+      "textFr": "Le tazinaïn est la principale langue des populations sédentaires de Sirayn, dans le Grand Harad. Issu de la rencontre entre l'apysaïque des anciens peuples méridionaux et le talatherin des populations chyanes, il s'est développé au sein des grandes cités fluviales et marchandes. Il présente d'importantes ressemblances avec le dialecte des Ayten, facilitant les échanges entre les communautés nomades et urbaines de Sirayn.",
+      "textEn": "Tazinain is the principal language of the settled peoples of Sirayn in Greater Harad. Born of the meeting between the Apysaic of the ancient southern peoples and the Talatherin tongue of the Chyans, it developed within the great riverine and mercantile cities. It bears considerable similarities to the dialect spoken by the Ayten, facilitating communication between the nomadic and urban communities of Sirayn."
+    },
+    {
+      "key": "langage-yatali-gan",
+      "name": "Yatali-gan",
+      "fr": "Langue des Yatali-gan",
+      "en": "Yatali-gan language",
+      "status": "descriptive-name",
+      "ref": "Greater Harad, pp. 16–17",
+      "textFr": "La langue des Yatali-gan est parlée dans les communautés forestières de Sára Bask. Elle diffère profondément des langues haradrim de Sirayn. Les traditions orales accompagnent la transmission des connaissances forestières, des récits des ancêtres et des rites communautaires.",
+      "textEn": "The language of the Yatali-gan is spoken within the forest communities of Sára Bask. It differs markedly from the Haradrim tongues of Sirayn. Oral traditions accompany the transmission of woodland knowledge, ancestral tales and communal rites."
+    },
+    {
+      "key": "langage-danak",
+      "name": "Danak",
+      "fr": "Langue des Danak",
+      "en": "Danak language",
+      "status": "descriptive-name",
+      "ref": "Greater Harad, p. 17",
+      "textFr": "La langue des Danak est celle des communautés des hautes vallées du Tûr Betark. Elle conserve les termes propres à leur organisation familiale et à leurs croyances, tels que Hac, Kadan et Sakalluk. Les échanges avec les Sirani et les Nains favorisent l'apprentissage d'autres langues.",
+      "textEn": "The language of the Danak is spoken in the communities of the high valleys of the Tûr Betark. It preserves terms peculiar to their family organisation and beliefs, including Hac, Kadan and Sakalluk. Exchanges with the Sirani and Dwarves encourage the learning of other tongues."
+    },
+    {
+      "key": "langage-kirani",
+      "name": "Kirani",
+      "fr": "Langue des Kirani",
+      "en": "Kirani language",
+      "status": "merp-ui-adaptation",
+      "ref": "The Court of Ardor, pp. 14, 16",
+      "textFr": "La langue des Kirani est utilisée dans les villages de Tuktan et les cités de Koronande. Les échanges anciens avec les Elfes favorisent également la connaissance de leurs langues.",
+      "textEn": "The language of the Kirani is used in the villages of Tuktan and the cities of Koronande. Longstanding exchanges with the Elves likewise encourage knowledge of their tongues."
+    },
+    {
+      "key": "langage-hathorian",
+      "name": "Hathorian",
+      "fr": "Langue des Hathoriens",
+      "en": "Hathorian language",
+      "status": "merp-ui-adaptation",
+      "ref": "The Court of Ardor, pp. 14–16",
+      "textFr": "La langue des Hathoriens accompagne la vie des communautés de Hathor. Les échanges avec Koronande et Taaliraan offrent à leurs marchands et artisans des occasions d'apprendre les langues de leurs voisins.",
+      "textEn": "The language of the Hathorians accompanies the life of the communities of Hathor. Exchanges with Koronande and Taaliraan provide their merchants and craftsmen with opportunities to learn neighbouring tongues."
+    },
+    {
+      "key": "langage-dushera",
+      "name": "Dûshera",
+      "fr": "Langue de Dûshera",
+      "en": "Dûshera language",
+      "status": "merp-ui-adaptation",
+      "ref": "The Court of Ardor, pp. 15–16",
+      "textFr": "La langue de Dûshera est celle des communautés rurales issues de l'ancien royaume de Geshaan. Les récits familiaux et les traditions locales y tiennent une place importante. Les échanges avec les Kirani et les Elfes permettent à certains habitants de découvrir d'autres langues.",
+      "textEn": "The language of Dûshera is spoken by rural communities descended from the ancient kingdom of Geshaan. Family tales and local traditions occupy an important place in its use. Exchanges with the Kirani and Elves allow certain inhabitants to discover other tongues."
+    }
+  ],
+  "regions": [
+    [
+      "eriador",
+      "Humains — Eriador",
+      "Humans — Eriador",
+      [
+        "culture-human-eriadorian",
+        "culture-human-eriadorian-rural",
+        "culture-human-beffraen",
+        "culture-hillmen",
+        "culture-daen-lintis"
+      ]
+    ],
+    [
+      "rhovanion",
+      "Humains — Rhovanion",
+      "Humans — Rhovanion",
+      [
+        "culture-human-berninga",
+        "culture-human-gramuz",
+        "culture-human-woodmen",
+        "culture-human-northmen-urban",
+        "culture-gimuteothraim"
+      ]
+    ],
+    [
+      "gondor-rohan",
+      "Humains — Gondor et Rohan",
+      "Humans — Gondor and Rohan",
+      [
+        "culture-human-gondorian",
+        "culture-human-rohirrim",
+        "culture-drughu"
+      ]
+    ],
+    [
+      "far-north",
+      "Humains — Grand Nord",
+      "Humans — Far North",
+      [
+        "culture-lossoth",
+        "culture-merimetsastajat"
+      ]
+    ],
+    [
+      "east",
+      "Humains — Rhûn et Orient",
+      "Humans — Rhûn and East",
+      [
+        "culture-human-dorwinrim",
+        "culture-human-easterlings",
+        "culture-human-variags"
+      ]
+    ],
+    [
+      "near-harad",
+      "Humains — Proche Harad",
+      "Humans — Near Harad",
+      [
+        "culture-human-haruze",
+        "culture-human-corsairs",
+        "culture-human-urdwan"
+      ]
+    ],
+    [
+      "far-harad",
+      "Humains — Lointain Harad",
+      "Humans — Far Harad",
+      [
+        "culture-rijeshnarod",
+        "culture-narodbrijig",
+        "culture-covsheknarod"
+      ]
+    ],
+    [
+      "greater-harad",
+      "Humains — Grand Harad",
+      "Humans — Greater Harad",
+      [
+        "culture-human-ayten",
+        "culture-human-yatali-gan",
+        "culture-human-danak",
+        "culture-human-sirani",
+        "culture-human-harani"
+      ]
+    ],
+    [
+      "far-south",
+      "Humains — Extrême Sud",
+      "Humans — Far South",
+      [
+        "culture-honnin",
+        "culture-human-mumakani",
+        "culture-human-kirani-tuktan",
+        "culture-human-kirani-koronande",
+        "culture-human-hathorian",
+        "culture-human-dushera-hillmen"
+      ]
+    ]
+  ],
+  "rename": {
+    "culture-human-haruze": [
+      "Haradrim du Proche Harad — Haruze",
+      "Haradrim of Near Harad — Haruze"
+    ],
+    "culture-rijeshnarod": [
+      "Haradrim des cités — Rijeshnarod",
+      "Urban Haradrim — Rijeshnarod"
+    ],
+    "culture-narodbrijig": [
+      "Haradrim des collines — Narodbrijig",
+      "Hill Haradrim — Narodbrijig"
+    ],
+    "culture-covsheknarod": [
+      "Haradrim du désert — Covsheknarod",
+      "Desert Haradrim — Covsheknarod"
+    ]
+  }
+}

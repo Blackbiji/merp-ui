@@ -644,8 +644,8 @@ else Hooks.once("ready", installRacePickerDeduplication);
 
 /**
  * Culture picker — strict race compatibility, without changing Foundry Items.
- * The 60 canonical culture IDs below were read from RC5's Compendium
- * sync manifest and raceCanonicalKey flags. A Source/Sidebar clone never
+ * The canonical culture IDs below must match the Compendium sync
+ * manifest and raceCanonicalKey flags (checked by compendium-noop tests). A Source/Sidebar clone never
  * becomes eligible by masquerading under the same visible name.
  *
  * Half-Elves deliberately have no separate culture: all Human, Dúnedain and
@@ -654,6 +654,18 @@ else Hooks.once("ready", installRacePickerDeduplication);
  * RMU's native culture picker remains unmodified (safe fallback).
  */
 const MERP_CULTURE_RACE_BY_DOCUMENT_ID = Object.freeze({
+  "55f642db4b3a6c0d": "race-humans",
+  "95db77a5214172fd": "race-humans",
+  "8bc4056c199c820b": "race-humans",
+  "7cfca51d0b2941f1": "race-humans",
+  "942bd84515bd52d8": "race-humans",
+  "05840ec956bc297c": "race-humans",
+  "f7a72312ce76ea81": "race-humans",
+  "62c3f07981a1693e": "race-humans",
+  "3dd2bde2f5e76b09": "race-humans",
+  "400e3ba4e169ea9e": "race-humans",
+  "189075f6e8f2a925": "race-humans",
+  "bc8946910c5c7751": "race-dunedain",
   "0B0FbZdZugbtCmQY": "race-humans",
   "0teQd5tG7D5c1r3Q": "race-humans",
   "12Q130weGoIxuSTg": "race-khazad",

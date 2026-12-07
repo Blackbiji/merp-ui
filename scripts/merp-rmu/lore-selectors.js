@@ -350,6 +350,41 @@ const LORE = Object.freeze({
 
 export const MERP_LORE = LORE;
 
+/** Read the SAME editorial leaf labels used by the hierarchical picker.
+ * RMU stores the canonical leaf value, never the translated display text.
+ * A parent heading, a custom sentinel or another skill's value is not a leaf.
+ */
+const loreLabelIndex = new Map();
+const labelKey = value => String(value ?? "").normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
+for (const [skill, nodes] of Object.entries(LORE)) {
+  const canonical = new Map(), aliases = new Map();
+  function visit(entries) {
+    for (const node of entries) {
+      if (node.children?.length) { visit(node.children); continue; }
+      if (node.value === CUSTOM) continue;
+      canonical.set(labelKey(node.value), node);
+      for (const label of [node.fr, node.en]) {
+        const key = labelKey(label);
+        if (!key) continue;
+        const previous = aliases.get(key);
+        if (!aliases.has(key)) aliases.set(key, node);
+        else if (previous?.value !== node.value) aliases.set(key, null);
+      }
+    }
+  }
+  visit(nodes);
+  loreLabelIndex.set(labelKey(skill), {canonical, aliases});
+}
+loreLabelIndex.set("religion/philosophy lore", loreLabelIndex.get("religion/philosophy"));
+export function loreSpecializationLabel(skillName, value, lang) {
+  const index = loreLabelIndex.get(labelKey(skillName));
+  if (!index) return null;
+  const key = labelKey(value);
+  const node = index.canonical.get(key) ?? index.aliases.get(key);
+  return node?.[lang === "fr" ? "fr" : "en"] ?? null;
+}
+
+
 function leaves(nodes, values = []) {
   for (const node of nodes) {
     if (node.children?.length) leaves(node.children, values);

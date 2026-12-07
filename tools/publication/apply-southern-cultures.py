@@ -13,6 +13,7 @@ import hashlib
 import html
 import json
 import pathlib
+import re
 import tempfile
 import unicodedata
 
@@ -97,9 +98,44 @@ def intro(p,lang):
     return "<p>"+html.escape(text,quote=False)+"</p>" if text else ""
 def summary_html(p,lang):
     return "<p>"+html.escape(p["sf" if lang=="fr" else "se"],quote=False)+"</p><p><em>"+html.escape(p["tf" if lang=="fr" else "te"],quote=False)+"</em></p>"
+# Presentation-only titles: no change to the author-approved text or traits.
+RACIAL_SUMMARY_TITLES = {
+    "race-humans": ("Les Humains", "Men"),
+    "race-dunedain": ("Les Dúnedain", "The Dúnedain"),
+    "race-elves": ("Les Elfes", "Elves"),
+    "race-khazad": ("Les Khazâd", "The Khazâd"),
+    "race-hobbits": ("Les Hobbits", "Hobbits"),
+    "race-half-elves": ("Les Demi-Elfes", "Half-elves"),
+    "race-umli": ("Les Umli", "The Umli"),
+    "race-petty-dwarves": ("Les Petits-Nains", "Petty-dwarves"),
+    "race-orcs": ("Les Orcs", "Orcs"),
+    "race-half-orcs": ("Les Demi-Orcs", "Half-orcs"),
+    "race-trolls": ("Les Trolls", "Trolls"),
+    "race-half-trolls": ("Les Demi-Trolls", "Half-trolls"),
+}
+CULTURAL_SUMMARY_TITLES = {
+    "urdwan": ("Les Urdwan", "The Urdwan"),
+    "ayten": ("Les Ayten", "The Ayten"),
+    "yatali-gan": ("Les Yatali-gan", "The Yatali-gan"),
+    "danak": ("Les Danak", "The Danak"),
+    "sirani": ("Les Sirani", "The Sirani"),
+    "harani": ("Les Harani", "The Harani"),
+    "mumakani": ("Les Mûmakani", "The Mûmakani"),
+    "kirani-tuktan": ("Les Kirani de Tuktan", "The Kirani of Tuktan"),
+    "kirani-koronande": ("Les Kirani de Koronande", "The Kirani of Koronande"),
+    "hathorian": ("Les Hathoriens", "The Hathorians"),
+    "dushera-hillmen": ("Les Hommes des Collines de Dûshera", "The Hill-men of Dûshera"),
+    "tanturaki": ("Les Tantûraki", "The Tantûraki"),
+}
+def summary_heading(names,lang):
+    name = names[0 if lang=="fr" else 1]
+    title = name + (" en quelques lignes" if lang=="fr" else " at a Glance")
+    return '<h2 class="merp-rmu-summary-heading">'+html.escape(title,quote=False)+'</h2>'
+def summary_section(names,lang,body):
+    return '<section class="merp-rmu-creation-summary">'+summary_heading(names,lang)+body+'</section>'
 def culture_description(p,lang,full):
     title = "<h1>"+html.escape(p[lang],quote=False)+"</h1>"
-    short = '<section class="merp-rmu-creation-summary">'+intro(p,lang)+summary_html(p,lang)+'</section>'
+    short = summary_section(CULTURAL_SUMMARY_TITLES[p["slug"]],lang,intro(p,lang)+summary_html(p,lang))
     return title+short+(full if full else "")
 region_map = {key:(slug,fr,en) for slug,fr,en,keys in stage["regions"] for key in keys}
 rename = dict(stage["rename"])
@@ -228,9 +264,11 @@ for row in rp["sources"]:
         flags=doc["flags"]["merp-ui"]
         flags["creationSummary"]=summaries_
         for lang in ("fr","en"):
-            h='<section class="merp-rmu-creation-summary"><p>'+html.escape(summaries_[lang]["text"],quote=False)+'</p><p><em>'+html.escape(summaries_[lang].get("traits",""),quote=False)+'</em></p></section>'
+            h=summary_section(RACIAL_SUMMARY_TITLES[key],lang,'<p>'+html.escape(summaries_[lang]["text"],quote=False)+'</p><p><em>'+html.escape(summaries_[lang].get("traits",""),quote=False)+'</em></p>')
             d=loc[lang]["system"]["description"]
-            if '<section class="merp-rmu-creation-summary">' not in d:
+            if '<section class="merp-rmu-creation-summary">' in d:
+                loc[lang]["system"]["description"]=re.sub(r'<section class="merp-rmu-creation-summary">.*?</section>',lambda _:h,d,count=1,flags=re.S)
+            else:
                 end=d.find("</h1>")
                 loc[lang]["system"]["description"]=d[:end+5]+h+d[end+5:] if end>=0 else h+d
         doc["system"]["description"]=loc["fr"]["system"]["description"]

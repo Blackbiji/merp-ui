@@ -5,6 +5,7 @@
 import { loadLanguageSpecializationLabels } from './language-skill-labels.js';
 import { loadSharedSkillRegistry, loadSharedSkillCategoryRegistry } from '../skill-registry.js';
 import { readablePickerLabel, pickerSkillKey, specializationLabel } from './skill-picker-specializations.js';
+import { loreSpecializationLabel } from './lore-selectors.js';
 
 const normalize = value => String(value ?? '').normalize('NFKC').replace(/\s+/g,' ').trim().toLowerCase();
 const nativeCache = new Map();
@@ -89,7 +90,19 @@ export async function loadCreationLabels(lang, { bilingual = false } = {}) {
       const any = value => lookup(cats,value)??lookup(names,value)??lookup(general,value)??lookup(specs,value);
       const skill = value => lookup(names,value)??lookup(general,value)??tidy(value);
       const category = value => lookup(cats,value)??lookup(general,value)??tidy(value);
-      const resolveSpec = (skillName,value) => languageSpec(skillName,tidy(value))??specializationLabel(pickerSkillKey(skillName) ?? pickerSkillKey(tidy(skillName).replace(/\s+\([^()]+\)$/, "")),tidy(value),lang)??lookup(general,value)??lookup(specs,value);
+      function resolveSpec(skillName,value) {
+        const cleanSkill = tidy(skillName);
+        const pair = cleanSkill.match(/^(.*?)\s+\(([^()]+)\)$/);
+        const direct = skills.byName.get(normalize(cleanSkill));
+        const left = pair && skills.byName.get(normalize(pair[1]));
+        const right = pair && skills.byName.get(normalize(pair[2]));
+        const canonical = direct?.canonicalName ?? (left && left === right ? left.canonicalName : cleanSkill);
+        const cleanValue = tidy(value);
+        return languageSpec(skillName,cleanValue)
+          ?? loreSpecializationLabel(canonical,cleanValue,lang)
+          ?? specializationLabel(pickerSkillKey(skillName) ?? pickerSkillKey(cleanSkill.replace(/\s+\([^()]+\)$/, "")),cleanValue,lang)
+          ?? lookup(general,value) ?? lookup(specs,value);
+      }
       const spec = (skillName,value) => resolveSpec(skillName,value)??tidy(value);
       function text(value,kind='auto') {
         const original=String(value??''), clean=tidy(original);

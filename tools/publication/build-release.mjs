@@ -29,6 +29,8 @@ const command=(bin,args,opts={})=>{
   const r=spawnSync(bin,args,{encoding:'utf8',maxBuffer:8*1024*1024,...opts});
   assert.equal(r.status,0,`${bin}: ${r.error?.message||r.stderr||r.stdout}`);return r.stdout;
 };
+// A stable installable archive must never contain a mechanical-only cultural preview.
+command('python3',['tools/publication/apply-southern-cultures.py','--require-editorial','--check'],{stdio:'inherit'});
 assert.equal(mod.id,'merp-ui');assert.equal(mod.version,pkg.version);
 assert.match(mod.version,/^\d+\.\d+\.\d+(?:-rc\.\d+)?$/);
 assert.equal(mod.download,`https://github.com/Blackbiji/merp-ui/releases/download/v${mod.version}/${expectedName}`);

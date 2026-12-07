@@ -1,0 +1,69 @@
+{
+  "key": "fear-of-the-open-sea",
+  "sourceFile": "data/merp-rmu/talents-flaws-v2.json",
+  "folderKey": "flaws-mental",
+  "document": {
+    "name": "Crainte de la haute mer (Fear of the Open Sea)",
+    "type": "talent",
+    "img": "icons/magic/movement/abstract-ribbons-red-orange.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "fear-of-the-open-sea",
+        "collection": "merp-rmu-talents-flaws-v2",
+        "source": "MERP-UI — The Court of Ardor, ICE 2500, §6.16, p. 16",
+        "kind": "flaw",
+        "restrictions": {
+          "cultures": [
+            "Hathoriens",
+            "Hathorians"
+          ]
+        },
+        "descriptionVersion": 2
+      }
+    },
+    "system": {
+      "book": "MERP-RMU",
+      "category": "Discipline",
+      "name": "Fear of the Open Sea",
+      "cost": "-5",
+      "tier": 0,
+      "maxTier": 1,
+      "discount": "x1",
+      "dpSpent": 0,
+      "description": "<h1>Crainte de la haute mer (Fear of the Open Sea)</h1><h2>Description</h2><p>Vous éprouvez une peur profonde à l’idée de vous aventurer en haute mer, loin de tout rivage. La natation, la traversée des fleuves et le cabotage à proximité des côtes ne déclenchent pas cette crainte. Particulièrement répandue chez les Hathoriens, elle peut affecter même les voyageurs les plus courageux.</p><h2>Adaptation MERP-RMU</h2><p>Lorsque vous devez embarquer pour une longue traversée au large, ou lorsque la terre disparaît de votre vue, le MJ peut exiger une Manœuvre de Discipline, dont la difficulté dépend des circonstances. En cas d’échec, vous hésitez à embarquer ou, si vous êtes déjà en mer, vous éprouvez une peur qui entrave les actions exigeant calme et concentration. Le MJ applique les conséquences appropriées au résultat de la manœuvre. Un nouveau jet peut être demandé si les circonstances s’aggravent sensiblement. La crainte cesse d’affecter vos actions lorsque vous retrouvez un rivage visible et des conditions rassurantes. Aucun malus permanent ne s’applique à la natation, au pilotage ou à la navigation côtière.</p>",
+      "skill": null,
+      "attack": null,
+      "filename": "merp_fear-of-the-open-sea.yaml",
+      "modifiers": []
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Crainte de la haute mer (Fear of the Open Sea)",
+      "system": {
+        "description": "<h1>Crainte de la haute mer (Fear of the Open Sea)</h1><h2>Description</h2><p>Vous éprouvez une peur profonde à l’idée de vous aventurer en haute mer, loin de tout rivage. La natation, la traversée des fleuves et le cabotage à proximité des côtes ne déclenchent pas cette crainte. Particulièrement répandue chez les Hathoriens, elle peut affecter même les voyageurs les plus courageux.</p><h2>Adaptation MERP-RMU</h2><p>Lorsque vous devez embarquer pour une longue traversée au large, ou lorsque la terre disparaît de votre vue, le MJ peut exiger une Manœuvre de Discipline, dont la difficulté dépend des circonstances. En cas d’échec, vous hésitez à embarquer ou, si vous êtes déjà en mer, vous éprouvez une peur qui entrave les actions exigeant calme et concentration. Le MJ applique les conséquences appropriées au résultat de la manœuvre. Un nouveau jet peut être demandé si les circonstances s’aggravent sensiblement. La crainte cesse d’affecter vos actions lorsque vous retrouvez un rivage visible et des conditions rassurantes. Aucun malus permanent ne s’applique à la natation, au pilotage ou à la navigation côtière.</p>"
+      }
+    },
+    "en": {
+      "name": "Fear of the Open Sea",
+      "system": {
+        "description": "<h1>Fear of the Open Sea</h1><h2>Description</h2><p>You experience a profound fear of venturing onto the open sea, far from any shore. Swimming, crossing rivers and sailing close to the coast do not trigger this fear. Particularly widespread amongst the Hathorians, it may afflict even the bravest of travellers.</p><h2>MERP-RMU Adaptation</h2><p>When you must embark upon a long sea voyage, or when land disappears from sight, the GM may require a Discipline Manoeuvre, with difficulty determined by the circumstances. On failure, you hesitate to embark or, if already at sea, experience fear that hampers actions requiring calm and concentration. The GM applies consequences appropriate to the manoeuvre result. A further roll may be required if circumstances deteriorate significantly. The fear ceases to hinder your actions once land is visible again and conditions are reassuring. No permanent penalty applies to swimming, piloting or coastal navigation.</p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Défauts — Mentaux"
+    ],
+    "en": [
+      "Flaws — Mental"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "flaws-mental"
+  ]
+}

@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "generate:sources": "python3 tools/publication/build-compendium-source-catalogs.py . data/merp-rmu/compendium-sources",
+    "generate:sources": "npm run prepare:southern-cultures && python3 tools/publication/build-compendium-source-catalogs.py . data/merp-rmu/compendium-sources",
     "verify:sources": "node tools/publication/verify-compendium-source-catalogs.mjs",
     "validate:release": "node .github/ci/validate-release.mjs",
     "test:identity": "node --test tests/identity-compaction.test.mjs",
@@ -16,7 +16,8 @@
     "test:creatures": "node --test tests/creatures-of-middle-earth-folders.test.mjs",
     "test:creature-lore": "node --test tests/creature-lore-single-table.test.mjs tests/creature-lore-window.test.mjs tests/creature-2019-regression.test.mjs",
     "verify:foundry-pack": "node tools/publication/verify-foundry-embedded.mjs",
-    "package:release": "node tools/publication/build-release.mjs"
+    "package:release": "node tools/publication/build-release.mjs",
+    "prepare:southern-cultures": "python3 tools/publication/apply-southern-cultures.py"
   },
   "optionalDependencies": {
     "classic-level": "^2.0.0"

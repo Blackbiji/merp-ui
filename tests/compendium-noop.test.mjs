@@ -152,3 +152,24 @@ test('campaign languages: actual updates rather than matched entries; no duplica
  const again=await syncRmuCampaignLanguages(source,{language:'en'});assert.equal(again.updated,0);assert.equal(again.changed,false);assert.equal(writes,2);
  assert.deepEqual(current.find(x=>x.name==='Custom language'),{name:'Custom language',spoken:true,flags:{custom:1}});
 });
+
+test('Culture picker covers every canonical culture with the correct race', async()=>{
+ const pack=manifest.packs.find(p=>p.name==='merp-rmu-cultures');
+ const picker=readFileSync('scripts/merp-rmu/rmu-picker-overlay.js','utf8');
+ const block=picker.match(/const MERP_CULTURE_RACE_BY_DOCUMENT_ID = Object\.freeze\(\{([\s\S]*?)\}\);/);
+ assert.ok(block,'Culture picker compatibility map missing');
+ const entries=[...block[1].matchAll(/"([^"]+)": "(race-[^"]+)"/g)].map(m=>[m[1],m[2]]);
+ const actual=new Map(entries);
+ assert.equal(actual.size,entries.length,'Duplicate picker ID');
+ assert.equal(actual.size,pack.sources.length,'Picker must cover the complete culture manifest');
+ const counts=new Map();
+ for(const row of pack.sources){
+  const source=await loadCompendiumSource(pack,row);
+  const race=source.document.flags['merp-ui'].raceCanonicalKey;
+  assert.ok(race,row.key);
+  assert.equal(actual.get(row.id),race,row.key);
+  counts.set(race,(counts.get(race)??0)+1);
+ }
+ assert.equal(counts.get('race-humans'),35);
+ assert.equal(counts.get('race-dunedain'),4);
+});

@@ -201,8 +201,8 @@ function styleEmptyTalents(section) {
     element.style.setProperty("font-size", size, "important");
     element.style.setProperty("line-height", heading ? "1.2" : "1.32", "important");
     element.style.setProperty("font-weight", heading ? "600" : "400", "important");
-    element.style.setProperty("color", "#262626", "important");
-    element.style.setProperty("-webkit-text-fill-color", "#262626", "important");
+    element.style.setProperty("color", "var(--rmu-text)", "important");
+    element.style.setProperty("-webkit-text-fill-color", "var(--rmu-text)", "important");
     element.style.setProperty("text-shadow", "none", "important");
   };
   section.style.setProperty("font-family", font, "important");

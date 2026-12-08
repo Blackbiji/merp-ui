@@ -338,11 +338,7 @@ function bindWelcomeActions(message, html) {
 }
 
 export function registerWelcomeChatHooks() {
-  const hook =
-    globalThis.game?.release?.generation >= 13
-      ? "renderChatMessageHTML"
-      : "renderChatMessage";
-  Hooks.on(hook, bindWelcomeActions);
+  Hooks.on("renderChatMessageHTML", bindWelcomeActions);
 }
 
 export async function resetWelcomeChat() {

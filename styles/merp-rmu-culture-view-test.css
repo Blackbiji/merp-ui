@@ -4,28 +4,26 @@
  */
 .rmu-appv2-sheet.rmu-actor-sheet.merp-ui-actor
 select[name="system._cultureViewSelection"] {
-  color-scheme: light !important;
-  background-color: #f7f7f7 !important;
-  color: #202020 !important;
-  -webkit-text-fill-color: #202020 !important;
-  border: 1px solid #969696 !important;
+  background-color: var(--rmu-background-card) !important;
+  color: var(--rmu-text) !important;
+  -webkit-text-fill-color: var(--rmu-text) !important;
+  border: 1px solid var(--rmu-input-border) !important;
   opacity: 1 !important;
 }
 
 .rmu-appv2-sheet.rmu-actor-sheet.merp-ui-actor
 select[name="system._cultureViewSelection"] option {
-  color-scheme: light !important;
-  background-color: #fafafa !important;
-  color: #202020 !important;
-  -webkit-text-fill-color: #202020 !important;
+  background-color: var(--rmu-background-card) !important;
+  color: var(--rmu-text) !important;
+  -webkit-text-fill-color: var(--rmu-text) !important;
   opacity: 1 !important;
 }
 
 .rmu-appv2-sheet.rmu-actor-sheet.merp-ui-actor
 select[name="system._cultureViewSelection"] option:checked {
-  background-color: #cdd6dd !important;
-  color: #202020 !important;
-  -webkit-text-fill-color: #202020 !important;
+  background-color: var(--rmu-table-row-selected) !important;
+  color: var(--rmu-text) !important;
+  -webkit-text-fill-color: var(--rmu-text) !important;
 }
 
 /* On Windows, native option highlight can retain the OS accent color. */

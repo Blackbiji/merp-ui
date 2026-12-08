@@ -55,7 +55,7 @@ jobs:
       - name: Bilingual Lore specialization display
         run: node --test tests/lore-specialization-display.test.mjs
       - name: Hobby scroll regression tests
-        run: node --test tests/hobby-scroll-preservation.test.mjs
+        run: node --test tests/hobby-scroll-preservation.test.mjs tests/spell-profession-identity.test.mjs
       - name: Native RMU theme preset tests
         run: npm run test:rmu-theme
       - name: Actor talents and flaws compact preview

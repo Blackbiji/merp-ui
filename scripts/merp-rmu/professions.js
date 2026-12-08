@@ -3,6 +3,7 @@ import { contentLanguage, localizeManagedDocument } from "./localization.js";
 import { folderParentId } from "./content-folders.js";
 import { cloneRmuDocument, findRmuCompendiumDocument } from "./rmu-adapter.js";
 import { expectedProfessionTechnicalKey } from "./creation-rules.js";
+import { canonicalEmbeddedSpellProfessionName, embeddedSpellProfessionNamePatch } from "./spell-profession-identity.js";
 import { upsertManagedItem } from "./managed-content.js";
 
 const MODULE_ID = "merp-ui";
@@ -217,10 +218,36 @@ export async function forceProfessionChassis({ data = null, notify = false, incl
 
 export async function normalizeEmbeddedProfessionTechnicalKey(item) {
   if (!item?.parent || item.parent.documentName !== "Actor" || item.type !== "profession") return false;
+  const canonical = canonicalEmbeddedSpellProfessionName(item);
+  if (canonical) {
+    const patch = embeddedSpellProfessionNamePatch(item);
+    if (!patch) return false;
+    await item.update(patch, { render: false, merpUiProfessionNormalization: true });
+    return true;
+  }
   const expected = expectedProfessionTechnicalKey(item);
   if (!expected || item.system?.profession === expected) return false;
   await item.update({ "system.profession": expected }, { render: false, merpUiProfessionNormalization: true });
   return true;
+}
+
+// Only canonical name repairs here; no writes to derived fields on startup.
+export async function repairActorSpellListProfessionNames() {
+  if (!game.user?.isGM) return 0;
+  let updated = 0;
+  for (const actor of game.actors ?? []) {
+    for (const item of actor.items ?? []) {
+      const patch = embeddedSpellProfessionNamePatch(item);
+      if (!patch) continue;
+      try {
+        await item.update(patch, { render: false, merpUiProfessionNormalization: true });
+        updated += 1;
+      } catch (error) {
+        console.warn(`${MODULE_ID} | Spell profession identity repair failed`, item.uuid, error);
+      }
+    }
+  }
+  return updated;
 }
 
 export async function repairActorProfessionTechnicalKeys() {

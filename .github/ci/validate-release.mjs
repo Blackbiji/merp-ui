@@ -5,7 +5,7 @@ import {spawnSync} from 'node:child_process';
 const readJSON=path=>JSON.parse(readFileSync(path,'utf8'));
 const mod=readJSON('module.json');
 assert.equal(mod.id,'merp-ui');
-assert.match(mod.version,/^\d+\.\d+\.\d+(?:-rc\.\d+)?$/);
+assert.match(mod.version,/^\d+\.\d+\.\d+(?:-(?:alpha|rc)\.\d+)?$/);
 assert.equal(mod.version,readJSON('package.json').version);
 assert.equal(mod.manifest,'https://raw.githubusercontent.com/Blackbiji/merp-ui/main/module.json');
 assert.equal(mod.download,`https://github.com/Blackbiji/merp-ui/releases/download/v${mod.version}/merp-ui-${mod.version}.zip`);

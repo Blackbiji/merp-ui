@@ -32,7 +32,7 @@ const command=(bin,args,opts={})=>{
 // A stable installable archive must never contain a mechanical-only cultural preview.
 command('python3',['tools/publication/apply-southern-cultures.py','--require-editorial','--check'],{stdio:'inherit'});
 assert.equal(mod.id,'merp-ui');assert.equal(mod.version,pkg.version);
-assert.match(mod.version,/^\d+\.\d+\.\d+(?:-rc\.\d+)?$/);
+assert.match(mod.version,/^\d+\.\d+\.\d+(?:-(?:alpha|rc)\.\d+)?$/);
 assert.equal(mod.download,`https://github.com/Blackbiji/merp-ui/releases/download/v${mod.version}/${expectedName}`);
 assert.equal(mod.packs.length,11);
 for(const pack of mod.packs){

@@ -1,3 +1,5 @@
+import { canonicalEmbeddedSpellProfessionName } from "./spell-profession-identity.js";
+
 const PROFESSION_TECHNICAL_KEYS = new Map([
   ["Magicien", "Magician"],
   ["Soigneur", "Soigneur"],
@@ -113,7 +115,7 @@ export function normalizedSpellListIdentity(value) {
 
 export function actorProfessionTechnicalName(actor) {
   const professionItem = [...(actor?.items ?? [])].find((entry) => entry.type === "profession");
-  return professionItem?.system?.profession ?? professionItem?.name ?? actor?.system?._profession?.profession ?? actor?.system?._profession?.name ?? "";
+  return canonicalEmbeddedSpellProfessionName(professionItem) ?? professionItem?.system?.profession ?? professionItem?.name ?? actor?.system?._profession?.profession ?? actor?.system?._profession?.name ?? "";
 }
 
 

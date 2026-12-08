@@ -9,6 +9,7 @@ import { loadCreationLabels } from "./creation-skill-labels.js";
 import { contentLanguage } from "./localization.js";
 import { readablePickerLabel } from "./skill-picker-specializations.js";
 import { WHITFORD_HOBBY_QUOTAS } from "./whitford-hobby-quotas.js";
+import { captureHobbyScroll, restoreHobbyScroll } from "./hobby-scroll-preservation.js";
 
 const MODULE = "merp-ui";
 const FLAG = "whitfordHobbyElections";
@@ -34,6 +35,46 @@ const WORDS = {
 };
 const t = k => WORDS[contentLanguage()==="fr"?"fr":"en"][k];
 const applying = new Set();
+const pendingScroll = new WeakMap();
+const scrollBoundRoots = new WeakSet();
+
+function rememberHobbyScroll(sheet, culture, slot) {
+  return { cultureId: culture.id, actorId: sheet.document.id, snapshot: captureHobbyScroll(slot, sheet.element) };
+}
+function resumeHobbyScroll(sheet) {
+  const state = pendingScroll.get(sheet);
+  if (!state) return;
+  if (state.actorId !== sheet.document.id || state.cultureId !== hobbyCulture(sheet.document)?.id || Number(sheet.document.system.view) !== 0 || Date.now() > state.until) {
+    pendingScroll.delete(sheet);
+    return;
+  }
+  const restore = () => {
+    if (pendingScroll.get(sheet) !== state || Date.now() > state.until) return;
+    const root = sheet.element;
+    const slot = root?.querySelector(".merp-whitford-hobbies");
+    if (slot?.isConnected) restoreHobbyScroll(slot, root, state.snapshot);
+  };
+  restore();
+  if (!state.scheduled) {
+    state.scheduled = true;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      state.scheduled = false;
+      restore();
+    }));
+  }
+}
+async function saveHobbyRows(sheet, culture, rows, position) {
+  const state = { ...position, until: Date.now() + 1500, scheduled: false };
+  if (state.snapshot.length) pendingScroll.set(sheet, state);
+  try {
+    await culture.setFlag(MODULE, FLAG, rows);
+    resumeHobbyScroll(sheet);
+  } catch (error) {
+    if (pendingScroll.get(sheet) === state) pendingScroll.delete(sheet);
+    throw error;
+  }
+}
+
 let nativeDialog;
 let skillsLib;
 let cultureLib;
@@ -150,7 +191,7 @@ async function pickSkill(culture) {
   if (!Number.isInteger(result) || !ordered[result]) return null;
   return {category:ordered[result].system.category,skillName:ordered[result].system.name};
 }
-async function addHobby(sheet, culture) {
+async function addHobby(sheet, culture, position) {
   const limit = hobbyLimit(culture);
   if (used(elections(culture)) >= limit) return;
   const selected = await pickSkill(culture);
@@ -183,9 +224,9 @@ async function addHobby(sheet, culture) {
     existing.ranks = current + 1;
   } else rows.push(row);
   if (used(rows) > currentLimit) return;
-  await culture.setFlag(MODULE,FLAG,rows);
+  await saveHobbyRows(sheet, culture, rows, position);
 }
-async function updateHobby(culture, index, newRanks) {
+async function updateHobby(sheet, culture, index, newRanks, position) {
   const rows = foundry.utils.deepClone(elections(culture));
   if (!rows[index]) return;
   const amount = Number(newRanks);
@@ -193,7 +234,7 @@ async function updateHobby(culture, index, newRanks) {
   rows[index].ranks = amount;
   const clean = rows.filter(r=>r.ranks>0);
   if (used(clean)>hobbyLimit(culture)) return false;
-  await culture.setFlag(MODULE,FLAG,clean);
+  await saveHobbyRows(sheet, culture, clean, position);
   return true;
 }
 function renderHobbies(sheet) {
@@ -214,6 +255,12 @@ function renderHobbies(sheet) {
       `<div class="merp-whitford-hobbies__line"><span data-merp-hobby-label="${i}">${escapeHTML(translate("RMU.SkillCategory.",r.skillCategory))} — ${escapeHTML(translate("RMU.Skills.",r.skillName))}${r.specialization?" : "+escapeHTML(translate("RMU.Specializations.",r.specialization)):""}</span><label>${escapeHTML(t("ranks"))} <span class="merp-whitford-hobbies__spinner"><input type="number" data-hobby-rank="${i}" min="0" max="2" step="1" value="${r.ranks}"></span></label><button type="button" data-hobby-remove="${i}" title="${escapeHTML(t("remove"))}">✕</button></div>`).join("") : `<em>${escapeHTML(t("none"))}</em>`}</div>
     <button type="button" class="merp-whitford-hobbies__add" ${remaining ? "" : "disabled"}>+ ${escapeHTML(t("add"))}</button>`;
   table.insertAdjacentElement("afterend",slot);
+  if (!scrollBoundRoots.has(root)) {
+    scrollBoundRoots.add(root);
+    for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+      root.addEventListener(type, () => pendingScroll.delete(sheet), {capture:true, passive:true});
+    }
+  }
   const lang = contentLanguage();
   loadCreationLabels(lang).then(labels => {
     if (!slot.isConnected || contentLanguage() !== lang) return;
@@ -223,9 +270,9 @@ function renderHobbies(sheet) {
     }
   }).catch(error => console.warn("merp-ui | Hobby labels",error));
   const add = slot.querySelector(".merp-whitford-hobbies__add");
-  add?.addEventListener("click",()=>{add.disabled=true;addHobby(sheet,culture).catch(e=>{console.error("merp-ui | Hobby",e);ui.notifications.error(t("error"));}).finally(()=>{if(add.isConnected)add.disabled=false;});});
-  for (const field of slot.querySelectorAll("[data-hobby-rank]")) field.addEventListener("change",()=>updateHobby(culture,+field.dataset.hobbyRank,field.value).then(ok=>{if(ok===false) {field.value=elections(culture)[+field.dataset.hobbyRank]?.ranks??0;ui.notifications.warn(t("limit"));}}).catch(console.error));
-  for (const button of slot.querySelectorAll("[data-hobby-remove]")) button.addEventListener("click",()=>updateHobby(culture,+button.dataset.hobbyRemove,0).catch(console.error));
+  add?.addEventListener("click",()=>{add.disabled=true;addHobby(sheet,culture,rememberHobbyScroll(sheet,culture,slot)).catch(e=>{console.error("merp-ui | Hobby",e);ui.notifications.error(t("error"));}).finally(()=>{if(add.isConnected)add.disabled=false;});});
+  for (const field of slot.querySelectorAll("[data-hobby-rank]")) field.addEventListener("change",()=>updateHobby(sheet,culture,+field.dataset.hobbyRank,field.value,rememberHobbyScroll(sheet,culture,slot)).then(ok=>{if(ok===false) {field.value=elections(culture)[+field.dataset.hobbyRank]?.ranks??0;ui.notifications.warn(t("limit"));}}).catch(console.error));
+  for (const button of slot.querySelectorAll("[data-hobby-remove]")) button.addEventListener("click",()=>updateHobby(sheet,culture,+button.dataset.hobbyRemove,0,rememberHobbyScroll(sheet,culture,slot)).catch(console.error));
 }
 async function applyHobbies(actor, culture) {
   if (!culture || culture.flags?.[MODULE]?.[APPLIED] === true) return;
@@ -273,7 +320,7 @@ export async function installWhitfordHobbies() {
   const nativeRender=proto._onRender;
   proto._onRender=function(...args) {
     const result=nativeRender.apply(this,args);
-    try{renderHobbies(this);}catch(e){console.warn("merp-ui | Panneau Hobby indisponible",e);}
+    try{renderHobbies(this);resumeHobbyScroll(this);}catch(e){console.warn("merp-ui | Panneau Hobby indisponible",e);}
     return result;
   };
   const nativeFinish=proto._onFinishDevelopment;

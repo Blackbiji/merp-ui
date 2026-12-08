@@ -824,8 +824,7 @@ Hooks.on("createChatMessage", async (message) => {
   setTimeout(() => processSCRMessage(message), 0);
 });
 
-const chatRenderHook = globalThis.game?.release?.generation >= 13 ? "renderChatMessageHTML" : "renderChatMessage";
-Hooks.on(chatRenderHook, (message, html) => bindMagicChatButtons(message, html));
+Hooks.on("renderChatMessageHTML", (message, html) => bindMagicChatButtons(message, html));
 
 Hooks.once("ready", () => {
   installGlobalCorruptionObserver();

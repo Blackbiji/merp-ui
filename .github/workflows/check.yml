@@ -54,6 +54,10 @@ jobs:
         run: npm run test:ui
       - name: Bilingual Lore specialization display
         run: node --test tests/lore-specialization-display.test.mjs
+      - name: Hobby scroll regression tests
+        run: node --test tests/hobby-scroll-preservation.test.mjs
+      - name: Native RMU theme preset tests
+        run: npm run test:rmu-theme
       - name: Actor talents and flaws compact preview
         run: npm run test:talent-sheet
       - name: Native racial sizes

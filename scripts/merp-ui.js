@@ -16,6 +16,7 @@ import { applyCreationTalentTypography } from "./merp-rmu/creation-talents-typog
 import { localizeDunedainCreationTalentRows } from "./merp-rmu/dunedain-racial-talents.js";
 import { installMerpCompendiumAppearanceRecovery } from "./merp-rmu/compendium-appearance-recovery.js";
 import { decorateMerpLoreTableWindow } from "./merp-rmu/lore-table-window.js";
+import { defaultRmuTheme, registerRmuThemeSettings, registerRmuTheme } from "./merp-rmu/rmu-theme-preset.js";
 
 const MODULE_ID = "merp-ui";
 const CATALOG_PATH = `modules/${MODULE_ID}/assets/catalog.json`;
@@ -265,9 +266,7 @@ function applyThemeClass(app, html) {
   }
 
   if (detection.isActor) {
-    scheduleRmuActorNeutralization(app, html);
     scheduleActorSkillDisplay(app, html);
-    requestAnimationFrame(() => polishRmuActorFirstPage(app, html));
 
     console.debug(`${MODULE_ID} | Thème Actor appliqué`, {
       app: app?.constructor?.name,
@@ -416,128 +415,6 @@ function scheduleCharacterCreationLocalization(app, html) {
     requestAnimationFrame(run);
     setTimeout(run, 120);
     setTimeout(run, 450);
-  }
-}
-
-
-function parseCssRgb(value) {
-  const match = String(value ?? "").match(
-    /rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)(?:[,\s/]+([\d.]+))?\s*\)/
-  );
-  if (!match) return null;
-
-  return {
-    r: Number(match[1]),
-    g: Number(match[2]),
-    b: Number(match[3]),
-    a: match[4] === undefined ? 1 : Number(match[4])
-  };
-}
-
-function luminance({ r, g, b }) {
-  return (0.2126 * r) + (0.7152 * g) + (0.0722 * b);
-}
-
-function isRmuBlue({ r, g, b, a = 1 }) {
-  if (a < 0.15) return false;
-
-  const clearlyBlue =
-    b >= 75 &&
-    b > r * 1.18 &&
-    b > g * 1.06;
-
-  const darkNavy =
-    b >= 45 &&
-    b > r * 1.35 &&
-    b > g * 1.12 &&
-    luminance({ r, g, b }) < 120;
-
-  return clearlyBlue || darkNavy;
-}
-
-function shouldIgnoreGreyPass(element) {
-  return element.matches?.(
-    [
-      "i",
-      "svg",
-      "path",
-      ".fa",
-      ".fas",
-      ".far",
-      ".fal",
-      ".fat",
-      ".fad",
-      ".fab",
-      ".fa-solid",
-      ".fa-regular",
-      ".fa-brands",
-      "[class^='fa-']",
-      "[class*=' fa-']",
-      ".badge",
-      ".tag",
-      ".pro",
-      ".roy",
-      ".success",
-      ".danger",
-      ".warning"
-    ].join(",")
-  );
-}
-
-function neutralizeRmuActorColors(root) {
-  if (!(root instanceof HTMLElement)) return;
-
-  const elements = [root, ...root.querySelectorAll("*")];
-
-  for (const element of elements) {
-    if (!(element instanceof HTMLElement) || shouldIgnoreGreyPass(element)) continue;
-
-    const style = getComputedStyle(element);
-    const background = parseCssRgb(style.backgroundColor);
-    const color = parseCssRgb(style.color);
-
-    if (background && isRmuBlue(background)) {
-      const isLargeSurface =
-        element.clientWidth > 180 ||
-        element.clientHeight > 34 ||
-        /header|banner|section|category|group|panel|status|filter|resource/i.test(
-          element.className
-        );
-
-      element.classList.add(
-        isLargeSurface ? "merp-ui-grey-surface" : "merp-ui-grey-surface-soft"
-      );
-    }
-
-    /*
-     * Texte clair sur fond clair : cas observé dans « Traits supplémentaires ».
-     * On ne corrige que les éléments textuels de petite taille.
-     */
-    if (
-      color &&
-      background &&
-      color.a > 0.5 &&
-      luminance(color) > 205 &&
-      luminance(background) > 165 &&
-      element.children.length <= 2
-    ) {
-      element.classList.add("merp-ui-dark-text");
-    }
-  }
-}
-
-function scheduleRmuActorNeutralization(app, html) {
-  const roots = getApplicationRoots(app, html);
-
-  for (const root of roots) {
-    if (!root.classList.contains("merp-ui-actor")) continue;
-
-    requestAnimationFrame(() => {
-      neutralizeRmuActorColors(root);
-
-      setTimeout(() => neutralizeRmuActorColors(root), 120);
-      setTimeout(() => neutralizeRmuActorColors(root), 450);
-    });
   }
 }
 
@@ -701,232 +578,6 @@ async function migrateWorldIconsToWebp({
 }
 
 
-function normalizeMerpUiLabel(text) {
-  return String(text ?? "")
-    .replace(/\s+/g, " ")
-    .replace(/[:.]+$/g, "")
-    .trim()
-    .toLocaleLowerCase("fr");
-}
-
-function findNearestRow(element, root) {
-  let current = element;
-
-  while (
-    current &&
-    current !== root &&
-    current.parentElement !== root
-  ) {
-    const parent = current.parentElement;
-    if (!parent) break;
-
-    const rect = parent.getBoundingClientRect();
-    const childCount = parent.children.length;
-
-    if (
-      childCount >= 2 &&
-      rect.width >= 100 &&
-      rect.height <= 55
-    ) {
-      return parent;
-    }
-
-    current = parent;
-  }
-
-  return element.parentElement;
-}
-
-function findTextElement(root, acceptedLabels) {
-  const accepted = new Set(
-    acceptedLabels.map((label) => normalizeMerpUiLabel(label))
-  );
-
-  return [...root.querySelectorAll(
-    "label, span, div, p, strong, em, button, input"
-  )].find((element) => {
-    if (!(element instanceof HTMLElement)) return false;
-
-    const value =
-      element instanceof HTMLInputElement
-        ? element.value
-        : element.textContent;
-
-    return accepted.has(normalizeMerpUiLabel(value));
-  }) ?? null;
-}
-
-function tagPrimaryResourceStack(root) {
-  const definitions = [
-    { key: "pv", labels: ["PV"] },
-    { key: "pp", labels: ["PP"] },
-    { key: "vdb", labels: ["VDB"] },
-    { key: "initiative", labels: ["Initiative"] }
-  ];
-
-  const rows = [];
-
-  for (const definition of definitions) {
-    const label = findTextElement(root, definition.labels);
-    if (!label) continue;
-
-    const row = findNearestRow(label, root);
-    if (!(row instanceof HTMLElement)) continue;
-
-    row.classList.add("merp-ui-resource-row");
-    label.classList.add("merp-ui-resource-label");
-    label.dataset.merpUiResource = definition.key;
-
-    const valueCandidate = [...row.children].find((child) => {
-      return (
-        child !== label &&
-        !child.contains(label) &&
-        child instanceof HTMLElement
-      );
-    });
-
-    if (valueCandidate instanceof HTMLElement) {
-      valueCandidate.classList.add("merp-ui-resource-value");
-    }
-
-    rows.push(row);
-  }
-
-  if (rows.length < 3) return;
-
-  let commonParent = rows[0].parentElement;
-  while (
-    commonParent &&
-    !rows.every((row) => commonParent.contains(row))
-  ) {
-    commonParent = commonParent.parentElement;
-  }
-
-  if (commonParent instanceof HTMLElement) {
-    commonParent.classList.add(
-      "merp-ui-primary-resource-stack",
-      "merp-ui-actor-header-polish"
-    );
-  }
-}
-
-function tagActorHeaderFields(root) {
-  const actorName = findTextElement(root, [
-    root.closest?.(".application")?.querySelector?.(".window-title")?.textContent ?? ""
-  ]);
-
-  const nameInput = [...root.querySelectorAll('input[type="text"]')].find(
-    (input) => input.value === root.closest?.(".application")?.document?.name
-  );
-
-  if (nameInput instanceof HTMLElement) {
-    nameInput.classList.add("merp-ui-actor-name-field");
-  }
-
-  const sizeLabels = ["Minuscule", "Petit", "Moyen", "Grand", "Énorme", "Gigantesque"];
-  const sizeField = findTextElement(root, sizeLabels);
-  if (sizeField instanceof HTMLElement) {
-    sizeField.classList.add("merp-ui-actor-size-field");
-  }
-
-  const levelButton = findTextElement(root, ["Changement de Niveau"]);
-  if (levelButton instanceof HTMLElement) {
-    const button = levelButton.closest("button") ?? levelButton;
-    button.classList.add("merp-ui-level-change-button");
-  }
-
-  const levelLabel = findTextElement(root, ["Niveau"]);
-  if (levelLabel instanceof HTMLElement) {
-    levelLabel.classList.add("merp-ui-level-label");
-    const row = findNearestRow(levelLabel, root);
-    row?.classList?.add("merp-ui-actor-header-polish");
-  }
-
-  const xpLabel = findTextElement(root, ["PX"]);
-  if (xpLabel instanceof HTMLElement) {
-    xpLabel.classList.add("merp-ui-level-label");
-  }
-}
-
-function tagSupplementaryTraits(root) {
-  const heading = findTextElement(root, [
-    "Traits supplémentaires",
-    "Traits Supplementaires",
-    "Additional Traits"
-  ]);
-
-  if (!(heading instanceof HTMLElement)) return;
-
-  let section = heading.closest(
-    "section, article, fieldset, .panel, .section, .category, .group"
-  );
-
-  if (!(section instanceof HTMLElement)) {
-    section = heading.parentElement?.parentElement ?? heading.parentElement;
-  }
-
-  if (!(section instanceof HTMLElement)) return;
-
-  section.classList.add("merp-ui-supplementary-traits");
-
-  const rows = [...section.querySelectorAll(
-    ".form-group, .form-field, .field, .property, .trait, .trait-row, dl > div"
-  )];
-
-  for (const row of rows) {
-    if (!(row instanceof HTMLElement)) continue;
-
-    const children = [...row.children].filter(
-      (child) => child instanceof HTMLElement
-    );
-
-    if (children.length < 2) continue;
-
-    row.classList.add("merp-ui-trait-row");
-    children[0].classList.add("merp-ui-trait-label");
-    children[1].classList.add("merp-ui-trait-value");
-  }
-
-  /*
-   * Fallback pour les structures sans classes sémantiques :
-   * on détecte les couples label/valeur voisins.
-   */
-  if (!section.querySelector(".merp-ui-trait-row")) {
-    const labels = [...section.querySelectorAll("label, dt")];
-
-    for (const label of labels) {
-      if (!(label instanceof HTMLElement)) continue;
-
-      const row = findNearestRow(label, section);
-      if (!(row instanceof HTMLElement)) continue;
-
-      const children = [...row.children].filter(
-        (child) => child instanceof HTMLElement
-      );
-      if (children.length < 2) continue;
-
-      row.classList.add("merp-ui-trait-row");
-      children[0].classList.add("merp-ui-trait-label");
-      children[1].classList.add("merp-ui-trait-value");
-    }
-  }
-}
-
-function polishRmuActorFirstPage(app, html) {
-  const roots = getApplicationRoots(app, html);
-
-  for (const root of roots) {
-    if (!root.classList.contains("merp-ui-actor")) continue;
-
-    root.classList.add("merp-ui-actor-header-polish");
-    tagPrimaryResourceStack(root);
-    tagActorHeaderFields(root);
-    tagSupplementaryTraits(root);
-  }
-}
-
-
-
 let merpRmuLanguageModulePromise = null;
 
 async function requestMerpRmuContentLanguageDirect(value, options = {}) {
@@ -966,7 +617,11 @@ Hooks.once("init", () => {
       reason: "setting-onchange"
     })
   });
+  registerRmuThemeSettings();
+  registerRmuTheme();
 });
+
+Hooks.once("ready", defaultRmuTheme);
 
 Hooks.once("ready", async () => {
   typographyState = await loadPragRoman({ force: true });

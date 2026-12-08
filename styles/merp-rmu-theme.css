@@ -1,0 +1,423 @@
+/* ========================================================================= */
+/* MERP-UI — Thème RMU « MERP-ui Adventure » (classe theme-merp)             */
+/* ========================================================================= */
+
+/*
+ * Clair : gris neutres, bandeaux anthracite, boutons et liens or MERP. Sombre : la boîte MERP d'ICE, cadre rouge ICE,
+ * lettrage indigo, ciel de terre cuite, crème et bruns de la terre.
+ * scripts/merp-rmu/rmu-theme-preset.js inscrit les thèmes dans la boîte de RMU
+ * (hook rmu.registerThemes). Chaque mode déclare ses rampes d'accent, choisies à
+ * la main : RMU ne calcule pas une nuance déclarée. Les --merp-picker-* sont propres
+ * à MERP-UI : titre et intertitres des journaux et sélecteurs (merp-rmu-sheets.css).
+ */
+
+body.theme-merp {
+  --rmu-accent-color1-base: #8a7150;
+  --rmu-accent-color2-base: #a27b39;
+}
+
+body.theme-light.theme-merp {
+  --rmu-accent-color1-base: #888888;
+
+  --rmu-accent-color1-050: #f3f3f3;
+  --rmu-accent-color1-100: #e1e1e1;
+  --rmu-accent-color1-200: #cfcfcf;
+  --rmu-accent-color1-300: #b8b8b8;
+  --rmu-accent-color1-400: #a0a0a0;
+  --rmu-accent-color1-500: #888888;
+  --rmu-accent-color1-600: #747474;
+  --rmu-accent-color1-700: #5f5f5f;
+  --rmu-accent-color1-800: #4b4b4b;
+  --rmu-accent-color1-900: #363636;
+  --rmu-accent-color1-1000: #1b1b1b;
+  --rmu-accent-color2-050: #f6f2eb;
+  --rmu-accent-color2-100: #efe4cc;
+  --rmu-accent-color2-200: #d9c49a;
+  --rmu-accent-color2-300: #c7b088;
+  --rmu-accent-color2-400: #b59561;
+  --rmu-accent-color2-500: #a27b39;
+  --rmu-accent-color2-600: #856629;
+  --rmu-accent-color2-700: #735826;
+  --rmu-accent-color2-800: #59441f;
+  --rmu-accent-color2-900: #413117;
+  --rmu-accent-color2-1000: #20190b;
+
+  --rmu-background-canvas: #e8e8e8;
+  --rmu-background-card: #f1f1ef;
+  --rmu-background-card-wrapper: #e5e6e0;
+  --rmu-background-card-wrapper-legend: #333333;
+  --rmu-text-card-wrapper-legend: #fafafa;
+  --rmu-background-option-hover: #d0d0d0;
+  --rmu-background-hr: #8d8d8d;
+
+  --rmu-text-strong: #161616;
+  --rmu-text: #202020;
+  --rmu-text-muted: #565656;
+  --rmu-text-hyperlink: #6f5423;
+  --rmu-text-stat-gain-changes: #666666;
+
+  --rmu-background-level0: #e8e8e8;
+  --rmu-background-level1: #d0d0d0;
+  --rmu-background-level2: #f5f5f5;
+  --rmu-background-level3: #fafafa;
+  --rmu-header-text: #202020;
+  --rmu-action-icon-inverse: #333333;
+
+  --rmu-border: #8d8d8d;
+  --rmu-image-border: #b9b9b9;
+  --rmu-input-border: #8d8d8d;
+  --rmu-selected-border: #5f5f5f;
+  --rmu-scrollbar-color: #5f5f5f;
+  --rmu-scrollbar-track: #dddddd;
+  --rmu-table-row-border: #cfcfcf;
+  --rmu-table-row-selected: #e8e8e8;
+  --rmu-box-shadow: #303030;
+
+  --rmu-action-background: #735826;
+  --rmu-action-border: #d9c49a;
+  --rmu-action-icon: #735826;
+  --rmu-checkbox-checked: #6f6f6f;
+  --rmu-color-shadow: #d9c49a;
+
+  --rmu-note-background: #f1ebdf;
+  --rmu-content-link-background: #efe4cc;
+  --rmu-content-like-border-color: #a27b39;
+
+  --rmu-prose-editor-background: #e8e8e8;
+  --rmu-prose-editor-button-background-active: #b9b9b9;
+
+  --rmu-tab-background-ribbon: #333333;
+  --rmu-tab-active-ribbon: #fafafa;
+  --rmu-tab-inactive-ribbon: #d0d0d0;
+  --rmu-tab-sidebar-text: #fafafa;
+
+  --rmu-border-focus: 1px solid #dddddd;
+
+  --rmu-chat-background: #ececec;
+  --rmu-chat-background-level0: #dddddd;
+  --rmu-chat-primary-background-level1: #4a4a4a;
+  --rmu-chat-secondary-background-level1: #735826;
+  --rmu-chat-primary-background-level2: #f7f7f7;
+  --rmu-chat-secondary-background-level2: #f6f2eb;
+  --rmu-chat-whisper-background: #efe4cc;
+  --rmu-chat-sidebar-primary-background: #4a4a4a;
+  --rmu-chat-sidebar-secondary-background: #735826;
+  --rmu-chat-message-sender: #4a4a4a;
+
+  --rmu-combatant-name: #4a4a4a;
+  --rmu-combat-window-header-background: #363636;
+  --rmu-combat-window-header-text: #fafafa;
+  --rmu-combat-header-background: #4a4a4a;
+  --rmu-combat-header-text: #fafafa;
+  --rmu-combat-button-text: #735826;
+  --rmu-combat-control-button-background: #363636;
+  --rmu-combat-control-button-border: #d9c49a;
+  --rmu-ct-ap-chip-border: #a27b39;
+  --rmu-token-background: #ececec;
+
+  --merp-picker-header-start: #e4dac7;
+  --merp-picker-header-end: #cdbd9f;
+  --merp-picker-section-heading: #e3d6be;
+  --merp-picker-paper: #f4f0e6;
+  --merp-picker-paper-alt: #e7dfd0;
+  --merp-picker-ink: #29241e;
+  --merp-picker-border: #a38b68;
+  --merp-picker-accent: #80613b;
+  --merp-picker-selected: #d8c8a9;
+  --merp-legend-background: #333333;
+  --merp-legend-text: #f0f0f0;
+}
+
+body.theme-dark.theme-merp {
+  --rmu-accent-color1-050: #f6efe2;
+  --rmu-accent-color1-100: #ebdfc6;
+  --rmu-accent-color1-200: #d1b597;
+  --rmu-accent-color1-300: #c2a577;
+  --rmu-accent-color1-400: #a07b5d;
+  --rmu-accent-color1-500: #8e654a;
+  --rmu-accent-color1-600: #7f5133;
+  --rmu-accent-color1-700: #633f29;
+  --rmu-accent-color1-800: #4a2c1c;
+  --rmu-accent-color1-900: #361809;
+  --rmu-accent-color1-1000: #1a0b04;
+
+  --rmu-accent-color2-050: #f9e9e1;
+  --rmu-accent-color2-100: #f0cdbb;
+  --rmu-accent-color2-200: #e2a487;
+  --rmu-accent-color2-300: #d08767;
+  --rmu-accent-color2-400: #c25a3a;
+  --rmu-accent-color2-500: #a62a1f;
+  --rmu-accent-color2-600: #952217;
+  --rmu-accent-color2-700: #7a1c12;
+  --rmu-accent-color2-800: #5c150d;
+  --rmu-accent-color2-900: #3d0e08;
+  --rmu-accent-color2-1000: #230702;
+
+  --rmu-background-canvas: #120b07;
+  --rmu-background-card: #1e140e;
+  --rmu-background-card-wrapper: #2c1d14;
+  --rmu-background-card-wrapper-legend: #a62a1f;
+  --rmu-background-button: #a62a1f;
+  --rmu-background-button-active: #7a1c12;
+  --rmu-background-option-hover: #36251a;
+  --rmu-background-hr: #633f29;
+
+  --rmu-text-strong: #fbf3e2;
+  --rmu-text: #efe2c6;
+  --rmu-text-muted: #b9a487;
+  --rmu-text-hyperlink: #e2a487;
+  --rmu-text-stat-gain-changes: #666666;
+
+  --rmu-background-level0: #0a0604;
+  --rmu-background-level1: #36251a;
+  --rmu-background-level2: #170f0a;
+  --rmu-background-level3: #261a12;
+
+  --rmu-border: #633f29;
+  --rmu-image-border: #8e654a;
+  --rmu-input-border: #4a2c1c;
+  --rmu-selected-border: #d08767;
+  --rmu-scrollbar-color: #633f29;
+  --rmu-scrollbar-track: #1e140e;
+  --rmu-table-row-border: #2c1d14;
+  --rmu-table-row-selected: #3e2418;
+  --rmu-box-shadow: #000000;
+
+  --rmu-action-background: #a62a1f;
+  --rmu-action-border: #d08767;
+  --rmu-action-icon: #e2a487;
+  --rmu-action-icon-inverse: #fbf3e2;
+  --rmu-checkbox-checked: #a62a1f;
+  --rmu-color-shadow: #d08767;
+
+  --rmu-note-background: #2e1a12;
+  --rmu-content-link-background: #2e1a12;
+
+  --rmu-prose-editor-background: #2c1d14;
+  --rmu-prose-editor-button-background-active: #4a2c1c;
+
+  --rmu-tab-background-ribbon: #343156;
+  --rmu-tab-active-ribbon: #fbf3e2;
+  --rmu-tab-inactive-ribbon: #e6d6c0;
+  --rmu-tab-sidebar-text: #fbf3e2;
+
+  --rmu-border-focus: 1px solid #36251a;
+
+  --rmu-chat-primary-background-level1: #36251a;
+  --rmu-chat-secondary-background-level1: #343156;
+  --rmu-chat-primary-background-level2: #170f0a;
+  --rmu-chat-secondary-background-level2: #15141f;
+  --rmu-chat-primary-background-level3: #261a12;
+  --rmu-chat-secondary-background-level3: #1f1d2e;
+  --rmu-chat-whisper-background: #1f1d2e;
+  --rmu-chat-sidebar-primary-background: #a62a1f;
+  --rmu-chat-sidebar-secondary-background: #343156;
+  --rmu-chat-message-sender: #e2a487;
+  --rmu-chat-image-background: #633f29;
+  --rmu-chat-image-border: #4a2c1c;
+
+  --rmu-combatant-name: #efe2c6;
+  --rmu-combat-window-header-background: #a62a1f;
+  --rmu-combat-header-background: #343156;
+  --rmu-combat-button-text: #e2a487;
+  --rmu-combat-control-button-background: #261a12;
+  --rmu-combat-control-button-border: #d08767;
+  --rmu-token-background: #36251a;
+
+  --merp-picker-header-start: #a62a1f;
+  --merp-picker-header-end: #7a1c12;
+  --merp-picker-section-heading: #2c1d14;
+}
+
+/* ========================================================================= */
+/* MERP-UI — Thème RMU « MERP-ui Nazgul » (classe theme-merp-nazgul)         */
+/* ========================================================================= */
+
+/*
+ * Lords of Middle-earth II : le Cavalier noir sous un ciel de soufre. Pierre et
+ * fumée pour les surfaces, soufre pour les accents, rouge des ailes pour les
+ * boutons du mode clair et les titres de section du mode sombre.
+ */
+
+body.theme-merp-nazgul {
+  --rmu-accent-color1-base: #6e6964;
+  --rmu-accent-color2-base: #b2a459;
+
+  --rmu-accent-color1-050: #f2f0ee;
+  --rmu-accent-color1-100: #ddd9d6;
+  --rmu-accent-color1-200: #c3bdba;
+  --rmu-accent-color1-300: #a9a2a0;
+  --rmu-accent-color1-400: #98908f;
+  --rmu-accent-color1-500: #6e6964;
+  --rmu-accent-color1-600: #4d4742;
+  --rmu-accent-color1-700: #3c3430;
+  --rmu-accent-color1-800: #2f2928;
+  --rmu-accent-color1-900: #1c1615;
+  --rmu-accent-color1-1000: #0d090a;
+
+  --rmu-accent-color2-050: #f8f6dc;
+  --rmu-accent-color2-100: #f0edb8;
+  --rmu-accent-color2-200: #e6e28a;
+  --rmu-accent-color2-300: #dcd759;
+  --rmu-accent-color2-400: #c5bd50;
+  --rmu-accent-color2-500: #b2a459;
+  --rmu-accent-color2-600: #998b45;
+  --rmu-accent-color2-700: #867543;
+  --rmu-accent-color2-800: #5e5432;
+  --rmu-accent-color2-900: #3d3620;
+  --rmu-accent-color2-1000: #1f1b10;
+}
+
+body.theme-light.theme-merp-nazgul {
+  --rmu-background-canvas: #c9c4c1;
+  --rmu-background-card: #eeebe9;
+  --rmu-background-card-wrapper: #dcd8d5;
+  --rmu-background-card-wrapper-legend: #1c1615;
+  --rmu-background-button: #6b3227;
+  --rmu-background-button-active: #4a2b21;
+  --rmu-background-option-hover: #e9e6c4;
+  --rmu-background-hr: #b2a459;
+
+  --rmu-text-strong: #0d090a;
+  --rmu-text: #241e1d;
+  --rmu-text-muted: #5d5550;
+  --rmu-text-hyperlink: #6b3227;
+  --rmu-text-stat-gain-changes: #666666;
+
+  --rmu-background-level0: #dcd8d5;
+  --rmu-background-level1: #1c1615;
+  --rmu-background-level2: #eeebe9;
+  --rmu-background-level3: #f6f4f2;
+
+  --rmu-border: #a59e98;
+  --rmu-image-border: #c4beb7;
+  --rmu-input-border: #a59e98;
+  --rmu-selected-border: #867543;
+  --rmu-scrollbar-color: #a59e98;
+  --rmu-scrollbar-track: #dcd8d5;
+  --rmu-table-row-border: #d2cdc9;
+  --rmu-table-row-selected: #ebe7b3;
+  --rmu-box-shadow: #1c1615;
+
+  --rmu-action-background: #6b3227;
+  --rmu-action-border: #d2cdc9;
+  --rmu-action-icon: #6b3227;
+  --rmu-action-icon-inverse: #eeebe9;
+  --rmu-checkbox-checked: #6b3227;
+  --rmu-color-shadow: #dcd759;
+
+  --rmu-note-background: #ebe7c8;
+  --rmu-content-link-background: #ebe7c8;
+  --rmu-content-like-border-color: #a59e98;
+
+  --rmu-prose-editor-background: #dcd8d5;
+  --rmu-prose-editor-button-background-active: #d2cdc9;
+
+  --rmu-tab-background-ribbon: #1c1615;
+  --rmu-tab-active-ribbon: #f6f4f2;
+  --rmu-tab-inactive-ribbon: #c9c4c1;
+  --rmu-tab-sidebar-text: #f6f4f2;
+
+  --rmu-border-focus: 1px solid #d2cdc9;
+
+  --rmu-chat-background: #dedad7;
+  --rmu-chat-background-level0: #dcd8d5;
+  --rmu-chat-primary-background-level1: #1c1615;
+  --rmu-chat-secondary-background-level1: #6b3227;
+  --rmu-chat-primary-background-level2: #eeebe9;
+  --rmu-chat-secondary-background-level2: #f0e6e0;
+  --rmu-chat-whisper-background: #ebe7b3;
+  --rmu-chat-sidebar-primary-background: #1c1615;
+  --rmu-chat-sidebar-secondary-background: #6b3227;
+  --rmu-chat-message-sender: #6b3227;
+
+  --rmu-combatant-name: #1c1615;
+  --rmu-combat-window-header-background: #1c1615;
+  --rmu-combat-header-background: #3c3430;
+  --rmu-combat-button-text: #6b3227;
+  --rmu-combat-control-button-background: #1c1615;
+  --rmu-combat-control-button-border: #d2cdc9;
+  --rmu-ct-ap-chip-border: #a59e98;
+  --rmu-token-background: #dedad7;
+
+  --merp-picker-header-start: #dcd8d2;
+  --merp-picker-header-end: #bdb6b0;
+  --merp-picker-section-heading: #e9e6c4;
+}
+
+body.theme-dark.theme-merp-nazgul {
+  --rmu-background-canvas: #0d090a;
+  --rmu-background-card: #1c1615;
+  --rmu-background-card-wrapper: #2f2928;
+  --rmu-background-card-wrapper-legend: #6b3227;
+  --rmu-background-button: #5e5432;
+  --rmu-background-button-active: #3d3620;
+  --rmu-background-option-hover: #2f2928;
+  --rmu-background-hr: #645d4c;
+
+  --rmu-text-strong: #f4f1e4;
+  --rmu-text: #e2ddd0;
+  --rmu-text-muted: #a39b92;
+  --rmu-text-hyperlink: #dcd759;
+  --rmu-text-stat-gain-changes: #666666;
+
+  --rmu-background-level0: #060301;
+  --rmu-background-level1: #2f2928;
+  --rmu-background-level2: #120f0f;
+  --rmu-background-level3: #251e1d;
+
+  --rmu-border: #4d4742;
+  --rmu-image-border: #6e6964;
+  --rmu-input-border: #3c3430;
+  --rmu-selected-border: #dcd759;
+  --rmu-scrollbar-color: #4d4742;
+  --rmu-scrollbar-track: #1c1615;
+  --rmu-table-row-border: #2f2928;
+  --rmu-table-row-selected: #3a3624;
+  --rmu-box-shadow: #000000;
+
+  --rmu-action-background: #5e5432;
+  --rmu-action-border: #dcd759;
+  --rmu-action-icon: #dcd759;
+  --rmu-action-icon-inverse: #f4f1e4;
+  --rmu-checkbox-checked: #867543;
+  --rmu-color-shadow: #dcd759;
+
+  --rmu-note-background: #262214;
+  --rmu-content-link-background: #262214;
+
+  --rmu-prose-editor-background: #2f2928;
+  --rmu-prose-editor-button-background-active: #3c3430;
+
+  --rmu-tab-background-ribbon: #5e5432;
+  --rmu-tab-active-ribbon: #f4f1e4;
+  --rmu-tab-inactive-ribbon: #ddd6c4;
+  --rmu-tab-sidebar-text: #f4f1e4;
+
+  --rmu-border-focus: 1px solid #2f2928;
+
+  --rmu-chat-primary-background-level1: #2f2928;
+  --rmu-chat-secondary-background-level1: #4a2b21;
+  --rmu-chat-primary-background-level2: #120f0f;
+  --rmu-chat-secondary-background-level2: #1c1210;
+  --rmu-chat-primary-background-level3: #251e1d;
+  --rmu-chat-secondary-background-level3: #2a1814;
+  --rmu-chat-whisper-background: #262214;
+  --rmu-chat-sidebar-primary-background: #5e5432;
+  --rmu-chat-sidebar-secondary-background: #4a2b21;
+  --rmu-chat-message-sender: #dcd759;
+  --rmu-chat-image-background: #4d4742;
+  --rmu-chat-image-border: #3c3430;
+
+  --rmu-combatant-name: #e2ddd0;
+  --rmu-combat-window-header-background: #5e5432;
+  --rmu-combat-header-background: #2f2928;
+  --rmu-combat-button-text: #dcd759;
+  --rmu-combat-control-button-background: #1c1615;
+  --rmu-combat-control-button-border: #dcd759;
+  --rmu-token-background: #2f2928;
+
+  --merp-picker-header-start: #5e5432;
+  --merp-picker-header-end: #3d3620;
+  --merp-picker-section-heading: #2f2928;
+}

@@ -1,10 +1,10 @@
-# MERP-ui 2.0.25
+# MERP-ui 2.1.0
 
 **MERP-UI** is a free, unofficial, non-commercial English/French module for **Foundry Virtual Tabletop**, designed to bring Middle-earth-oriented content to the **Rolemaster Unified (RMU)** system. RMU remains the rules engine: MERP-UI provides supplemental content, presentation and localization rather than replacing RMU.
 
 > **Rights and naming.** **Rolemaster Unified (RMU)** is a copyrighted and trademarked property of **Iron Crown Enterprises Ltd (ICE)**. **MERP-RMU** is used purely as a **descriptive title**, without any intention of challenging ICE's rights. This is an **unofficial** fan add-on: it is not authorised, licensed, affiliated with or endorsed by ICE or by Tolkien/Middle-earth rights holders. ICE's rights in RMU do not constitute permission to use Middle-earth material. See [NOTICE.md](NOTICE.md).
 
-**Release:** 2.0.25 — The cultures of the South. Twelve new cultural profiles, 36 historical variants, six language references, bilingual racial summaries and improved character creation. The eleven native Foundry Compendiums and prior content are retained. See the [bilingual release notes](https://github.com/Blackbiji/merp-ui/releases/tag/v2.0.25).
+**Release:** 2.1.0 — Native RMU themes. Adventure and Nazgûl support individual light/dark preferences, with all 2.0.25 content retained and Hobby Skills scroll preservation. Theme integration contributed by Robert Morris (@wibobm); thanks also to @deerbuster for the related suggestion. See the [bilingual release notes](https://github.com/Blackbiji/merp-ui/releases/tag/v2.1.0).
 
 **Documentation:** [User guide (FR/EN)](docs/USER-GUIDE.md) · [Developer guide](docs/DEVELOPER-GUIDE.md)
 
@@ -49,7 +49,7 @@
 - Correct missing illustrated Compendium headers: use the existing banner design directly on `.compendium-name` when Foundry does not supply a native `.header-banner`, without duplicating Journal compendium banners.
 - Automatic Foundry extract/reconstruct, LevelDB integrity, JavaScript regression tests and the full installable ZIP have been validated. The author has confirmed that the new header patch works in Foundry.
 
-**Compatibility:** Foundry V13–V14, using the official Rolemaster Unified system (verified RMU 1.4.99). MERP-ui remains an unofficial, free fan add-on and does not include an RMU licence or any permission from Middle-earth rights holders; see [NOTICE.md](NOTICE.md).
+**Compatibility:** Foundry V13–V14, using the official Rolemaster Unified system (RMU 1.5.15 minimum; author-tested in Foundry V14). MERP-ui remains an unofficial, free fan add-on and does not include an RMU licence or any permission from Middle-earth rights holders; see [NOTICE.md](NOTICE.md).
 
 
 ## 2.0.17 — Compendium and Creature Lore UI

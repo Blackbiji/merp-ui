@@ -1,5 +1,14 @@
 # MERP-ui — Changelog
 
+## 2.1.0 — Native RMU themes
+
+- Integrate Robert Morris (@wibobm)'s native RMU theme contribution (PR #29), with thanks to @deerbuster (issue #28).
+- Adventure and Nazgul themes with per-user light/dark preferences; remove redundant CSS overrides and JavaScript colour neutralisation.
+- Preserve Hobby Skills scroll positions on adding, editing and removing ranks; retain the distinct contrasting panel.
+- Require RMU 1.5.15; retain all 2.0.25 content and eleven native Compendiums.
+- Add theme and Hobby scroll regression tests and update documentation and third-party notices.
+- See the [complete bilingual release notes](https://github.com/Blackbiji/merp-ui/releases/tag/v2.1.0).
+
 ## 2.0.25 — The cultures of the South (7 December 2026)
 
 - Add twelve cultural profiles for eleven southern peoples, 36 historical variants and six language references; 72 cultures and 40 language entries in total.

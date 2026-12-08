@@ -2,7 +2,7 @@
 
 Dans le dépôt de développement, `source/compendiums/` conserve les JSON canoniques (455 documents). Dans la distribution allégée, seuls ses manifestes restent nécessaires. Les chemins individuels du manifeste désignent les sources éditoriales, et non des fichiers à charger directement dans Foundry.
 
-- `packs/` : onze compendiums LevelDB opérationnels, inchangés.
+- `packs/` : douze compendiums LevelDB opérationnels, inchangés.
 - `data/merp-rmu/khazad.json` et `herbs-v1.json` : sources consolidées des Langues et Herbes.
 - `data/merp-rmu/compendium-sources/` : sept catalogues générés, avec références aux fragments exacts des données consolidées et conservation des données spécifiques (notamment les variantes historiques).
 - `source/creatures/` : données encore nécessaires à la localisation du bestiaire.

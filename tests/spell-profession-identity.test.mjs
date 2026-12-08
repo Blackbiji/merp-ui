@@ -30,7 +30,7 @@ test("do not rename unknown, unrelated, or player-customised Items",()=>{
   assert.equal(embeddedSpellProfessionNamePatch({type:"profession",name:"Magicien"}),null);
   assert.equal(embeddedSpellProfessionNamePatch(managed("magician","My own Magician")),null);
   assert.equal(embeddedSpellProfessionNamePatch({...managed("magician","Magicien"),type:"skill"}),null);
-  assert.equal(embeddedSpellProfessionNamePatch(managed("fighter","Guerrier")),null);
+  assert.deepEqual(embeddedSpellProfessionNamePatch(managed("fighter","Guerrier")),{name:"Fighter"});
   assert.deepEqual(embeddedSpellProfessionNamePatch({type:"profession",name:"Magicien",_stats:{compendiumSource:"Compendium.merp-ui.merp-rmu-professions.Item.abc"}}),{name:"Magician"});
 });
 test("preCreate fixes only the embedded name before persistence",()=>{

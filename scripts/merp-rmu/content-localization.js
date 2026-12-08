@@ -1,3 +1,4 @@
+import { canonicalEmbeddedSpellProfessionName } from "./spell-profession-identity.js";
 import {
   contentLanguage,
   localizedDocumentPatch,
@@ -71,6 +72,8 @@ export async function applyManagedItemLocalization(definition, {
 
   const item = findManagedItemForDefinition(definition, fallbackCollection);
   if (!item) return { action: "missing", item: null };
+  const canonical = canonicalEmbeddedSpellProfessionName(item);
+  if (canonical) patch.name = canonical;
   if (!localizedPatchNeedsUpdate(item, patch)) return { action: "unchanged", item };
 
   const flatPatch = foundry.utils.flattenObject(patch);

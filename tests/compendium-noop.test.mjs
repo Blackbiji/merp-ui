@@ -207,3 +207,31 @@ test('Validated racial and new cultural summaries carry one bilingual heading ea
  }
  assert.equal(checked,48);
 });
+
+test('all 21 MERP professions keep canonical names in source and pack locale sync',async()=>{
+ const {canonicalSpellProfessionNameForKey}=await import(resolve(root,'scripts/merp-rmu/spell-profession-identity.js'));
+ const pack=manifest.packs.find(p=>p.name==='merp-rmu-professions');
+ assert.equal(pack.sources.length,21);
+ for(const row of pack.sources){
+  const source=await loadCompendiumSource(pack,row);
+  const expected=canonicalSpellProfessionNameForKey(row.key);
+  assert.ok(expected,row.key);
+  const original=clone(source);
+  const data=localizeManagedDocument(source.document,source.localizations,'fr');
+  assert.equal(data.name,expected,row.key);
+  assert.equal(localizeManagedDocument(source.document,source.localizations,'en').name,expected,row.key);
+  assert.deepEqual(source,original);
+  data._id=row.id;
+  data.name=source.localizations.fr.name;
+  data.flags??={};data.flags['merp-ui']??={};
+  data.flags['merp-ui'].compendiumSourceKey=row.key;
+  const plan=planCompendiumLocaleUpdate(data,source.localizations,'fr','Item');
+  apply(data,plan);assert.equal(data.name,expected,row.key);
+  for(const lang of ['en','fr','en']){
+   const next=planCompendiumLocaleUpdate(data,source.localizations,lang,'Item');
+   assert.ok(!Object.hasOwn(next.patch,'name'),row.key);
+   apply(data,next);assert.equal(data.name,expected,row.key);assert.equal(data._id,row.id);
+  }
+  assert.equal(source.localizations.fr.name,original.localizations.fr.name,row.key);
+ }
+});

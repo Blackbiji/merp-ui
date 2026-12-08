@@ -3,6 +3,7 @@
 import { loadModuleJson } from './json-loader.js';
 import { nativeRmuLabels } from './creation-skill-labels.js';
 import { configuredContentLanguage } from './localization.js';
+import { canonicalSpellProfessionNameForKey } from './spell-profession-identity.js';
 import { compactDunedainTalentDescription } from './dunedain-racial-talents.js';
 const TYPES = {race:'races',culture:'cultures',profession:'professions'};
 const NATIVE = {race:'Race',culture:'Culture',profession:'Profession',talent:'Talents'};
@@ -64,7 +65,8 @@ export function buildCreationIdentityIndex(identityData, manifest, talentData, f
     const found=byUuid(origin)??[f.compendiumSourceKey,f.canonicalKey,f.key].map(k=>keyMap.get(`${item?.type}:${k}`)).find(Boolean);
     if(!found||found.type!==item.type)return null;
     // Do not replace user-customised identity names.
-    return aliases(found.names).some(n=>norm(n)===norm(item.name))?found:null;
+    const canonical = found.type==='profession' ? (found.keys??[]).map(canonicalSpellProfessionNameForKey).filter(Boolean) : [];
+    return [...aliases(found.names),...canonical].some(n=>norm(n)===norm(item.name))?found:null;
   }
   function talentEntry(item) {
     const flags=item?.flags?.['merp-ui']??{};

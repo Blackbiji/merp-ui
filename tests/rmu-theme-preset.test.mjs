@@ -19,3 +19,9 @@ test("nothing is given with the MERP UI theme off or outside RMU", () => {
   assert.equal(RmuThemePreset.firstThemePreset({ ...first, themeEnabled: false }), null, "theme off");
   assert.equal(RmuThemePreset.firstThemePreset({ ...first, isRmu: false }), null, "another system");
 });
+
+
+test("Rivendell is registered without changing the existing default", () => {
+  assert.deepEqual(RmuThemePreset.THEMES.map(t => t.id), ["merp", "merp-nazgul", "merp-rivendell"]);
+  assert.equal(RmuThemePreset.firstThemePreset(first), "theme-merp");
+});

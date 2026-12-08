@@ -10,6 +10,7 @@ const DEFAULTED_SETTING = "rmuThemeDefaulted";
 export const THEMES = [
   { id: "merp", label: "MERPUI.Theme.Merp" },
   { id: "merp-nazgul", label: "MERPUI.Theme.Nazgul" },
+  { id: "merp-rivendell", label: "MERPUI.Theme.Rivendell" },
 ];
 
 /** RMU's register function, kept so the themes can be registered when the MERP UI theme is turned on later. */

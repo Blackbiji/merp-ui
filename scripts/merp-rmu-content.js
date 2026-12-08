@@ -51,6 +51,7 @@ import {
   loadProfessionDescriptionData,
   normalizeEmbeddedProfessionTechnicalKey,
   repairActorProfessionTechnicalKeys,
+  repairActorSpellListProfessionNames,
   upsertConfiguredNativeProfessions
 } from "./merp-rmu/professions.js";
 import {
@@ -502,6 +503,13 @@ Hooks.once("ready", async () => {
     await retireObsoleteAstrologerWorldList();
   } catch (error) {
     console.warn(`${MODULE_ID} | Impossible de retirer l’ancienne liste de l’Astrologue du World`, error);
+  }
+
+  try {
+    const repaired = await repairActorSpellListProfessionNames();
+    if (repaired) console.info(`${MODULE_ID} | Restored ${repaired} embedded spell profession identities.`);
+  } catch (error) {
+    console.warn(`${MODULE_ID} | Spell profession identity repair`, error);
   }
 
   const legacyWorld = hasLegacyMerpRmuWorldContent();

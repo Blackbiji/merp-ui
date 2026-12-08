@@ -2,7 +2,7 @@
   "id": "merp-ui",
   "title": "MERP-UI",
   "description": "MERP-UI / MERP-RMU is a free, non-commercial, unofficial English/French Foundry VTT add-on for Rolemaster Unified (RMU) and Middle-earth-oriented content. RMU is an ICE property; MERP-RMU is a purely descriptive title with no trademark challenge or ICE/Middle-earth endorsement. Official RMU software and relevant paid modules are required separately. See NOTICE.md.",
-  "version": "2.0.25",
+  "version": "2.1.0-alpha.1",
   "authors": [
     {
       "name": "Jean-Brice Gayet"
@@ -201,9 +201,9 @@
       "compendiumBootstrap": "Prebuilt LevelDB packs; NeDB seed files are development-only",
       "compendiumDefaultBuildLanguage": "en",
       "legacyWorldInstaller": "disabled-on-fresh-worlds",
-      "stableBaseline": "2.0.9 / RMU 1.4.99",
-      "releaseChannel": "stable",
-      "testedRmuVersion": "1.4.99",
+      "stableBaseline": "2.0.25",
+      "releaseChannel": "alpha",
+      "testedRmuVersion": "1.5.15",
       "identityReferenceReader": "on-demand",
       "embeddedIdentityCompaction": 1,
       "creatureLoreSchema": 1
@@ -238,15 +238,15 @@
         "id": "rmu",
         "type": "system",
         "compatibility": {
-          "minimum": "1.3.55",
-          "verified": "1.4.99"
+          "minimum": "1.5.15",
+          "verified": "1.5.15"
         }
       }
     ]
   },
   "url": "https://github.com/Blackbiji/merp-ui",
   "manifest": "https://raw.githubusercontent.com/Blackbiji/merp-ui/main/module.json",
-  "download": "https://github.com/Blackbiji/merp-ui/releases/download/v2.0.25/merp-ui-2.0.25.zip",
+  "download": "https://github.com/Blackbiji/merp-ui/releases/download/v2.1.0-alpha.1/merp-ui-2.1.0-alpha.1.zip",
   "bugs": "https://github.com/Blackbiji/merp-ui/issues",
-  "changelog": "https://github.com/Blackbiji/merp-ui/releases/tag/v2.0.25"
+  "changelog": "https://github.com/Blackbiji/merp-ui/pull/29"
 }

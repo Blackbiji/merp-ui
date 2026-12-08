@@ -36,4 +36,10 @@ The package includes the **PragRoman** typeface for use in the project's non-com
 
 Additional third-party fonts include **Initials TFB**, used for ornamental Journal opening capitals, and **Ornaments Labels and Frames**, used for the unmodified vector glyph numbered 0034 in read-aloud Blockquote frames. These fonts remain the property of their respective creators and are **not licensed by the MERP-UI MIT software licence**. The project author has reported confirming permission for the intended free, non-commercial module distribution; relevant terms and attribution must still be checked and preserved when preparing each release.
 
+### Font Awesome
+
+MERP-UI references icon classes and font-family names provided by the Foundry VTT host. It does not intentionally bundle Font Awesome font files, libraries, Pro packages or subscription credentials. The icon classes directly identified in the module include Free solid icons (compass, book-open and gears). Font Awesome Free is distributed under CC BY 4.0 (icons), SIL OFL 1.1 (fonts) and MIT (code); see https://fontawesome.com/license/free. Font Awesome is a separate third-party project and its assets remain subject to the applicable licences. Legacy CSS font-family fallbacks may refer to the host's Font Awesome Pro family to preserve native icons; these references do not grant any Pro licence or authorise redistribution. See https://fontawesome.com/license/ for Pro terms.
+
+MERP-UI utilise les classes d'icônes et les noms de polices fournis par Foundry VTT. Il ne distribue pas intentionnellement les polices, bibliothèques ou abonnements Font Awesome Pro. Les références CSS aux polices de l'hôte ne constituent ni une licence Pro ni une autorisation de redistribution. Les licences propres à Font Awesome restent applicables.
+
 MERP-UI is intended for players and Gamemasters who lawfully possess the game materials they use. This notice describes the project's status; it does **not** substitute for the licences, authorisations or a release-specific rights review.

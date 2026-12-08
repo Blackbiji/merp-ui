@@ -1,11 +1,15 @@
 /**
- * Temporary compatibility for RMU 1.5.x: base spell-list ownership is matched
- * against the embedded Profession Item's persisted name, NOT system.profession
- * (a derived field). Keep the Compendium display names and list data untouched.
- * Only MERP-managed known aliases are eligible; custom names are never renamed.
- * Remove this bridge when RMU exposes stable shared-list ownership.
+ * Stable MERP profession Item names, independent of editorial locale.
+ * RMU matches base-list ownership by Item.name; system.profession is derived.
+ * Keep display translations in localization metadata, never in the identity.
+ * Only known MERP-managed identities are eligible; official RMU packs are untouched.
  */
 const IDENTITIES = Object.freeze({
+  "fighter": ["Fighter", "Guerrier"],
+  "barbarian": ["Barbarian", "Barbare"],
+  "rogue": ["Rogue", "Roublard"],
+  "thief": ["Thief", "Voleur"],
+  "layman": ["Layman", "Sans Profession"],
   "magician": ["Magician", "Magicien"],
   "animist": ["Animist", "Animiste"],
   "alchemist": ["Alchemist", "Alchimiste"],
@@ -49,4 +53,11 @@ export function canonicalEmbeddedSpellProfessionName(item) {
 export function embeddedSpellProfessionNamePatch(item) {
   const name = canonicalEmbeddedSpellProfessionName(item);
   return name && name !== (item._source?.name ?? item.name) ? {name} : null;
+}
+
+/** Apply the canonical name to a localized, independent data copy only. */
+export function preserveManagedProfessionName(source, localized) {
+  const canonical = canonicalEmbeddedSpellProfessionName(source);
+  if (canonical) localized.name = canonical;
+  return localized;
 }

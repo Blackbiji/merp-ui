@@ -1,3 +1,5 @@
+import { embeddedSpellProfessionNamePatch } from "./spell-profession-identity.js";
+
 const MODULE_ID = "merp-ui";
 
 /**
@@ -14,6 +16,12 @@ export function registerCreationRestrictionHooks({
   embeddedSpellListIdentity,
   isInvalidStartlightName
 } = {}) {
+  Hooks.on("preCreateItem", (item) => {
+    if (item?.parent?.documentName !== "Actor") return;
+    const patch = embeddedSpellProfessionNamePatch(item);
+    if (patch) item.updateSource(patch);
+  });
+
   Hooks.on("preCreateItem", (item, data, options) => {
     try {
       if (options?.merpUiSpecialPowerSkillInstall || options?.merpUiSpecialPowerSkillSync) return;

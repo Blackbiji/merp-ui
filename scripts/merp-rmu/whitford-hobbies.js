@@ -293,6 +293,21 @@ function renderHobbies(sheet) {
   for (const field of slot.querySelectorAll("[data-hobby-rank]")) field.addEventListener("change",()=>updateHobby(sheet,culture,+field.dataset.hobbyRank,field.value,rememberHobbyScroll(sheet,culture,slot)).then(ok=>{if(ok===false) {field.value=elections(culture)[+field.dataset.hobbyRank]?.ranks??0;ui.notifications.warn(t("limit"));}}).catch(console.error));
   for (const button of slot.querySelectorAll("[data-hobby-remove]")) button.addEventListener("click",()=>updateHobby(sheet,culture,+button.dataset.hobbyRemove,0,rememberHobbyScroll(sheet,culture,slot)).catch(console.error));
 }
+async function resolveHobbySpellLists(rows,cached) {
+  const route = s => foundry?.utils?.getRoute?.(s) ?? `/${s}`;
+  const constants = await (rmuConstants ??= import(route("systems/rmu/module/consts.js")));
+  const lists = new Map();
+  for (const row of rows) {
+    const source = cached.find(i=>i.system?.category===row.skillCategory && i.system?.name===row.skillName);
+    if (!source) throw Error(`Missing Hobby skill: ${row.skillName}`);
+    if (source.system.specializationType !== constants.SPECIALIZATION_SPELL_LIST) continue;
+    const list = row.spellListUuid ? await fromUuid(row.spellListUuid) : null;
+    if (list?.type !== "spell-list" || list.uuid !== row.spellListUuid) throw Error(`Invalid Hobby spell-list reference: ${row.specialization}`);
+    lists.set(row,list);
+  }
+  return lists;
+}
+
 async function applyHobbies(actor, culture) {
   if (!culture || culture.flags?.[MODULE]?.[APPLIED] === true) return;
   const rows = elections(culture);
@@ -302,18 +317,7 @@ async function applyHobbies(actor, culture) {
   try {
     const { Skills, Culture } = await loadRmu();
     const cached = await Skills.getCachedSkills();
-    const route = s => foundry?.utils?.getRoute?.(s) ?? `/${s}`;
-    const constants = await (rmuConstants ??= import(route("systems/rmu/module/consts.js")));
-    // Resolve every selected list before granting any ranks. Missing UUIDs
-    // must not silently become unlinked spell skills.
-    const lists = new Map();
-    for (const row of rows) {
-      const source = cached.find(i=>i.system?.category===row.skillCategory && i.system?.name===row.skillName);
-      if (source?.system?.specializationType !== constants.SPECIALIZATION_SPELL_LIST) continue;
-      const list = row.spellListUuid ? await fromUuid(row.spellListUuid) : null;
-      if (list?.type !== "spell-list" || list.uuid !== row.spellListUuid) throw Error(`Invalid Hobby spell-list reference: ${row.specialization}`);
-      lists.set(row,list);
-    }
+    const lists = await resolveHobbySpellLists(rows,cached);
     for (const row of rows) {
       const list = lists.get(row);
       const effectiveRow = list ? {...row,specialization:list.name} : row;
@@ -369,6 +373,17 @@ export async function installWhitfordHobbies() {
       event?.preventDefault?.();
       ui.notifications.warn(t("finish").replace("{count}", String(hobbyLimit(culture))));
       return;
+    }
+    if (culture && culture.flags?.[MODULE]?.[APPLIED] !== true) {
+      try {
+        const {Skills} = await loadRmu();
+        await resolveHobbySpellLists(elections(culture),await Skills.getCachedSkills());
+      } catch (error) {
+        event?.preventDefault?.();
+        console.warn("merp-ui | Invalid Hobby election before finish",error);
+        ui.notifications.warn(t("missing"));
+        return;
+      }
     }
     const result=await nativeFinish.call(this,event);
     if(culture) await applyHobbies(this.document,culture);

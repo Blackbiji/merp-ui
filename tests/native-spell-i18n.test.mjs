@@ -47,3 +47,15 @@ test("no change in English; missing and blank values are ignored",()=>{
  assert.deepEqual(installMissingSpellTranslations(fr,{lists:{Example:{fr:{name:" ",spells:{X:{name:null,description:""}}}}}},setProperty),{added:0,preserved:0});
  assert.deepEqual(fr.translations,{});
 });
+
+test("untranslated French identity labels are repaired, genuine translations remain",()=>{
+ const fr=dictionary();
+ const muscle="RMU.SpellList.Muscle Mastery.name";
+ setProperty(fr.translations,muscle,"Muscle Mastery");
+ setProperty(fr.translations,"RMU.SpellList.Starlights.name","Traduction déjà fournie");
+ installMissingSpellTranslations(fr,catalogue,setProperty);
+ assert.equal(fr.localize(muscle),"Maîtrise des Muscles");
+ assert.equal(fr.localize("RMU.SpellList.Starlights.name"),"Traduction déjà fournie");
+ assert.equal(fr.localize("RMU.SpellList.Far Voice.name"),"Voix Lointaine");
+ assert.equal(fr.localize("RMU.SpellList.Dispelling Ways.name"),"Voies de la Dissipation");
+});

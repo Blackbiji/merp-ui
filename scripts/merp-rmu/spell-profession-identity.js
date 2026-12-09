@@ -28,6 +28,10 @@ const IDENTITIES = Object.freeze({
   "wegech": ["Wegech"]
 });
 
+export function isCanonicalMerpSpellProfessionName(name) {
+  return Object.values(IDENTITIES).some(aliases => aliases[0] === name);
+}
+
 export function canonicalSpellProfessionNameForKey(key) {
   return Object.hasOwn(IDENTITIES, key) ? IDENTITIES[key][0] : null;
 }

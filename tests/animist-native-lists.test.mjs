@@ -78,17 +78,17 @@ test("lookup uses a transient identity and keeps actual actor and list data unto
  }finally{globalThis.fetch=originalFetch;globalThis.game=originalGame;}
 });
 
-import {isSharedBaseDefinition,sharedBaseDefinitions,matchingNativeBaseEntry,allowedSharedNativeReferences,managedBaseSelectionProfession,mergeSharedBaseChoices,extendSharedBaseChoices} from "../scripts/merp-rmu/native-spell-list-bridge.js";
+import {isSharedBaseDefinition,sharedBaseDefinitions,matchingNativeBaseEntry,allowedSharedNativeReferences,managedBaseSelectionProfession,mergeSharedBaseChoices,extendSharedBaseChoices,filterMerpSpellChoices} from "../scripts/merp-rmu/native-spell-list-bridge.js";
 
 test("catalogue drives sharing without profession-specific exceptions",()=>{
  const defs=sharedBaseDefinitions(catalogue);
  assert.equal(defs.filter(d=>d.targetProfession==="Animist").length,5);
- assert.equal(defs.filter(d=>d.targetProfession==="Rôdeur").length,3);
+ assert.equal(defs.filter(d=>d.targetProfession==="Rôdeur").length,4);
  assert.equal(defs.filter(d=>d.targetProfession==="Drughân").length,5);
  assert.equal(defs.filter(d=>d.targetProfession==="Honnin Priest").length,3);
- assert.equal(defs.filter(d=>d.targetProfession==="Soigneur").length,4);
+ assert.equal(defs.filter(d=>d.targetProfession==="Soigneur").length,5);
  assert.ok(!defs.some(d=>d.targetProfession==="Magician"||d.targetProfession==="Bard"));
- assert.ok(!defs.some(d=>d.key==="herutano-meditative-healing"||d.key==="ranger-path-mastery"));
+ assert.ok(!defs.some(d=>d.key==="herutano-meditative-healing"||d.key==="ranger-natures-way"));
  assert.ok(!isSharedBaseDefinition({name:"Blood Law",targetProfession:"Vracara",realm:"Channeling,Mentalism"}));
  const def=defs.find(d=>d.key==="drughan-nature-s-protection");
  assert.equal(matchingNativeBaseEntry(index,def)._id,"3");
@@ -130,4 +130,38 @@ test("multiple native owners are combined only through their allowed UUIDs",()=>
  const out=mergeSharedBaseChoices([],[source,{profession:"Cleric",realms:"Channeling",spellLists:[list("Communal Ways",uuid(9)),list("extra",uuid(11))]}],refs,"Example","Channeling");
  assert.equal(out[0].profession,"Example");
  assert.deepEqual(new Set(out[0].spellLists.map(x=>x._spellListUuid)),new Set([uuid(0),uuid(9)]));
+});
+
+test("cosmetic aliases preserve exact official Nerve And Organ Mastery and Pathmastery UUIDs",()=>{
+ const defs=sharedBaseDefinitions(catalogue);
+ const nerve=defs.find(d=>d.key==="lay-healer-nerve-organ-mastery");
+ const path=defs.find(d=>d.key==="ranger-path-mastery");
+ assert.equal(matchingNativeBaseEntry([entry("Nerve And Organ Mastery",21,{profession:"Lay Healer",realms:"Mentalism"})],nerve)._id,"21");
+ assert.equal(matchingNativeBaseEntry([entry("Pathmastery",22,{profession:"Ranger"})],path)._id,"22");
+ assert.ok(!isSharedBaseDefinition({name:"Survival's Way",targetName:"Nature's Way",sourceProfession:"Ranger",targetProfession:"Rôdeur",realm:"Channeling"}));
+});
+test("restricted choices project only eligible native references into MERP professions",()=>{
+ const restricted={category:"Spellcasting",name:"Restricted"};
+ const other={profession:"Paladin",realms:"Channeling",groupName:"Channeling Paladin",spellLists:[list("Holy Arms",uuid(88))]};
+ const evil={profession:"",realms:"Channeling",groupName:"Evil",spellLists:[list("Curses",uuid(89))]};
+ const arcane={profession:"",realms:"Arcane",spellLists:[list("Arcane",uuid(90))]};
+ const seer={profession:"Seer",realms:"Mentalism",spellLists:[list("Visions","Item.seer")]};
+ const mage={items:[{type:"profession",name:"Magician",flags:{"merp-ui":{key:"magician"}}}]};
+ const groups=[source,other,evil,arcane,seer];
+ const snapshot=JSON.stringify(groups);
+ const out=filterMerpSpellChoices(groups,mage,restricted,catalogue,index);
+ assert.ok(!out.some(g=>["Druid","Paladin"].includes(g.profession)||g.realms==="Arcane"));
+ assert.ok(out.some(g=>g.profession==="Animist" && g.spellLists.length===5));
+ assert.ok(out.some(g=>g.profession==="Drughân" && g.spellLists.length===5));
+ assert.ok(out.some(g=>g.profession==="Honnin Priest" && g.spellLists.length===3));
+ assert.ok(out.some(g=>g.groupName==="Evil"));
+ assert.ok(out.some(g=>g.profession==="Seer"));
+ assert.ok(!out.some(g=>g.spellLists.some(e=>e.name==="Nature's Wrath")));
+ assert.equal(JSON.stringify(groups),snapshot);
+ assert.equal(filterMerpSpellChoices(groups,{items:[{type:"profession",name:"Druid"}]},restricted,catalogue,index),groups);
+ const ownOut=filterMerpSpellChoices(groups,actor,restricted,catalogue,index);
+ assert.ok(!ownOut.some(g=>g.spellLists.some(e=>e._spellListUuid===uuid(0))));
+ const openOut=filterMerpSpellChoices(groups,mage,{category:"Spellcasting",name:"Open"},catalogue,index);
+ assert.ok(openOut.some(g=>g.profession==="Druid"));
+ assert.ok(!openOut.some(g=>g.realms==="Arcane"));
 });

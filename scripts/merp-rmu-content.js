@@ -1,4 +1,4 @@
-import { extendSharedBaseChoices } from "./merp-rmu/native-spell-list-bridge.js";
+import { extendSharedBaseChoices, applyMerpSpellChoicePolicy } from "./merp-rmu/native-spell-list-bridge.js";
 import { installNativeSpellFrenchFallback } from "./merp-rmu/native-spell-i18n.js";
 import { loadMerpRmuData } from "./merp-rmu/json-loader.js";
 import { installSkillPickerSpecializations } from "./merp-rmu/skill-picker-specializations.js";
@@ -871,12 +871,7 @@ function isObsoleteAstrologerSpellChoice(entry, group) {
   const groupProfession = String(group?.profession ?? "");
   if (!/astrolog/i.test(`${groupName} ${groupProfession}`)) return false;
 
-  const label = String(entry?.name ?? entry?.system?.name ?? "")
-    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase().replace(/[^a-z0-9]/g, "");
-  // French translation belongs solely to the now-retired MERP-UI conversion.
-  if (label === "lumieresstellaires") return true;
-
+  // A French label alone does not identify an obsolete copy. Only provenance does.
   if ((entry?.flags?.[MODULE_ID]?.key ?? entry?.flags?.[MODULE_ID]?.compendiumSourceKey)
       === OBSOLETE_ASTROLOGER_SPELL_LIST_KEY) return true;
 
@@ -1184,6 +1179,11 @@ async function installRmuCreationPrototypeFixes() {
           });
         } catch (error) {
           console.warn(`${MODULE_ID} | Shared Base list reference lookup unavailable`,error);
+        }
+        try {
+          groups = await applyMerpSpellChoicePolicy(groups,this?._actor,args[0]);
+        } catch (error) {
+          console.warn(`${MODULE_ID} | MERP spell choice policy unavailable`,error);
         }
         groups = filterInvalidSpellListsFromGroups(groups);
         groups = filterHonninRestrictedAnimistDuplicates(groups, this?._actor);

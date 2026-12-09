@@ -4,17 +4,19 @@
  * intact. Renamed or mechanically reclassified lists use the existing
  * adaptation path until RMU supports explicit shared-list metadata.
  */
-import { canonicalEmbeddedSpellProfessionName } from "./spell-profession-identity.js";
+import { canonicalEmbeddedSpellProfessionName, isCanonicalMerpSpellProfessionName } from "./spell-profession-identity.js";
 import { loadMerpRmuData } from "./json-loader.js";
 
 const PACK = "rmu-spell-law.spell-lists";
 const INDEX_FIELDS = ["name","type","system.profession","system.realms","system.listType"];
 const uuidOf = entry => entry?._spellListUuid ?? entry?.uuid;
+// Cosmetic aliases only: letter case and whitespace are not changes to a list.
+const cosmeticName = name => String(name ?? "").normalize("NFC").toLowerCase().replace(/\s+/gu,"");
 
 export function isSharedBaseDefinition(def) {
   return !!(def?.name && def.sourceProfession && def.targetProfession && def.realm &&
     def.sourceProfession !== def.targetProfession &&
-    (!def.targetName || def.targetName === def.name) &&
+    (!def.targetName || cosmeticName(def.targetName) === cosmeticName(def.name)) &&
     (!def.targetListType || def.targetListType === "Base"));
 }
 export function sharedBaseDefinitions(data, target) {
@@ -124,4 +126,69 @@ export async function extendSharedBaseChoices(groups,dialog,skill,lookup) {
       return allowed.get(origin)?.key === flags.key ? origin : null;
     }
   });
+}
+
+/** A MERP actor may only select restricted Base lists belonging to a MERP
+ * profession. Remap already eligible, unchanged official source choices using
+ * the same catalogue; never query RMU for additional Restricted eligibility.
+ * Keep profession-less categories (e.g. Evil) in RMU's hands. Arcane is
+ * excluded in all spell selectors for managed MERP actors.
+ */
+export function filterMerpSpellChoices(groups,actor,skill,data,index,pack=PACK) {
+  if (!Array.isArray(groups) || skill?.category !== "Spellcasting") return groups;
+  const item=[...(actor?.items ?? [])].find(i=>i.type==="profession");
+  const target=canonicalEmbeddedSpellProfessionName(item);
+  if (!target) return groups;
+  const isArcane=g=>String(g?.realms??"").split(",").some(r=>r.trim().toLowerCase()==="arcane");
+  const permitted=groups.filter(g=>!isArcane(g));
+  if (!["Restricted","Restricted Spell List"].includes(skill.name)) return permitted;
+  const defs=sharedBaseDefinitions(data);
+  const routes=new Map();
+  for (const def of defs) {
+    const hit=matchingNativeBaseEntry(index,def);
+    if (!hit || !isCanonicalMerpSpellProfessionName(def.targetProfession)) continue;
+    const uuid=`Compendium.${pack}.Item.${hit._id}`;
+    if (!routes.has(uuid)) routes.set(uuid,[]);
+    routes.get(uuid).push(def);
+  }
+  const own=new Set([...routes].filter(([,ds])=>ds.some(d=>d.targetProfession===target)).map(([uuid])=>uuid));
+  const result=[];
+  // Clone only selector records, not documents. Keep existing MERP groups,
+  // but do not expose one of the actor's shared Base choices as Restricted.
+  for (const group of permitted) {
+    if (group.profession && !isCanonicalMerpSpellProfessionName(group.profession)) continue;
+    const spellLists=(group.spellLists??[]).filter(e=>!own.has(uuidOf(e)));
+    if (spellLists.length) result.push({...group,spellLists:[...spellLists]});
+  }
+  for (const group of permitted) {
+    if (!group.profession || isCanonicalMerpSpellProfessionName(group.profession)) continue;
+    for (const entry of group.spellLists??[]) {
+      const uuid=uuidOf(entry);
+      if (own.has(uuid)) continue;
+      for (const def of routes.get(uuid)??[]) {
+        if (def.sourceProfession!==group.profession || def.realm!==group.realms) continue;
+        let dest=result.find(g=>g.profession===def.targetProfession && g.realms===def.realm);
+        if (!dest) {
+          dest={...group,profession:def.targetProfession,realms:def.realm,
+            groupName:`${def.realm} ${def.targetProfession}`,spellLists:[]};
+          result.push(dest);
+        }
+        if (!dest.spellLists.some(e=>uuidOf(e)===uuid)) dest.spellLists.push({...entry});
+      }
+    }
+  }
+  return result;
+}
+
+export async function applyMerpSpellChoicePolicy(groups,actor,skill) {
+  if (!Array.isArray(groups) || skill?.category!=="Spellcasting") return groups;
+  const item=[...(actor?.items??[])].find(i=>i.type==="profession");
+  if (!canonicalEmbeddedSpellProfessionName(item)) return groups;
+  if (!["Restricted","Restricted Spell List"].includes(skill.name))
+    return filterMerpSpellChoices(groups,actor,skill,null,[]);
+  const pack=game.packs.get(PACK);
+  const data=await loadMerpRmuData();
+  const index=pack && game.modules?.get("rmu-spell-law")?.active
+    ? await pack.getIndex({fields:INDEX_FIELDS}) : [];
+  return filterMerpSpellChoices(groups,actor,skill,data,index,pack?.collection??PACK);
 }

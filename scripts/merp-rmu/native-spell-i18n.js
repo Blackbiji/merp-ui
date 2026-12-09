@@ -8,9 +8,9 @@ import { loadModuleJson } from "./json-loader.js";
 export function installMissingSpellTranslations(i18n, catalogue, setProperty) {
   const result = {added:0, preserved:0};
   if (i18n?.lang !== "fr" || !i18n.translations || typeof i18n.has !== "function") return result;
-  const add = (key, value) => {
+  const add = (key, value, untranslatedName=null) => {
     if (typeof value !== "string" || !value.trim()) return;
-    if (i18n.has(key, false)) {result.preserved++;return;}
+    if (i18n.has(key, false) && !(untranslatedName && untranslatedName!==value && i18n.localize(key)===untranslatedName)) {result.preserved++;return;}
     setProperty(i18n.translations,key,value);
     result.added++;
   };
@@ -18,7 +18,7 @@ export function installMissingSpellTranslations(i18n, catalogue, setProperty) {
     const fr = entry?.fr;
     if (!fr) continue;
     const prefix = `RMU.SpellList.${name}`;
-    add(`${prefix}.name`,fr.name);
+    add(`${prefix}.name`,fr.name,name);
     add(`${prefix}.notes`,fr.notes);
     for (const [spell,translation] of Object.entries(fr.spells ?? {})) {
       add(`${prefix}.spells.${spell}.name`,translation?.name);

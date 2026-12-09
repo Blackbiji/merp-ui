@@ -51,7 +51,7 @@ jobs:
           MERPUI_OFFLINE_PACK_COMPACTION: '1'
         run: node --test tests/bard-spell-lists.test.mjs
       - name: Audit Herutano candidate identities (not spell-effect fidelity)
-        run: node --test tests/herutano-candidate-audit.test.mjs tests/herutano-localization.test.mjs
+        run: node --test tests/herutano-candidate-audit.test.mjs tests/herutano-localization.test.mjs tests/vracara-native-lists.test.mjs
       - name: Verify idempotent compendium synchronisation
         run: node --test tests/compendium-noop.test.mjs
       - name: JavaScript syntax

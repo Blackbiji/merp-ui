@@ -66,27 +66,40 @@ export function preserveManagedProfessionName(source, localized) {
   return localized;
 }
 
+// Exact technical realm/profession pairs; translate presentation only.
+const FRENCH_SPELL_GROUPS = Object.freeze({
+  "Essence Alchemist": "Essence Alchimiste",
+  "Channeling Animist": "Channeling Animiste"
+});
+
 /** Display only: callers pass a cloned selector group, never an Item. */
-export function localizeAlchemistSpellGroup(group,language) {
-  if (language === "fr" && group?.profession === "Alchemist" && group?.realms === "Essence") {
-    group.groupName = "Essence Alchimiste";
+export function localizeSpellProfessionGroup(group,language) {
+  if (language === "fr" && group) {
+    const key = `${group.realms} ${group.profession}`;
+    if (Object.hasOwn(FRENCH_SPELL_GROUPS,key)) group.groupName = FRENCH_SPELL_GROUPS[key];
   }
   return group;
 }
 
-/** Last-mile display fix for the exact Alchemist group caption only.
+/** Last-mile display fix for exact spell group captions only.
  * Do not change selection values, including options with implicit values.
  */
-export function localizeAlchemistSpellOptions(root,language) {
+export function localizeSpellProfessionOptions(root,language) {
   if (language !== "fr" || !root?.querySelectorAll) return 0;
   let changed=0;
   for (const option of root.querySelectorAll("select option")) {
-    if (!/^Essence\s+Alchemist$/i.test(String(option.label ?? option.textContent ?? "").trim())) continue;
+    const caption=String(option.label ?? option.textContent ?? "").trim().replace(/\s+/gu," ").toLowerCase();
+    const key=Object.keys(FRENCH_SPELL_GROUPS).find(k=>k.toLowerCase()===caption);
+    if (!key) continue;
     const value=option.value;
     if (!option.hasAttribute("value")) option.setAttribute("value",value);
-    if (option.hasAttribute("label")) option.label="Essence Alchimiste";
-    else option.textContent="Essence Alchimiste";
+    if (option.hasAttribute("label")) option.label=FRENCH_SPELL_GROUPS[key];
+    else option.textContent=FRENCH_SPELL_GROUPS[key];
     changed++;
   }
   return changed;
 }
+
+// Preserve existing internal exports for compatibility.
+export const localizeAlchemistSpellGroup = localizeSpellProfessionGroup;
+export const localizeAlchemistSpellOptions = localizeSpellProfessionOptions;

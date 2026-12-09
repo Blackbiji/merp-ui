@@ -620,8 +620,36 @@
 
 /* ------------------------------------------------------------------------- */
 
+/* Foundry interface colours, not the RMU sheet palette. Explicit local
+ * interface theme classes override the inherited body preference. The dark
+ * defaults match the previous sidebar styles exactly. */
+:where(body.theme-light, #interface.theme-light, #ui-right.theme-light, #sidebar.theme-light, .sidebar-tab.theme-light) {
+  --merp-directory-ink: #29251f;
+  --merp-directory-actor-ink: #29251f;
+  --merp-directory-folder-ink: #242119;
+  --merp-directory-placeholder: #62594a;
+  --merp-directory-input-bg: rgba(0, 0, 0, .035);
+  --merp-directory-input-border: rgba(0, 0, 0, .28);
+  --merp-directory-hover: rgba(0, 0, 0, .055);
+  --merp-directory-selected: rgba(0, 0, 0, .10);
+  --merp-directory-text-shadow: none;
+  --merp-directory-scroll-track: #ded8cc;
+}
+:where(body.theme-dark, #interface.theme-dark, #ui-right.theme-dark, #sidebar.theme-dark, .sidebar-tab.theme-dark) {
+  --merp-directory-ink: #f2f2f2;
+  --merp-directory-actor-ink: #f4f4f4;
+  --merp-directory-folder-ink: #f5e8c8;
+  --merp-directory-placeholder: #d8c6a3;
+  --merp-directory-input-bg: rgba(255,255,255,.06);
+  --merp-directory-input-border: rgba(255,255,255,.22);
+  --merp-directory-hover: rgba(255,255,255,.055);
+  --merp-directory-selected: rgba(255,255,255,.10);
+  --merp-directory-scroll-track: #1d1d1d;
+  --merp-directory-text-shadow: initial;
+}
+
 /*
- * PragRoman et texte clair dans les répertoires Foundry, hors réglages et chat
+ * PragRoman et texte adapté au thème dans les répertoires Foundry, hors réglages et chat
  * (le chat suit merp-typography.css). Les icônes et contrôles restent natifs.
  */
 
@@ -658,7 +686,7 @@
   input[type="text"]
 ):not(#settings *, #chat *) {
   font-family: var(--merp-font) !important;
-  color: #f2f2f2 !important;
+  color: var(--merp-directory-ink, #f2f2f2) !important;
 }
 
 /* Noms d’Actors : blanc lisible même dans les dossiers imbriqués. */
@@ -673,7 +701,7 @@
   .document-link,
   .actor-name
 ) {
-  color: #f2f2f2 !important;
+  color: var(--merp-directory-ink, #f2f2f2) !important;
   font-family: var(--merp-font) !important;
 }
 
@@ -692,7 +720,7 @@
   .folder-header,
   .folder-name
 ) {
-  color: #f5e8c8 !important;
+  color: var(--merp-directory-folder-ink, #f5e8c8) !important;
 }
 
 /* Recherche : texte et placeholder lisibles. */
@@ -711,9 +739,9 @@
   input[type="search"],
   input[type="text"]
 ) {
-  color: #f2f2f2 !important;
-  background: rgba(255, 255, 255, .06) !important;
-  border-color: rgba(255, 255, 255, .22) !important;
+  color: var(--merp-directory-ink, #f2f2f2) !important;
+  background: var(--merp-directory-input-bg, rgba(255, 255, 255, .06)) !important;
+  border-color: var(--merp-directory-input-border, rgba(255, 255, 255, .22)) !important;
 }
 
 :is(
@@ -731,7 +759,7 @@
   input[type="search"],
   input[type="text"]
 )::placeholder {
-  color: #d8c6a3 !important;
+  color: var(--merp-directory-placeholder, #d8c6a3) !important;
   opacity: .9;
 }
 
@@ -803,7 +831,7 @@
   label
 ) {
   font-family: var(--merp-font) !important;
-  color: #f2f2f2 !important;
+  color: var(--merp-directory-ink, #f2f2f2) !important;
 }
 
 /* Liens nommés des entrées, en excluant tous les contrôles et icônes. */
@@ -822,7 +850,7 @@
   span:not(.control):not([class^="fa-"]):not([class*=" fa-"])
 ) {
   font-family: var(--merp-font) !important;
-  color: #f2f2f2 !important;
+  color: var(--merp-directory-ink, #f2f2f2) !important;
 }
 
 /* Noms des Actors, y compris dans les dossiers imbriqués. */
@@ -834,7 +862,7 @@
   .directory-item h3,
   .directory-item h4
 ) {
-  color: #f2f2f2 !important;
+  color: var(--merp-directory-ink, #f2f2f2) !important;
   font-family: var(--merp-font) !important;
 }
 
@@ -850,7 +878,7 @@
   #compendium,
   #macros
 ) :is(.folder-header, .folder-name) {
-  color: #f5e8c8 !important;
+  color: var(--merp-directory-folder-ink, #f5e8c8) !important;
   font-family: var(--merp-font) !important;
 }
 
@@ -867,9 +895,9 @@
   #macros
 ) :is(input[type="search"], input[type="text"]) {
   font-family: var(--merp-font) !important;
-  color: #f2f2f2 !important;
-  background: rgba(255,255,255,.06) !important;
-  border-color: rgba(255,255,255,.22) !important;
+  color: var(--merp-directory-ink, #f2f2f2) !important;
+  background: var(--merp-directory-input-bg, rgba(255,255,255,.06)) !important;
+  border-color: var(--merp-directory-input-border, rgba(255,255,255,.22)) !important;
 }
 
 :is(
@@ -883,7 +911,7 @@
   #compendium,
   #macros
 ) :is(input[type="search"], input[type="text"])::placeholder {
-  color: #d8c6a3 !important;
+  color: var(--merp-directory-placeholder, #d8c6a3) !important;
   opacity: .9;
 }
 
@@ -899,7 +927,7 @@
   #compendium,
   #macros
 ) .directory-item:hover {
-  background: rgba(255,255,255,.055) !important;
+  background: var(--merp-directory-hover, rgba(255,255,255,.055)) !important;
 }
 
 :is(
@@ -913,7 +941,7 @@
   #compendium,
   #macros
 ) .directory-item.active {
-  background: rgba(255,255,255,.10) !important;
+  background: var(--merp-directory-selected, rgba(255,255,255,.10)) !important;
 }
 
 /* ------------------------------------------------------------------------- */

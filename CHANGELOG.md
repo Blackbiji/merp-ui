@@ -1,5 +1,12 @@
 # MERP-ui — Changelog
 
+## 2.1.2 — Theme preferences and light interface (9 December 2026)
+
+- Make RMU palette selection opt-in and independent of the MERP world layout setting; thanks to @deerbuster (issue #31).
+- Improve light palette separation and Foundry directory text and search contrast; preserve dark palettes.
+- Retain 2.1.1 spell-list improvements and eleven compendiums; update theme regression tests and the user guide.
+- See the [complete bilingual release notes](https://github.com/Blackbiji/merp-ui/releases/tag/v2.1.2).
+
 ## 2.1.1 — Spell list selection and localisation (9 December 2026)
 
 - Restore canonical spell profession identities and original spell-list UUID references during character creation and Hobby selection.

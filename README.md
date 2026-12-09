@@ -1,10 +1,10 @@
-# MERP-ui 2.1.1
+# MERP-ui 2.1.2
 
 **MERP-UI** is a free, unofficial, non-commercial English/French module for **Foundry Virtual Tabletop**, designed to bring Middle-earth-oriented content to the **Rolemaster Unified (RMU)** system. RMU remains the rules engine: MERP-UI provides supplemental content, presentation and localization rather than replacing RMU.
 
 > **Rights and naming.** **Rolemaster Unified (RMU)** is a copyrighted and trademarked property of **Iron Crown Enterprises Ltd (ICE)**. **MERP-RMU** is used purely as a **descriptive title**, without any intention of challenging ICE's rights. This is an **unofficial** fan add-on: it is not authorised, licensed, affiliated with or endorsed by ICE or by Tolkien/Middle-earth rights holders. ICE's rights in RMU do not constitute permission to use Middle-earth material. See [NOTICE.md](NOTICE.md).
 
-**Release:** 2.1.1 — Spell list selection and localisation. Catalogue-driven shared Base lists, original UUID references, MERP Restricted-list filtering and expanded French spell-list titles. Retains the native Adventure and Nazgûl themes introduced in 2.1.0. See the [bilingual release notes](https://github.com/Blackbiji/merp-ui/releases/tag/v2.1.1).
+**Release:** 2.1.2 — Opt-in RMU themes and light interface contrast. Retains the 2.1.1 spell-list selection and localisation improvements. Thanks to @deerbuster for the theme preference suggestion. See the [bilingual release notes](https://github.com/Blackbiji/merp-ui/releases/tag/v2.1.2).
 
 **Documentation:** [User guide (FR/EN)](docs/USER-GUIDE.md) · [Developer guide](docs/DEVELOPER-GUIDE.md)
 
@@ -226,7 +226,7 @@ Use this module manifest in Foundry's **Install Module** dialog:
 
 `https://raw.githubusercontent.com/Blackbiji/merp-ui/main/module.json`
 
-For manual installation, download the official release archive `merp-ui-2.1.1.zip` from the [v2.1.1 release page](https://github.com/Blackbiji/merp-ui/releases/tag/v2.1.1), extract the archive contents into Foundry's `Data/modules/merp-ui/` folder, then enable the module in an RMU World. The eleven LevelDB Compendium folders are included in the release ZIP.
+For manual installation, download the official release archive `merp-ui-2.1.2.zip` from the [v2.1.2 release page](https://github.com/Blackbiji/merp-ui/releases/tag/v2.1.2), extract the archive contents into Foundry's `Data/modules/merp-ui/` folder, then enable the module in an RMU World. The eleven LevelDB Compendium folders are included in the release ZIP.
 
 **Back up your Worlds and module files before upgrading.** The 2.0.6 reader and Culture Skills fixes, plus the 2.0.5 Hobbit talents and Culture/Hobby layout fixes, have been validated in Foundry by the author. Automated Foundry runtime tests, clean installs and every upgrade path have not been independently verified.
 

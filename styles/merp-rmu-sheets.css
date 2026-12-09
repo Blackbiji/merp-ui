@@ -221,8 +221,8 @@
   font-size: .82rem !important;
   line-height: 1.15 !important;
   font-weight: 600 !important;
-  color: #f4f4f4 !important;
-  -webkit-text-fill-color: #f4f4f4 !important;
+  color: var(--merp-directory-actor-ink, #f4f4f4) !important;
+  -webkit-text-fill-color: var(--merp-directory-actor-ink, #f4f4f4) !important;
   opacity: 1 !important;
   white-space: nowrap !important;
   overflow: hidden !important;
@@ -310,7 +310,7 @@
 #ui-right .directory-item:hover,
 #ui-right .combatant:hover {
   border-color: var(--merp-grey-recent) !important;
-  background: rgba(255,255,255,.055) !important;
+  background: var(--merp-directory-hover, rgba(255,255,255,.055)) !important;
 }
 
 #ui-right .directory-item.active,
@@ -382,12 +382,12 @@
 /* Scrollbars */
 #ui-right,
 #ui-right * {
-  scrollbar-color: var(--merp-grey-mid) #1d1d1d;
+  scrollbar-color: var(--merp-grey-mid) var(--merp-directory-scroll-track, #1d1d1d);
 }
 
 #ui-right *::-webkit-scrollbar-thumb {
   background: var(--merp-grey-mid) !important;
-  border-color: #1d1d1d !important;
+  border-color: var(--merp-directory-scroll-track, #1d1d1d) !important;
 }
 
 #ui-right *::-webkit-scrollbar-thumb:hover {

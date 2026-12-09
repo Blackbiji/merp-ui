@@ -16,7 +16,7 @@ import { applyCreationTalentTypography } from "./merp-rmu/creation-talents-typog
 import { localizeDunedainCreationTalentRows } from "./merp-rmu/dunedain-racial-talents.js";
 import { installMerpCompendiumAppearanceRecovery } from "./merp-rmu/compendium-appearance-recovery.js";
 import { decorateMerpLoreTableWindow } from "./merp-rmu/lore-table-window.js";
-import { defaultRmuTheme, registerRmuThemeSettings, registerRmuTheme } from "./merp-rmu/rmu-theme-preset.js";
+import { registerRmuTheme } from "./merp-rmu/rmu-theme-preset.js";
 
 const MODULE_ID = "merp-ui";
 const CATALOG_PATH = `modules/${MODULE_ID}/assets/catalog.json`;
@@ -617,11 +617,8 @@ Hooks.once("init", () => {
       reason: "setting-onchange"
     })
   });
-  registerRmuThemeSettings();
   registerRmuTheme();
 });
-
-Hooks.once("ready", defaultRmuTheme);
 
 Hooks.once("ready", async () => {
   typographyState = await loadPragRoman({ force: true });

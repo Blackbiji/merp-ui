@@ -10,6 +10,7 @@ import { contentLanguage } from "./localization.js";
 import { readablePickerLabel } from "./skill-picker-specializations.js";
 import { WHITFORD_HOBBY_QUOTAS } from "./whitford-hobby-quotas.js";
 import { captureHobbyScroll, restoreHobbyScroll } from "./hobby-scroll-preservation.js";
+import { hobbySpellReference, sameHobbySkill, attachHobbySpellReference } from "./hobby-spell-reference.js";
 
 const MODULE = "merp-ui";
 const FLAG = "whitfordHobbyElections";
@@ -78,6 +79,8 @@ async function saveHobbyRows(sheet, culture, rows, position) {
 let nativeDialog;
 let skillsLib;
 let cultureLib;
+let untrainedDialog;
+let rmuConstants;
 
 // RC5/B2: age-variant culture Items do not always preserve canonicalKey.
 // Resolve ONLY identified Whitford cultures, never infer from race alone.
@@ -126,11 +129,7 @@ function elections(culture) {
   return Array.isArray(culture?.flags?.[MODULE]?.[FLAG]) ? culture.flags[MODULE][FLAG] : [];
 }
 function used(rows) { return rows.reduce((n, row) => n + (Number(row.ranks) || 0), 0); }
-function same(a, b) {
-  return a.skillCategory === b.skillCategory && a.skillName === b.skillName &&
-    (a.trainingGroup || "") === (b.trainingGroup || "") &&
-    (a.specialization || "") === (b.specialization || "") && (a.exotic || "") === (b.exotic || "");
-}
+const same = sameHobbySkill;
 const escapeHTML = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 function translate(prefix, name) {
   const key = `${prefix}${name ?? ""}${prefix === "RMU.Skills." ? ".Name" : ""}`;
@@ -189,7 +188,7 @@ async function pickSkill(culture) {
     ],rejectClose:false
   });
   if (!Number.isInteger(result) || !ordered[result]) return null;
-  return {category:ordered[result].system.category,skillName:ordered[result].system.name};
+  return {category:ordered[result].system.category,skillName:ordered[result].system.name,sourceSkill:ordered[result]};
 }
 async function addHobby(sheet, culture, position) {
   const limit = hobbyLimit(culture);
@@ -201,7 +200,26 @@ async function addHobby(sheet, culture, position) {
   const cat = selected.category;
   const group = {skillCategory:cat, skillName:selected.skillName, ranks:limit,
     elections:foundry.utils.deepClone(elections(culture)).filter(r=>r.skillCategory===cat)};
-  const result = await Dialog.asPromise({actor:sheet.document, data:{category:cat, cultureData:{[cat]:group}}});
+  const route = s => foundry?.utils?.getRoute?.(s) ?? `/${s}`;
+  const constants = await (rmuConstants ??= import(route("systems/rmu/module/consts.js")));
+  const isSpellList = selected.sourceSkill.system.specializationType === constants.SPECIALIZATION_SPELL_LIST;
+  let result, spellReference = null;
+  if (isSpellList) {
+    // Reuse RMU's own eligibility and UUID selection, not the cultural
+    // specialization dialog. The selection alone does not create an Item.
+    const {default: SpellDialog} = await (untrainedDialog ??= import(route("systems/rmu/module/apps/creation/add-untrained-skill-dialog-v2.js")));
+    result = await SpellDialog.asPromise({actor:sheet.document, sheet, sourceSkillItemData:selected.sourceSkill}, sheet.window);
+    if (!result) return;
+    spellReference = hobbySpellReference(result);
+    if (!spellReference) {ui.notifications.warn(t("missing"));return;}
+    const list = await fromUuid(spellReference.spellListUuid);
+    if (list?.type !== "spell-list" || list.uuid !== spellReference.spellListUuid) {
+      ui.notifications.warn(t("missing"));return;
+    }
+    spellReference.specialization = list.name;
+  } else {
+    result = await Dialog.asPromise({actor:sheet.document, data:{category:cat, cultureData:{[cat]:group}}});
+  }
   if (!result?.skillName || !result?.skillCategory) return;
   if (result.specialization === "tbd") {
     ui.notifications.warn(t("missing"));
@@ -216,9 +234,10 @@ async function addHobby(sheet, culture, position) {
   if (used(rows) >= currentLimit) return;
   const row = {skillCategory:result.skillCategory,skillName:result.skillName,
     trainingGroup:result.trainingGroup || null,specialization:result.specialization || null,
-    exotic:result.exotic || null,ranks:1};
+    exotic:result.exotic || null,ranks:1,...(spellReference ?? {})};
   const existing = rows.find(r=>same(r,row));
   if (existing) {
+    if (spellReference) Object.assign(existing,spellReference);
     const current = Number(existing.ranks) || 0;
     if (current >= MAX_PER_SKILL) {ui.notifications.warn(t("limit")); return;}
     existing.ranks = current + 1;
@@ -283,25 +302,45 @@ async function applyHobbies(actor, culture) {
   try {
     const { Skills, Culture } = await loadRmu();
     const cached = await Skills.getCachedSkills();
+    const route = s => foundry?.utils?.getRoute?.(s) ?? `/${s}`;
+    const constants = await (rmuConstants ??= import(route("systems/rmu/module/consts.js")));
+    // Resolve every selected list before granting any ranks. Missing UUIDs
+    // must not silently become unlinked spell skills.
+    const lists = new Map();
     for (const row of rows) {
+      const source = cached.find(i=>i.system?.category===row.skillCategory && i.system?.name===row.skillName);
+      if (source?.system?.specializationType !== constants.SPECIALIZATION_SPELL_LIST) continue;
+      const list = row.spellListUuid ? await fromUuid(row.spellListUuid) : null;
+      if (list?.type !== "spell-list" || list.uuid !== row.spellListUuid) throw Error(`Invalid Hobby spell-list reference: ${row.specialization}`);
+      lists.set(row,list);
+    }
+    for (const row of rows) {
+      const list = lists.get(row);
+      const effectiveRow = list ? {...row,specialization:list.name} : row;
       const item = actor.items.find(i => i.type === "skill" && same({
         skillCategory:i.system.category, skillName:i.system.name, trainingGroup:i.system.trainingGroup,
-        specialization:i.system.specialization, exotic:i.system.exotic
-      }, row));
+        specialization:i.system.specialization, exotic:i.system.exotic,spellListUuid:i.system.spellListUuid
+      }, effectiveRow));
       if (item) {
         const already = Number(item.flags?.[MODULE]?.whitfordHobbyGranted || 0);
         const delta = row.ranks - already;
-        if (delta > 0) await item.update({"system.cultureRanks":Number(item.system.cultureRanks || 0)+delta,
+        const patch = {};
+        if (delta > 0) Object.assign(patch,{"system.cultureRanks":Number(item.system.cultureRanks || 0)+delta,
           [`flags.${MODULE}.whitfordHobbyGranted`]:row.ranks});
+        if (list && item.system.spellListUuid !== row.spellListUuid) patch["system.spellListUuid"] = row.spellListUuid;
+        if (list && item.system.specialization !== list.name) patch["system.specialization"] = list.name;
+        if (Object.keys(patch).length) await item.update(patch);
       } else {
         if (!cached.some(i=>i.system?.category===row.skillCategory && i.system?.name===row.skillName))
           throw new Error(`Compétence RMU introuvable: ${row.skillCategory}/${row.skillName}`);
-        const docs = await Culture.prepareCultureSkillEmbeddedDocuments([row]);
+        const docs = await Culture.prepareCultureSkillEmbeddedDocuments([effectiveRow]);
         if (!docs.length) throw new Error(`Création Hobby impossible: ${row.skillName}`);
+        if (list) attachHobbySpellReference(docs[0],row,list);
         docs[0].flags ??= {};
         docs[0].flags[MODULE] ??= {};
         docs[0].flags[MODULE].whitfordHobbyGranted = row.ranks;
-        await actor.createEmbeddedDocuments("Item", [docs[0]]);
+        const created = await actor.createEmbeddedDocuments("Item", [docs[0]]);
+        if (!created.length) throw Error(`Hobby skill not created: ${row.skillName}`);
       }
     }
     await culture.setFlag(MODULE,APPLIED,true);

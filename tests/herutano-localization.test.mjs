@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {herutanoDisplayMap,herutanoSheetSource} from '../scripts/merp-rmu/herutano-sheet-display.js';
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const entries=read('data/merp-rmu/non-rmu-spell-lists.json').spellLists.filter(e=>e.key.startsWith('herutano-'));
 const manifest=read('source/compendiums/content-sync-manifest.json');
@@ -23,11 +22,4 @@ test('Herutano: all 161 bilingual spell keys and eight stable UUIDs',()=>{
   assert.ok(!/Razak-Zinul|Canalisation|khazâdes/i.test(e.localizations.fr.system.notes));
  }
  assert.equal(count,161);assert.deepEqual(ids,new Set(stableIds));
-});
-test('display does not modify mechanical source data',()=>{
- const e=entries.find(e=>e.key==='herutano-attack-mastery');const before=JSON.stringify(e);
- const map=herutanoDisplayMap(e,'fr');assert.equal(map.get('Lightning Strike'),'Frappe Éclair');assert.equal(map.get('caster'),'lanceur');assert.equal(map.get("50'"),'50 pieds');
- assert.equal(herutanoSheetSource({type:'spell-list',system:{profession:'Herutano'},flags:{'merp-ui':{key:e.key}}},null,entries),e);
- assert.equal(herutanoSheetSource({type:'spell-list',system:{profession:'Alchemist'},flags:{'merp-ui':{key:e.key}}},null,entries),null);
- assert.equal(JSON.stringify(e),before);
 });

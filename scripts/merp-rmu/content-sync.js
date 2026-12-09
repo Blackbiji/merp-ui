@@ -243,6 +243,13 @@ function plannedItemUpdate(document, source, language) {
       patch[`flags.${MODULE_ID}.raceMatchTags`] = desired;
     }
   }
+  // Keep the approved Bard resolver in already installed MERP compendiums.
+  if (source.key === 'bard' && source.resolverBacked) {
+    const desired = source.document.flags?.[MODULE_ID]?.nativeProfessionDefinition;
+    if (desired && !equal(current.flags?.[MODULE_ID]?.nativeProfessionDefinition, desired)) {
+      patch[`flags.${MODULE_ID}.nativeProfessionDefinition`] = desired;
+    }
+  }
   // The source may modify effects, but never remove user-added effects automatically.
   const original = localized.effects ?? [];
   if (original.length && !equal(original, current.effects?.slice?.(0, original.length))) {

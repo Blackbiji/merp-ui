@@ -1,0 +1,1237 @@
+{
+  "key": "bard-lores",
+  "sourceFile": "data/merp-rmu/non-rmu-spell-lists.json",
+  "folderKey": "spell-lists-essence-bard",
+  "document": {
+    "name": "Lores",
+    "type": "spell-list",
+    "img": "icons/magic/symbols/elements-air-earth-fire-water.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "bard-lores",
+        "collection": "merp-rmu",
+        "contentVersion": 1,
+        "sourceSystem": "RMFRP/RMX/RM2 — MERP adaptation",
+        "sourceBook": "MERP Character Creation Using RMSS/RMFRP v2.5",
+        "sourceList": "Lores",
+        "sourcePage": 150,
+        "merpRealm": "Essence",
+        "merpCategory": "Profession",
+        "profession": "Bard",
+        "sorcery": false,
+        "nativeRMU": false,
+        "merpVariant": true,
+        "source": {
+          "type": "historical-spell-list-adaptation",
+          "reference": "Whitford Bates et al., MERP Character Creation v2.5, p.150; RMFRP core list 9.16.4; RMX Recall; older Spell Law for upper levels. RMFRP Of Mentalism p.41 still to verify; author-approved provisional adaptation."
+        }
+      }
+    },
+    "system": {
+      "book": "MERP-RMU / Historical Lores adaptation",
+      "name": "Lores",
+      "listType": "Base",
+      "realms": "Essence",
+      "profession": "Bard",
+      "notes": "<h2>Lores</h2><p>This list develops the Bard's memory, language learning, study of written records and transmission of knowledge.</p><p><strong>Middle-earth:</strong> Mind's Lore spells normally assume that the target willingly opens their mind to the caster. Any attempt to intrude upon an unwilling mind is governed by the specific rules for mental intrusion and, where applicable, corruption.</p><p><strong>Learning:</strong> language spells accelerate actual study; they do not dispense with an appropriate source of instruction. The character's language-development limits still apply.</p>",
+      "label": "Lores",
+      "notesLabel": "Lores — notes",
+      "spells": [
+        {
+          "spellList": "Lores",
+          "listType": "Base",
+          "profession": "Bard",
+          "name": "Recall",
+          "label": "MERP_RMU.BardLores.spells.Recall.name",
+          "descriptionLabel": "MERP_RMU.BardLores.spells.Recall.description",
+          "level": 1,
+          "description": "Increase the caster's Memory bonus by +50 for one manoeuvre involving Memory. There is also a 25% chance of recovering a relevant unconscious memory.",
+          "aoe": "caster",
+          "duration": "C",
+          "range": "self",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Souvenirs",
+              "description": "Pour une unique manœuvre faisant intervenir la Mémoire, le bonus de Mémoire du lanceur augmente de +50. Il dispose également de 25 % de chances de retrouver un souvenir inconscient pertinent."
+            },
+            "en": {
+              "name": "Recall",
+              "description": "Increase the caster's Memory bonus by +50 for one manoeuvre involving Memory. There is also a 25% chance of recovering a relevant unconscious memory."
+            }
+          }
+        },
+        {
+          "spellList": "Lores",
+          "listType": "Base",
+          "profession": "Bard",
+          "name": "Learn Language II",
+          "label": "MERP_RMU.BardLores.spells.LearnLanguageII.name",
+          "descriptionLabel": "MERP_RMU.BardLores.spells.LearnLanguageII.description",
+          "level": 2,
+          "description": "During language study and concentration, each purchased rank yields two ranks, subject to the applicable rules for language development.",
+          "aoe": "caster",
+          "duration": "C",
+          "range": "self",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Apprentissage des Langues II",
+              "description": "Pendant l'apprentissage et la concentration, chaque rang de langue acheté permet d'en acquérir deux, sous réserve des règles de développement linguistique applicables."
+            },
+            "en": {
+              "name": "Learn Language II",
+              "description": "During language study and concentration, each purchased rank yields two ranks, subject to the applicable rules for language development."
+            }
+          }
+        },
+        {
+          "spellList": "Lores",
+          "listType": "Base",
+          "profession": "Bard",
+          "name": "Language Lore",
+          "label": "MERP_RMU.BardLores.spells.LanguageLore.name",
+          "descriptionLabel": "MERP_RMU.BardLores.spells.LanguageLore.description",
+          "level": 3,
+          "description": "Identify the language of a text, and its author if renowned or if the caster already knows their work.",
+          "aoe": "caster",
+          "duration": "—",
+          "range": "self",
+          "spellType": "I",
+          "localizations": {
+            "fr": {
+              "name": "Savoir Linguistique",
+              "description": "Identifie la langue d'un texte et son auteur, si celui-ci est renommé ou si le lanceur connaît déjà son œuvre."
+            },
+            "en": {
+              "name": "Language Lore",
+              "description": "Identify the language of a text, and its author if renowned or if the caster already knows their work."
+            }
+          }
+        },
+        {
+          "spellList": "Lores",
+          "listType": "Base",
+          "profession": "Bard",
+          "name": "Mind's Lore I",
+          "label": "MERP_RMU.BardLores.spells.MindsLoreI.name",
+          "descriptionLabel": "MERP_RMU.BardLores.spells.MindsLoreI.description",
+          "level": 4,
+          "description": "Examine the target's conscious and unconscious knowledge of one narrowly defined subject. Resolve a 10% chance per fact, one fact per round. See the Middle-earth note on mental intrusion.",
+          "aoe": "1 target",
+          "duration": "1 rnd/lvl (C)",
+          "range": "50'",
+          "spellType": "Fm",
+          "localizations": {
+            "fr": {
+              "name": "Savoir de l'Esprit I",
+              "description": "Le lanceur explore les connaissances conscientes et inconscientes de la cible sur un sujet précis. Il examine une information par round, chacune ayant 10 % de chances d'être obtenue. Voir la note Terre du Milieu relative à l'intrusion mentale."
+            },
+            "en": {
+              "name": "Mind's Lore I",
+              "description": "Examine the target's conscious and unconscious knowledge of one narrowly defined subject. Resolve a 10% chance per fact, one fact per round. See the Middle-earth note on mental intrusion."
+            }
+          }
+        },
+        {
+          "spellList": "Lores",
+          "listType": "Base",
+          "profession": "Bard",
+          "name": "Study II",
+          "label": "MERP_RMU.BardLores.spells.StudyII.name",
+          "descriptionLabel": "MERP_RMU.BardLores.spells.StudyII.description",
+          "level": 5,
+          "description": "As Recall, with twice the usual reading speed (two pages per minute at the reference rate).",
+          "aoe": "caster",
+          "duration": "C",
+          "range": "self",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Étude II",
+              "description": "Comme Souvenirs, mais le lanceur peut également lire deux fois plus vite, soit deux pages par minute selon la vitesse de référence."
+            },
+            "en": {
+              "name": "Study II",
+              "description": "As Recall, with twice the usual reading speed (two pages per minute at the reference rate)."
+            }
+          }
+        },
+        {
+          "spellList": "Lores",
+          "listType": "Base",
+          "profession": "Bard",
+          "name": "Learn Language III",
+          "label": "MERP_RMU.BardLores.spells.LearnLanguageIII.name",
+          "descriptionLabel": "MERP_RMU.BardLores.spells.LearnLanguageIII.description",
+          "level": 7,
+          "description": "As Learn Language II, but each purchased language rank yields three ranks.",
+          "aoe": "caster",
+          "duration": "C",
+          "range": "self",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Apprentissage des Langues III",
+              "description": "Comme Apprentissage des Langues II, mais chaque rang développé confère trois rangs."
+            },
+            "en": {
+              "name": "Learn Language III",
+              "description": "As Learn Language II, but each purchased language rank yields three ranks."
+            }
+          }
+        },
+        {
+          "spellList": "Lores",
+          "listType": "Base",
+          "profession": "Bard",
+          "name": "Mind's Lore III",
+          "label": "MERP_RMU.BardLores.spells.MindsLoreIII.name",
+          "descriptionLabel": "MERP_RMU.BardLores.spells.MindsLoreIII.description",
+          "level": 8,
+          "description": "As Mind's Lore I, with a 30% chance per fact.",
+          "aoe": "1 target",
+          "duration": "1 rnd/lvl (C)",
+          "range": "50'",
+          "spellType": "Fm",
+          "localizations": {
+            "fr": {
+              "name": "Savoir de l'Esprit III",
+              "description": "Comme Savoir de l'Esprit I, mais avec 30 % de chances d'obtenir chaque information."
+            },
+            "en": {
+              "name": "Mind's Lore III",
+              "description": "As Mind's Lore I, with a 30% chance per fact."
+            }
+          }
+        },
+        {
+          "spellList": "Lores",
+          "listType": "Base",
+          "profession": "Bard",
+          "name": "Study III",
+          "label": "MERP_RMU.BardLores.spells.StudyIII.name",
+          "descriptionLabel": "MERP_RMU.BardLores.spells.StudyIII.description",
+          "level": 10,
+          "description": "As Study II, but reading is three times as fast as usual.",
+          "aoe": "caster",
+          "duration": "C",
+          "range": "self",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Étude III",
+              "description": "Comme Étude II, mais la vitesse de lecture normale est triplée."
+            },
+            "en": {
+              "name": "Study III",
+              "description": "As Study II, but reading is three times as fast as usual."
+            }
+          }
+        },
+        {
+          "spellList": "Lores",
+          "listType": "Base",
+          "profession": "Bard",
+          "name": "Passage Origin",
+          "label": "MERP_RMU.BardLores.spells.PassageOrigin.name",
+          "descriptionLabel": "MERP_RMU.BardLores.spells.PassageOrigin.description",
+          "level": 11,
+          "description": "Determine whether a passage was translated, its original language if applicable, and possibly its author under the conditions of Language Lore.",
+          "aoe": "caster",
+          "duration": "C",
+          "range": "self",
+          "spellType": "I",
+          "localizations": {
+            "fr": {
+              "name": "Origine du Texte",
+              "description": "Détermine si un passage a été traduit et, le cas échéant, sa langue d'origine. Le lanceur peut aussi identifier l'auteur dans les conditions de Savoir Linguistique."
+            },
+            "en": {
+              "name": "Passage Origin",
+              "description": "Determine whether a passage was translated, its original language if applicable, and possibly its author under the conditions of Language Lore."
+            }
+          }
+        },
+        {
+          "spellList": "Lores",
+          "listType": "Base",
+          "profession": "Bard",
+          "name": "Learn Language IV",
+          "label": "MERP_RMU.BardLores.spells.LearnLanguageIV.name",
+          "descriptionLabel": "MERP_RMU.BardLores.spells.LearnLanguageIV.description",
+          "level": 12,
+          "description": "As Learn Language II, but language development is four times as efficient.",
+          "aoe": "caster",
+          "duration": "C",
+          "range": "self",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Apprentissage des Langues IV",
+              "description": "Comme Apprentissage des Langues II, mais l'efficacité du développement linguistique est quadruplée."
+            },
+            "en": {
+              "name": "Learn Language IV",
+              "description": "As Learn Language II, but language development is four times as efficient."
+            }
+          }
+        },
+        {
+          "spellList": "Lores",
+          "listType": "Base",
+          "profession": "Bard",
+          "name": "Mind's Lore V",
+          "label": "MERP_RMU.BardLores.spells.MindsLoreV.name",
+          "descriptionLabel": "MERP_RMU.BardLores.spells.MindsLoreV.description",
+          "level": 13,
+          "description": "As Mind's Lore I, with a 50% chance per fact.",
+          "aoe": "1 target",
+          "duration": "1 rnd/lvl (C)",
+          "range": "50'",
+          "spellType": "Fm",
+          "localizations": {
+            "fr": {
+              "name": "Savoir de l'Esprit V",
+              "description": "Comme Savoir de l'Esprit I, mais avec 50 % de chances d'obtenir chaque information."
+            },
+            "en": {
+              "name": "Mind's Lore V",
+              "description": "As Mind's Lore I, with a 50% chance per fact."
+            }
+          }
+        },
+        {
+          "spellList": "Lores",
+          "listType": "Base",
+          "profession": "Bard",
+          "name": "Study V",
+          "label": "MERP_RMU.BardLores.spells.StudyV.name",
+          "descriptionLabel": "MERP_RMU.BardLores.spells.StudyV.description",
+          "level": 15,
+          "description": "As Study II, but reading is five times as fast as usual.",
+          "aoe": "caster",
+          "duration": "C",
+          "range": "self",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Étude V",
+              "description": "Comme Étude II, mais la vitesse de lecture normale est quintuplée."
+            },
+            "en": {
+              "name": "Study V",
+              "description": "As Study II, but reading is five times as fast as usual."
+            }
+          }
+        },
+        {
+          "spellList": "Lores",
+          "listType": "Base",
+          "profession": "Bard",
+          "name": "Study True",
+          "label": "MERP_RMU.BardLores.spells.StudyTrue.name",
+          "descriptionLabel": "MERP_RMU.BardLores.spells.StudyTrue.description",
+          "level": 20,
+          "description": "As Study II, but a page can be read at a glance. Reading alone does not confer understanding or mastery of the subject.",
+          "aoe": "caster",
+          "duration": "C",
+          "range": "self",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Étude Absolue",
+              "description": "Comme Étude II, mais le lanceur peut lire une page d'un regard. La lecture ne confère pas à elle seule la compréhension ou la maîtrise du sujet."
+            },
+            "en": {
+              "name": "Study True",
+              "description": "As Study II, but a page can be read at a glance. Reading alone does not confer understanding or mastery of the subject."
+            }
+          }
+        },
+        {
+          "spellList": "Lores",
+          "listType": "Base",
+          "profession": "Bard",
+          "name": "Learn Language V",
+          "label": "MERP_RMU.BardLores.spells.LearnLanguageV.name",
+          "descriptionLabel": "MERP_RMU.BardLores.spells.LearnLanguageV.description",
+          "level": 25,
+          "description": "As Learn Language II, but language development is five times as efficient.",
+          "aoe": "caster",
+          "duration": "C",
+          "range": "self",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Apprentissage des Langues V",
+              "description": "Comme Apprentissage des Langues II, mais l'efficacité du développement linguistique est quintuplée."
+            },
+            "en": {
+              "name": "Learn Language V",
+              "description": "As Learn Language II, but language development is five times as efficient."
+            }
+          }
+        },
+        {
+          "spellList": "Lores",
+          "listType": "Base",
+          "profession": "Bard",
+          "name": "Mind's Lore True",
+          "label": "MERP_RMU.BardLores.spells.MindsLoreTrue.name",
+          "descriptionLabel": "MERP_RMU.BardLores.spells.MindsLoreTrue.description",
+          "level": 30,
+          "description": "As Mind's Lore I, but all the target's knowledge of the chosen subject can be obtained within the spell's duration.",
+          "aoe": "1 target",
+          "duration": "1 rnd/lvl (C)",
+          "range": "50'",
+          "spellType": "Fm",
+          "localizations": {
+            "fr": {
+              "name": "Savoir Absolu de l'Esprit",
+              "description": "Comme Savoir de l'Esprit I, mais permet d'obtenir l'ensemble des connaissances de la cible sur le sujet retenu, dans la limite de la durée du sort."
+            },
+            "en": {
+              "name": "Mind's Lore True",
+              "description": "As Mind's Lore I, but all the target's knowledge of the chosen subject can be obtained within the spell's duration."
+            }
+          }
+        },
+        {
+          "spellList": "Lores",
+          "listType": "Base",
+          "profession": "Bard",
+          "name": "Learn Language True",
+          "label": "MERP_RMU.BardLores.spells.LearnLanguageTrue.name",
+          "descriptionLabel": "MERP_RMU.BardLores.spells.LearnLanguageTrue.description",
+          "level": 50,
+          "description": "By remaining in contact with a person and concentrating for twenty-four hours, the caster gains that person's degree of mastery of the chosen language.",
+          "aoe": "caster",
+          "duration": "P",
+          "range": "self",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Apprentissage Absolu des Langues",
+              "description": "En maintenant le contact avec une personne et sa concentration durant vingt-quatre heures, le lanceur acquiert son degré de maîtrise de la langue choisie."
+            },
+            "en": {
+              "name": "Learn Language True",
+              "description": "By remaining in contact with a person and concentrating for twenty-four hours, the caster gains that person's degree of mastery of the chosen language."
+            }
+          }
+        }
+      ]
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Savoirs",
+      "system": {
+        "name": "Savoirs",
+        "label": "Savoirs",
+        "notesLabel": "Savoirs — notes",
+        "notes": "<h2>Savoirs</h2><p>Cette liste développe la mémoire du Barde, l'apprentissage des langues, l'étude des écrits et la transmission des connaissances.</p><p><strong>Terre du Milieu :</strong> Les sorts de Savoir de l'Esprit supposent normalement que la cible accepte d'ouvrir son esprit au lanceur. Toute tentative d'intrusion mentale contre la volonté de la cible relève des règles spécifiques à l'intrusion mentale et, le cas échéant, à la corruption.</p><p><strong>Apprentissage :</strong> les sorts d'apprentissage des langues accélèrent un enseignement réel ; ils ne dispensent pas d'une source de savoir appropriée. Les limites de développement linguistique du personnage restent applicables.</p>",
+        "spells": [
+          {
+            "spellList": "Savoirs",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Souvenirs",
+            "label": "MERP_RMU.BardLores.spells.Recall.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.Recall.description",
+            "level": 1,
+            "description": "Pour une unique manœuvre faisant intervenir la Mémoire, le bonus de Mémoire du lanceur augmente de +50. Il dispose également de 25 % de chances de retrouver un souvenir inconscient pertinent.",
+            "aoe": "caster",
+            "duration": "C",
+            "range": "self",
+            "spellType": "U",
+            "localizations": {
+              "fr": {
+                "name": "Souvenirs",
+                "description": "Pour une unique manœuvre faisant intervenir la Mémoire, le bonus de Mémoire du lanceur augmente de +50. Il dispose également de 25 % de chances de retrouver un souvenir inconscient pertinent."
+              },
+              "en": {
+                "name": "Recall",
+                "description": "Increase the caster's Memory bonus by +50 for one manoeuvre involving Memory. There is also a 25% chance of recovering a relevant unconscious memory."
+              }
+            }
+          },
+          {
+            "spellList": "Savoirs",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Apprentissage des Langues II",
+            "label": "MERP_RMU.BardLores.spells.LearnLanguageII.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.LearnLanguageII.description",
+            "level": 2,
+            "description": "Pendant l'apprentissage et la concentration, chaque rang de langue acheté permet d'en acquérir deux, sous réserve des règles de développement linguistique applicables.",
+            "aoe": "caster",
+            "duration": "C",
+            "range": "self",
+            "spellType": "U",
+            "localizations": {
+              "fr": {
+                "name": "Apprentissage des Langues II",
+                "description": "Pendant l'apprentissage et la concentration, chaque rang de langue acheté permet d'en acquérir deux, sous réserve des règles de développement linguistique applicables."
+              },
+              "en": {
+                "name": "Learn Language II",
+                "description": "During language study and concentration, each purchased rank yields two ranks, subject to the applicable rules for language development."
+              }
+            }
+          },
+          {
+            "spellList": "Savoirs",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Savoir Linguistique",
+            "label": "MERP_RMU.BardLores.spells.LanguageLore.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.LanguageLore.description",
+            "level": 3,
+            "description": "Identifie la langue d'un texte et son auteur, si celui-ci est renommé ou si le lanceur connaît déjà son œuvre.",
+            "aoe": "caster",
+            "duration": "—",
+            "range": "self",
+            "spellType": "I",
+            "localizations": {
+              "fr": {
+                "name": "Savoir Linguistique",
+                "description": "Identifie la langue d'un texte et son auteur, si celui-ci est renommé ou si le lanceur connaît déjà son œuvre."
+              },
+              "en": {
+                "name": "Language Lore",
+                "description": "Identify the language of a text, and its author if renowned or if the caster already knows their work."
+              }
+            }
+          },
+          {
+            "spellList": "Savoirs",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Savoir de l'Esprit I",
+            "label": "MERP_RMU.BardLores.spells.MindsLoreI.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.MindsLoreI.description",
+            "level": 4,
+            "description": "Le lanceur explore les connaissances conscientes et inconscientes de la cible sur un sujet précis. Il examine une information par round, chacune ayant 10 % de chances d'être obtenue. Voir la note Terre du Milieu relative à l'intrusion mentale.",
+            "aoe": "1 target",
+            "duration": "1 rnd/lvl (C)",
+            "range": "50'",
+            "spellType": "Fm",
+            "localizations": {
+              "fr": {
+                "name": "Savoir de l'Esprit I",
+                "description": "Le lanceur explore les connaissances conscientes et inconscientes de la cible sur un sujet précis. Il examine une information par round, chacune ayant 10 % de chances d'être obtenue. Voir la note Terre du Milieu relative à l'intrusion mentale."
+              },
+              "en": {
+                "name": "Mind's Lore I",
+                "description": "Examine the target's conscious and unconscious knowledge of one narrowly defined subject. Resolve a 10% chance per fact, one fact per round. See the Middle-earth note on mental intrusion."
+              }
+            }
+          },
+          {
+            "spellList": "Savoirs",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Étude II",
+            "label": "MERP_RMU.BardLores.spells.StudyII.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.StudyII.description",
+            "level": 5,
+            "description": "Comme Souvenirs, mais le lanceur peut également lire deux fois plus vite, soit deux pages par minute selon la vitesse de référence.",
+            "aoe": "caster",
+            "duration": "C",
+            "range": "self",
+            "spellType": "U",
+            "localizations": {
+              "fr": {
+                "name": "Étude II",
+                "description": "Comme Souvenirs, mais le lanceur peut également lire deux fois plus vite, soit deux pages par minute selon la vitesse de référence."
+              },
+              "en": {
+                "name": "Study II",
+                "description": "As Recall, with twice the usual reading speed (two pages per minute at the reference rate)."
+              }
+            }
+          },
+          {
+            "spellList": "Savoirs",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Apprentissage des Langues III",
+            "label": "MERP_RMU.BardLores.spells.LearnLanguageIII.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.LearnLanguageIII.description",
+            "level": 7,
+            "description": "Comme Apprentissage des Langues II, mais chaque rang développé confère trois rangs.",
+            "aoe": "caster",
+            "duration": "C",
+            "range": "self",
+            "spellType": "U",
+            "localizations": {
+              "fr": {
+                "name": "Apprentissage des Langues III",
+                "description": "Comme Apprentissage des Langues II, mais chaque rang développé confère trois rangs."
+              },
+              "en": {
+                "name": "Learn Language III",
+                "description": "As Learn Language II, but each purchased language rank yields three ranks."
+              }
+            }
+          },
+          {
+            "spellList": "Savoirs",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Savoir de l'Esprit III",
+            "label": "MERP_RMU.BardLores.spells.MindsLoreIII.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.MindsLoreIII.description",
+            "level": 8,
+            "description": "Comme Savoir de l'Esprit I, mais avec 30 % de chances d'obtenir chaque information.",
+            "aoe": "1 target",
+            "duration": "1 rnd/lvl (C)",
+            "range": "50'",
+            "spellType": "Fm",
+            "localizations": {
+              "fr": {
+                "name": "Savoir de l'Esprit III",
+                "description": "Comme Savoir de l'Esprit I, mais avec 30 % de chances d'obtenir chaque information."
+              },
+              "en": {
+                "name": "Mind's Lore III",
+                "description": "As Mind's Lore I, with a 30% chance per fact."
+              }
+            }
+          },
+          {
+            "spellList": "Savoirs",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Étude III",
+            "label": "MERP_RMU.BardLores.spells.StudyIII.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.StudyIII.description",
+            "level": 10,
+            "description": "Comme Étude II, mais la vitesse de lecture normale est triplée.",
+            "aoe": "caster",
+            "duration": "C",
+            "range": "self",
+            "spellType": "U",
+            "localizations": {
+              "fr": {
+                "name": "Étude III",
+                "description": "Comme Étude II, mais la vitesse de lecture normale est triplée."
+              },
+              "en": {
+                "name": "Study III",
+                "description": "As Study II, but reading is three times as fast as usual."
+              }
+            }
+          },
+          {
+            "spellList": "Savoirs",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Origine du Texte",
+            "label": "MERP_RMU.BardLores.spells.PassageOrigin.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.PassageOrigin.description",
+            "level": 11,
+            "description": "Détermine si un passage a été traduit et, le cas échéant, sa langue d'origine. Le lanceur peut aussi identifier l'auteur dans les conditions de Savoir Linguistique.",
+            "aoe": "caster",
+            "duration": "C",
+            "range": "self",
+            "spellType": "I",
+            "localizations": {
+              "fr": {
+                "name": "Origine du Texte",
+                "description": "Détermine si un passage a été traduit et, le cas échéant, sa langue d'origine. Le lanceur peut aussi identifier l'auteur dans les conditions de Savoir Linguistique."
+              },
+              "en": {
+                "name": "Passage Origin",
+                "description": "Determine whether a passage was translated, its original language if applicable, and possibly its author under the conditions of Language Lore."
+              }
+            }
+          },
+          {
+            "spellList": "Savoirs",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Apprentissage des Langues IV",
+            "label": "MERP_RMU.BardLores.spells.LearnLanguageIV.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.LearnLanguageIV.description",
+            "level": 12,
+            "description": "Comme Apprentissage des Langues II, mais l'efficacité du développement linguistique est quadruplée.",
+            "aoe": "caster",
+            "duration": "C",
+            "range": "self",
+            "spellType": "U",
+            "localizations": {
+              "fr": {
+                "name": "Apprentissage des Langues IV",
+                "description": "Comme Apprentissage des Langues II, mais l'efficacité du développement linguistique est quadruplée."
+              },
+              "en": {
+                "name": "Learn Language IV",
+                "description": "As Learn Language II, but language development is four times as efficient."
+              }
+            }
+          },
+          {
+            "spellList": "Savoirs",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Savoir de l'Esprit V",
+            "label": "MERP_RMU.BardLores.spells.MindsLoreV.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.MindsLoreV.description",
+            "level": 13,
+            "description": "Comme Savoir de l'Esprit I, mais avec 50 % de chances d'obtenir chaque information.",
+            "aoe": "1 target",
+            "duration": "1 rnd/lvl (C)",
+            "range": "50'",
+            "spellType": "Fm",
+            "localizations": {
+              "fr": {
+                "name": "Savoir de l'Esprit V",
+                "description": "Comme Savoir de l'Esprit I, mais avec 50 % de chances d'obtenir chaque information."
+              },
+              "en": {
+                "name": "Mind's Lore V",
+                "description": "As Mind's Lore I, with a 50% chance per fact."
+              }
+            }
+          },
+          {
+            "spellList": "Savoirs",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Étude V",
+            "label": "MERP_RMU.BardLores.spells.StudyV.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.StudyV.description",
+            "level": 15,
+            "description": "Comme Étude II, mais la vitesse de lecture normale est quintuplée.",
+            "aoe": "caster",
+            "duration": "C",
+            "range": "self",
+            "spellType": "U",
+            "localizations": {
+              "fr": {
+                "name": "Étude V",
+                "description": "Comme Étude II, mais la vitesse de lecture normale est quintuplée."
+              },
+              "en": {
+                "name": "Study V",
+                "description": "As Study II, but reading is five times as fast as usual."
+              }
+            }
+          },
+          {
+            "spellList": "Savoirs",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Étude Absolue",
+            "label": "MERP_RMU.BardLores.spells.StudyTrue.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.StudyTrue.description",
+            "level": 20,
+            "description": "Comme Étude II, mais le lanceur peut lire une page d'un regard. La lecture ne confère pas à elle seule la compréhension ou la maîtrise du sujet.",
+            "aoe": "caster",
+            "duration": "C",
+            "range": "self",
+            "spellType": "U",
+            "localizations": {
+              "fr": {
+                "name": "Étude Absolue",
+                "description": "Comme Étude II, mais le lanceur peut lire une page d'un regard. La lecture ne confère pas à elle seule la compréhension ou la maîtrise du sujet."
+              },
+              "en": {
+                "name": "Study True",
+                "description": "As Study II, but a page can be read at a glance. Reading alone does not confer understanding or mastery of the subject."
+              }
+            }
+          },
+          {
+            "spellList": "Savoirs",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Apprentissage des Langues V",
+            "label": "MERP_RMU.BardLores.spells.LearnLanguageV.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.LearnLanguageV.description",
+            "level": 25,
+            "description": "Comme Apprentissage des Langues II, mais l'efficacité du développement linguistique est quintuplée.",
+            "aoe": "caster",
+            "duration": "C",
+            "range": "self",
+            "spellType": "U",
+            "localizations": {
+              "fr": {
+                "name": "Apprentissage des Langues V",
+                "description": "Comme Apprentissage des Langues II, mais l'efficacité du développement linguistique est quintuplée."
+              },
+              "en": {
+                "name": "Learn Language V",
+                "description": "As Learn Language II, but language development is five times as efficient."
+              }
+            }
+          },
+          {
+            "spellList": "Savoirs",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Savoir Absolu de l'Esprit",
+            "label": "MERP_RMU.BardLores.spells.MindsLoreTrue.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.MindsLoreTrue.description",
+            "level": 30,
+            "description": "Comme Savoir de l'Esprit I, mais permet d'obtenir l'ensemble des connaissances de la cible sur le sujet retenu, dans la limite de la durée du sort.",
+            "aoe": "1 target",
+            "duration": "1 rnd/lvl (C)",
+            "range": "50'",
+            "spellType": "Fm",
+            "localizations": {
+              "fr": {
+                "name": "Savoir Absolu de l'Esprit",
+                "description": "Comme Savoir de l'Esprit I, mais permet d'obtenir l'ensemble des connaissances de la cible sur le sujet retenu, dans la limite de la durée du sort."
+              },
+              "en": {
+                "name": "Mind's Lore True",
+                "description": "As Mind's Lore I, but all the target's knowledge of the chosen subject can be obtained within the spell's duration."
+              }
+            }
+          },
+          {
+            "spellList": "Savoirs",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Apprentissage Absolu des Langues",
+            "label": "MERP_RMU.BardLores.spells.LearnLanguageTrue.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.LearnLanguageTrue.description",
+            "level": 50,
+            "description": "En maintenant le contact avec une personne et sa concentration durant vingt-quatre heures, le lanceur acquiert son degré de maîtrise de la langue choisie.",
+            "aoe": "caster",
+            "duration": "P",
+            "range": "self",
+            "spellType": "U",
+            "localizations": {
+              "fr": {
+                "name": "Apprentissage Absolu des Langues",
+                "description": "En maintenant le contact avec une personne et sa concentration durant vingt-quatre heures, le lanceur acquiert son degré de maîtrise de la langue choisie."
+              },
+              "en": {
+                "name": "Learn Language True",
+                "description": "By remaining in contact with a person and concentrating for twenty-four hours, the caster gains that person's degree of mastery of the chosen language."
+              }
+            }
+          }
+        ]
+      }
+    },
+    "en": {
+      "name": "Lores",
+      "system": {
+        "name": "Lores",
+        "label": "Lores",
+        "notesLabel": "Lores — notes",
+        "notes": "<h2>Lores</h2><p>This list develops the Bard's memory, language learning, study of written records and transmission of knowledge.</p><p><strong>Middle-earth:</strong> Mind's Lore spells normally assume that the target willingly opens their mind to the caster. Any attempt to intrude upon an unwilling mind is governed by the specific rules for mental intrusion and, where applicable, corruption.</p><p><strong>Learning:</strong> language spells accelerate actual study; they do not dispense with an appropriate source of instruction. The character's language-development limits still apply.</p>",
+        "spells": [
+          {
+            "spellList": "Lores",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Recall",
+            "label": "MERP_RMU.BardLores.spells.Recall.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.Recall.description",
+            "level": 1,
+            "description": "Increase the caster's Memory bonus by +50 for one manoeuvre involving Memory. There is also a 25% chance of recovering a relevant unconscious memory.",
+            "aoe": "caster",
+            "duration": "C",
+            "range": "self",
+            "spellType": "U",
+            "localizations": {
+              "fr": {
+                "name": "Souvenirs",
+                "description": "Pour une unique manœuvre faisant intervenir la Mémoire, le bonus de Mémoire du lanceur augmente de +50. Il dispose également de 25 % de chances de retrouver un souvenir inconscient pertinent."
+              },
+              "en": {
+                "name": "Recall",
+                "description": "Increase the caster's Memory bonus by +50 for one manoeuvre involving Memory. There is also a 25% chance of recovering a relevant unconscious memory."
+              }
+            }
+          },
+          {
+            "spellList": "Lores",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Learn Language II",
+            "label": "MERP_RMU.BardLores.spells.LearnLanguageII.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.LearnLanguageII.description",
+            "level": 2,
+            "description": "During language study and concentration, each purchased rank yields two ranks, subject to the applicable rules for language development.",
+            "aoe": "caster",
+            "duration": "C",
+            "range": "self",
+            "spellType": "U",
+            "localizations": {
+              "fr": {
+                "name": "Apprentissage des Langues II",
+                "description": "Pendant l'apprentissage et la concentration, chaque rang de langue acheté permet d'en acquérir deux, sous réserve des règles de développement linguistique applicables."
+              },
+              "en": {
+                "name": "Learn Language II",
+                "description": "During language study and concentration, each purchased rank yields two ranks, subject to the applicable rules for language development."
+              }
+            }
+          },
+          {
+            "spellList": "Lores",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Language Lore",
+            "label": "MERP_RMU.BardLores.spells.LanguageLore.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.LanguageLore.description",
+            "level": 3,
+            "description": "Identify the language of a text, and its author if renowned or if the caster already knows their work.",
+            "aoe": "caster",
+            "duration": "—",
+            "range": "self",
+            "spellType": "I",
+            "localizations": {
+              "fr": {
+                "name": "Savoir Linguistique",
+                "description": "Identifie la langue d'un texte et son auteur, si celui-ci est renommé ou si le lanceur connaît déjà son œuvre."
+              },
+              "en": {
+                "name": "Language Lore",
+                "description": "Identify the language of a text, and its author if renowned or if the caster already knows their work."
+              }
+            }
+          },
+          {
+            "spellList": "Lores",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Mind's Lore I",
+            "label": "MERP_RMU.BardLores.spells.MindsLoreI.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.MindsLoreI.description",
+            "level": 4,
+            "description": "Examine the target's conscious and unconscious knowledge of one narrowly defined subject. Resolve a 10% chance per fact, one fact per round. See the Middle-earth note on mental intrusion.",
+            "aoe": "1 target",
+            "duration": "1 rnd/lvl (C)",
+            "range": "50'",
+            "spellType": "Fm",
+            "localizations": {
+              "fr": {
+                "name": "Savoir de l'Esprit I",
+                "description": "Le lanceur explore les connaissances conscientes et inconscientes de la cible sur un sujet précis. Il examine une information par round, chacune ayant 10 % de chances d'être obtenue. Voir la note Terre du Milieu relative à l'intrusion mentale."
+              },
+              "en": {
+                "name": "Mind's Lore I",
+                "description": "Examine the target's conscious and unconscious knowledge of one narrowly defined subject. Resolve a 10% chance per fact, one fact per round. See the Middle-earth note on mental intrusion."
+              }
+            }
+          },
+          {
+            "spellList": "Lores",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Study II",
+            "label": "MERP_RMU.BardLores.spells.StudyII.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.StudyII.description",
+            "level": 5,
+            "description": "As Recall, with twice the usual reading speed (two pages per minute at the reference rate).",
+            "aoe": "caster",
+            "duration": "C",
+            "range": "self",
+            "spellType": "U",
+            "localizations": {
+              "fr": {
+                "name": "Étude II",
+                "description": "Comme Souvenirs, mais le lanceur peut également lire deux fois plus vite, soit deux pages par minute selon la vitesse de référence."
+              },
+              "en": {
+                "name": "Study II",
+                "description": "As Recall, with twice the usual reading speed (two pages per minute at the reference rate)."
+              }
+            }
+          },
+          {
+            "spellList": "Lores",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Learn Language III",
+            "label": "MERP_RMU.BardLores.spells.LearnLanguageIII.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.LearnLanguageIII.description",
+            "level": 7,
+            "description": "As Learn Language II, but each purchased language rank yields three ranks.",
+            "aoe": "caster",
+            "duration": "C",
+            "range": "self",
+            "spellType": "U",
+            "localizations": {
+              "fr": {
+                "name": "Apprentissage des Langues III",
+                "description": "Comme Apprentissage des Langues II, mais chaque rang développé confère trois rangs."
+              },
+              "en": {
+                "name": "Learn Language III",
+                "description": "As Learn Language II, but each purchased language rank yields three ranks."
+              }
+            }
+          },
+          {
+            "spellList": "Lores",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Mind's Lore III",
+            "label": "MERP_RMU.BardLores.spells.MindsLoreIII.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.MindsLoreIII.description",
+            "level": 8,
+            "description": "As Mind's Lore I, with a 30% chance per fact.",
+            "aoe": "1 target",
+            "duration": "1 rnd/lvl (C)",
+            "range": "50'",
+            "spellType": "Fm",
+            "localizations": {
+              "fr": {
+                "name": "Savoir de l'Esprit III",
+                "description": "Comme Savoir de l'Esprit I, mais avec 30 % de chances d'obtenir chaque information."
+              },
+              "en": {
+                "name": "Mind's Lore III",
+                "description": "As Mind's Lore I, with a 30% chance per fact."
+              }
+            }
+          },
+          {
+            "spellList": "Lores",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Study III",
+            "label": "MERP_RMU.BardLores.spells.StudyIII.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.StudyIII.description",
+            "level": 10,
+            "description": "As Study II, but reading is three times as fast as usual.",
+            "aoe": "caster",
+            "duration": "C",
+            "range": "self",
+            "spellType": "U",
+            "localizations": {
+              "fr": {
+                "name": "Étude III",
+                "description": "Comme Étude II, mais la vitesse de lecture normale est triplée."
+              },
+              "en": {
+                "name": "Study III",
+                "description": "As Study II, but reading is three times as fast as usual."
+              }
+            }
+          },
+          {
+            "spellList": "Lores",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Passage Origin",
+            "label": "MERP_RMU.BardLores.spells.PassageOrigin.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.PassageOrigin.description",
+            "level": 11,
+            "description": "Determine whether a passage was translated, its original language if applicable, and possibly its author under the conditions of Language Lore.",
+            "aoe": "caster",
+            "duration": "C",
+            "range": "self",
+            "spellType": "I",
+            "localizations": {
+              "fr": {
+                "name": "Origine du Texte",
+                "description": "Détermine si un passage a été traduit et, le cas échéant, sa langue d'origine. Le lanceur peut aussi identifier l'auteur dans les conditions de Savoir Linguistique."
+              },
+              "en": {
+                "name": "Passage Origin",
+                "description": "Determine whether a passage was translated, its original language if applicable, and possibly its author under the conditions of Language Lore."
+              }
+            }
+          },
+          {
+            "spellList": "Lores",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Learn Language IV",
+            "label": "MERP_RMU.BardLores.spells.LearnLanguageIV.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.LearnLanguageIV.description",
+            "level": 12,
+            "description": "As Learn Language II, but language development is four times as efficient.",
+            "aoe": "caster",
+            "duration": "C",
+            "range": "self",
+            "spellType": "U",
+            "localizations": {
+              "fr": {
+                "name": "Apprentissage des Langues IV",
+                "description": "Comme Apprentissage des Langues II, mais l'efficacité du développement linguistique est quadruplée."
+              },
+              "en": {
+                "name": "Learn Language IV",
+                "description": "As Learn Language II, but language development is four times as efficient."
+              }
+            }
+          },
+          {
+            "spellList": "Lores",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Mind's Lore V",
+            "label": "MERP_RMU.BardLores.spells.MindsLoreV.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.MindsLoreV.description",
+            "level": 13,
+            "description": "As Mind's Lore I, with a 50% chance per fact.",
+            "aoe": "1 target",
+            "duration": "1 rnd/lvl (C)",
+            "range": "50'",
+            "spellType": "Fm",
+            "localizations": {
+              "fr": {
+                "name": "Savoir de l'Esprit V",
+                "description": "Comme Savoir de l'Esprit I, mais avec 50 % de chances d'obtenir chaque information."
+              },
+              "en": {
+                "name": "Mind's Lore V",
+                "description": "As Mind's Lore I, with a 50% chance per fact."
+              }
+            }
+          },
+          {
+            "spellList": "Lores",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Study V",
+            "label": "MERP_RMU.BardLores.spells.StudyV.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.StudyV.description",
+            "level": 15,
+            "description": "As Study II, but reading is five times as fast as usual.",
+            "aoe": "caster",
+            "duration": "C",
+            "range": "self",
+            "spellType": "U",
+            "localizations": {
+              "fr": {
+                "name": "Étude V",
+                "description": "Comme Étude II, mais la vitesse de lecture normale est quintuplée."
+              },
+              "en": {
+                "name": "Study V",
+                "description": "As Study II, but reading is five times as fast as usual."
+              }
+            }
+          },
+          {
+            "spellList": "Lores",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Study True",
+            "label": "MERP_RMU.BardLores.spells.StudyTrue.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.StudyTrue.description",
+            "level": 20,
+            "description": "As Study II, but a page can be read at a glance. Reading alone does not confer understanding or mastery of the subject.",
+            "aoe": "caster",
+            "duration": "C",
+            "range": "self",
+            "spellType": "U",
+            "localizations": {
+              "fr": {
+                "name": "Étude Absolue",
+                "description": "Comme Étude II, mais le lanceur peut lire une page d'un regard. La lecture ne confère pas à elle seule la compréhension ou la maîtrise du sujet."
+              },
+              "en": {
+                "name": "Study True",
+                "description": "As Study II, but a page can be read at a glance. Reading alone does not confer understanding or mastery of the subject."
+              }
+            }
+          },
+          {
+            "spellList": "Lores",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Learn Language V",
+            "label": "MERP_RMU.BardLores.spells.LearnLanguageV.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.LearnLanguageV.description",
+            "level": 25,
+            "description": "As Learn Language II, but language development is five times as efficient.",
+            "aoe": "caster",
+            "duration": "C",
+            "range": "self",
+            "spellType": "U",
+            "localizations": {
+              "fr": {
+                "name": "Apprentissage des Langues V",
+                "description": "Comme Apprentissage des Langues II, mais l'efficacité du développement linguistique est quintuplée."
+              },
+              "en": {
+                "name": "Learn Language V",
+                "description": "As Learn Language II, but language development is five times as efficient."
+              }
+            }
+          },
+          {
+            "spellList": "Lores",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Mind's Lore True",
+            "label": "MERP_RMU.BardLores.spells.MindsLoreTrue.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.MindsLoreTrue.description",
+            "level": 30,
+            "description": "As Mind's Lore I, but all the target's knowledge of the chosen subject can be obtained within the spell's duration.",
+            "aoe": "1 target",
+            "duration": "1 rnd/lvl (C)",
+            "range": "50'",
+            "spellType": "Fm",
+            "localizations": {
+              "fr": {
+                "name": "Savoir Absolu de l'Esprit",
+                "description": "Comme Savoir de l'Esprit I, mais permet d'obtenir l'ensemble des connaissances de la cible sur le sujet retenu, dans la limite de la durée du sort."
+              },
+              "en": {
+                "name": "Mind's Lore True",
+                "description": "As Mind's Lore I, but all the target's knowledge of the chosen subject can be obtained within the spell's duration."
+              }
+            }
+          },
+          {
+            "spellList": "Lores",
+            "listType": "Base",
+            "profession": "Bard",
+            "name": "Learn Language True",
+            "label": "MERP_RMU.BardLores.spells.LearnLanguageTrue.name",
+            "descriptionLabel": "MERP_RMU.BardLores.spells.LearnLanguageTrue.description",
+            "level": 50,
+            "description": "By remaining in contact with a person and concentrating for twenty-four hours, the caster gains that person's degree of mastery of the chosen language.",
+            "aoe": "caster",
+            "duration": "P",
+            "range": "self",
+            "spellType": "U",
+            "localizations": {
+              "fr": {
+                "name": "Apprentissage Absolu des Langues",
+                "description": "En maintenant le contact avec une personne et sa concentration durant vingt-quatre heures, le lanceur acquiert son degré de maîtrise de la langue choisie."
+              },
+              "en": {
+                "name": "Learn Language True",
+                "description": "By remaining in contact with a person and concentrating for twenty-four hours, the caster gains that person's degree of mastery of the chosen language."
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Listes de Sorts d’Essence",
+      "Barde (Base)"
+    ],
+    "en": [
+      "Essence Spell Lists",
+      "Bard (Base)"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "spell-lists-essence",
+    "spell-lists-essence-bard"
+  ]
+}

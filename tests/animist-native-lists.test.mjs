@@ -77,3 +77,57 @@ test("lookup uses a transient identity and keeps actual actor and list data unto
   assert.equal(await extendAnimistBaseChoices(noPack,{_actor:actor},base,()=>{throw Error("must not query")}),noPack);
  }finally{globalThis.fetch=originalFetch;globalThis.game=originalGame;}
 });
+
+import {isSharedBaseDefinition,sharedBaseDefinitions,matchingNativeBaseEntry,allowedSharedNativeReferences,managedBaseSelectionProfession,mergeSharedBaseChoices,extendSharedBaseChoices} from "../scripts/merp-rmu/native-spell-list-bridge.js";
+
+test("catalogue drives sharing without profession-specific exceptions",()=>{
+ const defs=sharedBaseDefinitions(catalogue);
+ assert.equal(defs.filter(d=>d.targetProfession==="Animist").length,5);
+ assert.equal(defs.filter(d=>d.targetProfession==="Rôdeur").length,3);
+ assert.equal(defs.filter(d=>d.targetProfession==="Drughân").length,5);
+ assert.equal(defs.filter(d=>d.targetProfession==="Honnin Priest").length,3);
+ assert.equal(defs.filter(d=>d.targetProfession==="Soigneur").length,4);
+ assert.ok(!defs.some(d=>d.targetProfession==="Magician"||d.targetProfession==="Bard"));
+ assert.ok(!defs.some(d=>d.key==="herutano-meditative-healing"||d.key==="ranger-path-mastery"));
+ assert.ok(!isSharedBaseDefinition({name:"Blood Law",targetProfession:"Vracara",realm:"Channeling,Mentalism"}));
+ const def=defs.find(d=>d.key==="drughan-nature-s-protection");
+ assert.equal(matchingNativeBaseEntry(index,def)._id,"3");
+ const hybrid=defs.find(d=>d.key==="kekhavra-communal-ways");
+ assert.equal(matchingNativeBaseEntry([entry("Communal Ways",12,{profession:"Cleric"})],hybrid),null);
+ assert.equal(matchingNativeBaseEntry([entry("Communal Ways",12,{profession:"Cleric",realms:hybrid.realm,listType:"Closed"})],hybrid),null);
+ assert.equal(matchingNativeBaseEntry([entry("Communal Ways",12,{profession:"Cleric",realms:hybrid.realm}),entry("Communal Ways",13,{profession:"Cleric",realms:hybrid.realm})],hybrid),null);
+});
+test("generic bridge retains native eligibility and legacy mirrors only hidden for matching definitions",async()=>{
+ const originalFetch=globalThis.fetch, originalGame=globalThis.game;
+ globalThis.fetch=async()=>({ok:true,json:async()=>structuredClone(catalogue)});
+ const native=entry("Animal Mastery",0);
+ const mirrorFlags={nativeRMU:true,key:"honnin-animal-mastery",source:{type:"rmu-native-spell-list",reference:uuid(0)}};
+ globalThis.game={packs:new Map([[pack,{collection:pack,getIndex:async()=>index}]]),modules:new Map([["rmu-spell-law",{active:true}]]),items:new Map([["mirror",{flags:{"merp-ui":mirrorFlags}}],["other",{flags:{"merp-ui":{...mirrorFlags,key:"drughan-animal-mastery"}}}]])};
+ const target="Honnin Priest";
+ const honnin={items:[{type:"profession",name:target,flags:{"merp-ui":{key:"honnin-priest"}}}],system:{realm:"Channeling",_profession:{name:target,profession:target,realms:"Channeling",spellCastingGroup:"Pure",numberOfBaseLists:6}}};
+ const group={profession:target,realms:"Channeling",groupName:"Channeling "+target,spellLists:[list("legacy","Item.mirror"),list("other","Item.other"),list("MERP custom","Item.custom")]};
+ const unrelated={...source,spellLists:[list("unrelated",uuid(0))]};
+ try {
+   assert.equal(managedBaseSelectionProfession(honnin,base),target);
+   const before=JSON.stringify([honnin,group,unrelated]);
+   const out=await extendSharedBaseChoices([group,unrelated],{_actor:honnin},base,async view=>{
+     assert.equal(view.profession,"Druid");
+     assert.equal(view.numberOfBaseLists,6);
+     return [source];
+   });
+   assert.deepEqual(new Set(out[0].spellLists.map(x=>x._spellListUuid)),new Set(["Item.other","Item.custom",uuid(0),uuid(1),uuid(2)]));
+   assert.deepEqual(out[1],unrelated);
+   assert.equal(JSON.stringify([honnin,group,unrelated]),before);
+   const original=[group];
+   assert.equal(await extendSharedBaseChoices(original,{_actor:honnin},{...base,name:"Closed"},()=>{throw Error("not called")}),original);
+   assert.equal(await extendSharedBaseChoices(original,{_actor:honnin},base,async()=>[]),original);
+ }finally{globalThis.fetch=originalFetch;globalThis.game=originalGame;}
+});
+test("multiple native owners are combined only through their allowed UUIDs",()=>{
+ const defs=[{key:"a",name:"Animal Mastery",sourceProfession:"Druid",targetProfession:"Example",realm:"Channeling"},{key:"b",name:"Communal Ways",sourceProfession:"Cleric",targetProfession:"Example",realm:"Channeling"}];
+ const nativeIndex=[...index,entry("Communal Ways",9,{profession:"Cleric"})];
+ const refs=allowedSharedNativeReferences(nativeIndex,defs);
+ const out=mergeSharedBaseChoices([],[source,{profession:"Cleric",realms:"Channeling",spellLists:[list("Communal Ways",uuid(9)),list("extra",uuid(11))]}],refs,"Example","Channeling");
+ assert.equal(out[0].profession,"Example");
+ assert.deepEqual(new Set(out[0].spellLists.map(x=>x._spellListUuid)),new Set([uuid(0),uuid(9)]));
+});

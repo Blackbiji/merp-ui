@@ -1,4 +1,4 @@
-import { extendAnimistBaseChoices } from "./merp-rmu/animist-native-lists.js";
+import { extendSharedBaseChoices } from "./merp-rmu/native-spell-list-bridge.js";
 import { installNativeSpellFrenchFallback } from "./merp-rmu/native-spell-i18n.js";
 import { loadMerpRmuData } from "./merp-rmu/json-loader.js";
 import { installSkillPickerSpecializations } from "./merp-rmu/skill-picker-specializations.js";
@@ -1170,7 +1170,7 @@ async function installRmuCreationPrototypeFixes() {
       proto._spellListsForSkill = async function(...args) {
         let groups = await original.apply(this, args);
         try {
-          groups = await extendAnimistBaseChoices(groups,this,args[0],async profession => {
+          groups = await extendSharedBaseChoices(groups,this,args[0],async profession => {
             const [options,pricing,creation] = await Promise.all([
               import(route("systems/rmu/module/apps/creation/spell-list-options.js")),
               import(route("systems/rmu/module/rmu/spells/aspect-pricing.js")),
@@ -1183,7 +1183,7 @@ async function installRmuCreationPrototypeFixes() {
               });
           });
         } catch (error) {
-          console.warn(`${MODULE_ID} | Animist native reference lookup unavailable`,error);
+          console.warn(`${MODULE_ID} | Shared Base list reference lookup unavailable`,error);
         }
         groups = filterInvalidSpellListsFromGroups(groups);
         groups = filterHonninRestrictedAnimistDuplicates(groups, this?._actor);

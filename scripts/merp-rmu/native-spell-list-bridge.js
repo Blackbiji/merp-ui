@@ -6,11 +6,13 @@
  */
 import { canonicalEmbeddedSpellProfessionName, isCanonicalMerpSpellProfessionName } from "./spell-profession-identity.js";
 import { loadMerpRmuData, loadModuleJson } from "./json-loader.js";
+import { preferSeerBaseLists } from "./seer-base-policy.js";
 
 const PACK = "rmu-spell-law.spell-lists";
 const INDEX_FIELDS = ["name","type","system.profession","system.realms","system.listType"];
 const uuidOf = entry => entry?._spellListUuid ?? entry?.uuid;
 const RANGER_CONFIG = "data/merp-rmu/ranger-native-spell-lists.json";
+const SEER_CONFIG = "data/merp-rmu/seer-base-policy.json";
 
 // Reference-only source additions; deliberately not passed to world-item
 // materializers. The official Spell Law documents remain canonical.
@@ -168,6 +170,9 @@ export function filterMerpSpellChoices(groups,actor,skill,data,index,pack=PACK) 
       [i.system?.spellListUuid,i.system?._spellListUuid].includes(excluded));
     if (!held) return permitted.map(g=>({...g,spellLists:(g.spellLists??[]).filter(e=>uuidOf(e)!==excluded)})).filter(g=>g.spellLists.length);
   }
+  if (target === "Seer" && ["Base","Base Spell List"].includes(skill.name) && data?.seerBasePolicy) {
+    return preferSeerBaseLists(permitted,actor,data.seerBasePolicy);
+  }
   if (!["Restricted","Restricted Spell List"].includes(skill.name)) return permitted;
   const defs=sharedBaseDefinitions(data);
   const routes=new Map();
@@ -212,8 +217,12 @@ export async function applyMerpSpellChoicePolicy(groups,actor,skill) {
   const item=[...(actor?.items??[])].find(i=>i.type==="profession");
   if (!canonicalEmbeddedSpellProfessionName(item)) return groups;
   if (!["Restricted","Restricted Spell List"].includes(skill.name)) {
-    const data = canonicalEmbeddedSpellProfessionName(item)==="Rôdeur" && ["Base","Base Spell List"].includes(skill.name)
-      ? withRangerReferences({},await loadModuleJson(RANGER_CONFIG,{readOnly:true})) : null;
+    const target=canonicalEmbeddedSpellProfessionName(item);
+    let data=null;
+    if (["Base","Base Spell List"].includes(skill.name)) {
+      if (target==="Rôdeur") data=withRangerReferences({},await loadModuleJson(RANGER_CONFIG,{readOnly:true}));
+      else if (target==="Seer") data={seerBasePolicy:await loadModuleJson(SEER_CONFIG,{readOnly:true})};
+    }
     return filterMerpSpellChoices(groups,actor,skill,data,[]);
   }
   const pack=game.packs.get(PACK);

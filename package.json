@@ -1,10 +1,10 @@
 {
   "name": "merp-ui",
-  "version": "2.1.11",
+  "version": "2.1.12",
   "private": true,
   "type": "module",
   "scripts": {
-    "generate:sources": "npm run prepare:bard && npm run prepare:southern-cultures && python3 tools/publication/build-compendium-source-catalogs.py . data/merp-rmu/compendium-sources",
+    "generate:sources": "npm run prepare:bard && npm run prepare:southern-cultures && npm run prepare:seer && python3 tools/publication/build-compendium-source-catalogs.py . data/merp-rmu/compendium-sources",
     "verify:sources": "node tools/publication/verify-compendium-source-catalogs.mjs",
     "validate:release": "node .github/ci/validate-release.mjs",
     "test:identity": "node --test tests/identity-compaction.test.mjs",
@@ -19,7 +19,8 @@
     "verify:foundry-pack": "node tools/publication/verify-foundry-embedded.mjs",
     "package:release": "node tools/publication/build-release.mjs",
     "prepare:southern-cultures": "python3 tools/publication/apply-southern-cultures.py",
-    "prepare:bard": "python3 tools/publication/prepare-bard-sources.py"
+    "prepare:bard": "python3 tools/publication/prepare-bard-sources.py",
+    "prepare:seer": "node tools/publication/prepare-seer-translations.mjs"
   },
   "optionalDependencies": {
     "classic-level": "^2.0.0"

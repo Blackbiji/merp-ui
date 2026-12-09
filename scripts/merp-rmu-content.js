@@ -1,3 +1,4 @@
+import { extendAnimistBaseChoices } from "./merp-rmu/animist-native-lists.js";
 import { installNativeSpellFrenchFallback } from "./merp-rmu/native-spell-i18n.js";
 import { loadMerpRmuData } from "./merp-rmu/json-loader.js";
 import { installSkillPickerSpecializations } from "./merp-rmu/skill-picker-specializations.js";
@@ -1168,6 +1169,22 @@ async function installRmuCreationPrototypeFixes() {
       const original = proto._spellListsForSkill;
       proto._spellListsForSkill = async function(...args) {
         let groups = await original.apply(this, args);
+        try {
+          groups = await extendAnimistBaseChoices(groups,this,args[0],async profession => {
+            const [options,pricing,creation] = await Promise.all([
+              import(route("systems/rmu/module/apps/creation/spell-list-options.js")),
+              import(route("systems/rmu/module/rmu/spells/aspect-pricing.js")),
+              import(route("systems/rmu/module/rmu/character/creation.js"))
+            ]);
+            const actor = this._actor;
+            return options.findSpellListsForSkill(args[0], actor.system.realm, profession, null,
+              pricing.aspectHoldings(actor.system._profession, actor.system._talents), false, {
+                held: creation.baseListsHeld(actor.items,actor.items.get(this._editSkillId)?.system?.specialization)
+              });
+          });
+        } catch (error) {
+          console.warn(`${MODULE_ID} | Animist native reference lookup unavailable`,error);
+        }
         groups = filterInvalidSpellListsFromGroups(groups);
         groups = filterHonninRestrictedAnimistDuplicates(groups, this?._actor);
         groups = filterLimitedBaseSpellListChoices(groups, this?._actor, { excludeId: this?._editSkillId ?? null });

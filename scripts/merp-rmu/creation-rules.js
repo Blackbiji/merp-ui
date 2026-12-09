@@ -133,7 +133,9 @@ export function limitedBaseSpellListsOnActor(actor, { excludeId = null } = {}) {
 }
 
 
-export function filterLimitedBaseSpellListChoices(groups, actor, { excludeId = null } = {}) {
+export function filterLimitedBaseSpellListChoices(groups, actor, { excludeId = null, skill = null } = {}) {
+  // RMU uses Base in the picker and Base Spell List for persisted skills.
+  if (skill && (skill.category !== "Spellcasting" || !["Base", "Base Spell List"].includes(skill.name))) return groups;
   if (!Array.isArray(groups)) return groups;
   const profession = actorProfessionTechnicalName(actor);
   if (!SIX_OF_NINE_BASE_LIST_PROFESSIONS.has(profession)) return groups;
@@ -167,3 +169,8 @@ export function filterLimitedBaseSpellListChoices(groups, actor, { excludeId = n
   });
 }
 
+
+/** The creation guard also protects direct, single-item additions outside the picker. */
+export function limitedBaseSpellListCapReached(actor) {
+  return limitedBaseSpellListsOnActor(actor).length >= 6;
+}

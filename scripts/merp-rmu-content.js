@@ -485,8 +485,41 @@ function hasLegacyMerpRmuWorldContent() {
   });
 }
 
+// RMU can replace option nodes after its ApplicationV2 render hook. Observe
+// only mutations affecting select options; the exact caption matcher is
+// idempotent and preserves the option value, including implicit values.
+let alchemistCaptionObserver;
+function installAlchemistCaptionObserver() {
+  if (alchemistCaptionObserver || !document.body) return;
+  const refresh = () => {
+    if (configuredContentLanguage() === "fr") {
+      localizeAlchemistSpellOptions(document,"fr");
+    }
+  };
+  const relevantNode = node => {
+    const element = node?.nodeType === 1 ? node : node?.parentElement;
+    return !!(element?.closest?.("select") || element?.querySelector?.("select option"));
+  };
+  alchemistCaptionObserver = new MutationObserver(records => {
+    if (configuredContentLanguage() !== "fr") return;
+    if (records.some(record => {
+      // For the target, inspect ancestors only; avoid scanning large
+      // application containers on unrelated mutations.
+      const target = record.target?.nodeType === 1
+        ? record.target : record.target?.parentElement;
+      return !!target?.closest?.("select") ||
+        Array.from(record.addedNodes ?? []).some(relevantNode);
+    })) refresh();
+  });
+  alchemistCaptionObserver.observe(document.body,{
+    subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["label"]
+  });
+  refresh();
+}
+
 Hooks.once("ready", async () => {
   if (game.system?.id !== "rmu") return;
+  installAlchemistCaptionObserver();
   await installNativeSpellFrenchFallback();
   installDefaultHildorRace();
   installMerpPrimeStatHelper();

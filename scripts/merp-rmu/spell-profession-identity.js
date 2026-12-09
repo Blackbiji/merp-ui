@@ -65,3 +65,11 @@ export function preserveManagedProfessionName(source, localized) {
   if (canonical) localized.name = canonical;
   return localized;
 }
+
+/** Display only: callers pass a cloned selector group, never an Item. */
+export function localizeAlchemistSpellGroup(group,language) {
+  if (language === "fr" && group?.profession === "Alchemist" && group?.realms === "Essence") {
+    group.groupName = "Essence Alchimiste";
+  }
+  return group;
+}

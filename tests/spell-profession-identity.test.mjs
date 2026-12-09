@@ -1,7 +1,7 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {canonicalSpellProfessionNameForKey, canonicalEmbeddedSpellProfessionName, embeddedSpellProfessionNamePatch} from "../scripts/merp-rmu/spell-profession-identity.js";
+import {localizeAlchemistSpellGroup, canonicalSpellProfessionNameForKey, canonicalEmbeddedSpellProfessionName, embeddedSpellProfessionNamePatch} from "../scripts/merp-rmu/spell-profession-identity.js";
 import {actorProfessionTechnicalName} from "../scripts/merp-rmu/creation-rules.js";
 import {registerCreationRestrictionHooks} from "../scripts/merp-rmu/creation-adapter.js";
 
@@ -46,4 +46,12 @@ test("preCreate fixes only the embedded name before persistence",()=>{
     handlers[0](world);
     assert.equal(world.name,"Magicien");
   } finally {delete globalThis.Hooks;}
+});
+
+test("Alchemist spell group is translated only for French display without altering owner or UUID",()=>{
+  const original={profession:"Alchemist",realms:"Essence",groupName:"Essence Alchemist",spellLists:[{name:"Example",_spellListUuid:"Compendium.example.Item.abc"}]};
+  assert.deepEqual(localizeAlchemistSpellGroup(structuredClone(original),"fr"),{...original,groupName:"Essence Alchimiste"});
+  assert.deepEqual(localizeAlchemistSpellGroup(structuredClone(original),"en"),original);
+  const unrelated={...original,profession:"Bard",groupName:"Essence Bard"};
+  assert.deepEqual(localizeAlchemistSpellGroup(structuredClone(unrelated),"fr"),unrelated);
 });

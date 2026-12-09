@@ -1,3 +1,4 @@
+import { localizeAlchemistSpellGroup } from "./merp-rmu/spell-profession-identity.js";
 import { extendSharedBaseChoices, applyMerpSpellChoicePolicy } from "./merp-rmu/native-spell-list-bridge.js";
 import { installNativeSpellFrenchFallback } from "./merp-rmu/native-spell-i18n.js";
 import { loadMerpRmuData } from "./merp-rmu/json-loader.js";
@@ -913,6 +914,7 @@ function filterInvalidSpellListsFromGroups(groups) {
   groups = foundry.utils.deepClone(groups);
 
   for (const group of groups) {
+    localizeAlchemistSpellGroup(group,game.i18n?.lang);
     if (group?.profession === "Soigneur" && group?.realms === "Mentalism") {
       group.groupName = "Soigneur";
     } else if (group?.profession === "Kekhavra" && String(group?.realms ?? "").includes(",")) {

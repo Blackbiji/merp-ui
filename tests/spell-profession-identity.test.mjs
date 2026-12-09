@@ -72,3 +72,40 @@ test("rendered Alchemist caption is French without changing explicit or implicit
   assert.equal(c.textContent,"Essence Barde");
   assert.equal(localizeAlchemistSpellOptions(root,"fr"),0);
 });
+
+test("Animist group is French only and preserves technical owner, realm, UUID and option values",()=>{
+  const original={profession:"Animist",realms:"Channeling",groupName:"Channeling Animist",spellLists:[{name:"Animal Mastery",_spellListUuid:"Compendium.example.Item.abc"}]};
+  assert.deepEqual(localizeAlchemistSpellGroup(structuredClone(original),"fr"),{...original,groupName:"Channeling Animiste"});
+  assert.deepEqual(localizeAlchemistSpellGroup(structuredClone(original),"en"),original);
+  const a={textContent:"Channeling Animist",value:"5",hasAttribute:k=>k==="value"};
+  const attrs=new Map([["label","Channeling Animist"]]);
+  const b={textContent:"unused",get label(){return attrs.get("label")},set label(v){attrs.set("label",v)},get value(){return attrs.get("value")??this.textContent},hasAttribute:k=>attrs.has(k),setAttribute:(k,v)=>attrs.set(k,v)};
+  const root={querySelectorAll:()=>[a,b]};
+  assert.equal(localizeAlchemistSpellOptions(root,"en"),0);
+  assert.equal(localizeAlchemistSpellOptions(root,"fr"),2);
+  assert.equal(a.textContent,"Channeling Animiste");
+  assert.equal(a.value,"5");
+  assert.equal(b.label,"Channeling Animiste");
+  assert.equal(b.value,"unused");
+  assert.equal(localizeAlchemistSpellOptions(root,"fr"),0);
+});
+
+test("Animist French caption works with translated realms, bare names, missing metadata and optgroups",()=>{
+  for (const caption of ["Animist","Théurgie Animist","Canalisation Animist","Channeling Animist","Théurgie — Animist","Animist (Base)"]) {
+    const translated=caption.replace("Animist","Animiste");
+    const original={groupName:caption,spellLists:[{name:"Example",_spellListUuid:"Compendium.example.Item.abc"}]};
+    assert.deepEqual(localizeAlchemistSpellGroup(structuredClone(original),"fr"),{...original,groupName:translated});
+    assert.deepEqual(localizeAlchemistSpellGroup(structuredClone(original),"en"),original);
+    const attrs=new Map();
+    const option={tagName:"OPTION",textContent:caption,get value(){return attrs.get("value")??this.textContent},hasAttribute:k=>attrs.has(k),setAttribute:(k,v)=>attrs.set(k,v)};
+    assert.equal(localizeAlchemistSpellOptions({querySelectorAll:()=>[option]},"fr"),1);
+    assert.equal(option.textContent,translated);
+    assert.equal(option.value,caption);
+  }
+  const attrs=new Map([["label","Théurgie Animist"]]);
+  const optgroup={tagName:"OPTGROUP",get label(){return attrs.get("label")},set label(v){attrs.set("label",v)},hasAttribute:k=>attrs.has(k),setAttribute:(k,v)=>attrs.set(k,v)};
+  assert.equal(localizeAlchemistSpellOptions({querySelectorAll:()=>[optgroup]},"fr"),1);
+  assert.equal(optgroup.label,"Théurgie Animiste");assert.equal(attrs.has("value"),false);
+  assert.equal(localizeAlchemistSpellGroup({profession:"Animist",realms:"Théurgie",groupName:"Théurgie Animist"},"fr").groupName,"Théurgie Animiste");
+  assert.equal(localizeAlchemistSpellGroup({groupName:"Animist's Ways"},"fr").groupName,"Animist's Ways");
+});

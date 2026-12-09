@@ -1223,7 +1223,7 @@ async function installRmuCreationPrototypeFixes() {
         }
         groups = filterInvalidSpellListsFromGroups(groups);
         groups = filterHonninRestrictedAnimistDuplicates(groups, this?._actor);
-        groups = filterLimitedBaseSpellListChoices(groups, this?._actor, { excludeId: this?._editSkillId ?? null });
+        groups = filterLimitedBaseSpellListChoices(groups, this?._actor, { excludeId: this?._editSkillId ?? null, skill: args[0] });
         // RMU 1.4.83 assumes that its currently selected spell-list group
         // exists (add-untrained-skill-dialog-v2.js:218-219).  A category
         // without installed lists, such as Arcane before Arcane Companion,

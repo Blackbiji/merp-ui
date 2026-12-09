@@ -66,27 +66,51 @@ export function preserveManagedProfessionName(source, localized) {
   return localized;
 }
 
+// Translate only recognised profession captions, never a stored identity.
+const ANIMIST_CAPTION = /^(?:(?:Channeling|Channelling|Canalisation|Théurgie|Theurgie)\s*(?:[-–—:]\s*)?)?Animist(?:\s*\((?:Base|Channeling|Channelling|Canalisation|Théurgie|Theurgie)\))?$/iu;
+export function frenchSpellProfessionCaption(value) {
+  const text = String(value ?? "");
+  const caption = text.trim();
+  if (/^Essence\s+Alchemist$/iu.test(caption)) return text.replace(/\bAlchemist\b/iu,"Alchimiste");
+  if (ANIMIST_CAPTION.test(caption)) return text.replace(/\bAnimist\b/iu,"Animiste");
+  return text;
+}
+
 /** Display only: callers pass a cloned selector group, never an Item. */
-export function localizeAlchemistSpellGroup(group,language) {
-  if (language === "fr" && group?.profession === "Alchemist" && group?.realms === "Essence") {
+export function localizeSpellProfessionGroup(group,language) {
+  if (language !== "fr" || !group) return group;
+  if (group.profession === "Alchemist" && group.realms === "Essence") {
     group.groupName = "Essence Alchimiste";
+  } else if (group.profession === "Animist") {
+    const caption = String(group.groupName ?? "");
+    group.groupName = caption ? caption.replace(/\bAnimist\b/giu,"Animiste") : "Animiste";
+  } else {
+    const caption = frenchSpellProfessionCaption(group.groupName);
+    if (caption !== String(group.groupName ?? "")) group.groupName = caption;
   }
   return group;
 }
 
-/** Last-mile display fix for the exact Alchemist group caption only.
- * Do not change selection values, including options with implicit values.
+/** Last-mile display fix for recognised spell group captions.
+ * Preserve all option values, including implicit values; optgroups have no value.
  */
-export function localizeAlchemistSpellOptions(root,language) {
+export function localizeSpellProfessionOptions(root,language) {
   if (language !== "fr" || !root?.querySelectorAll) return 0;
   let changed=0;
-  for (const option of root.querySelectorAll("select option")) {
-    if (!/^Essence\s+Alchemist$/i.test(String(option.label ?? option.textContent ?? "").trim())) continue;
-    const value=option.value;
-    if (!option.hasAttribute("value")) option.setAttribute("value",value);
-    if (option.hasAttribute("label")) option.label="Essence Alchimiste";
-    else option.textContent="Essence Alchimiste";
+  for (const option of root.querySelectorAll("select option, select optgroup")) {
+    const caption=String(option.label ?? option.textContent ?? "");
+    const translated=frenchSpellProfessionCaption(caption);
+    if (translated===caption) continue;
+    if (String(option.tagName ?? "").toUpperCase() !== "OPTGROUP") {
+      const value=option.value;
+      if (!option.hasAttribute("value")) option.setAttribute("value",value);
+    }
+    if (option.hasAttribute("label")) option.label=translated;
+    else option.textContent=translated;
     changed++;
   }
   return changed;
 }
+
+export const localizeAlchemistSpellGroup = localizeSpellProfessionGroup;
+export const localizeAlchemistSpellOptions = localizeSpellProfessionOptions;

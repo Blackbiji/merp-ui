@@ -23,7 +23,7 @@ jobs:
         run: npm install --no-save --no-package-lock classic-level@2.0.0 @foundryvtt/foundryvtt-cli@3.0.4
       - name: Regenerate seven compact source catalogues
         run: npm run generate:sources
-      - name: Materialise Wolf and Warg Lore and rebuild all eleven LevelDB packs
+      - name: Materialise Wolf and Warg Lore and rebuild all twelve LevelDB packs
         env:
           CI: 'true'
           MERPUI_OFFLINE_PACK_COMPACTION: '1'

@@ -610,6 +610,19 @@ async function requestMerpRmuContentLanguageDirect(value, options = {}) {
 
 registerSettingsUiLocalizationHooks();
 
+/** MERP's coins in RMU's Campaign Coins & Currency dialog (RMU developer/docs/coin-systems.md). */
+Hooks.once("rmu.registerCoinSystems", (register) => register("merp-ui-coins", {
+  label: "MERPUI.Coins.System",
+  coins: [
+    { uuid: "Compendium.merp-ui.merp-rmu-coins.Item.Bjop5DcjJ8Jy6wxM", label: "MERPUI.Coins.Mithril" },
+    { uuid: "Compendium.merp-ui.merp-rmu-coins.Item.jrATP5Dz0ft5g96a", label: "MERPUI.Coins.Gold" },
+    { uuid: "Compendium.merp-ui.merp-rmu-coins.Item.XMuqFC4BrGixewxs", label: "MERPUI.Coins.Silver" },
+    { uuid: "Compendium.merp-ui.merp-rmu-coins.Item.DKOpvWC1OOnysrSs", label: "MERPUI.Coins.Bronze" },
+    { uuid: "Compendium.merp-ui.merp-rmu-coins.Item.emcL7Ldvvwz3XEIc", label: "MERPUI.Coins.Copper" },
+    { uuid: "Compendium.merp-ui.merp-rmu-coins.Item.UyZp5WuJKHYThL4v", label: "MERPUI.Coins.Tin" }
+  ]
+}));
+
 Hooks.once("init", () => {
   registerMerpUiCoreSettings({
     onLanguageChange: (value) => requestMerpRmuContentLanguageDirect(value, {

@@ -34,7 +34,7 @@ command('python3',['tools/publication/apply-southern-cultures.py','--require-edi
 assert.equal(mod.id,'merp-ui');assert.equal(mod.version,pkg.version);
 assert.match(mod.version,/^\d+\.\d+\.\d+(?:-(?:alpha|rc)\.\d+)?$/);
 assert.equal(mod.download,`https://github.com/Blackbiji/merp-ui/releases/download/v${mod.version}/${expectedName}`);
-assert.equal(mod.packs.length,11);
+assert.equal(mod.packs.length,12);
 for(const pack of mod.packs){
   const path=resolve(root,pack.path);assert.ok(path.startsWith(root+sep));
   assert.ok(existsSync(join(path,'CURRENT')),`${pack.name}: missing CURRENT`);

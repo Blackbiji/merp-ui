@@ -1,3 +1,6 @@
+import { localizeAlchemistSpellGroup, localizeAlchemistSpellOptions } from "./merp-rmu/spell-profession-identity.js";
+import { extendSharedBaseChoices, applyMerpSpellChoicePolicy } from "./merp-rmu/native-spell-list-bridge.js";
+import { installNativeSpellFrenchFallback } from "./merp-rmu/native-spell-i18n.js";
 import { loadMerpRmuData } from "./merp-rmu/json-loader.js";
 import { installSkillPickerSpecializations } from "./merp-rmu/skill-picker-specializations.js";
 import { installMerpLoreSelectors } from "./merp-rmu/lore-selectors.js";
@@ -51,6 +54,7 @@ import {
   loadProfessionDescriptionData,
   normalizeEmbeddedProfessionTechnicalKey,
   repairActorProfessionTechnicalKeys,
+  repairActorSpellListProfessionNames,
   upsertConfiguredNativeProfessions
 } from "./merp-rmu/professions.js";
 import {
@@ -123,6 +127,7 @@ import { installMerpCompendiumAppearanceRecovery } from "./merp-rmu/compendium-a
 import { registerSettingsUiLocalizationHooks, rerenderSettingsApplications } from "./merp-rmu/settings-ui-localization.js";
 import {
   contentLanguage,
+  configuredContentLanguage,
   withContentLanguage
 } from "./merp-rmu/localization.js";
 
@@ -480,8 +485,42 @@ function hasLegacyMerpRmuWorldContent() {
   });
 }
 
+// RMU can replace option nodes after its ApplicationV2 render hook. Observe
+// only mutations affecting select options; the exact caption matcher is
+// idempotent and preserves the option value, including implicit values.
+let alchemistCaptionObserver;
+function installAlchemistCaptionObserver() {
+  if (alchemistCaptionObserver || !document.body) return;
+  const refresh = () => {
+    if (configuredContentLanguage() === "fr") {
+      localizeAlchemistSpellOptions(document,"fr");
+    }
+  };
+  const relevantNode = node => {
+    const element = node?.nodeType === 1 ? node : node?.parentElement;
+    return !!(element?.closest?.("select") || element?.querySelector?.("select option"));
+  };
+  alchemistCaptionObserver = new MutationObserver(records => {
+    if (configuredContentLanguage() !== "fr") return;
+    if (records.some(record => {
+      // For the target, inspect ancestors only; avoid scanning large
+      // application containers on unrelated mutations.
+      const target = record.target?.nodeType === 1
+        ? record.target : record.target?.parentElement;
+      return !!target?.closest?.("select") ||
+        Array.from(record.addedNodes ?? []).some(relevantNode);
+    })) refresh();
+  });
+  alchemistCaptionObserver.observe(document.body,{
+    subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["label"]
+  });
+  refresh();
+}
+
 Hooks.once("ready", async () => {
   if (game.system?.id !== "rmu") return;
+  installAlchemistCaptionObserver();
+  await installNativeSpellFrenchFallback();
   installDefaultHildorRace();
   installMerpPrimeStatHelper();
   await installRmuCreationPrototypeFixes();
@@ -502,6 +541,13 @@ Hooks.once("ready", async () => {
     await retireObsoleteAstrologerWorldList();
   } catch (error) {
     console.warn(`${MODULE_ID} | Impossible de retirer l’ancienne liste de l’Astrologue du World`, error);
+  }
+
+  try {
+    const repaired = await repairActorSpellListProfessionNames();
+    if (repaired) console.info(`${MODULE_ID} | Restored ${repaired} embedded spell profession identities.`);
+  } catch (error) {
+    console.warn(`${MODULE_ID} | Spell profession identity repair`, error);
   }
 
   const legacyWorld = hasLegacyMerpRmuWorldContent();
@@ -860,12 +906,7 @@ function isObsoleteAstrologerSpellChoice(entry, group) {
   const groupProfession = String(group?.profession ?? "");
   if (!/astrolog/i.test(`${groupName} ${groupProfession}`)) return false;
 
-  const label = String(entry?.name ?? entry?.system?.name ?? "")
-    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase().replace(/[^a-z0-9]/g, "");
-  // French translation belongs solely to the now-retired MERP-UI conversion.
-  if (label === "lumieresstellaires") return true;
-
+  // A French label alone does not identify an obsolete copy. Only provenance does.
   if ((entry?.flags?.[MODULE_ID]?.key ?? entry?.flags?.[MODULE_ID]?.compendiumSourceKey)
       === OBSOLETE_ASTROLOGER_SPELL_LIST_KEY) return true;
 
@@ -907,6 +948,7 @@ function filterInvalidSpellListsFromGroups(groups) {
   groups = foundry.utils.deepClone(groups);
 
   for (const group of groups) {
+    localizeAlchemistSpellGroup(group,configuredContentLanguage());
     if (group?.profession === "Soigneur" && group?.realms === "Mentalism") {
       group.groupName = "Soigneur";
     } else if (group?.profession === "Kekhavra" && String(group?.realms ?? "").includes(",")) {
@@ -1158,6 +1200,27 @@ async function installRmuCreationPrototypeFixes() {
       const original = proto._spellListsForSkill;
       proto._spellListsForSkill = async function(...args) {
         let groups = await original.apply(this, args);
+        try {
+          groups = await extendSharedBaseChoices(groups,this,args[0],async profession => {
+            const [options,pricing,creation] = await Promise.all([
+              import(route("systems/rmu/module/apps/creation/spell-list-options.js")),
+              import(route("systems/rmu/module/rmu/spells/aspect-pricing.js")),
+              import(route("systems/rmu/module/rmu/character/creation.js"))
+            ]);
+            const actor = this._actor;
+            return options.findSpellListsForSkill(args[0], actor.system.realm, profession, null,
+              pricing.aspectHoldings(actor.system._profession, actor.system._talents), false, {
+                held: creation.baseListsHeld(actor.items,actor.items.get(this._editSkillId)?.system?.specialization)
+              });
+          });
+        } catch (error) {
+          console.warn(`${MODULE_ID} | Shared Base list reference lookup unavailable`,error);
+        }
+        try {
+          groups = await applyMerpSpellChoicePolicy(groups,this?._actor,args[0]);
+        } catch (error) {
+          console.warn(`${MODULE_ID} | MERP spell choice policy unavailable`,error);
+        }
         groups = filterInvalidSpellListsFromGroups(groups);
         groups = filterHonninRestrictedAnimistDuplicates(groups, this?._actor);
         groups = filterLimitedBaseSpellListChoices(groups, this?._actor, { excludeId: this?._editSkillId ?? null });
@@ -1266,6 +1329,9 @@ async function installRmuCreationPrototypeFixes() {
           // dialog until the user changes the select.  Explicitly select the first
           // visible list (or the edited list) so the displayed value is actionable.
           if (Array.isArray(skill.spellLists) && skill.spellLists.length > 0) {
+            // Clone only presentation groups; preserve all list records and UUIDs.
+            skill.spellLists = skill.spellLists.map(group =>
+              localizeAlchemistSpellGroup({...group},configuredContentLanguage()));
             let groupIndex = Number.isInteger(this._selectedCategoryIndex) ? this._selectedCategoryIndex : 0;
             if (groupIndex < 0 || groupIndex >= skill.spellLists.length) groupIndex = 0;
             this._selectedCategoryIndex = groupIndex;
@@ -1371,6 +1437,12 @@ async function installRmuCreationPrototypeFixes() {
  * to refresh MERP Prime Stat markers while the profession is being selected.
  */
 Hooks.on("renderApplicationV2", (app) => {
+  // RMU may rebuild labels during rendering. Scope the fallback to the
+  // patched spell selection dialog, and leave all option values intact.
+  if (app?.__merpUiSpellListSourceFix) {
+    const root = app.element?.[0] ?? app.element;
+    localizeAlchemistSpellOptions(root,configuredContentLanguage());
+  }
   try {
     fixMerpPrimeStatsInCreation(app);
     queueMicrotask(() => fixMerpPrimeStatsInCreation(app));

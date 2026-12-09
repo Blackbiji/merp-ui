@@ -1,3 +1,4 @@
+import { matchingNativeBaseEntry } from "./native-spell-list-bridge.js";
 import { loadModuleJson, loadMerpRmuData } from "./json-loader.js";
 import { rmuRealmSpellListIcon } from "./spell-list-utils.js";
 import {
@@ -100,6 +101,9 @@ export async function upsertConfiguredNativeSpellLists(defs, folders) {
   }
 
   for (const def of defs) {
+    // Reuse only an exact, unambiguous native Base list with the same realm
+    // and name. Existing world mirrors remain valid for learned skills.
+    if (matchingNativeBaseEntry(index, def)) continue;
     const folder = folders.get(def.folder);
     if (!folder) throw new Error(`Sous-dossier MERP-RMU inconnu pour liste RMU : ${def.folder}`);
 

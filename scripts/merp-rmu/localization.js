@@ -1,3 +1,5 @@
+import { preserveManagedProfessionName } from "./spell-profession-identity.js";
+
 const MODULE_ID = "merp-ui";
 
 let contentLanguageOverride = null;
@@ -45,13 +47,13 @@ export function localizeContentValue(value, { fallback = "fr" } = {}) {
 
 export function localizeManagedDocument(document, localizations = null, language = contentLanguage()) {
   const base = foundry.utils.deepClone(document ?? {});
-  if (!localizations || typeof localizations !== "object") return base;
   const normalized = language === "en" ? "en" : "fr";
-  const localized = localizations[normalized] ?? null;
-  if (!localized || typeof localized !== "object") return base;
-  return foundry.utils.mergeObject(base, foundry.utils.deepClone(localized), {
-    inplace: false, overwrite: true, recursive: true
-  });
+  const localized = localizations?.[normalized];
+  const result = localized && typeof localized === "object"
+    ? foundry.utils.mergeObject(base, foundry.utils.deepClone(localized), {
+        inplace: false, overwrite: true, recursive: true
+      }) : base;
+  return preserveManagedProfessionName(document, result);
 }
 
 export function managedLocalization(localizations, language = contentLanguage()) {

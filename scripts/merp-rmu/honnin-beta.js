@@ -1,3 +1,4 @@
+import { canonicalEmbeddedSpellProfessionName } from "./spell-profession-identity.js";
 import { folderParentId as parentId } from "./content-folders.js";
 import { actorCultureName } from "./runtime-utils.js";
 import { loadModuleJson } from "./json-loader.js";
@@ -151,6 +152,8 @@ export async function refreshHonninBetaLocalization({ notify = false } = {}) {
     const patch = entry?.document?.system?.spells
       ? localizedSpellListPatch(entry)
       : localizedDocumentPatch(entry.localizations);
+    const canonical = canonicalEmbeddedSpellProfessionName(item);
+    if (canonical) patch.name = canonical;
 
     if (!Object.keys(patch).length || !localizedPatchNeedsUpdate(item, patch)) {
       unchanged += 1;

@@ -1,5 +1,13 @@
 # MERP-ui — Changelog
 
+## 2.1.1 — Spell list selection and localisation (9 December 2026)
+
+- Restore canonical spell profession identities and original spell-list UUID references during character creation and Hobby selection.
+- Introduce a catalogue-driven bridge for compatible shared Base lists and a first MERP Restricted-list policy; exclude Arcane groups for managed MERP characters.
+- Expand the French spell-list title catalogue by 85 entries (131 total); fix the Alchemist display caption and retain native Starlights without its obsolete duplicate.
+- Extend regression tests; preserve official RMU compendiums and retain existing mechanical adaptations. Exhaustive Bates correspondence review remains a separate task.
+- See the [complete bilingual release notes](https://github.com/Blackbiji/merp-ui/releases/tag/v2.1.1).
+
 ## 2.1.0 — Native RMU themes
 
 - Integrate Robert Morris (@wibobm)'s native RMU theme contribution (PR #29), with thanks to @deerbuster (issue #28).

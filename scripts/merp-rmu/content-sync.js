@@ -25,7 +25,7 @@ const OPTIONS = { render: false, merpUiCompendiumPackMaintenance: true, merpUiSo
 // Serialize updates instead of sharing an in-flight Promise across languages.
 // In particular a FR request must never silently inherit a running EN sync.
 let synchronizationQueue = Promise.resolve();
-const SYNC_STATE_SCHEMA = 'v5'; // Re-audit once after derived identity / HTML comparison repair.
+const SYNC_STATE_SCHEMA = 'v6'; // Restore stable profession Item.name once on upgrade.
 
 export function registerMerpRmuContentSyncSettings() {
   if (!game.settings.settings.has(`${MODULE_ID}.${FINGERPRINT_SETTING}`)) {

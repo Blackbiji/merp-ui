@@ -5,11 +5,30 @@
  * adaptation path until RMU supports explicit shared-list metadata.
  */
 import { canonicalEmbeddedSpellProfessionName, isCanonicalMerpSpellProfessionName } from "./spell-profession-identity.js";
-import { loadMerpRmuData } from "./json-loader.js";
+import { loadMerpRmuData, loadModuleJson } from "./json-loader.js";
 
 const PACK = "rmu-spell-law.spell-lists";
 const INDEX_FIELDS = ["name","type","system.profession","system.realms","system.listType"];
 const uuidOf = entry => entry?._spellListUuid ?? entry?.uuid;
+const RANGER_CONFIG = "data/merp-rmu/ranger-native-spell-lists.json";
+
+// Reference-only source additions; deliberately not passed to world-item
+// materializers. The official Spell Law documents remain canonical.
+export function withRangerReferences(data, config) {
+  const defs = config?.rmuNativeSpellLists;
+  if (config?.schemaVersion !== 1 || !Array.isArray(defs) || defs.length !== 5 ||
+      new Set(defs.map(d => d.sourceId)).size !== 5 || new Set(defs.map(d => d.key)).size !== 5 ||
+      defs.some(d => d.sourceProfession !== "Ranger" || d.targetProfession !== "Rôdeur" ||
+        d.realm !== "Channeling" || d.targetListType !== "Base" || !d.name || !d.sourceId) ||
+      !config.customBase?.uuid || !config.excludedNativeBase?.uuid) throw Error("Invalid Ranger reference catalogue");
+  const keys = new Set(defs.map(d => d.key));
+  return {...data, rmuNativeSpellLists:[...(data?.rmuNativeSpellLists ?? []).filter(d=>!keys.has(d.key)), ...defs], rangerBasePolicy:config};
+}
+async function loadSharedBaseData() {
+  const [data,config] = await Promise.all([loadMerpRmuData(),loadModuleJson(RANGER_CONFIG,{readOnly:true})]);
+  return withRangerReferences(data,config);
+}
+
 // Cosmetic aliases only: letter case and whitespace are not changes to a list.
 const cosmeticName = name => String(name ?? "").normalize("NFC").toLowerCase().replace(/\s+/gu,"");
 
@@ -27,7 +46,7 @@ export function matchingNativeBaseEntry(index, def) {
   if (!isSharedBaseDefinition(def)) return null;
   const matches = [...index].filter(e => e.name === def.name && e.type === "spell-list" &&
     e.system?.profession === def.sourceProfession && e.system?.realms === def.realm &&
-    e.system?.listType === "Base");
+    e.system?.listType === "Base" && (!def.sourceId || e._id === def.sourceId));
   return matches.length === 1 && matches[0]._id ? matches[0] : null;
 }
 export function allowedSharedNativeReferences(index, definitions, pack=PACK) {
@@ -90,7 +109,7 @@ export async function extendSharedBaseChoices(groups,dialog,skill,lookup) {
   if (!pack || !game.modules?.get("rmu-spell-law")?.active) return groups;
   const profession = actor.system?._profession;
   if (!profession || !profession.realms) return groups;
-  const data = await loadMerpRmuData();
+  const data = await loadSharedBaseData();
   const definitions = sharedBaseDefinitions(data,target).filter(d=>d.realm===profession.realms);
   if (!definitions.length) return groups;
   const index = await pack.getIndex({fields:INDEX_FIELDS});
@@ -141,6 +160,14 @@ export function filterMerpSpellChoices(groups,actor,skill,data,index,pack=PACK) 
   if (!target) return groups;
   const isArcane=g=>String(g?.realms??"").split(",").some(r=>r.trim().toLowerCase()==="arcane");
   const permitted=groups.filter(g=>!isArcane(g));
+  if (target === "Rôdeur" && ["Base","Base Spell List"].includes(skill.name) && data?.rangerBasePolicy) {
+    const excluded = data.rangerBasePolicy.excludedNativeBase.uuid;
+    // A legacy learner may still edit their existing selection. No Actor,
+    // source Item, or previously acquired rank is changed by this filter.
+    const held = [...(actor?.items ?? [])].some(i=>i.type==="skill" &&
+      [i.system?.spellListUuid,i.system?._spellListUuid].includes(excluded));
+    if (!held) return permitted.map(g=>({...g,spellLists:(g.spellLists??[]).filter(e=>uuidOf(e)!==excluded)})).filter(g=>g.spellLists.length);
+  }
   if (!["Restricted","Restricted Spell List"].includes(skill.name)) return permitted;
   const defs=sharedBaseDefinitions(data);
   const routes=new Map();
@@ -184,10 +211,13 @@ export async function applyMerpSpellChoicePolicy(groups,actor,skill) {
   if (!Array.isArray(groups) || skill?.category!=="Spellcasting") return groups;
   const item=[...(actor?.items??[])].find(i=>i.type==="profession");
   if (!canonicalEmbeddedSpellProfessionName(item)) return groups;
-  if (!["Restricted","Restricted Spell List"].includes(skill.name))
-    return filterMerpSpellChoices(groups,actor,skill,null,[]);
+  if (!["Restricted","Restricted Spell List"].includes(skill.name)) {
+    const data = canonicalEmbeddedSpellProfessionName(item)==="Rôdeur" && ["Base","Base Spell List"].includes(skill.name)
+      ? withRangerReferences({},await loadModuleJson(RANGER_CONFIG,{readOnly:true})) : null;
+    return filterMerpSpellChoices(groups,actor,skill,data,[]);
+  }
   const pack=game.packs.get(PACK);
-  const data=await loadMerpRmuData();
+  const data=await loadSharedBaseData();
   const index=pack && game.modules?.get("rmu-spell-law")?.active
     ? await pack.getIndex({fields:INDEX_FIELDS}) : [];
   return filterMerpSpellChoices(groups,actor,skill,data,index,pack?.collection??PACK);

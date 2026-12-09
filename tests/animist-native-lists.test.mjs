@@ -11,7 +11,8 @@ const entry=(name,i,overrides={})=>({_id:String(i),type:"spell-list",name,system
 const index=[...names.map((n,i)=>entry(n,i)),entry("Nature's Wrath",6),entry("Animal Mastery",7,{profession:"Other"})];
 const uuid=i=>`Compendium.${pack}.Item.${i}`;
 const allowed=allowedAnimistNativeReferences(index,definitions);
-const base={category:"Spellcasting",name:"Base Spell List"};
+// RMU 1.5.15 passes the selector category name, not the embedded skill name.
+const base={category:"Spellcasting",name:"Base"};
 const actor={items:[{type:"profession",name:"Animist",flags:{"merp-ui":{key:"animist"}}}],system:{realm:"Channeling",_profession:{profession:"Animist",name:"Animist",realms:"Channeling",spellCastingGroup:"Pure",numberOfBaseLists:6}}};
 const list=(name,id)=>({name,_label:name,_spellListUuid:id});
 const movement=list("Nature's Movement/Senses","Compendium.merp-ui.merp-rmu-spell-lists.Item.abcdef");
@@ -28,7 +29,11 @@ test("exactly the five existing MERP catalogue mappings are eligible",()=>{
 });
 test("only managed Animist base-list selection activates the bridge",()=>{
  assert.ok(isMerpAnimistBaseSelection(actor,base));
- assert.ok(!isMerpAnimistBaseSelection(actor,{...base,name:"Open Spell List"}));
+ assert.ok(isMerpAnimistBaseSelection(actor,{...base,name:"Base Spell List"}));
+ for (const name of ["Open","Closed","Restricted","Open Spell List","Closed Spell List","Restricted Spell List"]) {
+   assert.ok(!isMerpAnimistBaseSelection(actor,{...base,name}));
+ }
+ assert.ok(!isMerpAnimistBaseSelection(actor,{...base,category:"Other"}));
  assert.ok(!isMerpAnimistBaseSelection({items:[{type:"profession",name:"Animist"}]},base));
  assert.ok(!isMerpAnimistBaseSelection({items:[{type:"profession",name:"Druid"}]},base));
 });

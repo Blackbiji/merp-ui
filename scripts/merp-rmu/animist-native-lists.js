@@ -20,7 +20,7 @@ export function isAnimistSharedDefinition(def) {
 export function isMerpAnimistBaseSelection(actor,skill) {
   const item = [...(actor?.items ?? [])].find(i => i.type === "profession");
   return canonicalEmbeddedSpellProfessionName(item) === "Animist" &&
-    skill?.category === "Spellcasting" && skill?.name === "Base Spell List";
+    skill?.category === "Spellcasting" && ["Base", "Base Spell List"].includes(skill?.name);
 }
 export function allowedAnimistNativeReferences(index,definitions,pack=PACK) {
   const names = new Set(definitions.map(d=>d.name));

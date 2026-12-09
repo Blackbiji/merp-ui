@@ -1,3 +1,4 @@
+import { isAnimistSharedDefinition } from "./animist-native-lists.js";
 import { loadModuleJson, loadMerpRmuData } from "./json-loader.js";
 import { rmuRealmSpellListIcon } from "./spell-list-utils.js";
 import {
@@ -100,6 +101,9 @@ export async function upsertConfiguredNativeSpellLists(defs, folders) {
   }
 
   for (const def of defs) {
+    // Shared Animist lists now use their official UUIDs directly. Leave any
+    // existing world mirrors intact for previously learned skills.
+    if (isAnimistSharedDefinition(def)) continue;
     const folder = folders.get(def.folder);
     if (!folder) throw new Error(`Sous-dossier MERP-RMU inconnu pour liste RMU : ${def.folder}`);
 

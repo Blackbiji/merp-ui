@@ -89,3 +89,23 @@ test("Animist group is French only and preserves technical owner, realm, UUID an
   assert.equal(b.value,"unused");
   assert.equal(localizeAlchemistSpellOptions(root,"fr"),0);
 });
+
+test("Animist French caption works with translated realms, bare names, missing metadata and optgroups",()=>{
+  for (const caption of ["Animist","Théurgie Animist","Canalisation Animist","Channeling Animist","Théurgie — Animist","Animist (Base)"]) {
+    const translated=caption.replace("Animist","Animiste");
+    const original={groupName:caption,spellLists:[{name:"Example",_spellListUuid:"Compendium.example.Item.abc"}]};
+    assert.deepEqual(localizeAlchemistSpellGroup(structuredClone(original),"fr"),{...original,groupName:translated});
+    assert.deepEqual(localizeAlchemistSpellGroup(structuredClone(original),"en"),original);
+    const attrs=new Map();
+    const option={tagName:"OPTION",textContent:caption,get value(){return attrs.get("value")??this.textContent},hasAttribute:k=>attrs.has(k),setAttribute:(k,v)=>attrs.set(k,v)};
+    assert.equal(localizeAlchemistSpellOptions({querySelectorAll:()=>[option]},"fr"),1);
+    assert.equal(option.textContent,translated);
+    assert.equal(option.value,caption);
+  }
+  const attrs=new Map([["label","Théurgie Animist"]]);
+  const optgroup={tagName:"OPTGROUP",get label(){return attrs.get("label")},set label(v){attrs.set("label",v)},hasAttribute:k=>attrs.has(k),setAttribute:(k,v)=>attrs.set(k,v)};
+  assert.equal(localizeAlchemistSpellOptions({querySelectorAll:()=>[optgroup]},"fr"),1);
+  assert.equal(optgroup.label,"Théurgie Animiste");assert.equal(attrs.has("value"),false);
+  assert.equal(localizeAlchemistSpellGroup({profession:"Animist",realms:"Théurgie",groupName:"Théurgie Animist"},"fr").groupName,"Théurgie Animiste");
+  assert.equal(localizeAlchemistSpellGroup({groupName:"Animist's Ways"},"fr").groupName,"Animist's Ways");
+});

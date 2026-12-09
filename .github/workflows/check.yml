@@ -36,7 +36,7 @@ jobs:
           node tools/publication/upgrade-wolf-lore-bilingual-2.0.18.mjs
           node tools/publication/normalize-warg-lore.mjs
           node tools/publication/materialize-bard-packs.mjs
-          node tools/publication/materialize-bard-packs.mjs
+          node tools/publication/materialize-herutano-packs.mjs
           npm run compact:packs:offline
       - name: Validate creature Actors, Lore buttons and bestiary folders
         run: npm run test:creatures
@@ -51,7 +51,7 @@ jobs:
           MERPUI_OFFLINE_PACK_COMPACTION: '1'
         run: node --test tests/bard-spell-lists.test.mjs
       - name: Audit Herutano candidate identities (not spell-effect fidelity)
-        run: node --test tests/herutano-candidate-audit.test.mjs
+        run: node --test tests/herutano-candidate-audit.test.mjs tests/herutano-localization.test.mjs
       - name: Verify idempotent compendium synchronisation
         run: node --test tests/compendium-noop.test.mjs
       - name: JavaScript syntax

@@ -1,4 +1,5 @@
 import { loadModuleJson } from "./json-loader.js";
+import { localizeHerutanoSheet } from "./herutano-sheet-display.js";
 /**
  * MERP-UI bilingual RMU Item-sheet metadata renderer, clean rebuild.
  * Only text nodes and presentation attributes inside an Item window are edited.
@@ -557,13 +558,14 @@ export function localizeItemSheetMetadata(root, lang = "en", dictionaries = null
 
 const states = new WeakMap();
 /** Hook entry point compatible with both Foundry V13 and V14. */
-export function scheduleItemSheetMetadataLocalization(root, languageGetter) {
+export function scheduleItemSheetMetadataLocalization(root, languageGetter, item = null) {
   if (!root?.querySelectorAll || typeof languageGetter !== "function") return;
   let state = states.get(root);
   if (!state) {
     state = { active: false, pending: false, observer: null, lastLanguage: null };
     states.set(root, state);
   }
+  state.item = item;
   const apply = async () => {
     if (state.active) return;
     state.active = true;
@@ -572,6 +574,7 @@ export function scheduleItemSheetMetadataLocalization(root, languageGetter) {
       if (!root.isConnected) return;
       const language = languageGetter() === "fr" ? "fr" : "en";
       localizeItemSheetMetadata(root, language, dictionaries);
+      await localizeHerutanoSheet(root, language, state.item);
       state.lastLanguage = language;
     } catch (error) {
       console.warn("MERP-UI | Item metadata display translation error", error);

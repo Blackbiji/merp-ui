@@ -243,6 +243,15 @@ function plannedItemUpdate(document, source, language) {
       patch[`flags.${MODULE_ID}.raceMatchTags`] = desired;
     }
   }
+  // Update only the editorial provenance of managed Herutano lists.
+  if (localized.type === 'spell-list' && source.key.startsWith('herutano-')) {
+    const desired = localized.flags?.[MODULE_ID] ?? {};
+    for (const key of ['profession','merpRealm','contentVersion','source']) {
+      if (desired[key] !== undefined && !equal(current.flags?.[MODULE_ID]?.[key], desired[key])) {
+        patch[`flags.${MODULE_ID}.${key}`] = desired[key];
+      }
+    }
+  }
   // Keep the approved Bard resolver in already installed MERP compendiums.
   if (source.key === 'bard' && source.resolverBacked) {
     const desired = source.document.flags?.[MODULE_ID]?.nativeProfessionDefinition;

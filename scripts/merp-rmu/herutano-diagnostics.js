@@ -22,7 +22,13 @@ export async function auditHerutano(actor = null) {
     const a={items:[{type:"profession",name:"Herutano"},...options.slice(0,n).map((o,i)=>({id:String(i),type:"skill",name:"Base Spell List",system:{specialization:o.name}}))]};
     return {chosen:n,available:filterLimitedBaseSpellListChoices([{profession:"Herutano",spellLists:options}],a,{skill:{category:"Spellcasting",name:"Base"}})[0].spellLists.length};
   });
-  const report={version:game.modules.get("merp-ui")?.version,primeStats:merpPrimeStatsForProfession({profession:"Herutano"}),configuredCandidates:rows.length,packCandidates:rows.filter(r=>r.pack).length,provisionalHealingMirrorCount:mirrors.length,actor:actor?.name??null,actorBaseLists:actor?limitedBaseSpellListsOnActor(actor).length:null,rows,simulated};
+  let manifestVersion = null;
+  try {
+    const route = foundry.utils.getRoute("modules/merp-ui/module.json");
+    const response = await fetch(route,{cache:"no-store",credentials:"same-origin"});
+    if (response.ok) manifestVersion = (await response.json()).version;
+  } catch (error) { console.warn("MERP-UI | manifest version check",error); }
+  const report={version:game.modules.get("merp-ui")?.version,manifestVersion,primeStats:merpPrimeStatsForProfession({profession:"Herutano"}),configuredCandidates:rows.length,packCandidates:rows.filter(r=>r.pack).length,provisionalHealingMirrorCount:mirrors.length,actor:actor?.name??null,actorBaseLists:actor?limitedBaseSpellListsOnActor(actor).length:null,rows,simulated};
   console.table(rows);
   console.table(simulated);
   console.log("MERP-UI | Herutano read-only audit",report);

@@ -1,3 +1,4 @@
+import { installNativeSpellFrenchFallback } from "./merp-rmu/native-spell-i18n.js";
 import { loadMerpRmuData } from "./merp-rmu/json-loader.js";
 import { installSkillPickerSpecializations } from "./merp-rmu/skill-picker-specializations.js";
 import { installMerpLoreSelectors } from "./merp-rmu/lore-selectors.js";
@@ -483,6 +484,7 @@ function hasLegacyMerpRmuWorldContent() {
 
 Hooks.once("ready", async () => {
   if (game.system?.id !== "rmu") return;
+  await installNativeSpellFrenchFallback();
   installDefaultHildorRace();
   installMerpPrimeStatHelper();
   await installRmuCreationPrototypeFixes();

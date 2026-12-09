@@ -1,4 +1,4 @@
-import { localizeAlchemistSpellGroup } from "./merp-rmu/spell-profession-identity.js";
+import { localizeAlchemistSpellGroup, localizeAlchemistSpellOptions } from "./merp-rmu/spell-profession-identity.js";
 import { extendSharedBaseChoices, applyMerpSpellChoicePolicy } from "./merp-rmu/native-spell-list-bridge.js";
 import { installNativeSpellFrenchFallback } from "./merp-rmu/native-spell-i18n.js";
 import { loadMerpRmuData } from "./merp-rmu/json-loader.js";
@@ -127,6 +127,7 @@ import { installMerpCompendiumAppearanceRecovery } from "./merp-rmu/compendium-a
 import { registerSettingsUiLocalizationHooks, rerenderSettingsApplications } from "./merp-rmu/settings-ui-localization.js";
 import {
   contentLanguage,
+  configuredContentLanguage,
   withContentLanguage
 } from "./merp-rmu/localization.js";
 
@@ -914,7 +915,7 @@ function filterInvalidSpellListsFromGroups(groups) {
   groups = foundry.utils.deepClone(groups);
 
   for (const group of groups) {
-    localizeAlchemistSpellGroup(group,game.i18n?.lang);
+    localizeAlchemistSpellGroup(group,configuredContentLanguage());
     if (group?.profession === "Soigneur" && group?.realms === "Mentalism") {
       group.groupName = "Soigneur";
     } else if (group?.profession === "Kekhavra" && String(group?.realms ?? "").includes(",")) {
@@ -1295,6 +1296,9 @@ async function installRmuCreationPrototypeFixes() {
           // dialog until the user changes the select.  Explicitly select the first
           // visible list (or the edited list) so the displayed value is actionable.
           if (Array.isArray(skill.spellLists) && skill.spellLists.length > 0) {
+            // Clone only presentation groups; preserve all list records and UUIDs.
+            skill.spellLists = skill.spellLists.map(group =>
+              localizeAlchemistSpellGroup({...group},configuredContentLanguage()));
             let groupIndex = Number.isInteger(this._selectedCategoryIndex) ? this._selectedCategoryIndex : 0;
             if (groupIndex < 0 || groupIndex >= skill.spellLists.length) groupIndex = 0;
             this._selectedCategoryIndex = groupIndex;
@@ -1400,6 +1404,12 @@ async function installRmuCreationPrototypeFixes() {
  * to refresh MERP Prime Stat markers while the profession is being selected.
  */
 Hooks.on("renderApplicationV2", (app) => {
+  // RMU may rebuild labels during rendering. Scope the fallback to the
+  // patched spell selection dialog, and leave all option values intact.
+  if (app?.__merpUiSpellListSourceFix) {
+    const root = app.element?.[0] ?? app.element;
+    localizeAlchemistSpellOptions(root,configuredContentLanguage());
+  }
   try {
     fixMerpPrimeStatsInCreation(app);
     queueMicrotask(() => fixMerpPrimeStatsInCreation(app));

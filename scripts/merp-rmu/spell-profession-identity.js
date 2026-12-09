@@ -73,3 +73,20 @@ export function localizeAlchemistSpellGroup(group,language) {
   }
   return group;
 }
+
+/** Last-mile display fix for the exact Alchemist group caption only.
+ * Do not change selection values, including options with implicit values.
+ */
+export function localizeAlchemistSpellOptions(root,language) {
+  if (language !== "fr" || !root?.querySelectorAll) return 0;
+  let changed=0;
+  for (const option of root.querySelectorAll("select option")) {
+    if (!/^Essence\s+Alchemist$/i.test(String(option.label ?? option.textContent ?? "").trim())) continue;
+    const value=option.value;
+    if (!option.hasAttribute("value")) option.setAttribute("value",value);
+    if (option.hasAttribute("label")) option.label="Essence Alchimiste";
+    else option.textContent="Essence Alchimiste";
+    changed++;
+  }
+  return changed;
+}

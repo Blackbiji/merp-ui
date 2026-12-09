@@ -1,7 +1,7 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {localizeAlchemistSpellGroup, canonicalSpellProfessionNameForKey, canonicalEmbeddedSpellProfessionName, embeddedSpellProfessionNamePatch} from "../scripts/merp-rmu/spell-profession-identity.js";
+import {localizeAlchemistSpellOptions, localizeAlchemistSpellGroup, canonicalSpellProfessionNameForKey, canonicalEmbeddedSpellProfessionName, embeddedSpellProfessionNamePatch} from "../scripts/merp-rmu/spell-profession-identity.js";
 import {actorProfessionTechnicalName} from "../scripts/merp-rmu/creation-rules.js";
 import {registerCreationRestrictionHooks} from "../scripts/merp-rmu/creation-adapter.js";
 
@@ -54,4 +54,21 @@ test("Alchemist spell group is translated only for French display without alteri
   assert.deepEqual(localizeAlchemistSpellGroup(structuredClone(original),"en"),original);
   const unrelated={...original,profession:"Bard",groupName:"Essence Bard"};
   assert.deepEqual(localizeAlchemistSpellGroup(structuredClone(unrelated),"fr"),unrelated);
+});
+
+test("rendered Alchemist caption is French without changing explicit or implicit option values",()=>{
+  const option=(text,value)=>{
+    const attrs=new Map(value===undefined?[]:[["value",value]]);
+    return {textContent:text,get label(){return attrs.get("label")??this.textContent;},set label(v){attrs.set("label",v);},get value(){return attrs.get("value")??this.textContent;},hasAttribute:k=>attrs.has(k),setAttribute:(k,v)=>attrs.set(k,v)};
+  };
+  const a=option("Essence Alchemist","3"),b=option("Essence Alchemist"),c=option("Essence Barde","4");
+  const root={querySelectorAll:()=>[a,b,c]};
+  assert.equal(localizeAlchemistSpellOptions(root,"en"),0);
+  assert.equal(localizeAlchemistSpellOptions(root,"fr"),2);
+  assert.equal(a.textContent,"Essence Alchimiste");
+  assert.equal(a.value,"3");
+  assert.equal(b.textContent,"Essence Alchimiste");
+  assert.equal(b.value,"Essence Alchemist");
+  assert.equal(c.textContent,"Essence Barde");
+  assert.equal(localizeAlchemistSpellOptions(root,"fr"),0);
 });

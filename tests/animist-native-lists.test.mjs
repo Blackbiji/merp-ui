@@ -1,0 +1,74 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {animistReferenceDefinitions,isAnimistSharedDefinition,isMerpAnimistBaseSelection,allowedAnimistNativeReferences,mergeAnimistBaseChoices,extendAnimistBaseChoices} from "../scripts/merp-rmu/animist-native-lists.js";
+
+const catalogue=JSON.parse(readFileSync(new URL("../data/merp-rmu/khazad.json",import.meta.url),"utf8"));
+const definitions=animistReferenceDefinitions(catalogue);
+const pack="rmu-spell-law.spell-lists";
+const names=["Animal Mastery","Herb Mastery","Nature's Lore","Nature's Protection","Plant Mastery"];
+const entry=(name,i,overrides={})=>({_id:String(i),type:"spell-list",name,system:{profession:"Druid",realms:"Channeling",listType:"Base",...overrides}});
+const index=[...names.map((n,i)=>entry(n,i)),entry("Nature's Wrath",6),entry("Animal Mastery",7,{profession:"Other"})];
+const uuid=i=>`Compendium.${pack}.Item.${i}`;
+const allowed=allowedAnimistNativeReferences(index,definitions);
+const base={category:"Spellcasting",name:"Base Spell List"};
+const actor={items:[{type:"profession",name:"Animist",flags:{"merp-ui":{key:"animist"}}}],system:{realm:"Channeling",_profession:{profession:"Animist",name:"Animist",realms:"Channeling",spellCastingGroup:"Pure",numberOfBaseLists:6}}};
+const list=(name,id)=>({name,_label:name,_spellListUuid:id});
+const movement=list("Nature's Movement/Senses","Compendium.merp-ui.merp-rmu-spell-lists.Item.abcdef");
+const source={profession:"Druid",realms:"Channeling",groupName:"Channeling Druid",spellLists:index.map(e=>list(e.name,uuid(e._id)))};
+const own={profession:"Animist",realms:"Channeling",groupName:"Channeling Animist",spellLists:[movement]};
+test("exactly the five existing MERP catalogue mappings are eligible",()=>{
+ assert.deepEqual(definitions.map(d=>d.name).sort(),[...names].sort());
+ assert.equal(allowed.size,5);
+ assert.ok(!allowed.has(uuid(6)));
+ assert.ok(!allowed.has(uuid(7)));
+ assert.equal(allowedAnimistNativeReferences([...index,entry("Animal Mastery",8)],definitions).size,4);
+ assert.ok(definitions.every(isAnimistSharedDefinition));
+ assert.ok(!isAnimistSharedDefinition({name:"Nature's Wrath",sourceProfession:"Druid",targetProfession:"Honnin Priest",realm:"Channeling"}));
+});
+test("only managed Animist base-list selection activates the bridge",()=>{
+ assert.ok(isMerpAnimistBaseSelection(actor,base));
+ assert.ok(!isMerpAnimistBaseSelection(actor,{...base,name:"Open Spell List"}));
+ assert.ok(!isMerpAnimistBaseSelection({items:[{type:"profession",name:"Animist"}]},base));
+ assert.ok(!isMerpAnimistBaseSelection({items:[{type:"profession",name:"Druid"}]},base));
+});
+test("five original UUIDs and the distinct MERP list, no source changes or Wrath",()=>{
+ const before=JSON.stringify([own,source]);
+ const out=mergeAnimistBaseChoices([own],[source],allowed);
+ assert.equal(out.length,1);
+ assert.equal(out[0].spellLists.length,6);
+ assert.equal(out[0].profession,"Animist");
+ assert.deepEqual(new Set(out[0].spellLists.map(x=>x._spellListUuid)),new Set([movement._spellListUuid,...allowed.keys()]));
+ assert.equal(JSON.stringify([own,source]),before);
+});
+test("respect native eligibility subset and hide only mirrors with available original",()=>{
+ const mirror=list("Maîtrise des Animaux","Item.legacy");
+ const other=list("Other","Item.other");
+ const ownLegacy={...own,spellLists:[movement,mirror,other]};
+ const out=mergeAnimistBaseChoices([ownLegacy],[{...source,spellLists:[source.spellLists[0]]}],allowed,{legacyOrigin:id=>id==="Item.legacy"?uuid(0):null});
+ assert.deepEqual(new Set(out[0].spellLists.map(x=>x._spellListUuid)),new Set([movement._spellListUuid,other._spellListUuid,uuid(0)]));
+ const original=[ownLegacy];
+ assert.equal(mergeAnimistBaseChoices(original,[],allowed),original);
+});
+test("lookup uses a transient identity and keeps actual actor and list data untouched",async()=>{
+ const originalFetch=globalThis.fetch;
+ const originalGame=globalThis.game;
+ globalThis.fetch=async()=>({ok:true,json:async()=>structuredClone(catalogue)});
+ globalThis.game={packs:new Map([[pack,{collection:pack,getIndex:async()=>index}]]),modules:new Map([["rmu-spell-law",{active:true}]]),items:new Map()};
+ try{
+  const snapshot=JSON.stringify(actor);
+  const out=await extendAnimistBaseChoices([own],{_actor:actor},base,async view=>{
+   assert.equal(view.profession,"Druid");
+   assert.equal(view.name,"Druid");
+   assert.equal(view.numberOfBaseLists,6);
+   assert.equal(view.realms,"Channeling");
+   assert.notEqual(view,actor.system._profession);
+   return [source];
+  });
+  assert.equal(out[0].spellLists.length,6);
+  assert.equal(JSON.stringify(actor),snapshot);
+  globalThis.game.modules.get("rmu-spell-law").active=false;
+  const noPack=[own];
+  assert.equal(await extendAnimistBaseChoices(noPack,{_actor:actor},base,()=>{throw Error("must not query")}),noPack);
+ }finally{globalThis.fetch=originalFetch;globalThis.game=originalGame;}
+});

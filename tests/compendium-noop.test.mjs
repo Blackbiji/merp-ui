@@ -30,7 +30,7 @@ const apply=(doc,plan)=>{
 const empty=p=>assert.deepEqual(p,{patch:{},pages:[]});
 const manifest=JSON.parse(readFileSync('source/compendiums/content-sync-manifest.json','utf8'));
 let count=0,switches=0,changed=0,pageChanges=0;
-test('all 474 actual catalogue records: same-locale no-op, FR/EN/FR convergence, stable IDs and flags',async()=>{
+test('all 475 actual catalogue records: same-locale no-op, FR/EN/FR convergence, stable IDs and flags',async()=>{
  for(const pack of manifest.packs){
   for(const row of pack.sources){
    const s=await loadCompendiumSource(pack,row);
@@ -61,7 +61,7 @@ test('all 474 actual catalogue records: same-locale no-op, FR/EN/FR convergence,
    count++;
   }
  }
- assert.equal(count,474);console.log({count,switches,changed,pageChanges});
+ assert.equal(count,475);console.log({count,switches,changed,pageChanges});
 });
 test('object key order is irrelevant; arrays, absent values, and values remain significant',()=>{
  assert.ok(sameJsonValue({a:1,b:[{x:1,y:2}]},{b:[{y:2,x:1}],a:1}));
@@ -100,7 +100,7 @@ test('source sync does not rewrite reordered metadata',async()=>{
  data.system.description='A genuine editorial change';assert.ok(Object.hasOwn(planSourceDocumentUpdate(d,s,row,pack.name,'fr').patch,'system.description'));
 });
 
-test('RMU derived Item identities: source sync and locale sync converge with absent persisted aliases across all 474 sources',async()=>{
+test('RMU derived Item identities: source sync and locale sync converge with absent persisted aliases across all 475 sources',async()=>{
  const alias={race:'race',culture:'culture',profession:'profession',skill:'name',talent:'name'};
  let checked=0,omitted=0;
  for(const pack of manifest.packs){
@@ -125,7 +125,7 @@ test('RMU derived Item identities: source sync and locale sync converge with abs
    checked++;
   }
  }
- assert.equal(checked,474);assert.ok(omitted>=126);console.log({checked,omitted,sourcePasses:checked*3});
+ assert.equal(checked,475);assert.ok(omitted>=126);console.log({checked,omitted,sourcePasses:checked*3});
 });
 test('persisted identity fields and spell-list profession remain meaningful',async()=>{
  const {isAbsentDerivedItemAlias}=await import(resolve(root,'scripts/merp-rmu/compendium-diff.js'));

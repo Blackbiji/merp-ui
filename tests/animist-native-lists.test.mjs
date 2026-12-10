@@ -4,6 +4,13 @@ import {readFileSync} from "node:fs";
 import {animistReferenceDefinitions,isAnimistSharedDefinition,isMerpAnimistBaseSelection,allowedAnimistNativeReferences,mergeAnimistBaseChoices,extendAnimistBaseChoices} from "../scripts/merp-rmu/animist-native-lists.js";
 
 const catalogue=JSON.parse(readFileSync(new URL("../data/merp-rmu/khazad.json",import.meta.url),"utf8"));
+const rangerCatalogue=JSON.parse(readFileSync(new URL("../data/merp-rmu/ranger-native-spell-lists.json",import.meta.url),"utf8"));
+const fetchCatalogue=async path=>{
+ const key=String(path);
+ if(key.endsWith("/data/merp-rmu/khazad.json"))return {ok:true,json:async()=>structuredClone(catalogue)};
+ if(key.endsWith("/data/merp-rmu/ranger-native-spell-lists.json"))return {ok:true,json:async()=>structuredClone(rangerCatalogue)};
+ throw Error(`Unexpected catalogue request: ${key}`);
+};
 const definitions=animistReferenceDefinitions(catalogue);
 const pack="rmu-spell-law.spell-lists";
 const names=["Animal Mastery","Herb Mastery","Nature's Lore","Nature's Protection","Plant Mastery"];
@@ -58,7 +65,7 @@ test("respect native eligibility subset and hide only mirrors with available ori
 test("lookup uses a transient identity and keeps actual actor and list data untouched",async()=>{
  const originalFetch=globalThis.fetch;
  const originalGame=globalThis.game;
- globalThis.fetch=async()=>({ok:true,json:async()=>structuredClone(catalogue)});
+ globalThis.fetch=fetchCatalogue;
  globalThis.game={packs:new Map([[pack,{collection:pack,getIndex:async()=>index}]]),modules:new Map([["rmu-spell-law",{active:true}]]),items:new Map()};
  try{
   const snapshot=JSON.stringify(actor);
@@ -99,7 +106,7 @@ test("catalogue drives sharing without profession-specific exceptions",()=>{
 });
 test("generic bridge retains native eligibility and legacy mirrors only hidden for matching definitions",async()=>{
  const originalFetch=globalThis.fetch, originalGame=globalThis.game;
- globalThis.fetch=async()=>({ok:true,json:async()=>structuredClone(catalogue)});
+ globalThis.fetch=fetchCatalogue;
  const native=entry("Animal Mastery",0);
  const mirrorFlags={nativeRMU:true,key:"honnin-animal-mastery",source:{type:"rmu-native-spell-list",reference:uuid(0)}};
  globalThis.game={packs:new Map([[pack,{collection:pack,getIndex:async()=>index}]]),modules:new Map([["rmu-spell-law",{active:true}]]),items:new Map([["mirror",{flags:{"merp-ui":mirrorFlags}}],["other",{flags:{"merp-ui":{...mirrorFlags,key:"drughan-animal-mastery"}}}]])};

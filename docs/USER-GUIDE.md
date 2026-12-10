@@ -21,7 +21,7 @@ Dans les réglages du monde, ouvrir les paramètres de MERP-ui. Le message ou la
 - Régler l’activité de l’Ombre et les conséquences de la magie si ces automatisations sont utilisées.
 - Les langues de campagne de la Terre du Milieu sont ajoutées au réglage RMU correspondant.
 
-Le réglage de langue est propre au monde. La synchronisation des compendiums peut prendre un moment ; laisser cette opération se terminer avant d’effectuer de nouvelles modifications. Les paramètres graphiques du monde permettent d’activer la typographie et la mise en page MERP-ui et de régler la taille d’icône par défaut. Ce réglage ne choisit pas la palette RMU des utilisateurs. Depuis MERP-ui 2.1.0, RMU 1.5.15 minimum est requis. Dans les paramètres graphiques du système RMU, choisissez MERP-ui Adventure ou MERP-ui Nazgul ; les variantes claires et sombres suivent la préférence individuelle de Foundry.
+Le réglage de langue est propre au monde. La synchronisation des compendiums peut prendre un moment ; laisser cette opération se terminer avant d’effectuer de nouvelles modifications. Les paramètres graphiques permettent notamment d’activer le thème MERP-ui et de régler la taille d’icône par défaut. Depuis MERP-ui 2.1.0, RMU 1.5.15 minimum est requis. Dans les paramètres graphiques du système RMU, choisissez MERP-ui Adventure ou MERP-ui Nazgul ; les variantes claires et sombres suivent la préférence individuelle de Foundry.
 
 ### Création et compendiums
 
@@ -48,7 +48,7 @@ Open MERP-ui's world settings. The welcome message or dialog provides **Show Set
 - Configure Shadow Activity and magic consequences if using those automations.
 - Middle-earth Campaign Languages are added to the corresponding RMU setting.
 
-The content language is a world setting. Allow Compendium synchronisation to finish before making further changes. World visual settings include the MERP-ui typography and layout toggle and default icon size. This setting does not select a user's RMU palette. MERP-ui 2.1.0 requires RMU 1.5.15 or later. Select MERP-ui Adventure or MERP-ui Nazgul in RMU's theme settings; light and dark variants follow each user's Foundry preference.
+The content language is a world setting. Allow Compendium synchronisation to finish before making further changes. Visual settings include the MERP-ui theme toggle and default icon size. MERP-ui 2.1.0 requires RMU 1.5.15 or later. Select MERP-ui Adventure or MERP-ui Nazgul in RMU's theme settings; light and dark variants follow each user's Foundry preference.
 
 ### Character creation and Compendiums
 

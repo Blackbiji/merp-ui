@@ -1,4 +1,5 @@
 import { loadMerpRmuData } from "./json-loader.js";
+import { loadVracaraDefinitions, matchesVracaraSource, selectVracaraSpells, finalizeVracaraDocument, isVracaraSplitKey, legacyVracaraSplitInUse, currentVracaraActors } from "./vracara-native-lists.js";
 /**
  * MERP-UI — Local, licensed Spell Law -> MERP-RMU hybrid list materialization.
  *
@@ -54,6 +55,10 @@ export function selectHybridNativeListDefinitions(data) {
 }
 
 function findSource(index, definition) {
+  if (definition.targetProfession === 'Vracara') {
+    const matches = index.filter(entry => matchesVracaraSource(entry, definition));
+    return matches.length === 1 ? matches[0] : null;
+  }
   const candidates = index.filter(entry =>
     entry.type === 'spell-list' && canonicalName(entry) === definition.name
   );
@@ -89,6 +94,7 @@ function buildAdaptedDocument(def, source, translations, language) {
   document.system.realms = def.realm ?? document.system.realms;
   document.system.listType = def.targetListType ?? document.system.listType;
 
+  if (isVracaraSplitKey(def.key)) document.system.spells = selectVracaraSpells(def, document.system.spells ?? []);
   document = applyNativeSpellTranslationOverlay(document, def.name, translations, language);
   // A translated *source* list must not rename two distinct MERP adaptations
   // to the same string (e.g. Nerve Law and Organ Law).
@@ -98,6 +104,7 @@ function buildAdaptedDocument(def, source, translations, language) {
     document.system.label = def.targetName;
   }
   document = localizeManagedDocument(document, def.localizations, language);
+  finalizeVracaraDocument(def, document, language);
   document.system.name = document.name;
   for (const spell of document.system?.spells ?? []) {
     spell.profession = document.system.profession;
@@ -169,7 +176,7 @@ export async function synchronizeNativeHybridSpellLists({
       report.errors.push(`Unable to load hybrid definitions: ${error.message}`);
       return report;
     }
-    const definitions = selectHybridNativeListDefinitions(data);
+    const definitions = await loadVracaraDefinitions(selectHybridNativeListDefinitions(data));
     report.definitions = definitions.length;
     if (!definitions.length) return report;
 
@@ -191,8 +198,12 @@ export async function synchronizeNativeHybridSpellLists({
       ? await loadNativeSpellTranslations() : null;
     const existingDocuments = [];
     const creates = [];
+    const oldVracara = await Promise.all(definitions.filter(def=>isVracaraSplitKey(def.key) && byKey.has(def.key)).map(def=>destPack.getDocument(byKey.get(def.key))));
+    const splitBlocked = legacyVracaraSplitInUse(oldVracara,currentVracaraActors);
+    if (splitBlocked) report.errors.push('Vracara: old combined spell lists are still learned; both split updates deferred to protect existing actors.');
 
     for (const def of definitions) {
+      if (splitBlocked && isVracaraSplitKey(def.key)) continue;
       try {
         const entry = findSource(sourceIndex, def);
         if (!entry) {

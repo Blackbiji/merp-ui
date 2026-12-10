@@ -3,7 +3,7 @@
 /* ========================================================================= */
 
 /*
- * Clair : gris chauds, papier ivoire, bandeaux anthracite et accents or MERP. Sombre : la boîte MERP d'ICE, cadre rouge ICE,
+ * Clair : gris neutres, bandeaux anthracite, boutons et liens or MERP. Sombre : la boîte MERP d'ICE, cadre rouge ICE,
  * lettrage indigo, ciel de terre cuite, crème et bruns de la terre.
  * scripts/merp-rmu/rmu-theme-preset.js inscrit les thèmes dans la boîte de RMU
  * (hook rmu.registerThemes). Chaque mode déclare ses rampes d'accent, choisies à
@@ -42,40 +42,40 @@ body.theme-light.theme-merp {
   --rmu-accent-color2-900: #413117;
   --rmu-accent-color2-1000: #20190b;
 
-  --rmu-background-canvas: #e7e2d9;
-  --rmu-background-card: #f5f2eb;
-  --rmu-background-card-wrapper: #ded8cc;
+  --rmu-background-canvas: #e8e8e8;
+  --rmu-background-card: #f1f1ef;
+  --rmu-background-card-wrapper: #e5e6e0;
   --rmu-background-card-wrapper-legend: #333333;
   --rmu-text-card-wrapper-legend: #fafafa;
-  --rmu-background-option-hover: #d9cfbd;
+  --rmu-background-option-hover: #d0d0d0;
   --rmu-background-hr: #8d8d8d;
 
   --rmu-text-strong: #161616;
   --rmu-text: #202020;
-  --rmu-text-muted: #51483c;
-  --rmu-text-hyperlink: #64491d;
+  --rmu-text-muted: #565656;
+  --rmu-text-hyperlink: #6f5423;
   --rmu-text-stat-gain-changes: #666666;
 
-  --rmu-background-level0: #e7e2d9;
-  --rmu-background-level1: #d5cec2;
-  --rmu-background-level2: #f5f2eb;
-  --rmu-background-level3: #faf8f3;
+  --rmu-background-level0: #e8e8e8;
+  --rmu-background-level1: #d0d0d0;
+  --rmu-background-level2: #f5f5f5;
+  --rmu-background-level3: #fafafa;
   --rmu-header-text: #202020;
   --rmu-action-icon-inverse: #333333;
 
-  --rmu-border: #918577;
+  --rmu-border: #8d8d8d;
   --rmu-image-border: #b9b9b9;
-  --rmu-input-border: #918577;
-  --rmu-selected-border: #80613b;
-  --rmu-scrollbar-color: #766b5d;
-  --rmu-scrollbar-track: #e7e2d9;
-  --rmu-table-row-border: #cfc7ba;
-  --rmu-table-row-selected: #e8dcc5;
+  --rmu-input-border: #8d8d8d;
+  --rmu-selected-border: #5f5f5f;
+  --rmu-scrollbar-color: #5f5f5f;
+  --rmu-scrollbar-track: #dddddd;
+  --rmu-table-row-border: #cfcfcf;
+  --rmu-table-row-selected: #e8e8e8;
   --rmu-box-shadow: #303030;
 
   --rmu-action-background: #735826;
-  --rmu-action-border: #a88b53;
-  --rmu-action-icon: #64491d;
+  --rmu-action-border: #d9c49a;
+  --rmu-action-icon: #735826;
   --rmu-checkbox-checked: #6f6f6f;
   --rmu-color-shadow: #d9c49a;
 
@@ -91,7 +91,7 @@ body.theme-light.theme-merp {
   --rmu-tab-inactive-ribbon: #d0d0d0;
   --rmu-tab-sidebar-text: #fafafa;
 
-  --rmu-border-focus: 1px solid #80613b;
+  --rmu-border-focus: 1px solid #dddddd;
 
   --rmu-chat-background: #ececec;
   --rmu-chat-background-level0: #dddddd;
@@ -126,8 +126,6 @@ body.theme-light.theme-merp {
   --merp-picker-selected: #d8c8a9;
   --merp-legend-background: #333333;
   --merp-legend-text: #f0f0f0;
-  --rmu-background-button: #735826;
-  --rmu-background-button-active: #59441f;
 }
 
 body.theme-dark.theme-merp {
@@ -271,9 +269,9 @@ body.theme-merp-nazgul {
 }
 
 body.theme-light.theme-merp-nazgul {
-  --rmu-background-canvas: #d4d7da;
-  --rmu-background-card: #eef0f2;
-  --rmu-background-card-wrapper: #dce0e3;
+  --rmu-background-canvas: #c9c4c1;
+  --rmu-background-card: #eeebe9;
+  --rmu-background-card-wrapper: #dcd8d5;
   --rmu-background-card-wrapper-legend: #1c1615;
   --rmu-background-button: #6b3227;
   --rmu-background-button-active: #4a2b21;
@@ -282,27 +280,27 @@ body.theme-light.theme-merp-nazgul {
 
   --rmu-text-strong: #0d090a;
   --rmu-text: #241e1d;
-  --rmu-text-muted: #4d5156;
+  --rmu-text-muted: #5d5550;
   --rmu-text-hyperlink: #6b3227;
   --rmu-text-stat-gain-changes: #666666;
 
-  --rmu-background-level0: #dce0e3;
+  --rmu-background-level0: #dcd8d5;
   --rmu-background-level1: #1c1615;
-  --rmu-background-level2: #eef0f2;
-  --rmu-background-level3: #f6f7f8;
+  --rmu-background-level2: #eeebe9;
+  --rmu-background-level3: #f6f4f2;
 
-  --rmu-border: #89919a;
+  --rmu-border: #a59e98;
   --rmu-image-border: #c4beb7;
-  --rmu-input-border: #89919a;
+  --rmu-input-border: #a59e98;
   --rmu-selected-border: #867543;
-  --rmu-scrollbar-color: #626b74;
-  --rmu-scrollbar-track: #dce0e3;
-  --rmu-table-row-border: #c6cbd0;
+  --rmu-scrollbar-color: #a59e98;
+  --rmu-scrollbar-track: #dcd8d5;
+  --rmu-table-row-border: #d2cdc9;
   --rmu-table-row-selected: #ebe7b3;
   --rmu-box-shadow: #1c1615;
 
   --rmu-action-background: #6b3227;
-  --rmu-action-border: #a1a8af;
+  --rmu-action-border: #d2cdc9;
   --rmu-action-icon: #6b3227;
   --rmu-action-icon-inverse: #eeebe9;
   --rmu-checkbox-checked: #6b3227;
@@ -320,7 +318,7 @@ body.theme-light.theme-merp-nazgul {
   --rmu-tab-inactive-ribbon: #c9c4c1;
   --rmu-tab-sidebar-text: #f6f4f2;
 
-  --rmu-border-focus: 1px solid #867543;
+  --rmu-border-focus: 1px solid #d2cdc9;
 
   --rmu-chat-background: #dedad7;
   --rmu-chat-background-level0: #dcd8d5;
@@ -342,15 +340,9 @@ body.theme-light.theme-merp-nazgul {
   --rmu-ct-ap-chip-border: #a59e98;
   --rmu-token-background: #dedad7;
 
-  --merp-picker-header-start: #dce0e3;
-  --merp-picker-header-end: #b9c1c8;
+  --merp-picker-header-start: #dcd8d2;
+  --merp-picker-header-end: #bdb6b0;
   --merp-picker-section-heading: #e9e6c4;
-  --rmu-text-card-wrapper-legend: #f6f7f8;
-  --rmu-header-text: #f6f7f8;
-  --rmu-combat-window-header-text: #f6f7f8;
-  --rmu-combat-header-text: #f6f7f8;
-  --merp-legend-background: #1c1615;
-  --merp-legend-text: #f6f7f8;
 }
 
 body.theme-dark.theme-merp-nazgul {

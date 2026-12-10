@@ -1,7 +1,7 @@
 import { localizeAlchemistSpellGroup, localizeAlchemistSpellOptions } from "./merp-rmu/spell-profession-identity.js";
 import { extendSharedBaseChoices, applyMerpSpellChoicePolicy } from "./merp-rmu/native-spell-list-bridge.js";
 import { installNativeSpellFrenchFallback } from "./merp-rmu/native-spell-i18n.js";
-import { loadMerpRmuData } from "./merp-rmu/json-loader.js";
+import { loadMerpRmuData, loadModuleJson } from "./merp-rmu/json-loader.js";
 import { installSkillPickerSpecializations } from "./merp-rmu/skill-picker-specializations.js";
 import { installMerpLoreSelectors } from "./merp-rmu/lore-selectors.js";
 import { registerCreationLoreGuidance } from "./merp-rmu/creation-lore-guidance.js";
@@ -114,6 +114,8 @@ import {
   exposeRmuAdapterApi,
   getRmuCompendiumIndex
 } from "./merp-rmu/rmu-adapter.js";
+import { applyHerutanoBasePolicy, usesArtisanBasePolicy, artisanPolicyPath, isRazakZinul, filterRetiredHerutanoHealing } from "./merp-rmu/herutano-base-policy.js";
+import { applyCulturalSpellVariant } from "./merp-rmu/cultural-spell-variants.js";
 import { registerCreationRestrictionHooks } from "./merp-rmu/creation-adapter.js";
 import {
   filterLimitedBaseSpellListChoices,
@@ -169,7 +171,8 @@ const MERP_SPECIAL_POWER_SKILLS_SETTING = "merpRmuSpecialPowerSkillsVersion";
 async function pruneManagedItems(validKeys) {
   const obsolete = game.items.filter((item) =>
     item.getFlag(MODULE_ID, "collection") === "merp-rmu" &&
-    !validKeys.has(item.getFlag(MODULE_ID, "key"))
+    !validKeys.has(item.getFlag(MODULE_ID, "key")) &&
+    item.getFlag(MODULE_ID, "key") !== "herutano-meditative-healing"
   );
 
   if (!obsolete.length) return 0;
@@ -1200,19 +1203,20 @@ async function installRmuCreationPrototypeFixes() {
       const original = proto._spellListsForSkill;
       proto._spellListsForSkill = async function(...args) {
         let groups = await original.apply(this, args);
-        try {
-          groups = await extendSharedBaseChoices(groups,this,args[0],async profession => {
+        const lookup = async (profession, requestedSkill = args[0]) => {
             const [options,pricing,creation] = await Promise.all([
               import(route("systems/rmu/module/apps/creation/spell-list-options.js")),
               import(route("systems/rmu/module/rmu/spells/aspect-pricing.js")),
               import(route("systems/rmu/module/rmu/character/creation.js"))
             ]);
             const actor = this._actor;
-            return options.findSpellListsForSkill(args[0], actor.system.realm, profession, null,
+            return options.findSpellListsForSkill(requestedSkill, actor.system.realm, profession, null,
               pricing.aspectHoldings(actor.system._profession, actor.system._talents), false, {
                 held: creation.baseListsHeld(actor.items,actor.items.get(this._editSkillId)?.system?.specialization)
               });
-          });
+        };
+        try {
+          groups = await extendSharedBaseChoices(groups,this,args[0],lookup);
         } catch (error) {
           console.warn(`${MODULE_ID} | Shared Base list reference lookup unavailable`,error);
         }
@@ -1221,9 +1225,29 @@ async function installRmuCreationPrototypeFixes() {
         } catch (error) {
           console.warn(`${MODULE_ID} | MERP spell choice policy unavailable`,error);
         }
+        if (args[0]?.category === "Spellcasting" && Array.isArray(groups)) {
+          const context = {excludeId:this?._editSkillId ?? null,lookup};
+          if (usesArtisanBasePolicy(this?._actor) && ["Base","Base Spell List","Restricted","Restricted Spell List"].includes(args[0].name)) {
+            try {
+              const policy = await loadModuleJson(artisanPolicyPath(this?._actor), {readOnly:true});
+              groups = await applyHerutanoBasePolicy(groups, this?._actor, args[0], policy, context);
+            } catch (error) {
+              console.warn(`${MODULE_ID} | Artisan selection policy unavailable`,error);
+              // Do not expose unverified professional choices if the policy is unavailable.
+              groups = groups.filter(group=>group.profession!==(isRazakZinul(this?._actor)?"Razak-zinul":"Herutano"));
+            }
+          } else groups = filterRetiredHerutanoHealing(groups,this?._actor,context);
+          try {
+            groups = await applyCulturalSpellVariant(groups,this?._actor,args[0],context);
+          } catch (error) {
+            console.warn(`${MODULE_ID} | Cultural spell variant unavailable`,error);
+            // Fail closed rather than expose unselected professional lists.
+            if (["Base","Base Spell List"].includes(args[0].name)) groups = [];
+          }
+        }
         groups = filterInvalidSpellListsFromGroups(groups);
         groups = filterHonninRestrictedAnimistDuplicates(groups, this?._actor);
-        groups = filterLimitedBaseSpellListChoices(groups, this?._actor, { excludeId: this?._editSkillId ?? null });
+        if (!usesArtisanBasePolicy(this?._actor)) groups = filterLimitedBaseSpellListChoices(groups, this?._actor, { excludeId: this?._editSkillId ?? null, skill: args[0] });
         // RMU 1.4.83 assumes that its currently selected spell-list group
         // exists (add-untrained-skill-dialog-v2.js:218-219).  A category
         // without installed lists, such as Arcane before Arcane Companion,

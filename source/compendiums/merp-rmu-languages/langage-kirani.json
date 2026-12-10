@@ -1,0 +1,80 @@
+{
+  "key": "langage-kirani",
+  "sourceFile": "data/merp-rmu/khazad.json",
+  "folderKey": "regles-langages",
+  "document": {
+    "name": "Langue des Kirani",
+    "folder": null,
+    "sort": 430000,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "collection": "merp-rmu-rules",
+        "key": "langage-kirani",
+        "section": "langages",
+        "source": {
+          "reference": "The Court of Ardor, pp. 14, 16",
+          "status": "merp-ui-adaptation"
+        }
+      }
+    },
+    "pages": [
+      {
+        "name": "Langue des Kirani",
+        "type": "text",
+        "title": {
+          "show": false,
+          "level": 1
+        },
+        "sort": 100000,
+        "ownership": {
+          "default": 0
+        },
+        "flags": {},
+        "image": {},
+        "text": {
+          "format": 1,
+          "markdown": "",
+          "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Langue des Kirani</h1><p>La langue des Kirani est utilisée dans les villages de Tuktan et les cités de Koronande. Les échanges anciens avec les Elfes favorisent également la connaissance de leurs langues.</p></div>"
+        }
+      }
+    ]
+  },
+  "localizations": {
+    "fr": {
+      "name": "Langue des Kirani",
+      "pages": [
+        {
+          "name": "Langue des Kirani",
+          "text": {
+            "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Langue des Kirani</h1><p>La langue des Kirani est utilisée dans les villages de Tuktan et les cités de Koronande. Les échanges anciens avec les Elfes favorisent également la connaissance de leurs langues.</p></div>"
+          },
+          "title": {
+            "show": false
+          }
+        }
+      ]
+    },
+    "en": {
+      "name": "Kirani language",
+      "pages": [
+        {
+          "name": "Kirani language",
+          "text": {
+            "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Kirani language</h1><p>The language of the Kirani is used in the villages of Tuktan and the cities of Koronande. Longstanding exchanges with the Elves likewise encourage knowledge of their tongues.</p></div>"
+          },
+          "title": {
+            "show": false
+          }
+        }
+      ]
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [],
+    "en": []
+  },
+  "compendiumFolderKeyPath": []
+}

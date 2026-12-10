@@ -1,6 +1,6 @@
 # MERP-ui — Sources des compendiums / Compendium sources
 
-Dans le dépôt de développement, `source/compendiums/` conserve les JSON canoniques (475 documents). Dans la distribution allégée, seuls ses manifestes restent nécessaires. Les chemins individuels du manifeste désignent les sources éditoriales, et non des fichiers à charger directement dans Foundry.
+Dans le dépôt de développement, `source/compendiums/` conserve les JSON canoniques (476 documents). Dans la distribution allégée, seuls ses manifestes restent nécessaires. Les chemins individuels du manifeste désignent les sources éditoriales, et non des fichiers à charger directement dans Foundry.
 
 - `packs/` : douze compendiums LevelDB opérationnels dans la distribution.
 - `data/merp-rmu/khazad.json` et `herbs-v1.json` : sources consolidées des Langues et Herbes.

@@ -1,6 +1,10 @@
 # MERP-ui — Changelog
 
-## 2.2.1 — MERP coinage
+## 2.2.1 — MERP coinage and completion of the Herutano
+
+- Add Meditative Healing from Treasure Companion (p. 80), the ninth Herutano candidate, with 23 bilingual spells and a new stable UUID. Six Base lists remain selectable; the old Self Healing surrogate is not restored.
+- Apply individual spell localisations to custom MERP lists during source synchronisation; preserve mechanical fields and the previous 475 source identities.
+- Restore readable ivory Compendium card titles with a narrow dark halo while preserving the original artwork, in Adventure and Nazgul.
 
 - Integrate Bob's native RMU 1.5.16 campaign coin registry with six original MERP coin Items and stable UUIDs.
 - Let the GM select and save MERP explicitly; preserve existing campaign currencies.

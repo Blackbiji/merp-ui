@@ -1004,3 +1004,21 @@
 #compendium :is([data-pack^="merp-ui.merp-ui-"],[data-entry-id^="merp-ui.merp-ui-"]) :is(
   .compendium-name,.entry-name,.document-name,h3,h4
 ){font-family:var(--merp-c-font,var(--merp-font,"PragRoman",Georgia,serif)) !important;}
+
+/* MERP-UI 2.2.1 — Contrast of illustrated Foundry Compendium directory cards.
+ * These cards retain their artwork in light AND dark interface modes. Their
+ * titles must not inherit the dark ink intended for plain directory entries.
+ * Apply to all packs (including Core Law), not to folders, searches, open
+ * Compendium browsers or any other directory. Preserve native layout/icons.
+ * The :not() mirrors the specificity of the general directory ink rule. */
+#compendium :is([data-pack], [data-entry-id*="."], .compendium-pack, .compendium)
+  :is(.compendium-name, .pack-title, .entry-name, .document-name, h3, h4):not(#settings *, #chat *),
+#compendium :is([data-pack], [data-entry-id*="."], .compendium-pack, .compendium)
+  :is(.compendium-name, .pack-title, .entry-name, .document-name, h3, h4)
+  :is(a, span, strong):not(#settings *, #chat *, .control, .directory-control, .header-control) {
+  color: #fff7e8 !important;
+  /* A narrow, dark halo follows the glyphs instead of dimming the card. */
+  text-shadow: -1px 0 1px #171310, 1px 0 1px #171310,
+    0 -1px 1px #171310, 0 1px 1px #171310,
+    0 2px 3px rgba(0,0,0,.95), 0 0 5px rgba(0,0,0,.85) !important;
+}

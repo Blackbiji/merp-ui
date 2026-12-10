@@ -46,9 +46,17 @@ export function localizeContentValue(value, { fallback = "fr" } = {}) {
 }
 
 export function localizeManagedDocument(document, localizations = null, language = contentLanguage()) {
-  const base = foundry.utils.deepClone(document ?? {});
   const normalized = language === "en" ? "en" : "fr";
   const localized = localizations?.[normalized];
+  // Canonical MERP spell lists store translations on the individual spells.
+  // Do not copy the editorial metadata into RMU's embedded spell DataModel.
+  // Native RMU lists without this metadata continue through the usual path.
+  if (document?.type === "spell-list" &&
+      [document.system?.spells, localized?.system?.spells].some(entries =>
+        Array.isArray(entries) && entries.some(spell => spell?.localizations))) {
+    return localizeManagedSpellListDocument(document, localizations, normalized);
+  }
+  const base = foundry.utils.deepClone(document ?? {});
   const result = localized && typeof localized === "object"
     ? foundry.utils.mergeObject(base, foundry.utils.deepClone(localized), {
         inplace: false, overwrite: true, recursive: true
@@ -124,9 +132,13 @@ export function localizeManagedSpellListDocument(
       })
     : base;
 
-  if (Array.isArray(base?.system?.spells)) {
+  // Prefer an explicitly localized array (e.g. Bard's Lores); otherwise
+  // localize from the canonical per-spell entries.
+  const sourceSpells = Array.isArray(localized?.system?.spells)
+    ? localized.system.spells : base?.system?.spells;
+  if (Array.isArray(sourceSpells)) {
     result.system ??= {};
-    result.system.spells = localizeEmbeddedEntries(base.system.spells, language);
+    result.system.spells = localizeEmbeddedEntries(sourceSpells, language);
 
     const listName =
       result.system?.name ??

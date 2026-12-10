@@ -1,0 +1,662 @@
+{
+  "key": "herutano-meditative-healing-tc",
+  "sourceFile": "data/merp-rmu/non-rmu-spell-lists.json",
+  "folderKey": "spell-lists-mentalism-herutano",
+  "document": {
+    "name": "Meditative Healing",
+    "type": "spell-list",
+    "img": "icons/magic/symbols/circled-gem-pink.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herutano-meditative-healing-tc",
+        "collection": "merp-rmu",
+        "contentVersion": 1,
+        "sourceSystem": "RMSS",
+        "sourceBook": "Treasure Companion",
+        "sourceList": "Meditative Healing",
+        "sourcePage": 80,
+        "merpRealm": "Mentalism",
+        "merpCategory": "Profession",
+        "profession": "Herutano",
+        "sorcery": false,
+        "nativeRMU": false,
+        "merpVariant": false,
+        "source": {
+          "type": "rmss-spell-list-conversion",
+          "reference": "Treasure Companion p.80 — Mentalism Alchemist Base List 13.4.4; Herutano adaptation for MERP-RMU",
+          "originalSpellTypes": {
+            "1": "U",
+            "2": "Us",
+            "3": "Us",
+            "4": "Us",
+            "5": "U",
+            "6": "U",
+            "7": "U",
+            "8": "Us",
+            "9": "Us",
+            "10": "Us",
+            "11": "Us",
+            "12": "U",
+            "13": "U",
+            "14": "U",
+            "15": "U",
+            "16": "U",
+            "17": "U",
+            "18": "U",
+            "19": "Us",
+            "20": "Us",
+            "25": "Us",
+            "30": "Us",
+            "50": "Us"
+          },
+          "instantaneousLevels": [
+            3,
+            9
+          ]
+        }
+      }
+    },
+    "system": {
+      "book": "MERP-RMU / RMSS Treasure Companion",
+      "name": "Meditative Healing",
+      "listType": "Base",
+      "realms": "Mentalism",
+      "profession": "Herutano",
+      "notes": "<h2>Meditative Healing</h2><p>The Herutano uses inward discipline to tend their own injuries. Every spell affects only the caster, including those with a touch range. Healing times, concentration and limitations are those of the source; apply the campaign’s RMU healing and casting rules.</p><p><strong>Source:</strong> Treasure Companion, p. 80, Mentalism Alchemist Base List 13.4.4. The original marks levels 3 and 9 with an asterisk (instantaneous) and certain utility spells as Us (subconscious). The RMU item category is U; these annotations are retained for the GM, not automatic casting or healing effects. The original points to Spell Law §7.2. At level 19 the final sentence says poison in a disease spell; this adaptation reads disease. At level 50 the final wording is defective; interpreted as self-healing, without adding powers.</p>",
+      "label": "Meditative Healing",
+      "notesLabel": "Meditative Healing — notes",
+      "spells": [
+        {
+          "spellList": "Meditative Healing",
+          "listType": "Base",
+          "profession": "Herutano",
+          "name": "Flow Stoppage I",
+          "label": "MERP_RMU.Herutano.meditative-healing.L1.name",
+          "descriptionLabel": "MERP_RMU.Herutano.meditative-healing.L1.description",
+          "level": 1,
+          "description": "Reduces bleeding from one of the caster’s wounds by 1 hit per round while the caster concentrates or remains immobile.",
+          "aoe": "caster",
+          "duration": "varies",
+          "range": "touch",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Arrêt du Saignement I",
+              "description": "Réduit de 1 point de vie par round le saignement d’une seule blessure du lanceur tant que celui-ci se concentre ou demeure immobile."
+            },
+            "en": {
+              "name": "Flow Stoppage I",
+              "description": "Reduces bleeding from one of the caster’s wounds by 1 hit per round while the caster concentrates or remains immobile."
+            }
+          }
+        },
+        {
+          "spellList": "Meditative Healing",
+          "listType": "Base",
+          "profession": "Herutano",
+          "name": "Clotting I",
+          "label": "MERP_RMU.Herutano.meditative-healing.L2.name",
+          "descriptionLabel": "MERP_RMU.Herutano.meditative-healing.L2.description",
+          "level": 2,
+          "description": "As Flow Stoppage I, but the reduction becomes permanent after one hour. If unconscious, the caster need not concentrate. Original class: Us (subconscious).",
+          "aoe": "caster",
+          "duration": "varies",
+          "range": "touch",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Coagulation I",
+              "description": "Comme Arrêt du Saignement I, mais la réduction devient permanente au bout d’une heure. Si le lanceur est inconscient, la concentration n’est pas nécessaire. Type original : Us (subconscient)."
+            },
+            "en": {
+              "name": "Clotting I",
+              "description": "As Flow Stoppage I, but the reduction becomes permanent after one hour. If unconscious, the caster need not concentrate. Original class: Us (subconscious)."
+            }
+          }
+        },
+        {
+          "spellList": "Meditative Healing",
+          "listType": "Base",
+          "profession": "Herutano",
+          "name": "Stun Relief I",
+          "label": "MERP_RMU.Herutano.meditative-healing.L3.name",
+          "descriptionLabel": "MERP_RMU.Herutano.meditative-healing.L3.description",
+          "level": 3,
+          "description": "Removes one round of accumulated stun from the caster. Original class: Us (subconscious). Original notation: instantaneous (*).",
+          "aoe": "caster",
+          "duration": "—",
+          "range": "self",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Soulagement de l’Étourdissement I",
+              "description": "Supprime un round d’étourdissement accumulé par le lanceur. Type original : Us (subconscient). Notation originale : instantané (*)."
+            },
+            "en": {
+              "name": "Stun Relief I",
+              "description": "Removes one round of accumulated stun from the caster. Original class: Us (subconscious). Original notation: instantaneous (*)."
+            }
+          }
+        },
+        {
+          "spellList": "Meditative Healing",
+          "listType": "Base",
+          "profession": "Herutano",
+          "name": "Pain Relief I",
+          "label": "MERP_RMU.Herutano.meditative-healing.L4.name",
+          "descriptionLabel": "MERP_RMU.Herutano.meditative-healing.L4.description",
+          "level": 4,
+          "description": "Restores 1 hit per minute while the caster concentrates. If unconscious, the caster need not concentrate. Original class: Us (subconscious).",
+          "aoe": "caster",
+          "duration": "C",
+          "range": "touch",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Soulagement de la Douleur I",
+              "description": "Restaure 1 point de vie par minute tant que le lanceur se concentre. Si le lanceur est inconscient, la concentration n’est pas nécessaire. Type original : Us (subconscient)."
+            },
+            "en": {
+              "name": "Pain Relief I",
+              "description": "Restores 1 hit per minute while the caster concentrates. If unconscious, the caster need not concentrate. Original class: Us (subconscious)."
+            }
+          }
+        },
+        {
+          "spellList": "Meditative Healing",
+          "listType": "Base",
+          "profession": "Herutano",
+          "name": "Cut Repair I",
+          "label": "MERP_RMU.Herutano.meditative-healing.L5.name",
+          "descriptionLabel": "MERP_RMU.Herutano.meditative-healing.L5.description",
+          "level": 5,
+          "description": "As Clotting I, but the reduction of bleeding is permanent immediately.",
+          "aoe": "caster",
+          "duration": "—",
+          "range": "touch",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Réparation des Plaies I",
+              "description": "Comme Coagulation I, mais la réduction du saignement devient immédiatement permanente."
+            },
+            "en": {
+              "name": "Cut Repair I",
+              "description": "As Clotting I, but the reduction of bleeding is permanent immediately."
+            }
+          }
+        },
+        {
+          "spellList": "Meditative Healing",
+          "listType": "Base",
+          "profession": "Herutano",
+          "name": "Fracture Repair",
+          "label": "MERP_RMU.Herutano.meditative-healing.L6.name",
+          "descriptionLabel": "MERP_RMU.Herutano.meditative-healing.L6.description",
+          "level": 6,
+          "description": "Repairs a fractured bone through two hours of concentration each day over 1–10 days, according to severity. It cannot repair a shattered or destroyed bone.",
+          "aoe": "caster",
+          "duration": "varies",
+          "range": "touch",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Consolidation de Fracture",
+              "description": "Répare un os fracturé après deux heures de concentration par jour pendant 1 à 10 jours, selon la gravité. Ne permet pas de réparer un os éclaté ou détruit."
+            },
+            "en": {
+              "name": "Fracture Repair",
+              "description": "Repairs a fractured bone through two hours of concentration each day over 1–10 days, according to severity. It cannot repair a shattered or destroyed bone."
+            }
+          }
+        },
+        {
+          "spellList": "Meditative Healing",
+          "listType": "Base",
+          "profession": "Herutano",
+          "name": "Muscle/Tendon Repair",
+          "label": "MERP_RMU.Herutano.meditative-healing.L7.name",
+          "descriptionLabel": "MERP_RMU.Herutano.meditative-healing.L7.description",
+          "level": 7,
+          "description": "As Fracture Repair, but repairs cut or damaged muscles or tendons.",
+          "aoe": "caster",
+          "duration": "varies",
+          "range": "touch",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Réparation des Tendons / des Muscles",
+              "description": "Comme Consolidation de Fracture, mais permet de réparer les muscles ou tendons sectionnés ou lésés."
+            },
+            "en": {
+              "name": "Muscle/Tendon Repair",
+              "description": "As Fracture Repair, but repairs cut or damaged muscles or tendons."
+            }
+          }
+        },
+        {
+          "spellList": "Meditative Healing",
+          "listType": "Base",
+          "profession": "Herutano",
+          "name": "Clotting III",
+          "label": "MERP_RMU.Herutano.meditative-healing.L8.name",
+          "descriptionLabel": "MERP_RMU.Herutano.meditative-healing.L8.description",
+          "level": 8,
+          "description": "As Clotting I, but reduces bleeding by up to 3 hits per round. Original class: Us (subconscious).",
+          "aoe": "caster",
+          "duration": "varies",
+          "range": "touch",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Coagulation III",
+              "description": "Comme Coagulation I, mais réduit le saignement de jusqu’à 3 points de vie par round. Type original : Us (subconscient)."
+            },
+            "en": {
+              "name": "Clotting III",
+              "description": "As Clotting I, but reduces bleeding by up to 3 hits per round. Original class: Us (subconscious)."
+            }
+          }
+        },
+        {
+          "spellList": "Meditative Healing",
+          "listType": "Base",
+          "profession": "Herutano",
+          "name": "Stun Relief III",
+          "label": "MERP_RMU.Herutano.meditative-healing.L9.name",
+          "descriptionLabel": "MERP_RMU.Herutano.meditative-healing.L9.description",
+          "level": 9,
+          "description": "As Stun Relief I, but removes three rounds of accumulated stun. Original class: Us (subconscious). Original notation: instantaneous (*).",
+          "aoe": "caster",
+          "duration": "—",
+          "range": "self",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Soulagement de l’Étourdissement III",
+              "description": "Comme Soulagement de l’Étourdissement I, mais supprime trois rounds d’étourdissement accumulé. Type original : Us (subconscient). Notation originale : instantané (*)."
+            },
+            "en": {
+              "name": "Stun Relief III",
+              "description": "As Stun Relief I, but removes three rounds of accumulated stun. Original class: Us (subconscious). Original notation: instantaneous (*)."
+            }
+          }
+        },
+        {
+          "spellList": "Meditative Healing",
+          "listType": "Base",
+          "profession": "Herutano",
+          "name": "Resist Poison",
+          "label": "MERP_RMU.Herutano.meditative-healing.L10.name",
+          "descriptionLabel": "MERP_RMU.Herutano.meditative-healing.L10.description",
+          "level": 10,
+          "description": "Postpones the effects of poison while the caster concentrates. If unconscious, the caster need not concentrate. Original class: Us (subconscious).",
+          "aoe": "caster",
+          "duration": "C",
+          "range": "touch",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Résistance au Poison",
+              "description": "Retarde les effets du poison tant que le lanceur se concentre. Si le lanceur est inconscient, la concentration n’est pas nécessaire. Type original : Us (subconscient)."
+            },
+            "en": {
+              "name": "Resist Poison",
+              "description": "Postpones the effects of poison while the caster concentrates. If unconscious, the caster need not concentrate. Original class: Us (subconscious)."
+            }
+          }
+        },
+        {
+          "spellList": "Meditative Healing",
+          "listType": "Base",
+          "profession": "Herutano",
+          "name": "Pain Relief II",
+          "label": "MERP_RMU.Herutano.meditative-healing.L11.name",
+          "descriptionLabel": "MERP_RMU.Herutano.meditative-healing.L11.description",
+          "level": 11,
+          "description": "As Pain Relief I, but restores 2 hits per minute. Original class: Us (subconscious).",
+          "aoe": "caster",
+          "duration": "C",
+          "range": "touch",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Soulagement de la Douleur II",
+              "description": "Comme Soulagement de la Douleur I, mais restaure 2 points de vie par minute. Type original : Us (subconscient)."
+            },
+            "en": {
+              "name": "Pain Relief II",
+              "description": "As Pain Relief I, but restores 2 hits per minute. Original class: Us (subconscious)."
+            }
+          }
+        },
+        {
+          "spellList": "Meditative Healing",
+          "listType": "Base",
+          "profession": "Herutano",
+          "name": "Vein/Artery Repair",
+          "label": "MERP_RMU.Herutano.meditative-healing.L12.name",
+          "descriptionLabel": "MERP_RMU.Herutano.meditative-healing.L12.description",
+          "level": 12,
+          "description": "As Fracture Repair, but repairs a vein or artery.",
+          "aoe": "caster",
+          "duration": "varies",
+          "range": "touch",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Réparation vasculaire",
+              "description": "Comme Consolidation de Fracture, mais permet de réparer une veine ou une artère."
+            },
+            "en": {
+              "name": "Vein/Artery Repair",
+              "description": "As Fracture Repair, but repairs a vein or artery."
+            }
+          }
+        },
+        {
+          "spellList": "Meditative Healing",
+          "listType": "Base",
+          "profession": "Herutano",
+          "name": "Cut Repair III",
+          "label": "MERP_RMU.Herutano.meditative-healing.L13.name",
+          "descriptionLabel": "MERP_RMU.Herutano.meditative-healing.L13.description",
+          "level": 13,
+          "description": "As Cut Repair I, but reduces bleeding by up to 3 hits per round.",
+          "aoe": "caster",
+          "duration": "—",
+          "range": "touch",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Réparation des Plaies III",
+              "description": "Comme Réparation des Plaies I, mais réduit le saignement de jusqu’à 3 points de vie par round."
+            },
+            "en": {
+              "name": "Cut Repair III",
+              "description": "As Cut Repair I, but reduces bleeding by up to 3 hits per round."
+            }
+          }
+        },
+        {
+          "spellList": "Meditative Healing",
+          "listType": "Base",
+          "profession": "Herutano",
+          "name": "Fracture Repair True",
+          "label": "MERP_RMU.Herutano.meditative-healing.L14.name",
+          "descriptionLabel": "MERP_RMU.Herutano.meditative-healing.L14.description",
+          "level": 14,
+          "description": "As Fracture Repair, but requires only two hours of concentration on a single day.",
+          "aoe": "caster",
+          "duration": "varies",
+          "range": "touch",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Consolidation Véritable de Fracture",
+              "description": "Comme Consolidation de Fracture, mais deux heures de concentration au cours d’une seule journée suffisent."
+            },
+            "en": {
+              "name": "Fracture Repair True",
+              "description": "As Fracture Repair, but requires only two hours of concentration on a single day."
+            }
+          }
+        },
+        {
+          "spellList": "Meditative Healing",
+          "listType": "Base",
+          "profession": "Herutano",
+          "name": "Muscle/Tendon Repair True",
+          "label": "MERP_RMU.Herutano.meditative-healing.L15.name",
+          "descriptionLabel": "MERP_RMU.Herutano.meditative-healing.L15.description",
+          "level": 15,
+          "description": "As Fracture Repair, but can repair cut or ruptured muscles. The source spell refers to muscles in its description despite the title also naming tendons.",
+          "aoe": "caster",
+          "duration": "P(C)",
+          "range": "touch",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Réparation Véritable des Tendons / des Muscles",
+              "description": "Comme Consolidation de Fracture, mais permet de réparer les muscles sectionnés ou rompus. La description originale mentionne les muscles, bien que le titre inclue aussi les tendons."
+            },
+            "en": {
+              "name": "Muscle/Tendon Repair True",
+              "description": "As Fracture Repair, but can repair cut or ruptured muscles. The source spell refers to muscles in its description despite the title also naming tendons."
+            }
+          }
+        },
+        {
+          "spellList": "Meditative Healing",
+          "listType": "Base",
+          "profession": "Herutano",
+          "name": "Minor Nerve Repair",
+          "label": "MERP_RMU.Herutano.meditative-healing.L16.name",
+          "descriptionLabel": "MERP_RMU.Herutano.meditative-healing.L16.description",
+          "level": 16,
+          "description": "Repairs minor damage to a single nerve, with one day of recovery. Minor damage means nerve injuries imposing penalties no worse than −20.",
+          "aoe": "caster",
+          "duration": "varies",
+          "range": "touch",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Réparation Mineure des nerfs",
+              "description": "Répare une lésion mineure d’un seul nerf, avec une journée de récupération. Une lésion mineure correspond à une atteinte nerveuse entraînant un malus allant jusqu’à −20."
+            },
+            "en": {
+              "name": "Minor Nerve Repair",
+              "description": "Repairs minor damage to a single nerve, with one day of recovery. Minor damage means nerve injuries imposing penalties no worse than −20."
+            }
+          }
+        },
+        {
+          "spellList": "Meditative Healing",
+          "listType": "Base",
+          "profession": "Herutano",
+          "name": "Eye/Ear Repair",
+          "label": "MERP_RMU.Herutano.meditative-healing.L17.name",
+          "descriptionLabel": "MERP_RMU.Herutano.meditative-healing.L17.description",
+          "level": 17,
+          "description": "Two hours of concentration per day for 1–10 days, according to severity, repair external injury to an ear (including loss of the ear) or eye (e.g. corneal scratches or removal of foreign objects).",
+          "aoe": "caster",
+          "duration": "varies",
+          "range": "touch",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Soin de l’Œil et de l’Oreille",
+              "description": "Deux heures de concentration par jour pendant 1 à 10 jours, selon la gravité, permettent de réparer une lésion externe de l’oreille (y compris la perte de l’oreille) ou de l’œil (par exemple une érosion cornéenne ou le retrait d’un corps étranger)."
+            },
+            "en": {
+              "name": "Eye/Ear Repair",
+              "description": "Two hours of concentration per day for 1–10 days, according to severity, repair external injury to an ear (including loss of the ear) or eye (e.g. corneal scratches or removal of foreign objects)."
+            }
+          }
+        },
+        {
+          "spellList": "Meditative Healing",
+          "listType": "Base",
+          "profession": "Herutano",
+          "name": "Touch Joining",
+          "label": "MERP_RMU.Herutano.meditative-healing.L18.name",
+          "descriptionLabel": "MERP_RMU.Herutano.meditative-healing.L18.description",
+          "level": 18,
+          "description": "Allows reattachment of the caster’s severed limb. Full function returns after 1–10 days, requiring two hours of concentration daily.",
+          "aoe": "caster",
+          "duration": "varies",
+          "range": "touch",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Rattachement d’un Membre",
+              "description": "Permet au lanceur de rattacher un de ses membres sectionnés. Le membre retrouve toutes ses fonctions après 1 à 10 jours, à raison de deux heures de concentration par jour."
+            },
+            "en": {
+              "name": "Touch Joining",
+              "description": "Allows reattachment of the caster’s severed limb. Full function returns after 1–10 days, requiring two hours of concentration daily."
+            }
+          }
+        },
+        {
+          "spellList": "Meditative Healing",
+          "listType": "Base",
+          "profession": "Herutano",
+          "name": "Neutralize Disease",
+          "label": "MERP_RMU.Herutano.meditative-healing.L19.name",
+          "descriptionLabel": "MERP_RMU.Herutano.meditative-healing.L19.description",
+          "level": 19,
+          "description": "Has a 50% chance, modified by disease potency, of neutralising a disease if the caster is unconscious or concentrates for one hour. During concentration its effects are delayed. Original class: Us (subconscious).",
+          "aoe": "caster",
+          "duration": "varies",
+          "range": "touch",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Neutralisation de Maladie",
+              "description": "Offre 50 % de chances, modifiées par la virulence de la maladie, de la neutraliser si le lanceur est inconscient ou se concentre pendant une heure. Ses effets sont retardés tant que dure la concentration. Type original : Us (subconscient)."
+            },
+            "en": {
+              "name": "Neutralize Disease",
+              "description": "Has a 50% chance, modified by disease potency, of neutralising a disease if the caster is unconscious or concentrates for one hour. During concentration its effects are delayed. Original class: Us (subconscious)."
+            }
+          }
+        },
+        {
+          "spellList": "Meditative Healing",
+          "listType": "Base",
+          "profession": "Herutano",
+          "name": "Neutralize Poison",
+          "label": "MERP_RMU.Herutano.meditative-healing.L20.name",
+          "descriptionLabel": "MERP_RMU.Herutano.meditative-healing.L20.description",
+          "level": 20,
+          "description": "Has a 50% chance, modified by poison potency, of neutralising a poison if the caster is unconscious or concentrates for one hour. Its effects are delayed while the caster can concentrate. Original class: Us (subconscious).",
+          "aoe": "caster",
+          "duration": "varies",
+          "range": "touch",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Neutralisation du Poison",
+              "description": "Offre 50 % de chances, modifiées par la puissance du poison, de le neutraliser si le lanceur est inconscient ou se concentre pendant une heure. Les effets du poison sont retardés tant que le lanceur peut se concentrer. Type original : Us (subconscient)."
+            },
+            "en": {
+              "name": "Neutralize Poison",
+              "description": "Has a 50% chance, modified by poison potency, of neutralising a poison if the caster is unconscious or concentrates for one hour. Its effects are delayed while the caster can concentrate. Original class: Us (subconscious)."
+            }
+          }
+        },
+        {
+          "spellList": "Meditative Healing",
+          "listType": "Base",
+          "profession": "Herutano",
+          "name": "Clotting True",
+          "label": "MERP_RMU.Herutano.meditative-healing.L25.name",
+          "descriptionLabel": "MERP_RMU.Herutano.meditative-healing.L25.description",
+          "level": 25,
+          "description": "As Clotting I, but stops all bleeding. The effect becomes permanent after one minute of concentration per hit of bleeding stopped. Original class: Us (subconscious).",
+          "aoe": "caster",
+          "duration": "varies",
+          "range": "touch",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Coagulation Véritable",
+              "description": "Comme Coagulation I, mais arrête tous les saignements. L’effet devient permanent après une minute de concentration par point de saignement arrêté. Type original : Us (subconscient)."
+            },
+            "en": {
+              "name": "Clotting True",
+              "description": "As Clotting I, but stops all bleeding. The effect becomes permanent after one minute of concentration per hit of bleeding stopped. Original class: Us (subconscious)."
+            }
+          }
+        },
+        {
+          "spellList": "Meditative Healing",
+          "listType": "Base",
+          "profession": "Herutano",
+          "name": "Neutralize Poison/Disease True",
+          "label": "MERP_RMU.Herutano.meditative-healing.L30.name",
+          "descriptionLabel": "MERP_RMU.Herutano.meditative-healing.L30.description",
+          "level": 30,
+          "description": "Combines Neutralize Poison and Neutralize Disease simultaneously, with a 100% chance of neutralisation before potency modifiers. Original class: Us (subconscious).",
+          "aoe": "caster",
+          "duration": "varies",
+          "range": "touch",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Neutralisation Véritable de Poison et de Maladie",
+              "description": "Combine simultanément Neutralisation du Poison et Neutralisation de Maladie, avec 100 % de chances de neutralisation avant modification par leur puissance. Type original : Us (subconscient)."
+            },
+            "en": {
+              "name": "Neutralize Poison/Disease True",
+              "description": "Combines Neutralize Poison and Neutralize Disease simultaneously, with a 100% chance of neutralisation before potency modifiers. Original class: Us (subconscious)."
+            }
+          }
+        },
+        {
+          "spellList": "Meditative Healing",
+          "listType": "Base",
+          "profession": "Herutano",
+          "name": "Renewal True",
+          "label": "MERP_RMU.Herutano.meditative-healing.L50.name",
+          "descriptionLabel": "MERP_RMU.Herutano.meditative-healing.L50.description",
+          "level": 50,
+          "description": "While in a trance, typically achieved using the Meditation skill, the caster may use the lower-level healing spells on this list to heal their own injuries. Original class: Us (subconscious).",
+          "aoe": "caster",
+          "duration": "varies",
+          "range": "self",
+          "spellType": "U",
+          "localizations": {
+            "fr": {
+              "name": "Renouvellement Véritable",
+              "description": "En état de transe, généralement obtenu grâce à la compétence Méditation, le lanceur peut utiliser les sorts de soins de niveau inférieur de cette liste pour soigner ses propres blessures. Type original : Us (subconscient)."
+            },
+            "en": {
+              "name": "Renewal True",
+              "description": "While in a trance, typically achieved using the Meditation skill, the caster may use the lower-level healing spells on this list to heal their own injuries. Original class: Us (subconscious)."
+            }
+          }
+        }
+      ]
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Guérison Méditative",
+      "system": {
+        "name": "Guérison Méditative",
+        "label": "Guérison Méditative",
+        "notesLabel": "Guérison Méditative — notes",
+        "notes": "<h2>Guérison Méditative</h2><p>L’Herutano soigne ses propres blessures par la discipline intérieure. Tous les sorts affectent exclusivement le lanceur, y compris ceux dont la portée est le toucher. Les délais de guérison, la concentration et les limites sont conservés ; appliquer les règles de soins et d’incantation RMU de la campagne.</p><p><strong>Source :</strong> Treasure Companion, p. 80, liste de base 13.4.4 de l’Alchimiste de Mentalisme. Les niveaux 3 et 9 portent un astérisque (instantané) ; certains sorts utilitaires sont notés Us (subconscients). La catégorie technique RMU est U ; ces indications sont conservées pour le MJ, sans automatisation de l’incantation ni des soins. La source renvoie à Spell Law §7.2. Au niveau 19, la dernière phrase mentionne le poison dans un sort de maladie ; nous retenons la maladie. Au niveau 50, la formulation finale est défectueuse ; elle est interprétée comme un soin de soi, sans ajout de pouvoirs.</p>"
+      }
+    },
+    "en": {
+      "name": "Meditative Healing",
+      "system": {
+        "name": "Meditative Healing",
+        "label": "Meditative Healing",
+        "notesLabel": "Meditative Healing — notes",
+        "notes": "<h2>Meditative Healing</h2><p>The Herutano uses inward discipline to tend their own injuries. Every spell affects only the caster, including those with a touch range. Healing times, concentration and limitations are those of the source; apply the campaign’s RMU healing and casting rules.</p><p><strong>Source:</strong> Treasure Companion, p. 80, Mentalism Alchemist Base List 13.4.4. The original marks levels 3 and 9 with an asterisk (instantaneous) and certain utility spells as Us (subconscious). The RMU item category is U; these annotations are retained for the GM, not automatic casting or healing effects. The original points to Spell Law §7.2. At level 19 the final sentence says poison in a disease spell; this adaptation reads disease. At level 50 the final wording is defective; interpreted as self-healing, without adding powers.</p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Listes de Sorts de Mentalisme",
+      "Herutano (Base)"
+    ],
+    "en": [
+      "Mentalism Spell Lists",
+      "Herutano (Base)"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "spell-lists-mentalism",
+    "spell-lists-mentalism-herutano"
+  ]
+}

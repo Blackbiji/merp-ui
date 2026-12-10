@@ -44,7 +44,7 @@ test('The 26 native folders replicate all chapter 5 and 6 headings',()=>{
 });
 
 test('The new Actor Compendium is separate from the private Lore RollTables',()=>{
-  assert.equal(module.packs.length,11);
+  assert.equal(module.packs.length,12);
   const actors=module.packs.find(x=>x.name==='merp-ui-creatures');
   assert.equal(actors.type,'Actor');
   assert.equal(actors.system,'rmu');

@@ -1,5 +1,11 @@
 # MERP-ui — Changelog
 
+## 2.2.1 — MERP coinage
+
+- Integrate Bob's native RMU 1.5.16 campaign coin registry with six original MERP coin Items and stable UUIDs.
+- Let the GM select and save MERP explicitly; preserve existing campaign currencies.
+- Generate the twelfth compendium in CI from six canonical JSON sources, with native Foundry extraction verification. No new LevelDB binaries tracked.
+
 ## 2.2.0 — Magic professions and cultural traditions
 
 - Cumulative stable publication of the validated 2.1.3– 2.1.15 development series.

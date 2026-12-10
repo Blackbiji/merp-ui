@@ -124,9 +124,13 @@ The Wolf's approved GM biography has been **moved without rewriting** from the p
 
 **Required official products:** MERP-UI depends on the official RMU Foundry implementation. Users need to obtain the official RMU system and separately purchase and install whichever official RMU modules their game requires. This free add-on is not intended to supply or replace ICE's commercial RMU publications, attack tables, critical charts or Bob's paid Foundry modules.
 
+## MERP coinage (RMU 1.5.16+)
+
+Thanks to Bob's native currency registry contribution, the GM can select **MERP** in RMU's Campaign Coins & Currency settings and save the six MERP denominations. Existing settings are not automatically replaced. Core Law remains selectable. The Coins compendium is generated from six JSON sources during CI; the native registry is available from RMU 1.5.16.
+
 ## What's included
 
-MERP-UI uses a **Compendium-first** design. Instead of filling a new World with hundreds of Items, it makes eleven Compendiums available under **MERP-RMU**:
+MERP-UI uses a **Compendium-first** design. Instead of filling a new World with hundreds of Items, it makes twelve Compendiums available under **MERP-RMU**:
 
 1. Races
 2. Cultures
@@ -135,10 +139,11 @@ MERP-UI uses a **Compendium-first** design. Instead of filling a new World with 
 5. Spell Lists
 6. Talents & Flaws
 7. Herbs & Substances
-8. Languages
-9. Rules & References
-10. Creature Lore (private GM RollTables)
-11. Creatures of Middle-earth (Actor folders only in this preview)
+8. Coins
+9. Languages
+10. Rules & References
+11. Creature Lore (private GM RollTables)
+12. Creatures of Middle-earth (Actor folders only in this preview)
 
 The content includes **12 Races**, **21 Professions**, **85 Talents & Flaws**, and a **187-entry Herbs & Substances catalogue**. Race and Profession entries have substantial English/French descriptions; Race and Culture content includes historical variants for the First through Fourth Ages. The module retains spell-list support and the established Middle-earth settings, including optional Shadow attraction and Corruption features.
 
@@ -226,13 +231,13 @@ Use this module manifest in Foundry's **Install Module** dialog:
 
 `https://raw.githubusercontent.com/Blackbiji/merp-ui/main/module.json`
 
-For manual installation, download the official release archive `merp-ui-2.1.1.zip` from the [v2.1.1 release page](https://github.com/Blackbiji/merp-ui/releases/tag/v2.1.1), extract the archive contents into Foundry's `Data/modules/merp-ui/` folder, then enable the module in an RMU World. The eleven LevelDB Compendium folders are included in the release ZIP.
+For manual installation, download the official release archive `merp-ui-2.2.1.zip` from the [v2.2.1 release page](https://github.com/Blackbiji/merp-ui/releases/tag/v2.2.1), extract the archive contents into Foundry's `Data/modules/merp-ui/` folder, then enable the module in an RMU World. The twelve LevelDB Compendium folders are included in the release ZIP.
 
 **Back up your Worlds and module files before upgrading.** The 2.0.6 reader and Culture Skills fixes, plus the 2.0.5 Hobbit talents and Culture/Hobby layout fixes, have been validated in Foundry by the author. Automated Foundry runtime tests, clean installs and every upgrade path have not been independently verified.
 
 ## Developer notes
 
-The installed ZIP contains runtime JavaScript, styles, consolidated source catalogues and eleven prebuilt LevelDB Compendiums. Development-only build scripts, old NeDB seed files and `package.json` are deliberately excluded. In the development repository, `npm run validate:release` checks the distribution metadata, packaged Compendiums, source references, and bilingual Race descriptions.
+The installed ZIP contains runtime JavaScript, styles, consolidated source catalogues and twelve prebuilt LevelDB Compendiums. Development-only build scripts, old NeDB seed files and `package.json` are deliberately excluded. In the development repository, `npm run validate:release` checks the distribution metadata, packaged Compendiums, source references, and bilingual Race descriptions.
 
 The canonical editorial sources remain under `source/compendiums/` in the development repository. The reduced distribution keeps the source manifests and reconstructs individual source documents from consolidated datasets and generated lossless recipes. For deeper information about source synchronization, see [source/README.md](source/README.md). MERP-UI does not replace the RMU system's own rules, professions or magical effects.
 

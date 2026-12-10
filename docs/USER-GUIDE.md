@@ -25,7 +25,7 @@ Le réglage de langue est propre au monde. La synchronisation des compendiums pe
 
 ### Création et compendiums
 
-Utiliser les onze compendiums natifs : Races, Cultures, Professions, Compétences, Listes de sorts, Talents & Défauts, Herbes & Substances, Langues, Règles & Références, Connaissances des créatures et Créatures de la Terre du Milieu. Importer les éléments nécessaires depuis les compendiums et utiliser le processus de création RMU. Les boutons Race, Culture et Profession donnent accès aux descriptions complètes, sans les dupliquer dans les fiches.
+Utiliser les douze compendiums natifs : Races, Cultures, Professions, Compétences, Listes de sorts, Talents & Défauts, Herbes & Substances, Pièces, Langues, Règles & Références, Connaissances des créatures et Créatures de la Terre du Milieu. Importer les éléments nécessaires depuis les compendiums et utiliser le processus de création RMU. Les boutons Race, Culture et Profession donnent accès aux descriptions complètes, sans les dupliquer dans les fiches.
 
 Les menus de spécialisations sont bilingues et adaptés à la Terre du Milieu. La Survie inclut les milieux du Core Law et la propre région ; la culture d’origine affiche le nom de la culture du personnage lorsqu’il est disponible. Les connaissances utilisent les choix MERP hiérarchisés (famille, région ou peuple, puis spécialisation). Les choix existants, rangs et règles RMU ne sont pas automatiquement réécrits par les menus.
 
@@ -52,7 +52,7 @@ The content language is a world setting. Allow Compendium synchronisation to fin
 
 ### Character creation and Compendiums
 
-Use the eleven native Compendiums: Races, Cultures, Professions, Skills, Spell Lists, Talents & Flaws, Herbs & Substances, Languages, Rules & References, Creature Lore, and Creatures of Middle-earth. Import the required content and use RMU's creation process. Race, Culture and Profession reference buttons read full descriptions from the Compendiums instead of duplicating them in Actor sheets.
+Use the twelve native Compendiums: Races, Cultures, Professions, Skills, Spell Lists, Talents & Flaws, Herbs & Substances, Coins, Languages, Rules & References, Creature Lore, and Creatures of Middle-earth. Import the required content and use RMU's creation process. Race, Culture and Profession reference buttons read full descriptions from the Compendiums instead of duplicating them in Actor sheets.
 
 Bilingual skill specialisation menus are curated for Middle-earth. Survival includes the Core Law environments and Own Region; Own Culture shows the Actor's culture when available. Lore uses hierarchical MERP choices (family, region or people, then specialisation). Existing choices, ranks and RMU rules are not automatically rewritten by these menus.
 
@@ -63,3 +63,9 @@ Check the installed version, reload Foundry and inspect the F12 console if neede
 ## Droits / Rights
 
 MERP-ui is a free, unofficial fan add-on; it is not authorised or endorsed by ICE or Middle-earth rights holders. See [NOTICE.md](../NOTICE.md) and [LICENSE](../LICENSE). / Voir ces documents pour les droits, crédits et limites de distribution.
+
+## Monnaies / Coinage (RMU 1.5.16+)
+
+Dans les paramètres RMU, ouvrir Campaign Coins & Currency, choisir MERP, puis enregistrer. Aucun changement de monnaie automatique. Les six pièces sont également disponibles dans le compendium Pièces.
+
+In RMU settings, open Campaign Coins & Currency, choose MERP, then Save. Existing campaign coins are not changed automatically. All six coin Items are also available in the Coins compendium.

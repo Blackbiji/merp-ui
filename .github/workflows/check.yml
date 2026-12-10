@@ -23,7 +23,7 @@ jobs:
         run: npm install --no-save --no-package-lock classic-level@2.0.0 @foundryvtt/foundryvtt-cli@3.0.4
       - name: Regenerate seven compact source catalogues
         run: npm run generate:sources
-      - name: Materialise Wolf and Warg Lore and rebuild all eleven LevelDB packs
+      - name: Materialise Wolf and Warg Lore and rebuild all twelve LevelDB packs
         env:
           CI: 'true'
           MERPUI_OFFLINE_PACK_COMPACTION: '1'
@@ -35,6 +35,7 @@ jobs:
           node tools/publication/consolidate-creature-lore.mjs
           node tools/publication/upgrade-wolf-lore-bilingual-2.0.18.mjs
           node tools/publication/normalize-warg-lore.mjs
+          npm run build:coins
           npm run compact:packs:offline
       - name: Validate creature Actors, Lore buttons and bestiary folders
         run: npm run test:creatures
@@ -44,6 +45,10 @@ jobs:
           node --test tests/warg-lore-normalization.test.mjs
       - name: Official Foundry CLI extraction and reconstruction
         run: npm run verify:foundry-pack
+      - name: Validate MERP coin registry and Foundry CLI coin pack extraction
+        run: |
+          npm run test:coins
+          node tools/publication/verify-coins-pack.mjs
       - name: Verify idempotent compendium synchronisation
         run: node --test tests/compendium-noop.test.mjs
       - name: JavaScript syntax
@@ -57,7 +62,7 @@ jobs:
       - name: Hobby scroll regression tests
         run: node --test tests/hobby-scroll-preservation.test.mjs tests/spell-profession-identity.test.mjs tests/hobby-spell-reference.test.mjs tests/native-spell-i18n.test.mjs tests/animist-native-lists.test.mjs
       - name: Professional spell selection and cultural traditions
-        run: node --test tests/herutano-base-policy.test.mjs tests/razak-zinul-base-policy.test.mjs tests/cultural-spell-variants.test.mjs
+        run: node --test tests/herutano-base-policy.test.mjs tests/razak-zinul-base-policy.test.mjs tests/cultural-spell-variants.test.mjs tests/custom-spell-localization.test.mjs
       - name: Native RMU theme preset tests
         run: npm run test:rmu-theme
       - name: Actor talents and flaws compact preview

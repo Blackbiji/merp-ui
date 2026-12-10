@@ -9,7 +9,7 @@ assert.match(mod.version,/^\d+\.\d+\.\d+(?:-(?:alpha|rc)\.\d+)?$/);
 assert.equal(mod.version,readJSON('package.json').version);
 assert.equal(mod.manifest,'https://raw.githubusercontent.com/Blackbiji/merp-ui/main/module.json');
 assert.equal(mod.download,`https://github.com/Blackbiji/merp-ui/releases/download/v${mod.version}/merp-ui-${mod.version}.zip`);
-assert.equal(mod.packs.length,11);
+assert.equal(mod.packs.length,12);
 // Notices remain mandatory; removing an obsolete checklist is not legal clearance.
 for(const f of ['README.md','NOTICE.md','LICENSE','docs/USER-GUIDE.md','docs/DEVELOPER-GUIDE.md'])assert.ok(existsSync(f),f);
 const notice=readFileSync('NOTICE.md','utf8'), readme=readFileSync('README.md','utf8');
@@ -25,9 +25,10 @@ const warg=readJSON('source/creature-lore/warg-v2.0.12.json');assert.equal(warg.
 const groups=new Map();for(const entry of warg.results){const k=entry.loreKey+'/'+(entry.regionKey||entry.cultureKey);const degrees=groups.get(k)||[];degrees.push(entry.outcome);groups.set(k,degrees);assert.ok(entry.creatureKey==='warg'&&typeof entry.text==='string'&&entry.text.length>350,k);}
 assert.equal([...groups.keys()].filter(x=>x.startsWith('racial/')).length,60);assert.equal([...groups.keys()].filter(x=>x.startsWith('region/')).length,31);assert.ok([...groups.values()].every(x=>x.length===5&&new Set(x).size===5));
 // A fresh, real compaction audit is still required in CI (never synthesize it).
-const audit=readJSON('dist/leveldb-compaction-report.json');assert.equal(audit.version,mod.version);assert.equal(audit.packCount,11);assert.equal(audit.identical,true);
-assert.equal(audit.packs.length,11);assert.ok(audit.packs.every(p=>p.logical?.entries>0&&/^[a-f0-9]{64}$/.test(p.logical.sha256??'')&&p.physicalAfter?.ldb>=1&&p.physicalAfter?.manifests===1));
+const audit=readJSON('dist/leveldb-compaction-report.json');assert.equal(audit.version,mod.version);assert.equal(audit.packCount,12);assert.equal(audit.identical,true);
+assert.equal(audit.packs.length,12);assert.ok(audit.packs.every(p=>p.logical?.entries>0&&/^[a-f0-9]{64}$/.test(p.logical.sha256??'')&&p.physicalAfter?.ldb>=1&&p.physicalAfter?.manifests===1));
 assert.ok(audit.savedBytes>8000000,'Compendium rebuild saved less than 8 MB; investigate before publication');
+assert.equal(audit.packs.find(p=>p.pack==='merp-rmu-coins')?.logical?.types?.['!items'],6);
 const lore=audit.packs.find(p=>p.pack==='merp-ui-lore')?.logical?.types;const creatures=audit.packs.find(p=>p.pack==='merp-ui-creatures')?.logical?.types;
 assert.equal(lore?.['!tables.results'],1055);assert.equal(lore?.['!tables'],2);assert.equal(creatures?.['!folders'],26);assert.equal(creatures?.['!actors'],2);assert.equal(creatures?.['!actors.items'],55);
-console.log(`MERP-ui ${mod.version}: 475 sources, 11 packs and creature records verified.`);
+console.log(`MERP-ui ${mod.version}: 476 sources, 12 packs (including 6 coin Items) and creature records verified.`);

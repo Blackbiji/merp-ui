@@ -10,7 +10,7 @@ const json = path => JSON.parse(read(path));
 const canonical = json('source/compendiums/content-sync-manifest.json');
 assert.match(canonical.fingerprint, /^[a-f0-9]{64}$/);
 assert.equal(canonical.packs.length, 9);
-const expectedPacks = new Map(Object.entries({'merp-rmu-races':12,'merp-rmu-cultures':72,'merp-rmu-professions':21,'merp-rmu-skills':8,'merp-rmu-spell-lists':36,'merp-rmu-talents-flaws':86,'merp-rmu-herbs':187,'merp-rmu-languages':40,'merp-rmu-rules':13}));
+const expectedPacks = new Map(Object.entries({'merp-rmu-races':12,'merp-rmu-cultures':72,'merp-rmu-professions':21,'merp-rmu-skills':8,'merp-rmu-spell-lists':37,'merp-rmu-talents-flaws':86,'merp-rmu-herbs':187,'merp-rmu-languages':40,'merp-rmu-rules':13}));
 const reads = new Map();
 globalThis.foundry = {utils:{deepClone:structuredClone}};
 globalThis.fetch = async path => {
@@ -45,7 +45,7 @@ for (const pack of manifest.packs) {
     count++;
   }
 }
-assert.equal(count,475);
+assert.equal(count,476);
 assert.equal(seenPacks.size,expectedPacks.size);
 assert.ok([...reads.values()].every(n=>n===1),'Redundant runtime catalogue read');
 console.log(JSON.stringify({documents:count,packs:seenPacks.size,reads:Object.fromEntries(reads),identical:true},null,2));

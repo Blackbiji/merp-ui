@@ -346,6 +346,7 @@ const MERP_COMPENDIUM_LABELS = Object.freeze({
   "merp-rmu-spell-lists": { fr: "MERP-ui — Listes de Sorts", en: "MERP-ui — Spell Lists" },
   "merp-rmu-talents-flaws": { fr: "MERP-ui — Talents & Défauts", en: "MERP-ui — Talents & Flaws" },
   "merp-rmu-herbs": { fr: "MERP-ui — Herbes & Substances", en: "MERP-ui — Herbs & Substances" },
+  "merp-rmu-coins": { fr: "MERP-ui — Pièces", en: "MERP-ui — Coins" },
   "merp-rmu-languages": { fr: "MERP-ui — Langues", en: "MERP-ui — Languages" },
   "merp-rmu-rules": { fr: "MERP-ui — Règles & Références", en: "MERP-ui — Rules & References" },
   "merp-ui-lore": { fr: "MERP-ui — Connaissance des créatures", en: "MERP-ui — Creature Lore" },
@@ -897,7 +898,7 @@ function compendiumWindowPackName(app) {
  * Foundry V14 generates a Compendium window heading from app.title on EVERY
  * render. Repainting the DOM after render isn't sufficient: a subsequent
  * render can restore the untranslated label from module.json. Override the
- * application title GETTER, strictly for MERP-UI's eleven packs, leaving every other
+ * application title GETTER, strictly for MERP-UI's twelve packs, leaving every other
  * compendium and all document windows untouched.
  *
  * This changes only the displayed label. No pack configuration or LevelDB

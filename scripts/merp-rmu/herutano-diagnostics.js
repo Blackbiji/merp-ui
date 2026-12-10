@@ -19,7 +19,8 @@ export async function auditHerutano(actor = null) {
     return {key:s.key, name:found?.name ?? "(missing)", uuid:found ? "Compendium."+pack.collection+".Item."+s.id : null, pack:!!found, worldCopies:world.filter(item=>matchesKey(item,s.key)).length, status:found && found.system?.profession==="Herutano" && found.system?.realms==="Mentalism" && found.system?.listType==="Base" ? "OK" : "CHECK"};
   });
   const mirrors = world.filter(item=>matchesKey(item,"herutano-meditative-healing"));
-  const pendingHealing={key:policy.pending,status:native?"CHECK — obsolete mapping remains":"PENDING — original source unavailable",legacyWorldCopies:mirrors.length};
+  const authentic=rows.find(r=>r.key==="herutano-meditative-healing-tc");
+  const meditativeHealing={key:authentic?.key,status:native?"CHECK — obsolete mapping remains":authentic?.pack?"OK — original Treasure Companion list":"CHECK — source not installed",legacyWorldCopies:mirrors.length};
   const options = policy.candidates.map(c=>({name:c.names[0],_spellListUuid:"Compendium.merp-ui.merp-rmu-spell-lists.Item."+c.id}));
   const simulated = await Promise.all(Array.from({length:7},async (_,n)=>{
     const a={items:[{type:"profession",name:"Herutano"},...options.slice(0,n).map((o,i)=>({id:String(i),type:"skill",name:"Base Spell List",system:{specialization:o.name,spellListUuid:o._spellListUuid}}))]};
@@ -32,7 +33,7 @@ export async function auditHerutano(actor = null) {
     const response = await fetch(route,{cache:"no-store",credentials:"same-origin"});
     if (response.ok) manifestVersion = (await response.json()).version;
   } catch (error) { console.warn("MERP-UI | manifest version check",error); }
-  const report={version:game.modules.get("merp-ui")?.version,manifestVersion,primeStats:merpPrimeStatsForProfession({profession:"Herutano"}),configuredCandidates:rows.length,packCandidates:rows.filter(r=>r.pack).length,pendingHealing,actor:actor?.name??null,actorBaseLists:actor?limitedBaseSpellListsOnActor(actor).length:null,rows,simulated};
+  const report={version:game.modules.get("merp-ui")?.version,manifestVersion,primeStats:merpPrimeStatsForProfession({profession:"Herutano"}),configuredCandidates:rows.length,packCandidates:rows.filter(r=>r.pack).length,meditativeHealing,actor:actor?.name??null,actorBaseLists:actor?limitedBaseSpellListsOnActor(actor).length:null,rows,simulated};
   console.table(rows);
   console.table(simulated);
   console.log("MERP-UI | Herutano read-only audit",report);

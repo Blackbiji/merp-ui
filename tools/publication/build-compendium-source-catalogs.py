@@ -83,5 +83,5 @@ for pack in manifest['packs']:
  print(name,len(entries),before,after,dict(stats),allowed,flush=True)
  summary.append((name,len(entries),before,after,dict(stats)))
 print('TOTAL',sum(s[1] for s in summary),sum(s[2] for s in summary),sum(s[3] for s in summary))
-assert sum(s[1] for s in summary)==248, 'Unexpected source inventory; review release mapping'
+assert sum(s[1] for s in summary)==249, 'Unexpected source inventory; review release mapping'
 assert len(summary)==7

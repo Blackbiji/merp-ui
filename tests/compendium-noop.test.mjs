@@ -2,12 +2,13 @@ import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
 const root = process.cwd();
-const {planCompendiumLocaleUpdate,localizeCompendiumPack} = await import(resolve(root,'scripts/merp-rmu/compendium-content.js'));
-const {sameJsonValue} = await import(resolve(root,'scripts/merp-rmu/compendium-diff.js'));
-const {loadCompendiumSource,planSourceDocumentUpdate} = await import(resolve(root,'scripts/merp-rmu/content-sync.js'));
-const {localizeManagedDocument} = await import(resolve(root,'scripts/merp-rmu/localization.js'));
-const {localizeJournalDocument} = await import(resolve(root,'scripts/merp-rmu/content-localization.js'));
+const {planCompendiumLocaleUpdate,localizeCompendiumPack} = await import(pathToFileURL(resolve(root,'scripts/merp-rmu/compendium-content.js')).href);
+const {sameJsonValue} = await import(pathToFileURL(resolve(root,'scripts/merp-rmu/compendium-diff.js')).href);
+const {loadCompendiumSource,planSourceDocumentUpdate} = await import(pathToFileURL(resolve(root,'scripts/merp-rmu/content-sync.js')).href);
+const {localizeManagedDocument} = await import(pathToFileURL(resolve(root,'scripts/merp-rmu/localization.js')).href);
+const {localizeJournalDocument} = await import(pathToFileURL(resolve(root,'scripts/merp-rmu/content-localization.js')).href);
 const clone=structuredClone;
 const merge=(base, patch)=>{
  const result=clone(base);
@@ -30,7 +31,7 @@ const apply=(doc,plan)=>{
 const empty=p=>assert.deepEqual(p,{patch:{},pages:[]});
 const manifest=JSON.parse(readFileSync('source/compendiums/content-sync-manifest.json','utf8'));
 let count=0,switches=0,changed=0,pageChanges=0;
-test('all 475 actual catalogue records: same-locale no-op, FR/EN/FR convergence, stable IDs and flags',async()=>{
+test('all 476 actual catalogue records: same-locale no-op, FR/EN/FR convergence, stable IDs and flags',async()=>{
  for(const pack of manifest.packs){
   for(const row of pack.sources){
    const s=await loadCompendiumSource(pack,row);
@@ -61,7 +62,7 @@ test('all 475 actual catalogue records: same-locale no-op, FR/EN/FR convergence,
    count++;
   }
  }
- assert.equal(count,475);console.log({count,switches,changed,pageChanges});
+ assert.equal(count,476);console.log({count,switches,changed,pageChanges});
 });
 test('object key order is irrelevant; arrays, absent values, and values remain significant',()=>{
  assert.ok(sameJsonValue({a:1,b:[{x:1,y:2}]},{b:[{y:2,x:1}],a:1}));
@@ -100,7 +101,7 @@ test('source sync does not rewrite reordered metadata',async()=>{
  data.system.description='A genuine editorial change';assert.ok(Object.hasOwn(planSourceDocumentUpdate(d,s,row,pack.name,'fr').patch,'system.description'));
 });
 
-test('RMU derived Item identities: source sync and locale sync converge with absent persisted aliases across all 475 sources',async()=>{
+test('RMU derived Item identities: source sync and locale sync converge with absent persisted aliases across all 476 sources',async()=>{
  const alias={race:'race',culture:'culture',profession:'profession',skill:'name',talent:'name'};
  let checked=0,omitted=0;
  for(const pack of manifest.packs){
@@ -125,10 +126,10 @@ test('RMU derived Item identities: source sync and locale sync converge with abs
    checked++;
   }
  }
- assert.equal(checked,475);assert.ok(omitted>=126);console.log({checked,omitted,sourcePasses:checked*3});
+ assert.equal(checked,476);assert.ok(omitted>=126);console.log({checked,omitted,sourcePasses:checked*3});
 });
 test('persisted identity fields and spell-list profession remain meaningful',async()=>{
- const {isAbsentDerivedItemAlias}=await import(resolve(root,'scripts/merp-rmu/compendium-diff.js'));
+ const {isAbsentDerivedItemAlias}=await import(pathToFileURL(resolve(root,'scripts/merp-rmu/compendium-diff.js')).href);
  for(const [type,field] of Object.entries({race:'race',profession:'profession',skill:'name',talent:'name',culture:'culture'})){
   assert.ok(isAbsentDerivedItemAlias({type,system:{}},`system.${field}`));
   assert.ok(!isAbsentDerivedItemAlias({type,system:{[field]:'old'}},`system.${field}`));
@@ -140,7 +141,7 @@ test('persisted identity fields and spell-list profession remain meaningful',asy
  assert.equal(planCompendiumLocaleUpdate({name:'Spell',type:'spell-list',system:{}},{fr:{name:'Spell',system:{profession:'Magician'}}},'fr','Item').patch['system.profession'],'Magician');
 });
 test('campaign languages: actual updates rather than matched entries; no duplicate setting writes',async()=>{
- const {syncRmuCampaignLanguages}=await import(resolve(root,'scripts/merp-rmu/culture-languages.js'));
+ const {syncRmuCampaignLanguages}=await import(pathToFileURL(resolve(root,'scripts/merp-rmu/culture-languages.js')).href);
  const source=JSON.parse(readFileSync('data/merp-rmu/khazad.json','utf8'));
  let current=[{name:'Custom language',spoken:true,flags:{custom:1}}],writes=0;
  globalThis.game={user:{isGM:true},system:{id:'rmu'},settings:{get:()=>clone(current),set:async(a,b,v)=>{writes++;current=clone(v);}}};
@@ -209,7 +210,7 @@ test('Validated racial and new cultural summaries carry one bilingual heading ea
 });
 
 test('all 21 MERP professions keep canonical names in source and pack locale sync',async()=>{
- const {canonicalSpellProfessionNameForKey}=await import(resolve(root,'scripts/merp-rmu/spell-profession-identity.js'));
+ const {canonicalSpellProfessionNameForKey}=await import(pathToFileURL(resolve(root,'scripts/merp-rmu/spell-profession-identity.js')).href);
  const pack=manifest.packs.find(p=>p.name==='merp-rmu-professions');
  assert.equal(pack.sources.length,21);
  for(const row of pack.sources){

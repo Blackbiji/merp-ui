@@ -12,6 +12,9 @@ import { WHITFORD_HOBBY_QUOTAS } from "./whitford-hobby-quotas.js";
 import { captureHobbyScroll, restoreHobbyScroll } from "./hobby-scroll-preservation.js";
 import { hobbySpellReference, sameHobbySkill, attachHobbySpellReference } from "./hobby-spell-reference.js";
 
+import { withHerutanoHobbySelection, canAddHerutanoHobby, usesArtisanBasePolicy, artisanPolicyPath } from "./herutano-base-policy.js";
+import { renderCulturalSpellVariant, culturalBaseAdditionAllowed } from "./cultural-spell-variants.js";
+import { loadModuleJson } from "./json-loader.js";
 const MODULE = "merp-ui";
 const FLAG = "whitfordHobbyElections";
 const APPLIED = "whitfordHobbyApplied";
@@ -208,7 +211,7 @@ async function addHobby(sheet, culture, position) {
     // Reuse RMU's own eligibility and UUID selection, not the cultural
     // specialization dialog. The selection alone does not create an Item.
     const {default: SpellDialog} = await (untrainedDialog ??= import(route("systems/rmu/module/apps/creation/add-untrained-skill-dialog-v2.js")));
-    result = await SpellDialog.asPromise({actor:sheet.document, sheet, sourceSkillItemData:selected.sourceSkill}, sheet.window);
+    result = await withHerutanoHobbySelection(sheet.document,()=>SpellDialog.asPromise({actor:sheet.document, sheet, sourceSkillItemData:selected.sourceSkill}, sheet.window));
     if (!result) return;
     spellReference = hobbySpellReference(result);
     if (!spellReference) {ui.notifications.warn(t("missing"));return;}
@@ -235,6 +238,13 @@ async function addHobby(sheet, culture, position) {
   const row = {skillCategory:result.skillCategory,skillName:result.skillName,
     trainingGroup:result.trainingGroup || null,specialization:result.specialization || null,
     exotic:result.exotic || null,ranks:1,...(spellReference ?? {})};
+  if (usesArtisanBasePolicy(sheet.document) && row.skillCategory === "Spellcasting" && ["Base","Base Spell List"].includes(row.skillName)) {
+    const policy=await loadModuleJson(artisanPolicyPath(sheet.document),{readOnly:true});
+    if (!canAddHerutanoHobby(sheet.document,rows,row,policy)) {
+      ui.notifications.warn("MERP UI: Maximum 6 Base Spell Lists / 6 listes de base au maximum.");return;
+    }
+  }
+  if (!culturalBaseAdditionAllowed(sheet.document,row)) { ui.notifications.warn(t("missing")); return; }
   const existing = rows.find(r=>same(r,row));
   if (existing) {
     if (spellReference) Object.assign(existing,spellReference);
@@ -363,7 +373,7 @@ export async function installWhitfordHobbies() {
   const nativeRender=proto._onRender;
   proto._onRender=function(...args) {
     const result=nativeRender.apply(this,args);
-    try{renderHobbies(this);resumeHobbyScroll(this);}catch(e){console.warn("merp-ui | Panneau Hobby indisponible",e);}
+    try{renderHobbies(this);renderCulturalSpellVariant(this);resumeHobbyScroll(this);}catch(e){console.warn("merp-ui | Panneau Hobby indisponible",e);}
     return result;
   };
   const nativeFinish=proto._onFinishDevelopment;

@@ -1,5 +1,5 @@
 {
-  "version": 16,
+  "version": 17,
   "lists": {
     "Animal Mastery": {
       "fr": {
@@ -127,7 +127,7 @@
             "description": "Un poison ou une maladie affectant la cible voit sa gravité réduite d’un niveau (par exemple d’Extrême à Grave, ou de Légère à guérie) ; dans le cas d’une maladie, toute personne ensuite contaminée par la cible bénéficie d’un bonus de +20 à son JR."
           },
           "Light Flesh Relief": {
-            "name": "Soulagement Léger de la Chair",
+            "name": "Soulagement de Blessures Légères",
             "description": "Une blessure de chair ou de la peau/des tissus infligeant une pénalité maximale de −20 est nettoyée, protégée et bandée aussi efficacement qu’après une Manœuvre de Médecine réussie ; la cible reçoit en outre un bonus de +50 à son jet de récupération."
           },
           "Limb Preservation": {
@@ -143,19 +143,19 @@
             "description": "La cible reçoit un JR supplémentaire contre le poison ou contre la maladie, au choix du lanceur au moment de l’incantation."
           },
           "Medium Flesh Relief": {
-            "name": "Soulagement Moyen de la Chair",
-            "description": "Comme Soulagement Léger de la Chair, mais pour une blessure infligeant une pénalité maximale de −40."
+            "name": "Soulagement de Blessures Moyennes",
+            "description": "Comme Soulagement de Blessures Légères, mais pour une blessure infligeant une pénalité maximale de −40."
           },
           "Staunch Wound IV": {
             "name": "Hémostase IV",
             "description": "Comme Hémostase III, mais trois options peuvent être choisies."
           },
           "Severe Flesh Relief": {
-            "name": "Soulagement Grave de la Chair",
-            "description": "Comme Soulagement Moyen de la Chair, mais pour une blessure infligeant n’importe quelle pénalité."
+            "name": "Soulagement de Blessures Graves",
+            "description": "Comme Soulagement de Blessures Moyennes, mais pour une blessure infligeant n’importe quelle pénalité."
           },
           "Light Flesh Healing": {
-            "name": "Guérison Légère de la Chair",
+            "name": "Soin de Blessures Légères",
             "description": "Une blessure de chair ou de la peau/des tissus infligeant une pénalité maximale de −20 est nettoyée, protégée et bandée aussi efficacement qu’après une Manœuvre de Médecine réussie ; la cible reçoit un bonus de +50 à son jet de récupération et la période de récupération est ramenée à des heures au lieu de jours."
           },
           "Joining": {
@@ -167,8 +167,8 @@
             "description": "Comme Hémostase III, mais quatre options peuvent être choisies."
           },
           "Medium Flesh Healing": {
-            "name": "Guérison Moyenne de la Chair",
-            "description": "Comme Guérison Légère de la Chair, mais pour une blessure infligeant une pénalité maximale de −40."
+            "name": "Soin de Blessures Moyennes",
+            "description": "Comme Soin de Blessures Légères, mais pour une blessure infligeant une pénalité maximale de −40."
           },
           "Staunch Wound VI": {
             "name": "Hémostase VI",
@@ -179,8 +179,8 @@
             "description": "Élimine une maladie affectant la cible."
           },
           "Severe Flesh Healing": {
-            "name": "Guérison Grave de la Chair",
-            "description": "Comme Guérison Légère de la Chair, mais pour une blessure infligeant n’importe quelle pénalité."
+            "name": "Soin de Blessures Graves",
+            "description": "Comme Soin de Blessures Légères, mais pour une blessure infligeant n’importe quelle pénalité."
           },
           "Unpoison": {
             "name": "Neutralisation du Poison",
@@ -199,20 +199,20 @@
             "description": "Comme Rattachement, mais la récupération est instantanée."
           },
           "Light Flesh Healing True": {
-            "name": "Guérison Légère Véritable de la Chair",
-            "description": "Comme Guérison Légère de la Chair, mais la période de récupération est ramenée à des rounds."
+            "name": "Soin de Blessures Légères Véritable",
+            "description": "Comme Soin de Blessures Légères, mais la période de récupération est ramenée à des rounds."
           },
           "Mass Unpoison": {
             "name": "Neutralisation du Poison de Masse",
             "description": "Élimine tous les poisons d’une cible par niveau."
           },
           "Medium Flesh Healing True": {
-            "name": "Guérison Moyenne Véritable de la Chair",
-            "description": "Comme Guérison Moyenne de la Chair, mais la période de récupération est ramenée à des rounds."
+            "name": "Soin de Blessures Moyennes Véritable",
+            "description": "Comme Soin de Blessures Moyennes, mais la période de récupération est ramenée à des rounds."
           },
           "Severe Flesh Healing True": {
-            "name": "Guérison Grave Véritable de la Chair",
-            "description": "Comme Guérison Grave de la Chair, mais la période de récupération est ramenée à des rounds."
+            "name": "Soin de Blessures Graves Véritable",
+            "description": "Comme Soin de Blessures Graves, mais la période de récupération est ramenée à des rounds."
           }
         }
       }
@@ -243,7 +243,7 @@
             "description": "Arrête instantanément le saignement d’une blessure faisant perdre jusqu’à 3 points de vie par round."
           },
           "Severe Flesh Relief": {
-            "name": "Soulagement Grave de la Chair",
+            "name": "Soulagement de Blessures Graves",
             "description": "Une blessure de chair ou de la peau/des tissus, quelle que soit sa gravité, est nettoyée, protégée et bandée aussi efficacement qu’après une Manœuvre de Médecine réussie ; la cible reçoit un bonus de +50 à son jet de récupération. Ce sort traite les blessures qui infligent des pénalités de blessure, mais pas le saignement."
           },
           "Poison/Disease Resistance": {
@@ -251,7 +251,7 @@
             "description": "La cible reçoit un JR supplémentaire contre le poison ou contre la maladie, au choix du lanceur au moment de l’incantation."
           },
           "Medium Flesh Healing": {
-            "name": "Guérison Moyenne de la Chair",
+            "name": "Soin de Blessures Moyennes",
             "description": "Une blessure de chair ou de la peau/des tissus infligeant une pénalité maximale de −40 est nettoyée, protégée et bandée aussi efficacement qu’après une Manœuvre de Médecine réussie ; la cible reçoit un bonus de +50 à son jet de récupération et la période de récupération est ramenée à des heures au lieu de jours."
           },
           "Joining": {
@@ -283,8 +283,8 @@
             "description": "Arrête instantanément le saignement d’une blessure, quel que soit son débit."
           },
           "Severe Flesh Healing": {
-            "name": "Guérison Grave de la Chair",
-            "description": "Comme Guérison Moyenne de la Chair, mais pour une blessure infligeant n’importe quelle pénalité."
+            "name": "Soin de Blessures Graves",
+            "description": "Comme Soin de Blessures Moyennes, mais pour une blessure infligeant n’importe quelle pénalité."
           },
           "Suspend Life II": {
             "name": "Suspension de Vie II",
@@ -307,16 +307,16 @@
             "description": "Le lanceur peut arrêter instantanément les saignements de plusieurs blessures d’une même cible, jusqu’à un total de points de vie perdus par round égal à son niveau."
           },
           "Light Flesh Healing True": {
-            "name": "Guérison Légère Véritable de la Chair",
+            "name": "Soin de Blessures Légères Véritable",
             "description": "Une blessure de chair ou de la peau/des tissus infligeant une pénalité maximale de −20 est nettoyée, protégée et bandée aussi efficacement qu’après une Manœuvre de Médecine réussie ; la cible reçoit un bonus de +50 à son jet de récupération et la période de récupération est ramenée à des rounds au lieu de jours."
           },
           "Medium Flesh Healing True": {
-            "name": "Guérison Moyenne Véritable de la Chair",
-            "description": "Comme Guérison Légère Véritable de la Chair, mais pour une blessure infligeant une pénalité maximale de −40."
+            "name": "Soin de Blessures Moyennes Véritable",
+            "description": "Comme Soin de Blessures Légères Véritable, mais pour une blessure infligeant une pénalité maximale de −40."
           },
           "Severe Flesh Healing True": {
-            "name": "Guérison Grave Véritable de la Chair",
-            "description": "Comme Guérison Légère Véritable de la Chair, mais pour une blessure infligeant n’importe quelle pénalité."
+            "name": "Soin de Blessures Graves Véritable",
+            "description": "Comme Soin de Blessures Légères Véritable, mais pour une blessure infligeant n’importe quelle pénalité."
           },
           "Regrow Limb": {
             "name": "Régénération de Membre",
@@ -875,7 +875,7 @@
             "description": "La cible reçoit un bonus de +10 à toutes les Manœuvres de Saut et d’Escalade."
           },
           "Light Muscle Relief": {
-            "name": "Soulagement Léger des Muscles",
+            "name": "Soulagement Musculaire Léger",
             "description": "Une blessure des muscles ou des tendons infligeant une pénalité maximale de −20 est nettoyée, protégée et bandée aussi efficacement qu’après une Manœuvre de Médecine réussie ; la cible reçoit +50 à son jet de récupération."
           },
           "Untiring March": {
@@ -883,8 +883,8 @@
             "description": "La cible ne subit aucune fatigue lorsqu’elle se déplace à l’allure de Marche ou de Course légère."
           },
           "Medium Muscle Relief": {
-            "name": "Soulagement Moyen des Muscles",
-            "description": "Comme Soulagement Léger des Muscles, mais pour des blessures infligeant une pénalité maximale de −40."
+            "name": "Soulagement Musculaire Moyen",
+            "description": "Comme Soulagement Musculaire Léger, mais pour des blessures infligeant une pénalité maximale de −40."
           },
           "Limb Preservation": {
             "name": "Préservation d’un Membre",
@@ -895,15 +895,15 @@
             "description": "La cible gagne un bonus de +5 en Force, ce qui lui confère +5 à la plupart des compétences reposant sur la Force (+10 au BO de mêlée)."
           },
           "Severe Muscle Relief": {
-            "name": "Soulagement Grave des Muscles",
-            "description": "Comme Soulagement Léger des Muscles, mais pour des blessures infligeant n’importe quelle pénalité."
+            "name": "Soulagement Musculaire Grave",
+            "description": "Comme Soulagement Musculaire Léger, mais pour des blessures infligeant n’importe quelle pénalité."
           },
           "Endurance": {
             "name": "Endurance",
             "description": "La cible ne subit aucune fatigue lorsqu’elle se déplace au sol ou dans l’eau jusqu’à une allure de Course."
           },
           "Light Muscle Healing": {
-            "name": "Guérison Légère des Muscles",
+            "name": "Soin Musculaire Léger",
             "description": "Une blessure des muscles ou des tendons infligeant une pénalité maximale de −20 est nettoyée, protégée et bandée aussi efficacement qu’après une Manœuvre de Médecine réussie ; la cible reçoit +50 à son jet de récupération et la récupération est ramenée à des heures au lieu de jours."
           },
           "Spasm": {
@@ -912,7 +912,7 @@
           },
           "Mass Muscle Relief": {
             "name": "Soulagement Musculaire de Masse",
-            "description": "Comme Soulagement Grave des Muscles, mais traite toutes les blessures des muscles et des tendons de la cible."
+            "description": "Comme Soulagement Musculaire Grave, mais traite toutes les blessures des muscles et des tendons de la cible."
           },
           "Joining": {
             "name": "Rattachement",
@@ -923,8 +923,8 @@
             "description": "Un membre déterminé aléatoirement est saisi d’une douleur intense et son articulation se bloque, rendant le membre inutilisable. Une cible bipède en mouvement dont une jambe se bloque tombe ; si un bras se bloque, elle lâche tout ce qu’elle tenait de cette main."
           },
           "Medium Muscle Healing": {
-            "name": "Guérison Moyenne des Muscles",
-            "description": "Comme Guérison Légère des Muscles, mais pour une blessure infligeant une pénalité maximale de −40."
+            "name": "Soin Musculaire Moyen",
+            "description": "Comme Soin Musculaire Léger, mais pour une blessure infligeant une pénalité maximale de −40."
           },
           "Regenerate Tendon": {
             "name": "Régénération de Tendon",
@@ -935,8 +935,8 @@
             "description": "La cible n’accumule aucune pénalité de fatigue supplémentaire pendant la durée du sort."
           },
           "Severe Muscle Healing": {
-            "name": "Guérison Grave des Muscles",
-            "description": "Comme Guérison Légère des Muscles, mais pour une blessure infligeant n’importe quelle pénalité."
+            "name": "Soin Musculaire Grave",
+            "description": "Comme Soin Musculaire Léger, mais pour une blessure infligeant n’importe quelle pénalité."
           },
           "Regenerate Muscle": {
             "name": "Régénération Musculaire",
@@ -947,8 +947,8 @@
             "description": "Comme Force I, mais le bonus est de +15 (+30 au BO de mêlée)."
           },
           "Light Muscle Healing True": {
-            "name": "Guérison Légère Véritable des Muscles",
-            "description": "Comme Guérison Légère des Muscles, mais la période de récupération est ramenée à des rounds."
+            "name": "Soin Musculaire Léger Véritable",
+            "description": "Comme Soin Musculaire Léger, mais la période de récupération est ramenée à des rounds."
           },
           "Joining True": {
             "name": "Rattachement Véritable",
@@ -959,8 +959,8 @@
             "description": "Comme Force I, mais le bonus est de +20 (+40 au BO de mêlée)."
           },
           "Severe Muscle Healing True": {
-            "name": "Guérison Grave Véritable des Muscles",
-            "description": "Comme Guérison Légère Véritable des Muscles, mais pour une blessure infligeant n’importe quelle pénalité."
+            "name": "Soin Musculaire Grave Véritable",
+            "description": "Comme Soin Musculaire Léger Véritable, mais pour une blessure infligeant n’importe quelle pénalité."
           },
           "Mass Regenerate Muscle": {
             "name": "Régénération Musculaire de Masse",
@@ -983,12 +983,12 @@
             "description": "La cible reçoit un bonus de +10 à toutes les Manœuvres de Saut et d’Escalade."
           },
           "Medium Muscle Relief": {
-            "name": "Soulagement Moyen des Muscles",
+            "name": "Soulagement Musculaire Moyen",
             "description": "Une blessure des muscles ou des tendons infligeant une pénalité maximale de −40 est nettoyée, protégée et bandée aussi efficacement qu’après une Manœuvre de Médecine réussie ; la cible reçoit +50 à son jet de récupération."
           },
           "Severe Muscle Relief": {
-            "name": "Soulagement Grave des Muscles",
-            "description": "Comme Soulagement Moyen des Muscles, mais pour des blessures infligeant n’importe quelle pénalité."
+            "name": "Soulagement Musculaire Grave",
+            "description": "Comme Soulagement Musculaire Moyen, mais pour des blessures infligeant n’importe quelle pénalité."
           },
           "Strength I": {
             "name": "Force I",
@@ -1003,7 +1003,7 @@
             "description": "La cible ne subit aucune fatigue lorsqu’elle se déplace au sol ou dans l’eau à une allure de Marche ou de Course."
           },
           "Light Muscle Healing": {
-            "name": "Guérison Légère des Muscles",
+            "name": "Soin Musculaire Léger",
             "description": "Une blessure des muscles ou des tendons infligeant une pénalité maximale de −20 est nettoyée, protégée et bandée aussi efficacement qu’après une Manœuvre de Médecine réussie ; la cible reçoit +50 à son jet de récupération et la récupération est ramenée à des heures au lieu de jours."
           },
           "Spasm": {
@@ -1015,32 +1015,32 @@
             "description": "Le lanceur peut rattacher un membre sectionné. Les sorts Rattachement de Maîtrise des Os, Maîtrise du Sang et Maîtrise des Nerfs et Organes doivent également être lancés pour que le membre redevienne fonctionnel. Le temps de récupération est de 1 à 10 jours."
           },
           "Medium Muscle Healing": {
-            "name": "Guérison Moyenne des Muscles",
-            "description": "Comme Guérison Légère des Muscles, mais pour une blessure infligeant une pénalité maximale de −40."
+            "name": "Soin Musculaire Moyen",
+            "description": "Comme Soin Musculaire Léger, mais pour une blessure infligeant une pénalité maximale de −40."
           },
           "Lock Joint": {
             "name": "Blocage d’Articulation",
             "description": "Un membre déterminé aléatoirement est saisi d’une douleur intense et son articulation se bloque, rendant le membre inutilisable. Une cible en mouvement dont une jambe se bloque tombe ; si un bras se bloque, elle lâche tout ce qu’elle tenait de cette main."
           },
           "Severe Muscle Healing": {
-            "name": "Guérison Grave des Muscles",
-            "description": "Comme Guérison Légère des Muscles, mais pour une blessure infligeant n’importe quelle pénalité."
+            "name": "Soin Musculaire Grave",
+            "description": "Comme Soin Musculaire Léger, mais pour une blessure infligeant n’importe quelle pénalité."
           },
           "Strength II": {
             "name": "Force II",
             "description": "Comme Force I, mais le bonus est de +10 (+20 au BO de mêlée)."
           },
           "Light Muscle Healing True": {
-            "name": "Guérison Légère Véritable des Muscles",
-            "description": "Comme Guérison Légère des Muscles, mais la période de récupération est ramenée à des rounds."
+            "name": "Soin Musculaire Léger Véritable",
+            "description": "Comme Soin Musculaire Léger, mais la période de récupération est ramenée à des rounds."
           },
           "Endurance True": {
             "name": "Endurance Véritable",
             "description": "La cible n’accumule aucune pénalité de fatigue supplémentaire pendant la durée du sort."
           },
           "Medium Muscle Healing True": {
-            "name": "Guérison Moyenne Véritable des Muscles",
-            "description": "Comme Guérison Légère Véritable des Muscles, mais pour des blessures infligeant une pénalité maximale de −40."
+            "name": "Soin Musculaire Moyen Véritable",
+            "description": "Comme Soin Musculaire Léger Véritable, mais pour des blessures infligeant une pénalité maximale de −40."
           },
           "Regenerate Muscle/Tendon": {
             "name": "Régénération Muscle/Tendon",
@@ -1051,8 +1051,8 @@
             "description": "Comme Force I, mais le bonus est de +15 (+30 au BO de mêlée)."
           },
           "Severe Muscle Healing True": {
-            "name": "Guérison Grave Véritable des Muscles",
-            "description": "Comme Guérison Légère Véritable des Muscles, mais pour une blessure infligeant n’importe quelle pénalité."
+            "name": "Soin Musculaire Grave Véritable",
+            "description": "Comme Soin Musculaire Léger Véritable, mais pour une blessure infligeant n’importe quelle pénalité."
           },
           "Joining True": {
             "name": "Rattachement Véritable",
@@ -1064,7 +1064,7 @@
           },
           "Mass Muscle Healing": {
             "name": "Guérison Musculaire de Masse",
-            "description": "Comme Guérison Grave des Muscles, mais traite toutes les blessures des muscles et des tendons subies par la cible."
+            "description": "Comme Soin Musculaire Grave, mais traite toutes les blessures des muscles et des tendons subies par la cible."
           },
           "Mass Regenerate Muscle": {
             "name": "Régénération Musculaire de Masse",
@@ -3804,7 +3804,7 @@
           },
           "Song of Sharing I": {
             "name": "Chant de Partage I",
-            "description": "Ce sort lance un autre sort connu du lanceur en modifiant sa nature. Le sort partagé doit normalement avoir « 1 cible » ou davantage comme zone d’effet. Chant de Partage I fait bénéficier du sort partagé tous les Alliés situés dans un rayon de 1,50 m, comme si le sort avait été lancé directement sur chacun d’eux. Le coût en PP est celui de ce sort, 5 PP, plus celui du sort partagé. Par exemple, un Barde connaissant Bond depuis la liste Lofty Bridge peut donner cette capacité à chaque Allié dans le rayon en dépensant 6 PP. Si le sort partagé est d’un niveau supérieur à Chant de Partage, son niveau sert à déterminer la difficulté du lancement. Les effets prennent fin soit avec la durée de Chant de Partage, soit avec la durée normale du sort partagé, selon ce qui survient en premier."
+            "description": "Ce sort lance un autre sort connu du lanceur en modifiant sa nature. Le sort partagé doit normalement avoir « 1 cible » ou davantage comme zone d’effet. Chant de Partage I fait bénéficier du sort partagé tous les Alliés situés dans un rayon de 1,50 m, comme si le sort avait été lancé directement sur chacun d’eux. Le coût en PP est celui de ce sort, 5 PP, plus celui du sort partagé. Par exemple, un Barde connaissant Bond depuis la liste Pont Aérien (Lofty Bridge) peut donner cette capacité à chaque Allié dans le rayon en dépensant 6 PP. Si le sort partagé est d’un niveau supérieur à Chant de Partage, son niveau sert à déterminer la difficulté du lancement. Les effets prennent fin soit avec la durée de Chant de Partage, soit avec la durée normale du sort partagé, selon ce qui survient en premier."
           },
           "Countersong I": {
             "name": "Contre-Chant I",

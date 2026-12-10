@@ -1,4 +1,5 @@
 import { matchingNativeBaseEntry } from "./native-spell-list-bridge.js";
+import { loadVracaraDefinitions, matchesVracaraSource, selectVracaraSpells, finalizeVracaraDocument, isVracaraSplitKey, legacyVracaraSplitInUse, currentVracaraActors } from "./vracara-native-lists.js";
 import { loadModuleJson, loadMerpRmuData } from "./json-loader.js";
 import { rmuRealmSpellListIcon } from "./spell-list-utils.js";
 import {
@@ -89,6 +90,10 @@ export function applyNativeSpellTranslationOverlay(document, sourceListName, tra
 export async function upsertConfiguredNativeSpellLists(defs, folders) {
   const results = [];
   if (!defs?.length) return results;
+  defs = await loadVracaraDefinitions(defs);
+  const oldVracara = defs.filter(def=>isVracaraSplitKey(def.key)).map(def=>findManagedItem(def.key));
+  const splitBlocked = legacyVracaraSplitInUse(oldVracara,currentVracaraActors);
+  if (splitBlocked) console.warn(`${MODULE_ID} | Vracara: old combined lists still learned; both updates deferred.`);
 
   const nativeSpellTranslations = await loadNativeSpellTranslations();
 
@@ -101,13 +106,15 @@ export async function upsertConfiguredNativeSpellLists(defs, folders) {
   }
 
   for (const def of defs) {
+    if (splitBlocked && isVracaraSplitKey(def.key)) continue;
     // Reuse only an exact, unambiguous native Base list with the same realm
     // and name. Existing world mirrors remain valid for learned skills.
     if (matchingNativeBaseEntry(index, def)) continue;
     const folder = folders.get(def.folder);
     if (!folder) throw new Error(`Sous-dossier MERP-RMU inconnu pour liste RMU : ${def.folder}`);
 
-    const hit = index.find((entry) =>
+    const exactVracara = def.targetProfession === "Vracara" ? [...index].filter(entry=>matchesVracaraSource(entry,def)) : null;
+    const hit = exactVracara ? (exactVracara.length === 1 ? exactVracara[0] : null) : index.find((entry) =>
       entry.name === def.name &&
       (!def.sourceProfession || entry.system?.profession === def.sourceProfession)
     ) ?? index.find((entry) => entry.name === def.name);
@@ -153,6 +160,11 @@ export async function upsertConfiguredNativeSpellLists(defs, folders) {
       spell.spellList = document.name;
     }
 
+    if (isVracaraSplitKey(def.key)) {
+      try { document.system.spells = selectVracaraSpells(def,document.system.spells ?? []); }
+      catch (error) { console.warn(`${MODULE_ID} | ${error.message}`); continue; }
+    }
+
     // Apply MERP-UI's separate editorial translation layer. The RMU Spell Law
     // Compendium remains untouched and is always the mechanical source.
     document = applyNativeSpellTranslationOverlay(
@@ -162,6 +174,7 @@ export async function upsertConfiguredNativeSpellLists(defs, folders) {
     );
 
     document = localizeManagedDocument(document, def.localizations);
+    finalizeVracaraDocument(def, document, contentLanguage());
     for (const spell of document.system?.spells ?? []) spell.spellList = document.name;
 
     document.flags = foundry.utils.mergeObject(document.flags ?? {}, {

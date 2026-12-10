@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "reference": "Whitford Bates et al., MERP Character Creation Using RMSS/RMFRP v2.5, pp. 145, 151; MERP-UI approved Ranger references",
+  "druid": [
+    {
+      "key": "animist-animal-mastery",
+      "aliases": [
+        "animist-animal-mastery",
+        "drughan-animal-mastery"
+      ],
+      "name": "Animal Mastery",
+      "fr": "Maîtrise des Animaux",
+      "owner": "Druid"
+    },
+    {
+      "key": "animist-herb-mastery",
+      "aliases": [
+        "animist-herb-mastery",
+        "drughan-herb-mastery"
+      ],
+      "name": "Herb Mastery",
+      "fr": "Maîtrise des Herbes",
+      "owner": "Druid"
+    },
+    {
+      "key": "animist-natures-lore",
+      "aliases": [
+        "animist-natures-lore",
+        "drughan-nature-s-lore"
+      ],
+      "name": "Nature's Lore",
+      "fr": "Connaissance de la Nature",
+      "owner": "Druid"
+    },
+    {
+      "key": "animist-natures-protection",
+      "aliases": [
+        "animist-natures-protection",
+        "drughan-nature-s-protection"
+      ],
+      "name": "Nature's Protection",
+      "fr": "Protections de la Nature",
+      "owner": "Druid"
+    },
+    {
+      "key": "animist-plant-mastery",
+      "aliases": [
+        "animist-plant-mastery",
+        "drughan-plant-mastery"
+      ],
+      "name": "Plant Mastery",
+      "fr": "Maîtrise des Plantes",
+      "owner": "Druid"
+    }
+  ],
+  "ownCustom": {
+    "animist": {
+      "key": "animist-natures-movement-senses",
+      "aliases": [
+        "animist-natures-movement-senses"
+      ],
+      "name": "Nature's Movement/Senses",
+      "fr": "Mouvements et Sens de la Nature",
+      "owner": "Animist",
+      "uuid": "Compendium.merp-ui.merp-rmu-spell-lists.Item.Ki4Fex4mBSMsuuh2"
+    },
+    "drughan": {
+      "key": "drughan-natures-movement-senses",
+      "aliases": [
+        "drughan-natures-movement-senses"
+      ],
+      "name": "Nature's Movement/Senses",
+      "fr": "Mouvements et Sens de la Nature",
+      "owner": "Drughân",
+      "uuid": "Compendium.merp-ui.merp-rmu-spell-lists.Item.P5xCHOHJvzqBI44C"
+    }
+  },
+  "ranger": [
+    {
+      "key": "ranger-inner-walls",
+      "aliases": [
+        "ranger-inner-walls"
+      ],
+      "name": "Inner Walls",
+      "fr": "Murailles Intérieures",
+      "owner": "Ranger",
+      "uuid": "Compendium.rmu-spell-law.spell-lists.Item.TVnweRVOINDUmoTk"
+    },
+    {
+      "key": "ranger-moving-ways",
+      "aliases": [
+        "ranger-moving-ways"
+      ],
+      "name": "Moving Ways",
+      "fr": "Voies du Mouvement",
+      "owner": "Ranger",
+      "uuid": "Compendium.rmu-spell-law.spell-lists.Item.BqJg6JcEUtWUh750"
+    },
+    {
+      "key": "ranger-natures-guises",
+      "aliases": [
+        "ranger-natures-guises"
+      ],
+      "name": "Nature's Guises",
+      "fr": "Déguisements de la Nature",
+      "owner": "Ranger",
+      "uuid": "Compendium.rmu-spell-law.spell-lists.Item.c1qxkbP4jCtRFP9R"
+    },
+    {
+      "key": "ranger-natures-way",
+      "aliases": [
+        "ranger-natures-way"
+      ],
+      "name": "Survival's Way",
+      "fr": "Voie de la Survie",
+      "owner": "Ranger",
+      "uuid": "Compendium.rmu-spell-law.spell-lists.Item.rT2G3D5hdHT6UMZ5"
+    },
+    {
+      "key": "ranger-path-mastery",
+      "aliases": [
+        "ranger-path-mastery"
+      ],
+      "name": "Pathmastery",
+      "fr": "Maîtrise des Chemins",
+      "owner": "Ranger",
+      "uuid": "Compendium.rmu-spell-law.spell-lists.Item.iQvVILqAbBaVoqJQ"
+    },
+    {
+      "key": "ranger-natures-summons",
+      "aliases": [
+        "ranger-natures-summons"
+      ],
+      "name": "Nature's Summons",
+      "fr": "Invocations de la Nature",
+      "owner": "Rôdeur",
+      "uuid": "Compendium.merp-ui.merp-rmu-spell-lists.Item.XeX44xpDRNlNZCtk"
+    }
+  ],
+  "cleric": [
+    {
+      "key": "wita-cleric-channels",
+      "aliases": [],
+      "name": "Channels",
+      "fr": "Canaux",
+      "owner": "Cleric"
+    },
+    {
+      "key": "wita-cleric-communal-ways",
+      "aliases": [],
+      "name": "Communal Ways",
+      "fr": "Voies Communautaires",
+      "owner": "Cleric"
+    },
+    {
+      "key": "wita-cleric-protections",
+      "aliases": [],
+      "name": "Protections",
+      "fr": "Protections",
+      "owner": "Cleric"
+    }
+  ],
+  "numRaghkeClosed": [
+    "ranger-natures-guises",
+    "ranger-natures-summons"
+  ],
+  "numRaghkeForbidden": {
+    "name": "Spell Defense",
+    "fr": "Défense contre les Sorts"
+  }
+}

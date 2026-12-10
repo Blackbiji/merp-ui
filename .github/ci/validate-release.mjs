@@ -30,4 +30,4 @@ assert.equal(audit.packs.length,11);assert.ok(audit.packs.every(p=>p.logical?.en
 assert.ok(audit.savedBytes>8000000,'Compendium rebuild saved less than 8 MB; investigate before publication');
 const lore=audit.packs.find(p=>p.pack==='merp-ui-lore')?.logical?.types;const creatures=audit.packs.find(p=>p.pack==='merp-ui-creatures')?.logical?.types;
 assert.equal(lore?.['!tables.results'],1055);assert.equal(lore?.['!tables'],2);assert.equal(creatures?.['!folders'],26);assert.equal(creatures?.['!actors'],2);assert.equal(creatures?.['!actors.items'],55);
-console.log(`MERP-ui ${mod.version}: 474 sources, 11 packs and creature records verified.`);
+console.log(`MERP-ui ${mod.version}: 475 sources, 11 packs and creature records verified.`);

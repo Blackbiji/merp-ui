@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "reference": "Whitford Bates et al., MERP Character Creation Using RMSS/RMFRP v2.5, p.156; RMU Spell Law (licensed local source); RMSS Spell Law 2.2.8–2.2.9 for the distinction of disciplines.",
+  "adaptation": "Provisional RMU partition; spell levels and effects are retained, not a reconstruction of historical spell progressions.",
+  "sourceSpells": [
+    {
+      "level": 1,
+      "name": "Diagnosis"
+    },
+    {
+      "level": 2,
+      "name": "Infertility"
+    },
+    {
+      "level": 3,
+      "name": "Light Organ Relief"
+    },
+    {
+      "level": 4,
+      "name": "Distraction"
+    },
+    {
+      "level": 5,
+      "name": "Limb Preservation"
+    },
+    {
+      "level": 6,
+      "name": "Medium Organ Relief"
+    },
+    {
+      "level": 7,
+      "name": "Sense Enhancement"
+    },
+    {
+      "level": 8,
+      "name": "Restart Heart"
+    },
+    {
+      "level": 9,
+      "name": "Light Nerve Relief"
+    },
+    {
+      "level": 10,
+      "name": "Piercing Gaze"
+    },
+    {
+      "level": 11,
+      "name": "Severe Organ Relief"
+    },
+    {
+      "level": 12,
+      "name": "Joining"
+    },
+    {
+      "level": 13,
+      "name": "Light Organ Healing"
+    },
+    {
+      "level": 14,
+      "name": "Coma Recovery"
+    },
+    {
+      "level": 15,
+      "name": "Medium Organ Healing"
+    },
+    {
+      "level": 16,
+      "name": "Light Nerve Healing"
+    },
+    {
+      "level": 17,
+      "name": "Sense Restoration True"
+    },
+    {
+      "level": 18,
+      "name": "Severe Organ Healing"
+    },
+    {
+      "level": 19,
+      "name": "Paralysis Cures"
+    },
+    {
+      "level": 20,
+      "name": "Medium Nerve Healing"
+    },
+    {
+      "level": 25,
+      "name": "Joining True"
+    },
+    {
+      "level": 30,
+      "name": "Severe Nerve Healing"
+    },
+    {
+      "level": 35,
+      "name": "Organ Regeneration"
+    },
+    {
+      "level": 40,
+      "name": "Paralysis Cures True"
+    },
+    {
+      "level": 50,
+      "name": "Brain Regeneration"
+    }
+  ],
+  "lists": {
+    "vracara-blood-law": {
+      "sourceRealm": "Channeling",
+      "sourceListType": "Closed"
+    },
+    "vracara-bone-law": {
+      "sourceRealm": "Channeling",
+      "sourceListType": "Closed"
+    },
+    "vracara-muscle-law": {
+      "sourceRealm": "Channeling",
+      "sourceListType": "Closed"
+    },
+    "vracara-nerve-law": {
+      "sourceRealm": "Channeling",
+      "sourceListType": "Closed",
+      "targetName": "Nerve Law",
+      "selectionLevels": [
+        1,
+        4,
+        5,
+        9,
+        12,
+        14,
+        16,
+        19,
+        20,
+        25,
+        30,
+        40,
+        50
+      ],
+      "merpMapping": "RMU Nerve & Organ Law → Vracara Nerve Law (provisional partition; Bates p.156)",
+      "localizations": {
+        "fr": {
+          "name": "Loi des Nerfs",
+          "system": {
+            "name": "Loi des Nerfs",
+            "label": "Loi des Nerfs"
+          }
+        },
+        "en": {
+          "name": "Nerve Law",
+          "system": {
+            "name": "Nerve Law",
+            "label": "Nerve Law"
+          }
+        }
+      },
+      "scopeNotes": {
+        "fr": "Cette adaptation distingue les atteintes du cerveau et des nerfs, la paralysie et la participation à la préservation et au rattachement des membres.",
+        "en": "This adaptation separates injuries to the brain and nerves, paralysis, and participation in limb preservation and reattachment."
+      }
+    },
+    "vracara-organ-law": {
+      "sourceRealm": "Channeling",
+      "sourceListType": "Closed",
+      "targetName": "Organ Law",
+      "selectionLevels": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        15,
+        17,
+        18,
+        35
+      ],
+      "merpMapping": "RMU Nerve & Organ Law → Vracara Organ Law (provisional partition; Bates p.156)",
+      "localizations": {
+        "fr": {
+          "name": "Loi des Organes",
+          "system": {
+            "name": "Loi des Organes",
+            "label": "Loi des Organes"
+          }
+        },
+        "en": {
+          "name": "Organ Law",
+          "system": {
+            "name": "Organ Law",
+            "label": "Organ Law"
+          }
+        }
+      },
+      "scopeNotes": {
+        "fr": "Cette adaptation distingue les atteintes des organes internes et sensoriels, à l’exclusion du cerveau et des nerfs.",
+        "en": "This adaptation separates injuries to internal and sensory organs, excluding the brain and nerves."
+      }
+    },
+    "vracara-dark-channels": {
+      "sourceRealm": "Channeling",
+      "sourceListType": "Evil",
+      "localizations": {
+        "fr": {
+          "name": "Canaux Sombres",
+          "system": {
+            "name": "Canaux Sombres",
+            "label": "Canaux Sombres"
+          }
+        },
+        "en": {
+          "name": "Dark Channels",
+          "system": {
+            "name": "Dark Channels",
+            "label": "Dark Channels"
+          }
+        }
+      }
+    }
+  }
+}

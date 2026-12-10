@@ -1,5 +1,8 @@
 import { embeddedSpellProfessionNamePatch } from "./spell-profession-identity.js";
 
+import { culturalBaseAdditionAllowed } from "./cultural-spell-variants.js";
+import { limitedBaseSpellListCapReached } from "./creation-rules.js";
+
 const MODULE_ID = "merp-ui";
 
 /**
@@ -43,6 +46,14 @@ export function registerCreationRestrictionHooks({
     try {
       const actor = item?.parent;
       if (!actor || actor.documentName !== "Actor" || item.type !== "skill" || item.name !== "Base Spell List") return;
+      if (!culturalBaseAdditionAllowed(actor,item)) {
+        ui.notifications?.warn?.("MERP UI: Cette liste ne fait pas partie des six listes professionnelles choisies / This list is not one of the six elected professional lists.");
+        return false;
+      }
+      if (limitedBaseSpellListCapReached(actor)) {
+        ui.notifications?.warn?.("MERP UI: Maximum 6 Base Spell Lists / 6 listes de base au maximum.");
+        return false;
+      }
       const incoming = embeddedSpellListIdentity(item);
       const incomingLabel = item.system?.specialization ?? item.system?.spellListName ?? "";
       if (isInvalidStartlightName(incomingLabel)) {

@@ -6,6 +6,7 @@ import { loadLanguageSpecializationLabels } from './language-skill-labels.js';
 import { loadSharedSkillRegistry, loadSharedSkillCategoryRegistry } from '../skill-registry.js';
 import { readablePickerLabel, pickerSkillKey, specializationLabel } from './skill-picker-specializations.js';
 import { loreSpecializationLabel } from './lore-selectors.js';
+import { loadModuleJson } from './json-loader.js';
 
 const normalize = value => String(value ?? '').normalize('NFKC').replace(/\s+/g,' ').trim().toLowerCase();
 const nativeCache = new Map();
@@ -40,10 +41,11 @@ export async function loadCreationLabels(lang, { bilingual = false } = {}) {
   const cacheKey = `${lang}:${bilingual ? 'bilingual' : 'single'}`;
   if (!tables.has(cacheKey)) {
     const pending = (async () => {
-      const [skills,categories,fr,en,languageSpec] = await Promise.all([
+      const [skills,categories,fr,en,languageSpec,spellCatalogue] = await Promise.all([
         loadSharedSkillRegistry(),loadSharedSkillCategoryRegistry(),
         nativeRmuLabels('fr').catch(()=>null),nativeRmuLabels('en').catch(()=>null),
-        loadLanguageSpecializationLabels(lang).catch(error => {console.warn('merp-ui | Language labels',error);return ()=>null;})
+        loadLanguageSpecializationLabels(lang).catch(error => {console.warn('merp-ui | Language labels',error);return ()=>null;}),
+        loadModuleJson('data/merp-rmu/native-spell-translations.json',{readOnly:true}).catch(error=>{console.warn('merp-ui | Spell list labels',error);return null;})
       ]);
       const names = new Map(), cats = new Map(), specs = new Map(), general = new Map();
       function add(map,key,f,e=key,aliases=[]) {
@@ -57,6 +59,26 @@ export async function loadCreationLabels(lang, { bilingual = false } = {}) {
         for (const alias of [key,f,e,...aliases, f&&e?`${f} (${e})`:null, f&&key?`${f} (${key})`:null]) {
           if (alias) map.set(normalize(alias),target);
         }
+      }
+      // Only resolve spell-list specializations; keep all persisted values intact.
+      const spellNames = new Map();
+      const spellSkillNames = new Set(['base','open','closed','restricted','arcane'].flatMap(type=>[type,`${type} spell list`,`${type} spell lists`]));
+      function spellLabel(skillName,value) {
+        if (!spellSkillNames.has(normalize(skillName))) return null;
+        const raw = String(value ?? '').trim();
+        const clean = raw.replace(/^RMU\.SpellList\./,'').replace(/\.name$/,'');
+        const canonical = spellNames.get(normalize(clean));
+        if (!canonical) return null;
+        if (lang === 'en') return canonical;
+        const i18n = globalThis.game?.i18n;
+        const key = `RMU.SpellList.${canonical}.name`;
+        const native = i18n?.lang === 'fr' ? i18n.localize(key) : null;
+        return native && native !== key && native !== canonical ? native : spellCatalogue?.lists?.[canonical]?.fr?.name ?? canonical;
+      }
+      for (const [canonical,entry] of Object.entries(spellCatalogue?.lists ?? {})) {
+        if (!entry?.fr?.name) continue;
+        spellNames.set(normalize(canonical),canonical);
+        spellNames.set(normalize(entry.fr.name),canonical);
       }
       function native(map,section) {
         for (const key of new Set([...Object.keys(fr?.[section]??{}),...Object.keys(en?.[section]??{})])) {
@@ -98,7 +120,8 @@ export async function loadCreationLabels(lang, { bilingual = false } = {}) {
         const right = pair && skills.byName.get(normalize(pair[2]));
         const canonical = direct?.canonicalName ?? (left && left === right ? left.canonicalName : cleanSkill);
         const cleanValue = tidy(value);
-        return languageSpec(skillName,cleanValue)
+        return spellLabel(canonical,value)
+          ?? languageSpec(skillName,cleanValue)
           ?? loreSpecializationLabel(canonical,cleanValue,lang)
           ?? specializationLabel(pickerSkillKey(skillName) ?? pickerSkillKey(cleanSkill.replace(/\s+\([^()]+\)$/, "")),cleanValue,lang)
           ?? lookup(general,value) ?? lookup(specs,value);

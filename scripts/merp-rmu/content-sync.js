@@ -243,6 +243,26 @@ function plannedItemUpdate(document, source, language) {
       patch[`flags.${MODULE_ID}.raceMatchTags`] = desired;
     }
   }
+  // Update only the editorial provenance of managed Herutano lists.
+  if (localized.type === 'spell-list' && source.key.startsWith('herutano-')) {
+    const desired = localized.flags?.[MODULE_ID] ?? {};
+    for (const key of ['profession','merpRealm','contentVersion','source']) {
+      if (desired[key] !== undefined && !equal(current.flags?.[MODULE_ID]?.[key], desired[key])) {
+        patch[`flags.${MODULE_ID}.${key}`] = desired[key];
+      }
+    }
+  }
+  // Synchronize resolver metadata for migrated native professions.
+  if (['bard','herutano'].includes(source.key) && source.resolverBacked) {
+    const flags = source.document.flags?.[MODULE_ID] ?? {};
+    if (source.key === 'herutano') for (const key of ['compendiumNativeProfession','contentVersion','source']) {
+      if (flags[key] !== undefined && !equal(current.flags?.[MODULE_ID]?.[key], flags[key])) patch[`flags.${MODULE_ID}.${key}`] = flags[key];
+    }
+    const desired = flags.nativeProfessionDefinition;
+    if (desired && !equal(current.flags?.[MODULE_ID]?.nativeProfessionDefinition, desired)) {
+      patch[`flags.${MODULE_ID}.nativeProfessionDefinition`] = desired;
+    }
+  }
   // The source may modify effects, but never remove user-added effects automatically.
   const original = localized.effects ?? [];
   if (original.length && !equal(original, current.effects?.slice?.(0, original.length))) {

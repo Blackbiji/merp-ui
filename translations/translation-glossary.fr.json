@@ -4,7 +4,24 @@
     "locale": "fr",
     "description": "Glossaire validé RMU/MERP-UI",
     "validatedBy": "JBG",
-    "validatedDate": "2026-08-02"
+    "validatedDate": "2026-08-02",
+    "spellTranslationPolicy": {
+      "reference": "Exemples de traduction française à venir communiqués par JBG (Olivier Morelle), 2026-12-10",
+      "principle": "Privilégier le sens ludique et le français naturel plutôt que le calque syntaxique anglais. Pour les soins, Healing devient Soin lorsque le sort traite une blessure, Relief devient Soulagement. La gravité qualifie la blessure ou le type de soin, non la guérison. Ne pas généraliser Flesh = Blessures hors de ce contexte. Conserver les clés originales, les effets et les valeurs mécaniques.",
+      "providedFrenchExamples": [
+        "Soulagement de Tendon Grave",
+        "Soulagement Musculaire Grave",
+        "Soin de Tendon Léger",
+        "Soin Musculaire Léger",
+        "Soin de Tendon Moyen",
+        "Soin Musculaire Moyen",
+        "Soin de Blessures Graves"
+      ],
+      "explicitEnglishFrenchPair": {
+        "Severe Flesh Healing": "Soin de Blessures Graves"
+      },
+      "status": "Les autres équivalents anglais et variantes sont des harmonisations MERP-UI déduites des exemples, en attente de la traduction française complète. Les entrées Tendon du glossaire ne créent aucun sort."
+    }
   },
   "terms": {
     "Adrenal": "Adrénal",
@@ -20,6 +37,30 @@
     "Hafted": "Emmanché",
     "Greater Hafted": "Grande Arme Emmanchée",
     "beasts": "bêtes",
-    "Animal skills": "Compétences de la catégorie Animaux"
+    "Animal skills": "Compétences de la catégorie Animaux",
+    "Light Muscle Healing": "Soin Musculaire Léger",
+    "Light Muscle Healing True": "Soin Musculaire Léger Véritable",
+    "Light Flesh Healing": "Soin de Blessures Légères",
+    "Light Flesh Healing True": "Soin de Blessures Légères Véritable",
+    "Light Tendon Healing": "Soin de Tendon Léger",
+    "Light Muscle Relief": "Soulagement Musculaire Léger",
+    "Light Flesh Relief": "Soulagement de Blessures Légères",
+    "Light Tendon Relief": "Soulagement de Tendon Léger",
+    "Medium Muscle Healing": "Soin Musculaire Moyen",
+    "Medium Muscle Healing True": "Soin Musculaire Moyen Véritable",
+    "Medium Flesh Healing": "Soin de Blessures Moyennes",
+    "Medium Flesh Healing True": "Soin de Blessures Moyennes Véritable",
+    "Medium Tendon Healing": "Soin de Tendon Moyen",
+    "Medium Muscle Relief": "Soulagement Musculaire Moyen",
+    "Medium Flesh Relief": "Soulagement de Blessures Moyennes",
+    "Medium Tendon Relief": "Soulagement de Tendon Moyen",
+    "Severe Muscle Healing": "Soin Musculaire Grave",
+    "Severe Muscle Healing True": "Soin Musculaire Grave Véritable",
+    "Severe Flesh Healing": "Soin de Blessures Graves",
+    "Severe Flesh Healing True": "Soin de Blessures Graves Véritable",
+    "Severe Tendon Healing": "Soin de Tendon Grave",
+    "Severe Muscle Relief": "Soulagement Musculaire Grave",
+    "Severe Flesh Relief": "Soulagement de Blessures Graves",
+    "Severe Tendon Relief": "Soulagement de Tendon Grave"
   }
 }

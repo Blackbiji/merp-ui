@@ -14,21 +14,21 @@
       "merp-ui": {
         "key": "herutano-other-realm-imbedding",
         "collection": "merp-rmu",
-        "contentVersion": 1,
+        "contentVersion": 2,
         "sourceSystem": "RMSS/MERP",
         "sourceBook": "Alchemy Companion",
         "sourceList": "Other Realm Imbedding",
         "sourcePage": 121,
-        "merpRealm": "Channeling",
+        "merpRealm": "Mentalism",
         "merpCategory": "Profession",
-        "profession": "Razak-zinul",
+        "profession": "Herutano",
         "sorcery": false,
         "nativeRMU": false,
         "merpVariant": false,
         "source": {
           "type": "merp-rmu-adapted-spell-list",
           "reference": "Other Realm Imbedding -> Other Realm Imbedding",
-          "merpMapping": "Direct MERP/RMSS Herutano list using existing Imbedding mechanics"
+          "merpMapping": "Provisional Herutano adaptation; original Treasure Companion effects not yet verified."
         }
       }
     },
@@ -38,19 +38,19 @@
       "listType": "Base",
       "realms": "Mentalism",
       "profession": "Herutano",
-      "notes": "<h2>Other Realm Imbedding</h2><p>Liste d’imprégnation du Razak-Zinul adaptée depuis les listes d’Alchimiste du <em>Alchemy Companion</em>. Elle est convertie au Royaume de Canalisation et utilise les inscriptions/runes khazâdes comme clef d’activation.</p>",
+      "notes": "<h2>Other Realm Imbedding</h2><p>The Herutano binds Essence or Channeling spells into objects, subject to each spell’s access and preparation requirements. This adaptation remains provisional.</p>",
       "label": "Other Realm Imbedding",
-      "notesLabel": "Other Realm Imbedding notes",
+      "notesLabel": "Other Realm Imbedding — notes",
       "spells": [
         {
           "spellList": "Other Realm Imbedding",
           "listType": "Base",
           "profession": "Herutano",
           "name": "Research",
-          "label": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.Research.name",
-          "descriptionLabel": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.Research.description",
+          "label": "MERP_RMU.Herutano.other-realm-imbedding.L1.name",
+          "descriptionLabel": "MERP_RMU.Herutano.other-realm-imbedding.L1.description",
           "level": 1,
-          "description": "Researches special imbedding spells for item creation; alternatively grants +50 to appropriate Spell Research and/or Item Creation rolls concerning Mentalism or Essence imbedding.",
+          "description": "Researches special imbedding spells for item creation; alternatively grants +50 to appropriate Spell Research and/or Item Creation rolls concerning Channeling or Essence imbedding.",
           "aoe": "self",
           "duration": "24 hours",
           "range": "self",
@@ -62,7 +62,7 @@
             },
             "en": {
               "name": "Research",
-              "description": "Researches special imbedding spells for item creation; alternatively grants +50 to appropriate Spell Research and/or Item Creation rolls concerning Mentalism or Essence imbedding."
+              "description": "Researches special imbedding spells for item creation; alternatively grants +50 to appropriate Spell Research and/or Item Creation rolls concerning Channeling or Essence imbedding."
             }
           }
         },
@@ -71,10 +71,10 @@
           "listType": "Base",
           "profession": "Herutano",
           "name": "Imbed I",
-          "label": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.ImbedI.name",
-          "descriptionLabel": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.ImbedI.description",
+          "label": "MERP_RMU.Herutano.other-realm-imbedding.L3.name",
+          "descriptionLabel": "MERP_RMU.Herutano.other-realm-imbedding.L3.description",
           "level": 3,
-          "description": "Imbeds one 1st-level Mentalism or Essence spell in an item or potion. The caster must have access to the spell being imbedded.",
+          "description": "Imbeds one 1st-level Channeling or Essence spell in an item or potion. The caster must have access to the spell being imbedded.",
           "aoe": "1 item",
           "duration": "24 hours",
           "range": "self",
@@ -86,7 +86,7 @@
             },
             "en": {
               "name": "Imbed I",
-              "description": "Imbeds one 1st-level Mentalism or Essence spell in an item or potion. The caster must have access to the spell being imbedded."
+              "description": "Imbeds one 1st-level Channeling or Essence spell in an item or potion. The caster must have access to the spell being imbedded."
             }
           }
         },
@@ -95,10 +95,10 @@
           "listType": "Base",
           "profession": "Herutano",
           "name": "Charge Wand",
-          "label": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.ChargeWand.name",
-          "descriptionLabel": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.ChargeWand.description",
+          "label": "MERP_RMU.Herutano.other-realm-imbedding.L5.name",
+          "descriptionLabel": "MERP_RMU.Herutano.other-realm-imbedding.L5.description",
           "level": 5,
-          "description": "Charges a Mentalism or Essence wand when the caster has access to the appropriate spell.",
+          "description": "Charges a Channeling or Essence wand when the caster has access to the appropriate spell.",
           "aoe": "1 wand",
           "duration": "24 hours",
           "range": "self",
@@ -110,7 +110,7 @@
             },
             "en": {
               "name": "Charge Wand",
-              "description": "Charges a Mentalism or Essence wand when the caster has access to the appropriate spell."
+              "description": "Charges a Channeling or Essence wand when the caster has access to the appropriate spell."
             }
           }
         },
@@ -119,8 +119,8 @@
           "listType": "Base",
           "profession": "Herutano",
           "name": "Imbed II",
-          "label": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.ImbedII.name",
-          "descriptionLabel": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.ImbedII.description",
+          "label": "MERP_RMU.Herutano.other-realm-imbedding.L6.name",
+          "descriptionLabel": "MERP_RMU.Herutano.other-realm-imbedding.L6.description",
           "level": 6,
           "description": "As Imbed I, but may imbed spells through 2nd level.",
           "aoe": "1 item",
@@ -143,8 +143,8 @@
           "listType": "Base",
           "profession": "Herutano",
           "name": "Daily I",
-          "label": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.DailyI.name",
-          "descriptionLabel": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.DailyI.description",
+          "label": "MERP_RMU.Herutano.other-realm-imbedding.L7.name",
+          "descriptionLabel": "MERP_RMU.Herutano.other-realm-imbedding.L7.description",
           "level": 7,
           "description": "An imbedded 1st-level spell may be used once per day.",
           "aoe": "1 item",
@@ -167,8 +167,8 @@
           "listType": "Base",
           "profession": "Herutano",
           "name": "Imbed III",
-          "label": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.ImbedIII.name",
-          "descriptionLabel": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.ImbedIII.description",
+          "label": "MERP_RMU.Herutano.other-realm-imbedding.L9.name",
+          "descriptionLabel": "MERP_RMU.Herutano.other-realm-imbedding.L9.description",
           "level": 9,
           "description": "As Imbed I, but may imbed spells through 3rd level.",
           "aoe": "1 item",
@@ -191,8 +191,8 @@
           "listType": "Base",
           "profession": "Herutano",
           "name": "Charge Rod",
-          "label": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.ChargeRod.name",
-          "descriptionLabel": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.ChargeRod.description",
+          "label": "MERP_RMU.Herutano.other-realm-imbedding.L10.name",
+          "descriptionLabel": "MERP_RMU.Herutano.other-realm-imbedding.L10.description",
           "level": 10,
           "description": "As Charge Wand, but charges a rod.",
           "aoe": "1 rod",
@@ -215,8 +215,8 @@
           "listType": "Base",
           "profession": "Herutano",
           "name": "Daily III",
-          "label": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.DailyIII.name",
-          "descriptionLabel": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.DailyIII.description",
+          "label": "MERP_RMU.Herutano.other-realm-imbedding.L11.name",
+          "descriptionLabel": "MERP_RMU.Herutano.other-realm-imbedding.L11.description",
           "level": 11,
           "description": "Creates a daily item using spells through 3rd level; lower-level spells may receive more uses per day.",
           "aoe": "1 item",
@@ -239,8 +239,8 @@
           "listType": "Base",
           "profession": "Herutano",
           "name": "Imbed IV",
-          "label": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.ImbedIV.name",
-          "descriptionLabel": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.ImbedIV.description",
+          "label": "MERP_RMU.Herutano.other-realm-imbedding.L12.name",
+          "descriptionLabel": "MERP_RMU.Herutano.other-realm-imbedding.L12.description",
           "level": 12,
           "description": "As Imbed I, but may imbed spells through 4th level.",
           "aoe": "1 item",
@@ -263,8 +263,8 @@
           "listType": "Base",
           "profession": "Herutano",
           "name": "Imbed V",
-          "label": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.ImbedV.name",
-          "descriptionLabel": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.ImbedV.description",
+          "label": "MERP_RMU.Herutano.other-realm-imbedding.L14.name",
+          "descriptionLabel": "MERP_RMU.Herutano.other-realm-imbedding.L14.description",
           "level": 14,
           "description": "As Imbed I, but may imbed spells through 5th level.",
           "aoe": "1 item",
@@ -287,8 +287,8 @@
           "listType": "Base",
           "profession": "Herutano",
           "name": "Daily V",
-          "label": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.DailyV.name",
-          "descriptionLabel": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.DailyV.description",
+          "label": "MERP_RMU.Herutano.other-realm-imbedding.L15.name",
+          "descriptionLabel": "MERP_RMU.Herutano.other-realm-imbedding.L15.description",
           "level": 15,
           "description": "Creates a daily item using spells through 5th level.",
           "aoe": "1 item",
@@ -311,8 +311,8 @@
           "listType": "Base",
           "profession": "Herutano",
           "name": "Charge Staff",
-          "label": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.ChargeStaff.name",
-          "descriptionLabel": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.ChargeStaff.description",
+          "label": "MERP_RMU.Herutano.other-realm-imbedding.L20.name",
+          "descriptionLabel": "MERP_RMU.Herutano.other-realm-imbedding.L20.description",
           "level": 20,
           "description": "As Charge Wand, but charges a staff.",
           "aoe": "1 staff",
@@ -335,8 +335,8 @@
           "listType": "Base",
           "profession": "Herutano",
           "name": "Imbed X",
-          "label": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.ImbedX.name",
-          "descriptionLabel": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.ImbedX.description",
+          "label": "MERP_RMU.Herutano.other-realm-imbedding.L25.name",
+          "descriptionLabel": "MERP_RMU.Herutano.other-realm-imbedding.L25.description",
           "level": 25,
           "description": "As Imbed I, but may imbed spells through 10th level.",
           "aoe": "1 item",
@@ -359,8 +359,8 @@
           "listType": "Base",
           "profession": "Herutano",
           "name": "Daily X",
-          "label": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.DailyX.name",
-          "descriptionLabel": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.DailyX.description",
+          "label": "MERP_RMU.Herutano.other-realm-imbedding.L30.name",
+          "descriptionLabel": "MERP_RMU.Herutano.other-realm-imbedding.L30.description",
           "level": 30,
           "description": "Creates a daily item using spells through 10th level.",
           "aoe": "1 item",
@@ -383,8 +383,8 @@
           "listType": "Base",
           "profession": "Herutano",
           "name": "Constant",
-          "label": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.Constant.name",
-          "descriptionLabel": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.Constant.description",
+          "label": "MERP_RMU.Herutano.other-realm-imbedding.L50.name",
+          "descriptionLabel": "MERP_RMU.Herutano.other-realm-imbedding.L50.description",
           "level": 50,
           "description": "As Daily X, but appropriate imbedded effects may operate constantly, subject to GM approval.",
           "aoe": "1 item",
@@ -407,10 +407,10 @@
           "listType": "Base",
           "profession": "Herutano",
           "name": "Imbed True",
-          "label": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.ImbedTrue.name",
-          "descriptionLabel": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.ImbedTrue.description",
+          "label": "MERP_RMU.Herutano.other-realm-imbedding.L60.name",
+          "descriptionLabel": "MERP_RMU.Herutano.other-realm-imbedding.L60.description",
           "level": 60,
-          "description": "Imbeds one Mentalism or Essence spell of any level in an item; it is normally usable once.",
+          "description": "Imbeds one Channeling or Essence spell of any level in an item; it is normally usable once.",
           "aoe": "1 item",
           "duration": "24 hours",
           "range": "self",
@@ -422,7 +422,7 @@
             },
             "en": {
               "name": "Imbed True",
-              "description": "Imbeds one Mentalism or Essence spell of any level in an item; it is normally usable once."
+              "description": "Imbeds one Channeling or Essence spell of any level in an item; it is normally usable once."
             }
           }
         },
@@ -431,8 +431,8 @@
           "listType": "Base",
           "profession": "Herutano",
           "name": "Lord Daily",
-          "label": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.LordDaily.name",
-          "descriptionLabel": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.LordDaily.description",
+          "label": "MERP_RMU.Herutano.other-realm-imbedding.L75.name",
+          "descriptionLabel": "MERP_RMU.Herutano.other-realm-imbedding.L75.description",
           "level": 75,
           "description": "Creates exceptionally powerful daily-use items with spells through 20th level; artifact-scale and GM-controlled.",
           "aoe": "1 item",
@@ -455,8 +455,8 @@
           "listType": "Base",
           "profession": "Herutano",
           "name": "Lord Constant",
-          "label": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.LordConstant.name",
-          "descriptionLabel": "MERP_RMU.RazakZinul.otherrealmimbedding.spells.LordConstant.description",
+          "label": "MERP_RMU.Herutano.other-realm-imbedding.L90.name",
+          "descriptionLabel": "MERP_RMU.Herutano.other-realm-imbedding.L90.description",
           "level": 90,
           "description": "As Lord Daily, but appropriate imbedded effects may operate constantly, subject to GM approval.",
           "aoe": "1 item",
@@ -484,7 +484,7 @@
         "name": "Imprégnation d'un Autre Royaume",
         "label": "Imprégnation d'un Autre Royaume",
         "notesLabel": "Imprégnation d'un Autre Royaume — notes",
-        "notes": "<h2>Imprégnation d'un Autre Royaume</h2><p>Liste d’imprégnation du Razak-Zinul adaptée depuis les listes d’Alchimiste du <em>Alchemy Companion</em>. Elle est convertie au Royaume de Canalisation et utilise les inscriptions/runes khazâdes comme clef d’activation.</p>"
+        "notes": "<h2>Imprégnation d'un Autre Royaume</h2><p>Le Herutano imprègne des objets de sorts d’Essence ou de Théurgie, selon les conditions d’accès et de préparation de chaque sort. Cette adaptation demeure provisoire.</p>"
       }
     },
     "en": {
@@ -493,7 +493,7 @@
         "name": "Other Realm Imbedding",
         "label": "Other Realm Imbedding",
         "notesLabel": "Other Realm Imbedding — notes",
-        "notes": "<h2>Other Realm Imbedding</h2><p>Herutano Imbedding List adapted from the <em>Alchemist</em> traditions. It allows magic from another Realm to be bound according to the specific access and preparation rules of the conversion.</p>"
+        "notes": "<h2>Other Realm Imbedding</h2><p>The Herutano binds Essence or Channeling spells into objects, subject to each spell’s access and preparation requirements. This adaptation remains provisional.</p>"
       }
     }
   },

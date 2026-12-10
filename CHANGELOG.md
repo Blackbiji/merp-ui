@@ -1,11 +1,29 @@
 # MERP-ui — Changelog
 
-## 2.1.2 — Theme preferences and light interface (9 December 2026)
+## 2.2.0 — Magic professions and cultural traditions
 
-- Make RMU palette selection opt-in and independent of the MERP world layout setting; thanks to @deerbuster (issue #31).
-- Improve light palette separation and Foundry directory text and search contrast; preserve dark palettes.
-- Retain 2.1.1 spell-list improvements and eleven compendiums; update theme regression tests and the user guide.
-- See the [complete bilingual release notes](https://github.com/Blackbiji/merp-ui/releases/tag/v2.1.2).
+- Cumulative stable publication of the validated 2.1.3– 2.1.15 development series.
+- See the [complete bilingual release notes](https://github.com/Blackbiji/merp-ui/releases/tag/v2.2.0).
+
+### 2.1.15 — Cultural spell-list variants (local validation)
+
+- Drughân: choose six professional lists, including up to two approved Ranger lists.
+- Woodmen Animist (Wita): optional exchange of two lists for one Cleric and one Ranger list; sung or chanted spells remain narrative guidance.
+- Honnin Animist (Nûm-raghke): Ranger Nature’s Summons and Nature’s Guises as Closed; hide Spell Defense. The dedicated Ônu profession is unchanged.
+- Preserve source spell-list UUIDs, learned lists and pending Hobby elections. No changes to Bard, Alchemist, Astrologer or Wegech definitions, nor LevelDB.
+
+## 2.1.14 — Razak-Zinul selection policy
+
+- Share the validated artisan list-selection engine with Razak-Zinul: six of nine by UUID, including pending Hobby ranks and native Restricted eligibility.
+- Preserve the existing profession, costs, list definitions and compendium IDs. Bard and Alchemist remain unchanged.
+- No LevelDB changes.
+
+## 2.1.13 — Herutano (local validation)
+
+- Resolve the Herutano through the native RMU Alchemist chassis while preserving MERP-specific Mentalism, costs and skills.
+- Limit professional selection to six of the eight verified lists, including pending Hobby elections; query RMU for remaining Restricted choices.
+- Defer Meditative Healing until its original source is available; hide the old Self Healing surrogate for new selections without deleting legacy references.
+- Preserve compendium IDs and validate the source catalogues; no LevelDB changes.
 
 ## 2.1.1 — Spell list selection and localisation (9 December 2026)
 

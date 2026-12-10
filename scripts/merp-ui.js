@@ -1,3 +1,4 @@
+import { registerMerpCoinSystem } from "./merp-rmu/coin-system.js";
 import "./merp-rmu/talents-sheet-compact.js"; // MERP-UI 2.0.8: actor Talents/Flaws previews
 import "./merp-rmu/culture-scroll-preservation.js";
 import "./merp-rmu/actor-identity-descriptions.js";
@@ -609,6 +610,9 @@ async function requestMerpRmuContentLanguageDirect(value, options = {}) {
 }
 
 registerSettingsUiLocalizationHooks();
+
+// Register the native RMU coin system before its startup registry closes.
+Hooks.once("rmu.registerCoinSystems", registerMerpCoinSystem);
 
 Hooks.once("init", () => {
   registerMerpUiCoreSettings({

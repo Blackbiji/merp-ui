@@ -509,7 +509,10 @@ async function syncCultureLanguagesForActorImpl(actor, { notify = false } = {}) 
     )) existingByIdentity.set(identity, item);
   }
 
-  const sources = desired.size ? await rmuLanguageSkillSources() : {};
+  // Existing language skills can be checked/updated without reading RMU Core.
+  // Fetch source documents only if at least one new skill must be created.
+  const needsCreation = [...desired.keys()].some(identity => !existingByIdentity.has(identity));
+  const sources = needsCreation ? await rmuLanguageSkillSources() : {};
   const createData = [];
   let updated = 0;
   let cleared = 0;
@@ -587,7 +590,11 @@ async function syncCultureLanguagesForActorImpl(actor, { notify = false } = {}) 
       `MERP UI : ${culture.name} — ${result.desired} compétence(s) linguistique(s) synchronisée(s).`
     );
   }
-  console.log(`${MODULE_ID} | Langues de Culture Actor`, actor.name, result);
+  // Keep actual changes and explicitly requested diagnostics visible, but do
+  // not flood the startup console with successful no-op synchronizations.
+  if (notify || created.length || updated || cleared) {
+    console.log(`${MODULE_ID} | Langues de Culture Actor`, actor.name, result);
+  }
   return result;
 }
 

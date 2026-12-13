@@ -1,5 +1,14 @@
 # MERP-ui — Changelog
 
+## 2.2.3 — Bilingual coin compendium and Foundry V14 startup maintenance
+
+- Localize the six MERP coin Items, including their descriptions, on startup and content-language changes. Preserve canonical IDs, stack types, exchange rates, weights, quantities, images and custom edits.
+- Serialize coin localization with existing compendium maintenance; preserve pack locking and skip writes when nothing changes.
+- Use native Foundry V14 ForcedDeletion operators for obsolete identity flags and culture-rank localization metadata, with the V13 fallback retained (validated in 2.2.2).
+- Avoid reading RMU Core language templates when no skill needs to be created; suppress no-op synchronization logs.
+- Integrate both regression suites into existing CI commands. No changes to canonical source catalogues or tracked LevelDB packs.
+- See the [complete bilingual release notes](https://github.com/Blackbiji/merp-ui/releases/tag/v2.2.3).
+
 ## 2.2.1 — MERP coinage and completion of the Herutano
 
 - Add Meditative Healing from Treasure Companion (p. 80), the ninth Herutano candidate, with 23 bilingual spells and a new stable UUID. Six Base lists remain selectable; the old Self Healing surrogate is not restored.

@@ -1,3 +1,5 @@
+import { addForcedFieldDeletion } from "./document-update-operators.js";
+
 /**
  * MERP-UI — compact Race/Culture/Profession Items embedded in an Actor.
  * Full multilingual Age variants remain in the MERP-RMU Compendiums.
@@ -87,7 +89,7 @@ export async function compactCreatedActorIdentity(item) {
   if (!removals.length && !trimDescription) return { compacted: false };
   const changes = {};
   if (trimDescription) changes["system.description"] = "";
-  for (const key of removals) changes[`flags.${MODULE_ID}.-=${key}`] = null;
+  for (const key of removals) addForcedFieldDeletion(changes, `flags.${MODULE_ID}.${key}`);
   await item.update(changes, {
     render: false,
     merpUiCompendiumMaterialize: true,

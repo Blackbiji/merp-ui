@@ -1,3 +1,4 @@
+import { addForcedFieldDeletion } from "./document-update-operators.js";
 import { sameJsonValue, isAbsentDerivedItemAlias } from "./compendium-diff.js";
 import { loadModuleJson, invalidateModuleJson, moduleJsonCacheStats } from "./json-loader.js";
 /**
@@ -340,7 +341,7 @@ function metadataPatch(doc, source, sourceRecord, packName, language) {
     const sourceSystem = source.localizations?.[locale]?.system;
     if (Object.prototype.hasOwnProperty.call(currentSystem ?? {}, 'cultureRanks') &&
         !Object.prototype.hasOwnProperty.call(sourceSystem ?? {}, 'cultureRanks')) {
-      patch[`flags.${MODULE_ID}.compendiumLocalizations.${locale}.system.-=cultureRanks`] = null;
+      addForcedFieldDeletion(patch, `flags.${MODULE_ID}.compendiumLocalizations.${locale}.system.cultureRanks`);
     }
   }
   return patch;

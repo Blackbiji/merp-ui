@@ -1,0 +1,88 @@
+{
+  "key": "herb-barnaie",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "remedes-antidotes",
+  "document": {
+    "name": "Barnaié (Barn Clove)",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-barnaie",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 1,
+        "source": "Hands of the Healer, p. 88",
+        "sourceCode": "",
+        "sourceCost": "3 sp/dose",
+        "sourceCategory": "Remèdes & Antidotes",
+        "utilityGroups": [
+          "Remèdes & Antidotes"
+        ],
+        "poisonType": null,
+        "climateCode": "",
+        "localeCode": "S",
+        "regionCode": "",
+        "sourceVariants": [],
+        "sourceName": "Barnaié (Barn Clove)",
+        "sourceAliases": [
+          "Barn Clove"
+        ],
+        "rmUConversionStatus": "pending",
+        "sourceAddictionFactor": null,
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "88",
+          "editorialEnrichment": true
+        }
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "biome": "S",
+      "findDifficulty": "Routine",
+      "form": "Leaf",
+      "prep": "brew",
+      "season": "",
+      "cost": "3sp",
+      "notes": "<h3>Description botanique</h3><p>Herbe d’une trentaine de centimètres, aux feuilles dentelées traversées de veines jaunes. Les fleurs dorées et duveteuses deviennent grises avant de disperser leurs graines au vent.</p><h3>Habitat et recherche</h3><p>Dans les pâtures régulièrement broutées, sur les terres enrichies par le passage du bétail.</p><h3>Caractéristiques sensorielles</h3><p>Les fleurs présentent un parfum miellé ; le feuillage préparé est amer.</p><h3>Propriétés et usages</h3><p>La boisson traditionnelle atténue les nausées et vomissements (de 75 % dans MERP). Les feuilles souillées par le bétail peuvent au contraire aggraver ces troubles. La difficulté ICE « Common » est représentée provisoirement par Routine.</p><p>Données MERP historiques : conversion mécanique RMU et facteur d’accoutumance à valider par le Meneur. Aucun effet automatique n’est fourni.</p><p><em>Référence botanique : Hands of the Healer, p. 88. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>",
+      "addictionFactor": 0,
+      "effects": [],
+      "table": "",
+      "level": 0
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Barnaié (Barn Clove)",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Herbe d’une trentaine de centimètres, aux feuilles dentelées traversées de veines jaunes. Les fleurs dorées et duveteuses deviennent grises avant de disperser leurs graines au vent.</p><h3>Habitat et recherche</h3><p>Dans les pâtures régulièrement broutées, sur les terres enrichies par le passage du bétail.</p><h3>Caractéristiques sensorielles</h3><p>Les fleurs présentent un parfum miellé ; le feuillage préparé est amer.</p><h3>Propriétés et usages</h3><p>La boisson traditionnelle atténue les nausées et vomissements (de 75 % dans MERP). Les feuilles souillées par le bétail peuvent au contraire aggraver ces troubles. La difficulté ICE « Common » est représentée provisoirement par Routine.</p><p>Données MERP historiques : conversion mécanique RMU et facteur d’accoutumance à valider par le Meneur. Aucun effet automatique n’est fourni.</p><p><em>Référence botanique : Hands of the Healer, p. 88. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>"
+      }
+    },
+    "en": {
+      "name": "Barnaié (Barn Clove)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A herb about thirty centimetres tall with jagged, yellow-veined leaves. Its fuzzy golden flowers turn grey before dispersing their seeds on the wind.</p><h3>Habitat and gathering</h3><p>Seek regularly grazed pastures on ground enriched by livestock.</p><h3>Sensory characteristics</h3><p>The flowers smell of honey; the prepared foliage is bitter.</p><h3>Properties and uses</h3><p>The traditional drink alleviates nausea and vomiting (by 75% in MERP). Leaves fouled by livestock may instead aggravate these complaints. ICE’s “Common” finding difficulty is provisionally represented by Routine.</p><p>Legacy MERP data: RMU mechanical conversion and addiction factor remain subject to GM validation. No automated effect is provided.</p><p><em>Botanical reference: Hands of the Healer, p. 88. Undocumented identification, microhabitat and sensory details are editorial additions for play.</em></p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Remèdes & Antidotes"
+    ],
+    "en": [
+      "Remedies & Antidotes"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "remedes-antidotes"
+  ]
+}

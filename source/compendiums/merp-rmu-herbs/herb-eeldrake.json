@@ -1,0 +1,88 @@
+{
+  "key": "herb-eeldrake",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "soins",
+  "document": {
+    "name": "Herbe-Anguille (Eeldrake / Snakeweed)",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-eeldrake",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 1,
+        "source": "Hands of the Healer, p. 102",
+        "sourceCode": "",
+        "sourceCost": "5 gp/lb",
+        "sourceCategory": "Soins",
+        "utilityGroups": [
+          "Soins"
+        ],
+        "poisonType": null,
+        "climateCode": "",
+        "localeCode": "F",
+        "regionCode": "",
+        "sourceVariants": [],
+        "sourceName": "Eeldrake (Snakeweed)",
+        "sourceAliases": [
+          "Snakeweed"
+        ],
+        "rmUConversionStatus": "pending",
+        "sourceAddictionFactor": null,
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "102",
+          "editorialEnrichment": true
+        }
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 16,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "biome": "F",
+      "findDifficulty": "Medium",
+      "form": "Leaves",
+      "prep": "apply",
+      "season": "",
+      "cost": "5gp",
+      "notes": "<h3>Description botanique</h3><p>Plante aquatique aux longues feuilles en rubans ondulants, atteignant un mètre, dont les pointes échancrées évoquent une petite gueule. Elle est solidement enracinée.</p><h3>Habitat et recherche</h3><p>Dans les lacs froids d’altitude et les portions profondes des rivières où les racines peuvent s’ancrer.</p><h3>Caractéristiques sensorielles</h3><p>Les feuilles lisses et glissantes ont une odeur de végétation immergée ; elles ne doivent pas sécher pour l’usage en jeu.</p><h3>Propriétés et usages</h3><p>Les vapeurs préparées avec la plante encore humide favorisent la réparation des lésions musculaires. La plante sèche est inutile ; les vapeurs inhalées provoquent des vertiges et une désorientation. Le prix indiqué correspond à une livre.</p><p>Données MERP historiques : conversion mécanique RMU et facteur d’accoutumance à valider par le Meneur. Aucun effet automatique n’est fourni.</p><p><em>Référence botanique : Hands of the Healer, p. 102. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>",
+      "addictionFactor": 0,
+      "effects": [],
+      "table": "",
+      "level": 0
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Herbe-Anguille (Eeldrake / Snakeweed)",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Plante aquatique aux longues feuilles en rubans ondulants, atteignant un mètre, dont les pointes échancrées évoquent une petite gueule. Elle est solidement enracinée.</p><h3>Habitat et recherche</h3><p>Dans les lacs froids d’altitude et les portions profondes des rivières où les racines peuvent s’ancrer.</p><h3>Caractéristiques sensorielles</h3><p>Les feuilles lisses et glissantes ont une odeur de végétation immergée ; elles ne doivent pas sécher pour l’usage en jeu.</p><h3>Propriétés et usages</h3><p>Les vapeurs préparées avec la plante encore humide favorisent la réparation des lésions musculaires. La plante sèche est inutile ; les vapeurs inhalées provoquent des vertiges et une désorientation. Le prix indiqué correspond à une livre.</p><p>Données MERP historiques : conversion mécanique RMU et facteur d’accoutumance à valider par le Meneur. Aucun effet automatique n’est fourni.</p><p><em>Référence botanique : Hands of the Healer, p. 102. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>"
+      }
+    },
+    "en": {
+      "name": "Eeldrake (Snakeweed)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>An aquatic plant with waving ribbon-like leaves up to a metre long, their notched tips resembling little mouths. It is firmly rooted.</p><h3>Habitat and gathering</h3><p>Seek cold upland lakes and deeper river stretches where the roots can anchor.</p><h3>Sensory characteristics</h3><p>The smooth, slippery leaves smell of submerged greenery; they must not dry out for their in-game use.</p><h3>Properties and uses</h3><p>Vapour from the still-wet herb promotes recovery from muscular injuries. Dried material is ineffective; inhaled vapour causes dizziness and disorientation. The stated price is per pound.</p><p>Legacy MERP data: RMU mechanical conversion and addiction factor remain subject to GM validation. No automated effect is provided.</p><p><em>Botanical reference: Hands of the Healer, p. 102. Undocumented identification, microhabitat and sensory details are editorial additions for play.</em></p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Soins"
+    ],
+    "en": [
+      "Healing"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "soins"
+  ]
+}

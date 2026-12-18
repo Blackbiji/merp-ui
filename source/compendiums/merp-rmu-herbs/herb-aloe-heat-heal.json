@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "soins",
   "document": {
-    "name": "Aloe (Guérit-Brûlure / Heat-heal)",
+    "name": "Aloe (Baume Brûlant / Heat-heal)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,7 +14,7 @@
       "merp-ui": {
         "key": "herb-aloe-heat-heal",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
+        "contentVersion": 2,
         "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
         "sourceCode": "t-H-4-U",
         "sourceCost": "5bp",
@@ -28,7 +28,12 @@
         "localeCode": "H",
         "regionCode": "U",
         "sourceVariants": [],
-        "sourceName": "Aloe (Heat-heal)"
+        "sourceName": "Aloe (Heat-heal)",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "84",
+          "editorialEnrichment": true
+        }
       }
     },
     "system": {
@@ -44,7 +49,7 @@
       "prep": "apply",
       "season": "",
       "cost": "5bp",
-      "notes": "<p>Les herboristes recherchent cette ressource dans les landes et les broussailles, principalement en climat tempéré frais. Sa présence est documentée dans plusieurs régions d’Endor.</p><p>La pulpe extraite des feuilles est étalée sur les brûlures ou sur de petites coupures. Elle double la vitesse naturelle de guérison de ces lésions et, lorsqu&#x27;il s&#x27;agit de brûlures, restaure également environ cinq points de vie. Sa simplicité d&#x27;application explique l&#x27;intérêt de cette préparation pour les voyageurs qui ne disposent pas de soins spécialisés.</p>",
+      "notes": "<h3>Description botanique</h3><p>Rosette de feuilles charnues et pointues, vertes tachées de blanc, renfermant une pulpe translucide et visqueuse. La plante donne des fleurs jaunes.</p><h3>Habitat et recherche</h3><p>Dans les broussailles sèches et les pentes pierreuses ensoleillées des régions méridionales ; plus au nord, dans les jardins abrités où elle est cultivée.</p><h3>Caractéristiques sensorielles</h3><p>La pulpe fraîche a une faible odeur végétale ; elle est épaisse et glissante au toucher.</p><h3>Propriétés et usages</h3><p>La pulpe extraite des feuilles est étalée sur les brûlures ou sur de petites coupures. Elle double la vitesse naturelle de guérison de ces lésions et, lorsqu&#x27;il s&#x27;agit de brûlures, restaure également environ cinq points de vie. Sa simplicité d&#x27;application explique l&#x27;intérêt de cette préparation pour les voyageurs qui ne disposent pas de soins spécialisés.</p><p><em>Référence botanique : Hands of the Healer, p. 84. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -53,15 +58,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Aloe (Guérit-Brûlure / Heat-heal)",
+      "name": "Aloe (Baume Brûlant / Heat-heal)",
       "system": {
-        "notes": "<p>Les herboristes recherchent cette ressource dans les landes et les broussailles, principalement en climat tempéré frais. Sa présence est documentée dans plusieurs régions d’Endor.</p><p>La pulpe extraite des feuilles est étalée sur les brûlures ou sur de petites coupures. Elle double la vitesse naturelle de guérison de ces lésions et, lorsqu&#x27;il s&#x27;agit de brûlures, restaure également environ cinq points de vie. Sa simplicité d&#x27;application explique l&#x27;intérêt de cette préparation pour les voyageurs qui ne disposent pas de soins spécialisés.</p>"
+        "notes": "<h3>Description botanique</h3><p>Rosette de feuilles charnues et pointues, vertes tachées de blanc, renfermant une pulpe translucide et visqueuse. La plante donne des fleurs jaunes.</p><h3>Habitat et recherche</h3><p>Dans les broussailles sèches et les pentes pierreuses ensoleillées des régions méridionales ; plus au nord, dans les jardins abrités où elle est cultivée.</p><h3>Caractéristiques sensorielles</h3><p>La pulpe fraîche a une faible odeur végétale ; elle est épaisse et glissante au toucher.</p><h3>Propriétés et usages</h3><p>La pulpe extraite des feuilles est étalée sur les brûlures ou sur de petites coupures. Elle double la vitesse naturelle de guérison de ces lésions et, lorsqu&#x27;il s&#x27;agit de brûlures, restaure également environ cinq points de vie. Sa simplicité d&#x27;application explique l&#x27;intérêt de cette préparation pour les voyageurs qui ne disposent pas de soins spécialisés.</p><p><em>Référence botanique : Hands of the Healer, p. 84. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>"
       }
     },
     "en": {
       "name": "Aloe (Heat-heal)",
       "system": {
-        "notes": "<p>This leaf is found chiefly in cool temperate climates, especially in heaths, scrublands, and moors, and is best known throughout Endor. Even in suitable terrain, it remains of medium difficulty to find.</p><p>The pulp extracted from the leaves is spread over burns or minor cuts. It doubles the natural healing rate of these injuries and additionally restores about five concussion hits when used on burns. Its straightforward application makes it useful to travellers with no access to specialised care.</p>"
+        "notes": "<h3>Botanical description</h3><p>A rosette of pointed, fleshy green leaves marked with white, enclosing a sticky, translucent pulp. The plant bears yellow flowers.</p><h3>Habitat and gathering</h3><p>Seek dry scrub and sunny stony slopes in southern lands; farther north, look in sheltered gardens where it is cultivated.</p><h3>Sensory characteristics</h3><p>Fresh pulp has a faint green scent and a thick, slippery texture.</p><h3>Properties and uses</h3><p>The pulp extracted from the leaves is spread over burns or minor cuts. It doubles the natural healing rate of these injuries and additionally restores about five concussion hits when used on burns. Its straightforward application makes it useful to travellers with no access to specialised care.</p><p><em>Botanical reference: Hands of the Healer, p. 84. Undocumented identification, microhabitat and sensory details are editorial additions for play.</em></p>"
       }
     }
   },

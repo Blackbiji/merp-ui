@@ -1,0 +1,88 @@
+{
+  "key": "herb-goldenmint",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "remedes-antidotes",
+  "document": {
+    "name": "Menthe Dorée (Goldenmint / Goldensap)",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-goldenmint",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 1,
+        "source": "Hands of the Healer, p. 107",
+        "sourceCode": "",
+        "sourceCost": "2 gp/dose",
+        "sourceCategory": "Remèdes & Antidotes",
+        "utilityGroups": [
+          "Remèdes & Antidotes"
+        ],
+        "poisonType": null,
+        "climateCode": "",
+        "localeCode": "S",
+        "regionCode": "",
+        "sourceVariants": [],
+        "sourceName": "Goldenmint (Goldensap)",
+        "sourceAliases": [
+          "Goldensap"
+        ],
+        "rmUConversionStatus": "pending",
+        "sourceAddictionFactor": null,
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "107",
+          "editorialEnrichment": true
+        }
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "biome": "S",
+      "findDifficulty": "Light",
+      "form": "Leaf",
+      "prep": "brew",
+      "season": "",
+      "cost": "2gp",
+      "notes": "<h3>Description botanique</h3><p>Herbe à tige fine atteignant soixante centimètres ; petites feuilles piriformes et dentées, accompagnées de discrètes fleurs jaunes.</p><h3>Habitat et recherche</h3><p>Dans les prairies rases, les clairières et les jardins frais, sur une terre meuble à demi ensoleillée.</p><h3>Caractéristiques sensorielles</h3><p>Un parfum de menthe doux et floral se dégage dès que les feuilles sont froissées.</p><h3>Propriétés et usages</h3><p>La préparation traditionnelle atténue la douleur sans guérir la blessure qui la provoque. Une préparation inadaptée ne laisse qu’un arrière-goût de menthe, sans effet antalgique.</p><p>Données MERP historiques : conversion mécanique RMU et facteur d’accoutumance à valider par le Meneur. Aucun effet automatique n’est fourni.</p><p><em>Référence botanique : Hands of the Healer, p. 107. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>",
+      "addictionFactor": 0,
+      "effects": [],
+      "table": "",
+      "level": 0
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Menthe Dorée (Goldenmint / Goldensap)",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Herbe à tige fine atteignant soixante centimètres ; petites feuilles piriformes et dentées, accompagnées de discrètes fleurs jaunes.</p><h3>Habitat et recherche</h3><p>Dans les prairies rases, les clairières et les jardins frais, sur une terre meuble à demi ensoleillée.</p><h3>Caractéristiques sensorielles</h3><p>Un parfum de menthe doux et floral se dégage dès que les feuilles sont froissées.</p><h3>Propriétés et usages</h3><p>La préparation traditionnelle atténue la douleur sans guérir la blessure qui la provoque. Une préparation inadaptée ne laisse qu’un arrière-goût de menthe, sans effet antalgique.</p><p>Données MERP historiques : conversion mécanique RMU et facteur d’accoutumance à valider par le Meneur. Aucun effet automatique n’est fourni.</p><p><em>Référence botanique : Hands of the Healer, p. 107. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>"
+      }
+    },
+    "en": {
+      "name": "Goldenmint (Goldensap)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A slender herb reaching sixty centimetres, with small pear-shaped, toothed leaves and inconspicuous yellow flowers.</p><h3>Habitat and gathering</h3><p>Seek short-grass meadows, clearings and cool gardens on loose soil in partial sunlight.</p><h3>Sensory characteristics</h3><p>Crushed leaves release a mild, floral mint fragrance.</p><h3>Properties and uses</h3><p>The traditional preparation eases pain without healing the underlying injury. Improper preparation leaves a minty aftertaste but no analgesic effect.</p><p>Legacy MERP data: RMU mechanical conversion and addiction factor remain subject to GM validation. No automated effect is provided.</p><p><em>Botanical reference: Hands of the Healer, p. 107. Undocumented identification, microhabitat and sensory details are editorial additions for play.</em></p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Remèdes & Antidotes"
+    ],
+    "en": [
+      "Remedies & Antidotes"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "remedes-antidotes"
+  ]
+}

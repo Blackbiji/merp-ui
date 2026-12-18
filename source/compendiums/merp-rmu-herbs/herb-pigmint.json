@@ -1,0 +1,88 @@
+{
+  "key": "herb-pigmint",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "remedes-antidotes",
+  "document": {
+    "name": "Menthe aux Porcs (Pigmint / Swinetreat)",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-pigmint",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 1,
+        "source": "Hands of the Healer, p. 129",
+        "sourceCode": "",
+        "sourceCost": "9 sp/dose",
+        "sourceCategory": "Remèdes & Antidotes",
+        "utilityGroups": [
+          "Remèdes & Antidotes"
+        ],
+        "poisonType": null,
+        "climateCode": "",
+        "localeCode": "S",
+        "regionCode": "",
+        "sourceVariants": [],
+        "sourceName": "Pigmint (Swinetreat)",
+        "sourceAliases": [
+          "Swinetreat"
+        ],
+        "rmUConversionStatus": "pending",
+        "sourceAddictionFactor": null,
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "129",
+          "editorialEnrichment": true
+        }
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "biome": "S",
+      "findDifficulty": "Light",
+      "form": "Leaf",
+      "prep": "brew",
+      "season": "",
+      "cost": "9sp",
+      "notes": "<h3>Description botanique</h3><p>Grande herbe ramifiée pouvant atteindre un mètre vingt, aux feuilles ovales pointues et dentées.</p><h3>Habitat et recherche</h3><p>Dans les prairies en bordure des bois, les haies des fermes et autour des enclos à porcs.</p><h3>Caractéristiques sensorielles</h3><p>Les feuilles froissées dégagent une puissante senteur de menthe qui persiste longtemps.</p><h3>Propriétés et usages</h3><p>La boisson provoque une sensation de froid et sert traditionnellement à faire tomber la fièvre. Elle peut aussi tirer un personnage du coma causé par le poison Klytun. Les porcs en raffolent et ne subissent pas ces effets.</p><p>Données MERP historiques : conversion mécanique RMU et facteur d’accoutumance à valider par le Meneur. Aucun effet automatique n’est fourni.</p><p><em>Référence botanique : Hands of the Healer, p. 129. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>",
+      "addictionFactor": 0,
+      "effects": [],
+      "table": "",
+      "level": 0
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Menthe aux Porcs (Pigmint / Swinetreat)",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Grande herbe ramifiée pouvant atteindre un mètre vingt, aux feuilles ovales pointues et dentées.</p><h3>Habitat et recherche</h3><p>Dans les prairies en bordure des bois, les haies des fermes et autour des enclos à porcs.</p><h3>Caractéristiques sensorielles</h3><p>Les feuilles froissées dégagent une puissante senteur de menthe qui persiste longtemps.</p><h3>Propriétés et usages</h3><p>La boisson provoque une sensation de froid et sert traditionnellement à faire tomber la fièvre. Elle peut aussi tirer un personnage du coma causé par le poison Klytun. Les porcs en raffolent et ne subissent pas ces effets.</p><p>Données MERP historiques : conversion mécanique RMU et facteur d’accoutumance à valider par le Meneur. Aucun effet automatique n’est fourni.</p><p><em>Référence botanique : Hands of the Healer, p. 129. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>"
+      }
+    },
+    "en": {
+      "name": "Pigmint (Swinetreat)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A tall, branching herb reaching one metre twenty, with pointed, toothed oval leaves.</p><h3>Habitat and gathering</h3><p>Seek meadows at woodland margins, farm hedges and ground around pig pens.</p><h3>Sensory characteristics</h3><p>Bruised leaves release a strong, lingering mint scent.</p><h3>Properties and uses</h3><p>The drink causes a sensation of cold and is traditionally used to break fevers. It can also rouse a character from a coma caused by Klytun poison. Pigs relish it and are unaffected by these properties.</p><p>Legacy MERP data: RMU mechanical conversion and addiction factor remain subject to GM validation. No automated effect is provided.</p><p><em>Botanical reference: Hands of the Healer, p. 129. Undocumented identification, microhabitat and sensory details are editorial additions for play.</em></p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Remèdes & Antidotes"
+    ],
+    "en": [
+      "Remedies & Antidotes"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "remedes-antidotes"
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "key": "herb-arroweed",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "soins",
+  "document": {
+    "name": "Herbe-Flèche (Arroweed / Nura)",
+    "type": "herb",
+    "img": "icons/consumables/nuts/chestnut-roasted-brown-white.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-arroweed",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 1,
+        "source": "Hands of the Healer, p. 86",
+        "sourceCode": "",
+        "sourceCost": "1 gp/dose",
+        "sourceCategory": "Soins",
+        "utilityGroups": [
+          "Soins"
+        ],
+        "poisonType": null,
+        "climateCode": "",
+        "localeCode": "S",
+        "regionCode": "",
+        "sourceVariants": [],
+        "sourceName": "Arroweed (Nura)",
+        "sourceAliases": [
+          "Nura"
+        ],
+        "rmUConversionStatus": "pending",
+        "sourceAddictionFactor": null,
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "86",
+          "editorialEnrichment": true
+        }
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "biome": "S",
+      "findDifficulty": "Medium",
+      "form": "Seed",
+      "prep": "ingest",
+      "season": "",
+      "cost": "1gp",
+      "notes": "<h3>Description botanique</h3><p>Herbe haute d’une soixantaine de centimètres aux tiges droites comme des flèches, avec des feuilles basales pointues et dentelées. Ses fleurs rouges en forme de flamme donnent des gousses brunes contenant de grosses graines noires.</p><h3>Habitat et recherche</h3><p>Dans les prairies bien drainées, aux lisières herbeuses, sur les talus et le long des sentiers ouverts.</p><h3>Caractéristiques sensorielles</h3><p>La fleur a une note poivrée ; les graines sèches évoquent le grain.</p><h3>Propriétés et usages</h3><p>Les graines mûres restaurent immédiatement 1 à 3 points de vie dans les règles MERP d’origine. Elles gardent leurs propriétés plusieurs mois, jusqu’à leur dessèchement.</p><p>Données MERP historiques : conversion mécanique RMU et facteur d’accoutumance à valider par le Meneur. Aucun effet automatique n’est fourni.</p><p><em>Référence botanique : Hands of the Healer, p. 86. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>",
+      "addictionFactor": 0,
+      "effects": [],
+      "table": "",
+      "level": 0
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Herbe-Flèche (Arroweed / Nura)",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Herbe haute d’une soixantaine de centimètres aux tiges droites comme des flèches, avec des feuilles basales pointues et dentelées. Ses fleurs rouges en forme de flamme donnent des gousses brunes contenant de grosses graines noires.</p><h3>Habitat et recherche</h3><p>Dans les prairies bien drainées, aux lisières herbeuses, sur les talus et le long des sentiers ouverts.</p><h3>Caractéristiques sensorielles</h3><p>La fleur a une note poivrée ; les graines sèches évoquent le grain.</p><h3>Propriétés et usages</h3><p>Les graines mûres restaurent immédiatement 1 à 3 points de vie dans les règles MERP d’origine. Elles gardent leurs propriétés plusieurs mois, jusqu’à leur dessèchement.</p><p>Données MERP historiques : conversion mécanique RMU et facteur d’accoutumance à valider par le Meneur. Aucun effet automatique n’est fourni.</p><p><em>Référence botanique : Hands of the Healer, p. 86. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>"
+      }
+    },
+    "en": {
+      "name": "Arroweed (Nura)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A herb about sixty centimetres tall, with arrow-straight stems and pointed, jagged basal leaves. Flame-shaped red flowers give way to brown pods containing large black seeds.</p><h3>Habitat and gathering</h3><p>Seek well-drained grassland, grassy woodland edges, banks and open tracks.</p><h3>Sensory characteristics</h3><p>The flower has a peppery note; the dry seeds recall grain.</p><h3>Properties and uses</h3><p>Ripe seeds immediately restore 1–3 hits under the original MERP rules. They retain their properties for several months, until they dry out.</p><p>Legacy MERP data: RMU mechanical conversion and addiction factor remain subject to GM validation. No automated effect is provided.</p><p><em>Botanical reference: Hands of the Healer, p. 86. Undocumented identification, microhabitat and sensory details are editorial additions for play.</em></p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Soins"
+    ],
+    "en": [
+      "Healing"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "soins"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "key": "herb-arkasu",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "soins",
+  "document": {
+    "name": "Arkasu (Baume universel / All-heal)",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-arkasu",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 1,
+        "source": "Hands of the Healer, p. 85",
+        "sourceCode": "",
+        "sourceCost": "3 gp/dose; 35 gp/jar",
+        "sourceCategory": "Soins",
+        "utilityGroups": [
+          "Soins"
+        ],
+        "poisonType": null,
+        "climateCode": "",
+        "localeCode": "",
+        "regionCode": "",
+        "sourceVariants": [],
+        "sourceName": "Arkasu (All-heal / Mrim / Rune Salve)",
+        "sourceAliases": [
+          "All-heal",
+          "Mrim",
+          "Rune Salve"
+        ],
+        "rmUConversionStatus": "pending",
+        "sourceAddictionFactor": null,
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "85",
+          "editorialEnrichment": true
+        }
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "biome": "",
+      "findDifficulty": "Medium",
+      "form": "Mixture",
+      "prep": "apply",
+      "season": "",
+      "cost": "3gp",
+      "notes": "<h3>Description botanique</h3><p>Onguent pâle et onctueux, non issu d’une plante unique. Conservé dans un petit pot fermé, il peut garder ses qualités pendant plusieurs mois.</p><h3>Habitat et recherche</h3><p>Chez les herboristes et apothicaires connaissant cette spécialité ; certains de ses ingrédients sont obtenus par le commerce. Il ne se récolte pas dans la nature sous cette forme.</p><h3>Caractéristiques sensorielles</h3><p>L’onguent est lisse et huileux, avec un parfum herbacé et balsamique.</p><h3>Propriétés et usages</h3><p>L’onguent traditionnel restaure 2 à 12 points de vie et accélère la cicatrisation des plaies ouvertes dans MERP. Il engourdit la peau et soulage les douleurs légères. Le prix annoncé est celui d’une dose ; la difficulté concerne l’obtention de la préparation, non la récolte. Attention aux contrefaçons.</p><p>Données MERP historiques : conversion mécanique RMU et facteur d’accoutumance à valider par le Meneur. Aucun effet automatique n’est fourni.</p><p><em>Référence botanique : Hands of the Healer, p. 85. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>",
+      "addictionFactor": 0,
+      "effects": [],
+      "table": "",
+      "level": 0
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Arkasu (Baume universel / All-heal)",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Onguent pâle et onctueux, non issu d’une plante unique. Conservé dans un petit pot fermé, il peut garder ses qualités pendant plusieurs mois.</p><h3>Habitat et recherche</h3><p>Chez les herboristes et apothicaires connaissant cette spécialité ; certains de ses ingrédients sont obtenus par le commerce. Il ne se récolte pas dans la nature sous cette forme.</p><h3>Caractéristiques sensorielles</h3><p>L’onguent est lisse et huileux, avec un parfum herbacé et balsamique.</p><h3>Propriétés et usages</h3><p>L’onguent traditionnel restaure 2 à 12 points de vie et accélère la cicatrisation des plaies ouvertes dans MERP. Il engourdit la peau et soulage les douleurs légères. Le prix annoncé est celui d’une dose ; la difficulté concerne l’obtention de la préparation, non la récolte. Attention aux contrefaçons.</p><p>Données MERP historiques : conversion mécanique RMU et facteur d’accoutumance à valider par le Meneur. Aucun effet automatique n’est fourni.</p><p><em>Référence botanique : Hands of the Healer, p. 85. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>"
+      }
+    },
+    "en": {
+      "name": "Arkasu (All-heal / Mrim / Rune Salve)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A pale, creamy ointment rather than a single plant. Kept in a small sealed jar, it may retain its qualities for several months.</p><h3>Habitat and gathering</h3><p>Seek herbalists and apothecaries familiar with this speciality; some ingredients are obtained through trade. It cannot be gathered in the wild in this form.</p><h3>Sensory characteristics</h3><p>The ointment is smooth and oily, with an herbal, balsamic fragrance.</p><h3>Properties and uses</h3><p>The traditional salve restores 2–12 hits and speeds the healing of open wounds in MERP. It numbs the skin and eases minor aches. The listed price is per dose; the difficulty concerns obtaining the preparation, not gathering it. Beware of counterfeits.</p><p>Legacy MERP data: RMU mechanical conversion and addiction factor remain subject to GM validation. No automated effect is provided.</p><p><em>Botanical reference: Hands of the Healer, p. 85. Undocumented identification, microhabitat and sensory details are editorial additions for play.</em></p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Soins"
+    ],
+    "en": [
+      "Healing"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "soins"
+  ]
+}

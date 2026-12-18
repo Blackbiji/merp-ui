@@ -14,7 +14,7 @@
       "merp-ui": {
         "key": "herb-menelar",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
+        "contentVersion": 2,
         "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
         "sourceCode": "f-C-5-N",
         "sourceCost": "65gp",
@@ -37,7 +37,12 @@
             "effect": "La décoction des cônes est traditionnellement employée pour combattre les infections."
           }
         ],
-        "sourceName": "Menelar"
+        "sourceName": "Menelar",
+        "botanicalReference": {
+          "work": null,
+          "printedPages": null,
+          "editorialEnrichment": true
+        }
       }
     },
     "system": {
@@ -53,7 +58,7 @@
       "prep": "brew",
       "season": "",
       "cost": "65gp",
-      "notes": "<p>Le Menelar se récolte dans les forêts de conifères des contrées glaciales du nord d’Endor. Ce sont ses cônes qui sont recherchés. La plante demeure difficile à trouver au sein de ces boisements.</p><p>Les cônes sont employés en <strong>décoction</strong>. Ils fournissent un <strong>antidote de niveau 7 contre les poisons circulatoires</strong> et sont également utilisés dans les traditions médicinales pour combattre les infections. Ces deux propriétés relèvent du même remède, sans que la source précise un bonus chiffré pour son action contre les infections.</p>",
+      "notes": "<h3>Description botanique</h3><p>Conifère élancé à ramure dense, aux aiguilles courtes bleu-vert et aux petits cônes serrés d’un brun roux.</p><h3>Habitat et recherche</h3><p>Dans les anciennes forêts de conifères du Nord, sur les pentes rocheuses et froides protégées des avalanches.</p><h3>Caractéristiques sensorielles</h3><p>Aiguilles et cônes évoquent la résine fraîche et le baume de pin.</p><h3>Propriétés et usages</h3><p>Les cônes sont employés en <strong>décoction</strong>. Ils fournissent un <strong>antidote de niveau 7 contre les poisons circulatoires</strong> et sont également utilisés dans les traditions médicinales pour combattre les infections. Ces deux propriétés relèvent du même remède, sans que la source précise un bonus chiffré pour son action contre les infections.</p><p><em>Description et détails sensoriels originaux pour MERP-UI, cohérents avec l’habitat du catalogue.</em></p>",
       "addictionFactor": 4,
       "effects": [],
       "table": "",
@@ -64,13 +69,13 @@
     "fr": {
       "name": "Menelar",
       "system": {
-        "notes": "<p>Le Menelar se récolte dans les forêts de conifères des contrées glaciales du nord d’Endor. Ce sont ses cônes qui sont recherchés. La plante demeure difficile à trouver au sein de ces boisements.</p><p>Les cônes sont employés en <strong>décoction</strong>. Ils fournissent un <strong>antidote de niveau 7 contre les poisons circulatoires</strong> et sont également utilisés dans les traditions médicinales pour combattre les infections. Ces deux propriétés relèvent du même remède, sans que la source précise un bonus chiffré pour son action contre les infections.</p>"
+        "notes": "<h3>Description botanique</h3><p>Conifère élancé à ramure dense, aux aiguilles courtes bleu-vert et aux petits cônes serrés d’un brun roux.</p><h3>Habitat et recherche</h3><p>Dans les anciennes forêts de conifères du Nord, sur les pentes rocheuses et froides protégées des avalanches.</p><h3>Caractéristiques sensorielles</h3><p>Aiguilles et cônes évoquent la résine fraîche et le baume de pin.</p><h3>Propriétés et usages</h3><p>Les cônes sont employés en <strong>décoction</strong>. Ils fournissent un <strong>antidote de niveau 7 contre les poisons circulatoires</strong> et sont également utilisés dans les traditions médicinales pour combattre les infections. Ces deux propriétés relèvent du même remède, sans que la source précise un bonus chiffré pour son action contre les infections.</p><p><em>Description et détails sensoriels originaux pour MERP-UI, cohérents avec l’habitat du catalogue.</em></p>"
       }
     },
     "en": {
       "name": "Menelar",
       "system": {
-        "notes": "<p>Menelar is gathered in the conifer forests of the frozen northern regions of Endor. Its cones are the useful part of the plant and are hard to find in these woodlands.</p><p>A <strong>decoction of the cones</strong> provides a <strong>level 7 antidote to circulatory poisons</strong>. The same preparation is traditionally used to fight infections. The source records this additional medicinal use without specifying a numerical bonus against infection.</p>"
+        "notes": "<h3>Botanical description</h3><p>A slender conifer with dense branches, short blue-green needles and compact russet cones.</p><h3>Habitat and gathering</h3><p>Seek old northern conifer woods, on cold rocky slopes sheltered from avalanches.</p><h3>Sensory characteristics</h3><p>Needles and cones recall fresh resin and pine balsam.</p><h3>Properties and uses</h3><p>A <strong>decoction of the cones</strong> provides a <strong>level 7 antidote to circulatory poisons</strong>. The same preparation is traditionally used to fight infections. The source records this additional medicinal use without specifying a numerical bonus against infection.</p><p><em>Original MERP-UI botanical and sensory details, consistent with the catalogue habitat.</em></p>"
       }
     }
   },

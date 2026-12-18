@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "remedes-antidotes",
   "document": {
-    "name": "Athelas (Feuille-du-Roi / Kings Foil)",
+    "name": "Athelas (Feuille des Rois / Kings Foil)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,7 +14,7 @@
       "merp-ui": {
         "key": "herb-athelas-kings-foil",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
+        "contentVersion": 2,
         "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
         "sourceCode": "m-C-5-W",
         "sourceCost": "300gp",
@@ -27,7 +27,12 @@
         "localeCode": "C",
         "regionCode": "W",
         "sourceVariants": [],
-        "sourceName": "Athelas (Kings Foil)"
+        "sourceName": "Athelas (Kings Foil)",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "87",
+          "editorialEnrichment": true
+        }
       }
     },
     "system": {
@@ -43,7 +48,7 @@
       "prep": "brew",
       "season": "",
       "cost": "300gp",
-      "notes": "<p>L’Athelas, connue sous le nom de Feuille-du-Roi (<em>Kings Foil</em>), se trouve notamment dans les forêts de conifères de l’ouest d’Endor, en climat tempéré doux. Ses feuilles, difficiles à récolter, sont préparées en infusion ou en décoction.</p><p>Cette plante peut <strong>favoriser la guérison de presque toute affection chez un patient encore vivant</strong>. Son efficacité dépend du savoir et des capacités du guérisseur ; elle atteint sa pleine puissance lorsqu’elle est employée par un <strong>roi légitime</strong>. L’Athelas <strong>ne ressuscite pas les morts</strong>. La fiche lui attribue également un risque de dépendance en cas d’utilisations répétées.</p>",
+      "notes": "<h3>Description botanique</h3><p>Petite herbe aux feuilles vert tendre parcourues de fines nervures et aux fleurs blanches parfumées, présentes une grande partie de l’année.</p><h3>Habitat et recherche</h3><p>Chercher au pied des vieux murs, dans l’humus à demi ombragé des anciens jardins et des ruines númenóréennes.</p><h3>Caractéristiques sensorielles</h3><p>Une senteur fraîche et lumineuse, évoquant les agrumes et la terre après la pluie, se dégage des feuilles froissées.</p><h3>Propriétés et usages</h3><p>Cette plante peut <strong>favoriser la guérison de presque toute affection chez un patient encore vivant</strong>. Son efficacité dépend du savoir et des capacités du guérisseur ; elle atteint sa pleine puissance lorsqu’elle est employée par un <strong>roi légitime</strong>. L’Athelas <strong>ne ressuscite pas les morts</strong>. La fiche lui attribue également un risque de dépendance en cas d’utilisations répétées.</p><p><em>Référence botanique : Hands of the Healer, p. 87. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>",
       "addictionFactor": 20,
       "effects": [],
       "table": "",
@@ -52,15 +57,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Athelas (Feuille-du-Roi / Kings Foil)",
+      "name": "Athelas (Feuille des Rois / Kings Foil)",
       "system": {
-        "notes": "<p>L’Athelas, connue sous le nom de Feuille-du-Roi (<em>Kings Foil</em>), se trouve notamment dans les forêts de conifères de l’ouest d’Endor, en climat tempéré doux. Ses feuilles, difficiles à récolter, sont préparées en infusion ou en décoction.</p><p>Cette plante peut <strong>favoriser la guérison de presque toute affection chez un patient encore vivant</strong>. Son efficacité dépend du savoir et des capacités du guérisseur ; elle atteint sa pleine puissance lorsqu’elle est employée par un <strong>roi légitime</strong>. L’Athelas <strong>ne ressuscite pas les morts</strong>. La fiche lui attribue également un risque de dépendance en cas d’utilisations répétées.</p>"
+        "notes": "<h3>Description botanique</h3><p>Petite herbe aux feuilles vert tendre parcourues de fines nervures et aux fleurs blanches parfumées, présentes une grande partie de l’année.</p><h3>Habitat et recherche</h3><p>Chercher au pied des vieux murs, dans l’humus à demi ombragé des anciens jardins et des ruines númenóréennes.</p><h3>Caractéristiques sensorielles</h3><p>Une senteur fraîche et lumineuse, évoquant les agrumes et la terre après la pluie, se dégage des feuilles froissées.</p><h3>Propriétés et usages</h3><p>Cette plante peut <strong>favoriser la guérison de presque toute affection chez un patient encore vivant</strong>. Son efficacité dépend du savoir et des capacités du guérisseur ; elle atteint sa pleine puissance lorsqu’elle est employée par un <strong>roi légitime</strong>. L’Athelas <strong>ne ressuscite pas les morts</strong>. La fiche lui attribue également un risque de dépendance en cas d’utilisations répétées.</p><p><em>Référence botanique : Hands of the Healer, p. 87. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>"
       }
     },
     "en": {
       "name": "Athelas (Kings Foil)",
       "system": {
-        "notes": "<p>Athelas, known as <em>Kings Foil</em>, is found notably in the conifer forests of western Endor, in mild temperate climates. Its leaves are hard to gather and are prepared as an infusion or decoction.</p><p>The herb can <strong>aid recovery from almost any affliction while the patient is still alive</strong>. Its effectiveness depends upon the healer’s knowledge and skill, reaching its fullest power in the hands of a <strong>rightful king</strong>. Athelas <strong>cannot bring the dead back to life</strong>. The entry also records a risk of dependence from repeated use.</p>"
+        "notes": "<h3>Botanical description</h3><p>A small herb with tender green, finely veined leaves and fragrant white flowers borne through much of the year.</p><h3>Habitat and gathering</h3><p>Look at the foot of old walls, in the half-shaded humus of former gardens and Númenórean ruins.</p><h3>Sensory characteristics</h3><p>Crushed leaves release a bright, fresh fragrance reminiscent of citrus and earth after rain.</p><h3>Properties and uses</h3><p>The herb can <strong>aid recovery from almost any affliction while the patient is still alive</strong>. Its effectiveness depends upon the healer’s knowledge and skill, reaching its fullest power in the hands of a <strong>rightful king</strong>. Athelas <strong>cannot bring the dead back to life</strong>. The entry also records a risk of dependence from repeated use.</p><p><em>Botanical reference: Hands of the Healer, p. 87. Undocumented identification, microhabitat and sensory details are editorial additions for play.</em></p>"
       }
     }
   },

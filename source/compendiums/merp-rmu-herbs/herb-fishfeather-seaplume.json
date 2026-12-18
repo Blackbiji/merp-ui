@@ -14,25 +14,42 @@
       "merp-ui": {
         "key": "herb-fishfeather-seaplume",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 2,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "t-F-4-U",
-        "sourceCost": "3gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 104–105",
+        "sourceCode": "",
+        "sourceCost": "3 gp/dose",
         "sourceCategory": "Soins",
         "utilityGroups": [
           "Soins",
           "Récupération"
         ],
         "poisonType": null,
-        "climateCode": "t",
+        "climateCode": "",
         "localeCode": "F",
-        "regionCode": "U",
+        "regionCode": "",
         "sourceVariants": [],
         "sourceName": "Fishfeather (Seaplume)",
         "botanicalReference": {
           "work": "Hands of the Healer",
-          "printedPages": "104",
+          "printedPages": "104–105",
           "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "104–105",
+          "names": {
+            "fr": "S. Aerbess ; Q. Earquessi ; Seaplume",
+            "en": "S. Aerbess; Q. Earquessi; Seaplume"
+          },
+          "type": {
+            "fr": "Récupération des points de vie",
+            "en": "Concussion relief"
+          },
+          "originalReferences": "LOR",
+          "cost": {
+            "fr": "3 po/dose",
+            "en": "3 gp/dose"
+          },
+          "findDifficulty": "Medium"
         }
       }
     },
@@ -49,8 +66,8 @@
       "prep": "ingest",
       "season": "",
       "cost": "3gp",
-      "notes": "<h3>Description botanique</h3><p>Herbe aquatique enracinée dont les feuilles brunes, divisées comme des plumes, portent des stries noires médianes et une marque blanche à leur extrémité.</p><h3>Habitat et recherche</h3><p>Sous la surface des mares peu profondes, dans les bras morts et les anses d’eau douce dépourvues de courant violent.</p><h3>Caractéristiques sensorielles</h3><p>Les feuilles humides ont une saveur végétale douce et une senteur d’eau claire.</p><h3>Propriétés et usages</h3><p>Les feuilles de Plume-de-Poisson sont consommées pour restaurer 1 à 4 points de vie. Elles peuvent être conservées un mois à condition de rester humides ; leur dessèchement compromet leur efficacité. Ce remède modeste intéresse surtout les voyageurs capables de se ravitailler régulièrement près de l&#x27;eau douce.</p><p><em>Référence botanique : Hands of the Healer, p. 104. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>",
-      "addictionFactor": 3,
+      "notes": "<h3>Description botanique</h3><p>Herbe aquatique enracinée dont les feuilles brunes, divisées comme des plumes, portent des stries noires médianes et une marque blanche à leur extrémité.</p><p><strong>Noms savants et autres noms :</strong> S. Aerbess ; Q. Earquessi ; Seaplume</p><h3>Habitat et recherche</h3><p>Sous la surface des mares peu profondes, dans les bras morts et les anses d’eau douce dépourvues de courant violent.</p><h3>Caractéristiques sensorielles</h3><p>Les feuilles humides ont une saveur végétale douce et une senteur d’eau claire.</p><h3>Propriétés et usages</h3><p>Une feuille consommée restaure <strong>1 à 4 points de vie</strong>. Les feuilles vendues en bac d’eau restent utilisables jusqu’à un mois. Dans un tissu humide, elles se conservent jusqu’à trois semaines à condition de ne jamais manquer d’humidité.</p><p><strong>Précautions :</strong> La dessiccation détruit les vertus médicinales.</p><p><strong>Prix :</strong> 3 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Récupération des points de vie</p><p><strong>Références d’origine :</strong> LOR</p><p><em>Référence botanique : Hands of the Healer, p. 104–105.</em></p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -60,13 +77,13 @@
     "fr": {
       "name": "Plume-de-Poisson (Fishfeather / Plume-de-Mer / Seaplume)",
       "system": {
-        "notes": "<h3>Description botanique</h3><p>Herbe aquatique enracinée dont les feuilles brunes, divisées comme des plumes, portent des stries noires médianes et une marque blanche à leur extrémité.</p><h3>Habitat et recherche</h3><p>Sous la surface des mares peu profondes, dans les bras morts et les anses d’eau douce dépourvues de courant violent.</p><h3>Caractéristiques sensorielles</h3><p>Les feuilles humides ont une saveur végétale douce et une senteur d’eau claire.</p><h3>Propriétés et usages</h3><p>Les feuilles de Plume-de-Poisson sont consommées pour restaurer 1 à 4 points de vie. Elles peuvent être conservées un mois à condition de rester humides ; leur dessèchement compromet leur efficacité. Ce remède modeste intéresse surtout les voyageurs capables de se ravitailler régulièrement près de l&#x27;eau douce.</p><p><em>Référence botanique : Hands of the Healer, p. 104. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>"
+        "notes": "<h3>Description botanique</h3><p>Herbe aquatique enracinée dont les feuilles brunes, divisées comme des plumes, portent des stries noires médianes et une marque blanche à leur extrémité.</p><p><strong>Noms savants et autres noms :</strong> S. Aerbess ; Q. Earquessi ; Seaplume</p><h3>Habitat et recherche</h3><p>Sous la surface des mares peu profondes, dans les bras morts et les anses d’eau douce dépourvues de courant violent.</p><h3>Caractéristiques sensorielles</h3><p>Les feuilles humides ont une saveur végétale douce et une senteur d’eau claire.</p><h3>Propriétés et usages</h3><p>Une feuille consommée restaure <strong>1 à 4 points de vie</strong>. Les feuilles vendues en bac d’eau restent utilisables jusqu’à un mois. Dans un tissu humide, elles se conservent jusqu’à trois semaines à condition de ne jamais manquer d’humidité.</p><p><strong>Précautions :</strong> La dessiccation détruit les vertus médicinales.</p><p><strong>Prix :</strong> 3 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Récupération des points de vie</p><p><strong>Références d’origine :</strong> LOR</p><p><em>Référence botanique : Hands of the Healer, p. 104–105.</em></p>"
       }
     },
     "en": {
       "name": "Fishfeather (Seaplume)",
       "system": {
-        "notes": "<h3>Botanical description</h3><p>A rooted aquatic herb whose brown, feather-like leaves bear black markings along the midrib and a white mark at the tip.</p><h3>Habitat and gathering</h3><p>Seek shallow pools, oxbows and freshwater bays sheltered from strong currents.</p><h3>Sensory characteristics</h3><p>The wet leaves have a mild green flavour and a scent of clear water.</p><h3>Properties and uses</h3><p>Fishfeather leaves are eaten to restore 1–4 concussion hits. They keep for a month if maintained in a moist condition; drying out impairs their effectiveness. This modest remedy is most useful to travellers who can replenish supplies regularly near fresh water.</p><p><em>Botanical reference: Hands of the Healer, p. 104. Undocumented identification, microhabitat and sensory details are editorial additions for play.</em></p>"
+        "notes": "<h3>Botanical description</h3><p>A rooted aquatic herb whose brown, feather-like leaves bear black markings along the midrib and a white mark at the tip.</p><p><strong>Learned and other names :</strong> S. Aerbess; Q. Earquessi; Seaplume</p><h3>Habitat and gathering</h3><p>Seek shallow pools, oxbows and freshwater bays sheltered from strong currents.</p><h3>Sensory characteristics</h3><p>The wet leaves have a mild green flavour and a scent of clear water.</p><h3>Properties and uses</h3><p>Each leaf eaten restores 1<strong>–4</strong> hits. Leaves displayed in shallow water remain viable for up to a month; wrapped in cloth, they keep for up to three weeks provided the cloth is kept moist.</p><p><strong>Warnings :</strong> Dry leaves lose their healing virtues.</p><p><strong>Price :</strong> 3 gp/dose</p><p><strong>Finding difficulty :</strong> Medium</p><p><strong>Type :</strong> Concussion relief</p><p><strong>Original references :</strong> LOR</p><p><em>Botanical reference: Hands of the Healer, p. 104–105.</em></p>"
       }
     }
   },

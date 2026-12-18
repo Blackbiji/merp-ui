@@ -14,7 +14,7 @@
       "merp-ui": {
         "key": "herb-eeldrake",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
+        "contentVersion": 2,
         "source": "Hands of the Healer, p. 102",
         "sourceCode": "",
         "sourceCost": "5 gp/lb",
@@ -31,12 +31,27 @@
         "sourceAliases": [
           "Snakeweed"
         ],
-        "rmUConversionStatus": "pending",
-        "sourceAddictionFactor": null,
         "botanicalReference": {
           "work": "Hands of the Healer",
           "printedPages": "102",
           "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "102",
+          "names": {
+            "fr": "S. Gassuil ; Q. Antuilé ; Snakeweed",
+            "en": "S. Gassuil; Q. Antuilé; Snakeweed"
+          },
+          "type": {
+            "fr": "Réparation musculaire",
+            "en": "Muscle/cartilage/tendon repair"
+          },
+          "originalReferences": "Hands of the Healer",
+          "cost": {
+            "fr": "5 po/livre",
+            "en": "5 gp/lb"
+          },
+          "findDifficulty": "Medium"
         }
       }
     },
@@ -53,7 +68,7 @@
       "prep": "apply",
       "season": "",
       "cost": "5gp",
-      "notes": "<h3>Description botanique</h3><p>Plante aquatique aux longues feuilles en rubans ondulants, atteignant un mètre, dont les pointes échancrées évoquent une petite gueule. Elle est solidement enracinée.</p><h3>Habitat et recherche</h3><p>Dans les lacs froids d’altitude et les portions profondes des rivières où les racines peuvent s’ancrer.</p><h3>Caractéristiques sensorielles</h3><p>Les feuilles lisses et glissantes ont une odeur de végétation immergée ; elles ne doivent pas sécher pour l’usage en jeu.</p><h3>Propriétés et usages</h3><p>Les vapeurs préparées avec la plante encore humide favorisent la réparation des lésions musculaires. La plante sèche est inutile ; les vapeurs inhalées provoquent des vertiges et une désorientation. Le prix indiqué correspond à une livre.</p><p>Données MERP historiques : conversion mécanique RMU et facteur d’accoutumance à valider par le Meneur. Aucun effet automatique n’est fourni.</p><p><em>Référence botanique : Hands of the Healer, p. 102. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>",
+      "notes": "<h3>Description botanique</h3><p>Plante aquatique aux longues feuilles en rubans ondulants, atteignant un mètre, dont les pointes échancrées évoquent une petite gueule. Elle est solidement enracinée.</p><p><strong>Noms savants et autres noms :</strong> S. Gassuil ; Q. Antuilé ; Snakeweed</p><h3>Habitat et recherche</h3><p>Dans les lacs froids d’altitude et les portions profondes des rivières où les racines peuvent s’ancrer.</p><h3>Caractéristiques sensorielles</h3><p>Les feuilles humides et glissantes peuvent être prises pour une anguille dans une faible lumière.</p><h3>Propriétés et usages</h3><p>Les vapeurs produites par la plante encore ruisselante guérissent toute lésion musculaire si la région atteinte y est exposée dix minutes. Une livre de plante produit dix minutes de vapeur. On la conserve dans des jarres d’eau fermées.</p><p><strong>Précautions :</strong> La plante sèche ne vaut rien ; inhaler la vapeur provoque étourdissement et désorientation. Un assistant doit empêcher le patient de tomber vers le feu.</p><p><strong>Prix :</strong> 5 po/livre</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Réparation musculaire</p><p><strong>Références d’origine :</strong> Hands of the Healer</p><p><em>Référence botanique : Hands of the Healer, p. 102.</em></p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -64,13 +79,13 @@
     "fr": {
       "name": "Herbe-Anguille (Eeldrake / Snakeweed)",
       "system": {
-        "notes": "<h3>Description botanique</h3><p>Plante aquatique aux longues feuilles en rubans ondulants, atteignant un mètre, dont les pointes échancrées évoquent une petite gueule. Elle est solidement enracinée.</p><h3>Habitat et recherche</h3><p>Dans les lacs froids d’altitude et les portions profondes des rivières où les racines peuvent s’ancrer.</p><h3>Caractéristiques sensorielles</h3><p>Les feuilles lisses et glissantes ont une odeur de végétation immergée ; elles ne doivent pas sécher pour l’usage en jeu.</p><h3>Propriétés et usages</h3><p>Les vapeurs préparées avec la plante encore humide favorisent la réparation des lésions musculaires. La plante sèche est inutile ; les vapeurs inhalées provoquent des vertiges et une désorientation. Le prix indiqué correspond à une livre.</p><p>Données MERP historiques : conversion mécanique RMU et facteur d’accoutumance à valider par le Meneur. Aucun effet automatique n’est fourni.</p><p><em>Référence botanique : Hands of the Healer, p. 102. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>"
+        "notes": "<h3>Description botanique</h3><p>Plante aquatique aux longues feuilles en rubans ondulants, atteignant un mètre, dont les pointes échancrées évoquent une petite gueule. Elle est solidement enracinée.</p><p><strong>Noms savants et autres noms :</strong> S. Gassuil ; Q. Antuilé ; Snakeweed</p><h3>Habitat et recherche</h3><p>Dans les lacs froids d’altitude et les portions profondes des rivières où les racines peuvent s’ancrer.</p><h3>Caractéristiques sensorielles</h3><p>Les feuilles humides et glissantes peuvent être prises pour une anguille dans une faible lumière.</p><h3>Propriétés et usages</h3><p>Les vapeurs produites par la plante encore ruisselante guérissent toute lésion musculaire si la région atteinte y est exposée dix minutes. Une livre de plante produit dix minutes de vapeur. On la conserve dans des jarres d’eau fermées.</p><p><strong>Précautions :</strong> La plante sèche ne vaut rien ; inhaler la vapeur provoque étourdissement et désorientation. Un assistant doit empêcher le patient de tomber vers le feu.</p><p><strong>Prix :</strong> 5 po/livre</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Réparation musculaire</p><p><strong>Références d’origine :</strong> Hands of the Healer</p><p><em>Référence botanique : Hands of the Healer, p. 102.</em></p>"
       }
     },
     "en": {
       "name": "Eeldrake (Snakeweed)",
       "system": {
-        "notes": "<h3>Botanical description</h3><p>An aquatic plant with waving ribbon-like leaves up to a metre long, their notched tips resembling little mouths. It is firmly rooted.</p><h3>Habitat and gathering</h3><p>Seek cold upland lakes and deeper river stretches where the roots can anchor.</p><h3>Sensory characteristics</h3><p>The smooth, slippery leaves smell of submerged greenery; they must not dry out for their in-game use.</p><h3>Properties and uses</h3><p>Vapour from the still-wet herb promotes recovery from muscular injuries. Dried material is ineffective; inhaled vapour causes dizziness and disorientation. The stated price is per pound.</p><p>Legacy MERP data: RMU mechanical conversion and addiction factor remain subject to GM validation. No automated effect is provided.</p><p><em>Botanical reference: Hands of the Healer, p. 102. Undocumented identification, microhabitat and sensory details are editorial additions for play.</em></p>"
+        "notes": "<h3>Botanical description</h3><p>An aquatic plant with waving ribbon-like leaves up to a metre long, their notched tips resembling little mouths. It is firmly rooted.</p><p><strong>Learned and other names :</strong> S. Gassuil; Q. Antuilé; Snakeweed</p><h3>Habitat and gathering</h3><p>Seek cold upland lakes and deeper river stretches where the roots can anchor.</p><h3>Sensory characteristics</h3><p>The wet, slippery leaves may be mistaken for an eel in poor light.</p><h3>Properties and uses</h3><p>Vapour from the still-dripping plant heals any muscular injury if the affected area is exposed for ten minutes. One pound produces ten minutes of vapour. Keep the herb submerged in covered jars.</p><p><strong>Warnings :</strong> Dried material is useless; inhaled vapour causes light-headedness and disorientation. An assistant should prevent the patient from stumbling towards the fire.</p><p><strong>Price :</strong> 5 gp/lb</p><p><strong>Finding difficulty :</strong> Medium</p><p><strong>Type :</strong> Muscle/cartilage/tendon repair</p><p><strong>Original references :</strong> Hands of the Healer</p><p><em>Botanical reference: Hands of the Healer, p. 102.</em></p>"
       }
     }
   },

@@ -1,0 +1,100 @@
+{
+  "key": "herb-butterfoot",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "soins",
+  "document": {
+    "name": "Pied-de-Beurre (Butterfoot / Putot)",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-butterfoot",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 1,
+        "source": "Hands of the Healer, p. 92",
+        "sourceCode": "",
+        "sourceCost": "25 gp/dose",
+        "sourceCategory": "Soins",
+        "utilityGroups": [
+          "Soins"
+        ],
+        "poisonType": null,
+        "climateCode": "",
+        "localeCode": "S",
+        "regionCode": "",
+        "sourceVariants": [],
+        "sourceName": "Butterfoot (Putot)",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "92",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "92",
+          "names": {
+            "fr": "S. Melindal ; Q. Malintal ; Putot",
+            "en": "S. Melindal ; Q. Malintal ; Putot"
+          },
+          "type": {
+            "fr": "Réparation des organes",
+            "en": "Organ repair/preservation"
+          },
+          "originalReferences": "Hands of the Healer",
+          "cost": {
+            "fr": "25 po/dose",
+            "en": "25 gp/dose"
+          },
+          "findDifficulty": "Hard"
+        }
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "biome": "S",
+      "findDifficulty": "Hard",
+      "form": "Flower",
+      "prep": "apply",
+      "season": "",
+      "cost": "25gp",
+      "notes": "<h3>Description botanique</h3><p>Petite fleur jaune vif, facilement remarquable en pleine floraison grâce à ses pétales basaux de même teinte éclatante.</p><p><strong>Noms savants et autres noms :</strong> S. Melindal ; Q. Malintal ; Putot</p><h3>Habitat et recherche</h3><p>Dans les prairies rases des régions tempérées, à découvert.</p><h3>Caractéristiques sensorielles</h3><p>La fleur froissée évoque une herbe fraîche, à la senteur douce.</p><h3>Propriétés et usages</h3><p>La préparation diluée destinée à l’œil rétablit la vue d’un personnage devenu aveugle par blessure après une administration quotidienne pendant une semaine.</p><p><strong>Prix :</strong> 25 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Réparation des organes</p><p><strong>Références d’origine :</strong> Hands of the Healer</p><p><em>Référence botanique : Hands of the Healer, p. 92.</em></p>",
+      "addictionFactor": 0,
+      "effects": [],
+      "table": "",
+      "level": 0
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Pied-de-Beurre (Butterfoot / Putot)",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Petite fleur jaune vif, facilement remarquable en pleine floraison grâce à ses pétales basaux de même teinte éclatante.</p><p><strong>Noms savants et autres noms :</strong> S. Melindal ; Q. Malintal ; Putot</p><h3>Habitat et recherche</h3><p>Dans les prairies rases des régions tempérées, à découvert.</p><h3>Caractéristiques sensorielles</h3><p>La fleur froissée évoque une herbe fraîche, à la senteur douce.</p><h3>Propriétés et usages</h3><p>La préparation diluée destinée à l’œil rétablit la vue d’un personnage devenu aveugle par blessure après une administration quotidienne pendant une semaine.</p><p><strong>Prix :</strong> 25 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Réparation des organes</p><p><strong>Références d’origine :</strong> Hands of the Healer</p><p><em>Référence botanique : Hands of the Healer, p. 92.</em></p>"
+      }
+    },
+    "en": {
+      "name": "Butterfoot (Putot)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A little bright yellow flower, conspicuous when in bloom thanks to equally vivid basal petals.</p><p><strong>Learned and other names :</strong> S. Melindal ; Q. Malintal ; Putot</p><h3>Habitat and gathering</h3><p>In open short-grass meadows in temperate regions.</p><h3>Sensory characteristics</h3><p>Bruised blossoms recall fresh grass with a mild scent.</p><h3>Properties and uses</h3><p>A diluted eye preparation restores sight lost through injury after daily application for one week.</p><p><strong>Price :</strong> 25 gp/dose</p><p><strong>Finding difficulty :</strong> Hard</p><p><strong>Type :</strong> Organ repair/preservation</p><p><strong>Original references :</strong> Hands of the Healer</p><p><em>Botanical reference: Hands of the Healer, p. 92.</em></p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Soins"
+    ],
+    "en": [
+      "Healing"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "soins"
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "key": "herb-reglen",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "soins",
+  "document": {
+    "name": "Reglen",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-reglen",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 1,
+        "source": "Hands of the Healer, p. 130–131",
+        "sourceCode": "",
+        "sourceCost": "4 sp/dose",
+        "sourceCategory": "Soins",
+        "utilityGroups": [
+          "Soins"
+        ],
+        "poisonType": null,
+        "climateCode": "",
+        "localeCode": "D",
+        "regionCode": "",
+        "sourceVariants": [],
+        "sourceName": "Reglen",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "130–131",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "130–131",
+          "names": {
+            "fr": "S. Caranfang ; Q. Carnifanga",
+            "en": "S. Caranfang ; Q. Carnifanga"
+          },
+          "type": {
+            "fr": "Remède polyvalent",
+            "en": "General purpose"
+          },
+          "originalReferences": "Arnor, Shire",
+          "cost": {
+            "fr": "4 pa/dose",
+            "en": "4 sp/dose"
+          },
+          "findDifficulty": "Common"
+        }
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "biome": "D",
+      "findDifficulty": "Routine",
+      "form": "Moss",
+      "prep": "brew",
+      "season": "",
+      "cost": "4sp",
+      "notes": "<h3>Description botanique</h3><p>Mousse rase vert sombre, assez ordinaire d’aspect, mais dont la face inférieure est rougeâtre lorsqu’on soulève le tapis.</p><p><strong>Noms savants et autres noms :</strong> S. Caranfang ; Q. Carnifanga</p><h3>Habitat et recherche</h3><p>Sur le côté nord des troncs tombés dans les bois de feuillus.</p><h3>Caractéristiques sensorielles</h3><p>Une odeur douce de bois humide et d’humus accompagne la mousse.</p><h3>Propriétés et usages</h3><p>Séchée puis préparée en décoction, elle restaure 5 à 50 points de vie, apaise le patient et permet à la guérison naturelle de commencer. Elle garde sa vertu un mois.</p><p><strong>Prix :</strong> 4 pa/dose</p><p><strong>Difficulté de recherche :</strong> Commune (Routine)</p><p><strong>Type :</strong> Remède polyvalent</p><p><strong>Références d’origine :</strong> Arnor, Shire</p><p><em>Référence botanique : Hands of the Healer, p. 130–131.</em></p>",
+      "addictionFactor": 0,
+      "effects": [],
+      "table": "",
+      "level": 0
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Reglen",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Mousse rase vert sombre, assez ordinaire d’aspect, mais dont la face inférieure est rougeâtre lorsqu’on soulève le tapis.</p><p><strong>Noms savants et autres noms :</strong> S. Caranfang ; Q. Carnifanga</p><h3>Habitat et recherche</h3><p>Sur le côté nord des troncs tombés dans les bois de feuillus.</p><h3>Caractéristiques sensorielles</h3><p>Une odeur douce de bois humide et d’humus accompagne la mousse.</p><h3>Propriétés et usages</h3><p>Séchée puis préparée en décoction, elle restaure 5 à 50 points de vie, apaise le patient et permet à la guérison naturelle de commencer. Elle garde sa vertu un mois.</p><p><strong>Prix :</strong> 4 pa/dose</p><p><strong>Difficulté de recherche :</strong> Commune (Routine)</p><p><strong>Type :</strong> Remède polyvalent</p><p><strong>Références d’origine :</strong> Arnor, Shire</p><p><em>Référence botanique : Hands of the Healer, p. 130–131.</em></p>"
+      }
+    },
+    "en": {
+      "name": "Reglen",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A low dark-green moss, unremarkable except for the reddish underside revealed when the mat is lifted.</p><p><strong>Learned and other names :</strong> S. Caranfang ; Q. Carnifanga</p><h3>Habitat and gathering</h3><p>On the north side of fallen logs in deciduous woods.</p><h3>Sensory characteristics</h3><p>The moss has a mild scent of damp wood and humus.</p><h3>Properties and uses</h3><p>Dried and brewed, it restores 5–50 hits, calms the patient and allows natural healing to begin. It retains its potency for a month.</p><p><strong>Price :</strong> 4 sp/dose</p><p><strong>Finding difficulty :</strong> Common (Routine)</p><p><strong>Type :</strong> General purpose</p><p><strong>Original references :</strong> Arnor, Shire</p><p><em>Botanical reference: Hands of the Healer, p. 130–131.</em></p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Soins"
+    ],
+    "en": [
+      "Healing"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "soins"
+  ]
+}

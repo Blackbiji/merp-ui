@@ -1,0 +1,100 @@
+{
+  "key": "herb-maiana",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "remedes-antidotes",
+  "document": {
+    "name": "Maiana",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-maiana",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 1,
+        "source": "Hands of the Healer, p. 120",
+        "sourceCode": "",
+        "sourceCost": "7 gp/dose",
+        "sourceCategory": "Remèdes & Antidotes",
+        "utilityGroups": [
+          "Remèdes & Antidotes"
+        ],
+        "poisonType": null,
+        "climateCode": "",
+        "localeCode": "M",
+        "regionCode": "",
+        "sourceVariants": [],
+        "sourceName": "Maiana",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "120",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "120",
+          "names": {
+            "fr": "S. Glorremmen ; Q. Laurembéa",
+            "en": "S. Glorremmen ; Q. Laurembéa"
+          },
+          "type": {
+            "fr": "Remède polyvalent",
+            "en": "General purpose"
+          },
+          "originalReferences": "Arnor",
+          "cost": {
+            "fr": "7 po/dose",
+            "en": "7 gp/dose"
+          },
+          "findDifficulty": "Hard"
+        }
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "biome": "M",
+      "findDifficulty": "Hard",
+      "form": "Leaf",
+      "prep": "brew",
+      "season": "",
+      "cost": "7gp",
+      "notes": "<h3>Description botanique</h3><p>Plante de trente centimètres, aux longues feuilles vert doré, bords lisses et nervures d’or, portées par des tiges blanches.</p><p><strong>Noms savants et autres noms :</strong> S. Glorremmen ; Q. Laurembéa</p><h3>Habitat et recherche</h3><p>Dans les montagnes, sur les replats herbeux et les pentes abritées.</p><h3>Caractéristiques sensorielles</h3><p>Le feuillage présente une fragrance végétale légère et sèche.</p><h3>Propriétés et usages</h3><p>La tisane réduit de moitié les effets dangereux des affections pulmonaires et des maladies respiratoires. La plante se conserve un an même sèche.</p><p><strong>Prix :</strong> 7 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Remède polyvalent</p><p><strong>Références d’origine :</strong> Arnor</p><p><em>Référence botanique : Hands of the Healer, p. 120.</em></p>",
+      "addictionFactor": 0,
+      "effects": [],
+      "table": "",
+      "level": 0
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Maiana",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Plante de trente centimètres, aux longues feuilles vert doré, bords lisses et nervures d’or, portées par des tiges blanches.</p><p><strong>Noms savants et autres noms :</strong> S. Glorremmen ; Q. Laurembéa</p><h3>Habitat et recherche</h3><p>Dans les montagnes, sur les replats herbeux et les pentes abritées.</p><h3>Caractéristiques sensorielles</h3><p>Le feuillage présente une fragrance végétale légère et sèche.</p><h3>Propriétés et usages</h3><p>La tisane réduit de moitié les effets dangereux des affections pulmonaires et des maladies respiratoires. La plante se conserve un an même sèche.</p><p><strong>Prix :</strong> 7 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Remède polyvalent</p><p><strong>Références d’origine :</strong> Arnor</p><p><em>Référence botanique : Hands of the Healer, p. 120.</em></p>"
+      }
+    },
+    "en": {
+      "name": "Maiana",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A thirty-centimetre plant with long golden-green, smooth-edged leaves, golden veins and white stems.</p><p><strong>Learned and other names :</strong> S. Glorremmen ; Q. Laurembéa</p><h3>Habitat and gathering</h3><p>In mountains, on grassy shelves and sheltered slopes.</p><h3>Sensory characteristics</h3><p>The foliage has a faint, dry green scent.</p><h3>Properties and uses</h3><p>Tea halves the dangerous effects of lung conditions and respiratory diseases. The herb keeps for a year even when dried.</p><p><strong>Price :</strong> 7 gp/dose</p><p><strong>Finding difficulty :</strong> Hard</p><p><strong>Type :</strong> General purpose</p><p><strong>Original references :</strong> Arnor</p><p><em>Botanical reference: Hands of the Healer, p. 120.</em></p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Remèdes & Antidotes"
+    ],
+    "en": [
+      "Remedies & Antidotes"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "remedes-antidotes"
+  ]
+}

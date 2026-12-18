@@ -14,25 +14,42 @@
       "merp-ui": {
         "key": "herb-aldaka",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 2,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "c-M-5",
-        "sourceCost": "102gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 84",
+        "sourceCode": "",
+        "sourceCost": "100 gp/root",
         "sourceCategory": "Soins",
         "utilityGroups": [
           "Soins",
           "Muscles, nerfs & organes"
         ],
         "poisonType": null,
-        "climateCode": "c",
+        "climateCode": "",
         "localeCode": "M",
-        "regionCode": null,
+        "regionCode": "",
         "sourceVariants": [],
         "sourceName": "Aldaka",
         "botanicalReference": {
           "work": "Hands of the Healer",
           "printedPages": "84",
           "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "84",
+          "names": {
+            "fr": "S. Cenetholch ; Q. Cenyasulca ; Baby-sitter",
+            "en": "S. Cenetholch; Q. Cenyasulca; Baby-sitter"
+          },
+          "type": {
+            "fr": "Réparation des organes",
+            "en": "Organ repair/preservation"
+          },
+          "originalReferences": "MERP",
+          "cost": {
+            "fr": "100 po/racine",
+            "en": "100 gp/root"
+          },
+          "findDifficulty": "Hard"
         }
       }
     },
@@ -48,9 +65,9 @@
       "form": "Root",
       "prep": "brew",
       "season": "",
-      "cost": "102gp",
-      "notes": "<h3>Description botanique</h3><p>Des tiges fines de moins de trente centimètres portent de petites feuilles rondes. Les racines s’étendent parfois sur plusieurs mètres jusqu’à un tubercule brun orangé, gros comme un poing, à chair ferme et friable.</p><h3>Habitat et recherche</h3><p>Dans les terrasses herbeuses et pierreuses des montagnes, là où des poches de terre subsistent entre les blocs.</p><h3>Caractéristiques sensorielles</h3><p>Le tubercule possède une senteur douce et terreuse rappelant les légumes-racines.</p><h3>Propriétés et usages</h3><p>La racine d&#x27;Aldaka est préparée en décoction. Elle peut restaurer la vue lorsqu&#x27;une lésion organique en est responsable ; elle ne doit donc pas être présentée comme un remède universel contre toutes les formes de cécité. L&#x27;emploi répété du remède expose à une accoutumance.</p><p><em>Référence botanique : Hands of the Healer, p. 84. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>",
-      "addictionFactor": 7,
+      "cost": "100gp",
+      "notes": "<h3>Description botanique</h3><p>Des tiges fines de moins de trente centimètres portent de petites feuilles rondes. Les racines s’étendent parfois sur plusieurs mètres jusqu’à un tubercule brun orangé, gros comme un poing, à chair ferme et friable.</p><p><strong>Noms savants et autres noms :</strong> S. Cenetholch ; Q. Cenyasulca ; Baby-sitter</p><h3>Habitat et recherche</h3><p>Dans les montagnes froides, sur les terrasses herbeuses et pierreuses. Chaque printemps, des rhizomes rayonnent en tous sens ; l’un mène à la racine principale, parfois à trois mètres de la plante. Il faut suivre les rhizomes dans la terre, car ils cassent si on les tire.</p><h3>Caractéristiques sensorielles</h3><p>Le tubercule possède une senteur douce et terreuse rappelant les légumes-racines.</p><h3>Propriétés et usages</h3><p>La racine, préparée en décoction, répare les yeux lésés par une lumière intense ou la chaleur. Le patient garde les yeux couverts une semaine et reçoit une dose par jour durant cette période.</p><p><strong>Autres usages :</strong> Dans les villages montagnards, chercher les rhizomes sert à occuper les enfants pour tout un après-midi.</p><p><strong>Précautions :</strong> Ne traite pas les yeux perforés. La racine se conserve deux semaines au frais et au sec. Une invitation des villageois à chercher l’Aldaka peut signifier poliment qu’ils souhaitent voir partir les voyageurs.</p><p><strong>Prix :</strong> 100 po/racine</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Réparation des organes</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 84.</em></p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -60,13 +77,13 @@
     "fr": {
       "name": "Aldaka",
       "system": {
-        "notes": "<h3>Description botanique</h3><p>Des tiges fines de moins de trente centimètres portent de petites feuilles rondes. Les racines s’étendent parfois sur plusieurs mètres jusqu’à un tubercule brun orangé, gros comme un poing, à chair ferme et friable.</p><h3>Habitat et recherche</h3><p>Dans les terrasses herbeuses et pierreuses des montagnes, là où des poches de terre subsistent entre les blocs.</p><h3>Caractéristiques sensorielles</h3><p>Le tubercule possède une senteur douce et terreuse rappelant les légumes-racines.</p><h3>Propriétés et usages</h3><p>La racine d&#x27;Aldaka est préparée en décoction. Elle peut restaurer la vue lorsqu&#x27;une lésion organique en est responsable ; elle ne doit donc pas être présentée comme un remède universel contre toutes les formes de cécité. L&#x27;emploi répété du remède expose à une accoutumance.</p><p><em>Référence botanique : Hands of the Healer, p. 84. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>"
+        "notes": "<h3>Description botanique</h3><p>Des tiges fines de moins de trente centimètres portent de petites feuilles rondes. Les racines s’étendent parfois sur plusieurs mètres jusqu’à un tubercule brun orangé, gros comme un poing, à chair ferme et friable.</p><p><strong>Noms savants et autres noms :</strong> S. Cenetholch ; Q. Cenyasulca ; Baby-sitter</p><h3>Habitat et recherche</h3><p>Dans les montagnes froides, sur les terrasses herbeuses et pierreuses. Chaque printemps, des rhizomes rayonnent en tous sens ; l’un mène à la racine principale, parfois à trois mètres de la plante. Il faut suivre les rhizomes dans la terre, car ils cassent si on les tire.</p><h3>Caractéristiques sensorielles</h3><p>Le tubercule possède une senteur douce et terreuse rappelant les légumes-racines.</p><h3>Propriétés et usages</h3><p>La racine, préparée en décoction, répare les yeux lésés par une lumière intense ou la chaleur. Le patient garde les yeux couverts une semaine et reçoit une dose par jour durant cette période.</p><p><strong>Autres usages :</strong> Dans les villages montagnards, chercher les rhizomes sert à occuper les enfants pour tout un après-midi.</p><p><strong>Précautions :</strong> Ne traite pas les yeux perforés. La racine se conserve deux semaines au frais et au sec. Une invitation des villageois à chercher l’Aldaka peut signifier poliment qu’ils souhaitent voir partir les voyageurs.</p><p><strong>Prix :</strong> 100 po/racine</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Réparation des organes</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 84.</em></p>"
       }
     },
     "en": {
       "name": "Aldaka",
       "system": {
-        "notes": "<h3>Botanical description</h3><p>Slender stems under thirty centimetres tall bear small round leaves. Roots may extend several metres to a fist-sized orange-brown tuber with firm, crumbly flesh.</p><h3>Habitat and gathering</h3><p>Seek grassy, stony mountain terraces where pockets of soil remain between boulders.</p><h3>Sensory characteristics</h3><p>The tuber has a sweet, earthy scent reminiscent of root vegetables.</p><h3>Properties and uses</h3><p>Aldaka root is brewed into a decoction. It may restore sight when blindness is caused by physical injury to the eyes or related organs; it should not be treated as a universal cure for every kind of blindness. Repeated treatment can cause habituation.</p><p><em>Botanical reference: Hands of the Healer, p. 84. Undocumented identification, microhabitat and sensory details are editorial additions for play.</em></p>"
+        "notes": "<h3>Botanical description</h3><p>Slender stems under thirty centimetres tall bear small round leaves. Roots may extend several metres to a fist-sized orange-brown tuber with firm, crumbly flesh.</p><p><strong>Learned and other names :</strong> S. Cenetholch; Q. Cenyasulca; Baby-sitter</p><h3>Habitat and gathering</h3><p>In cold mountains, on grassy and stony terraces. Each spring lateral roots spread in every direction; one leads to the main root, sometimes three metres away. Follow the rhizomes through the soil, as pulling breaks them.</p><h3>Sensory characteristics</h3><p>The tuber has a sweet, earthy scent reminiscent of root vegetables.</p><h3>Properties and uses</h3><p>A root decoction repairs eyes injured by extreme light or heat. The patient keeps the eyes covered for one week and receives a full dose daily throughout that time.</p><p><strong>Other uses :</strong> Mountain villagers use the search for the elusive rhizomes to keep children occupied for an entire afternoon.</p><p><strong>Warnings :</strong> It cannot repair punctured eyes. Roots keep for two weeks in a cool, dry place. If mountain villagers invite travellers to hunt Aldaka, it may be a polite hint to leave.</p><p><strong>Price :</strong> 100 gp/root</p><p><strong>Finding difficulty :</strong> Hard</p><p><strong>Type :</strong> Organ repair/preservation</p><p><strong>Original references :</strong> MERP</p><p><em>Botanical reference: Hands of the Healer, p. 84.</em></p>"
       }
     }
   },

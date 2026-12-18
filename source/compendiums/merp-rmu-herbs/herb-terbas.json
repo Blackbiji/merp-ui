@@ -14,25 +14,42 @@
       "merp-ui": {
         "key": "herb-terbas",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 2,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "m-D-3",
-        "sourceCost": "2gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 140",
+        "sourceCode": "",
+        "sourceCost": "2 gp per square foot",
         "sourceCategory": "Soins",
         "utilityGroups": [
           "Soins",
           "Muscles, nerfs & organes"
         ],
         "poisonType": null,
-        "climateCode": "m",
+        "climateCode": "",
         "localeCode": "D",
-        "regionCode": null,
+        "regionCode": "",
         "sourceVariants": [],
         "sourceName": "Terbas",
         "botanicalReference": {
           "work": "Hands of the Healer",
           "printedPages": "140",
           "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "140",
+          "names": {
+            "fr": "S. Nimros ; Q. Ninquerossé ; Bas",
+            "en": "S. Nimros; Q. Ninquerossé; Bas"
+          },
+          "type": {
+            "fr": "Réparation nerveuse",
+            "en": "Nerve repair"
+          },
+          "originalReferences": "MERP",
+          "cost": {
+            "fr": "2 po pour couvrir un pied carré (environ 0,09 m²)",
+            "en": "2 gp per square foot"
+          },
+          "findDifficulty": "Light"
         }
       }
     },
@@ -49,8 +66,8 @@
       "prep": "apply",
       "season": "",
       "cost": "2gp",
-      "notes": "<h3>Description botanique</h3><p>Sous-arbrisseau rampant de cinq centimètres, portant des feuilles larges comme une main et constellées de taches blanches.</p><h3>Habitat et recherche</h3><p>Sur la litière humide des bois de feuillus tempérés, entre les fougères et les coussins de mousse.</p><h3>Caractéristiques sensorielles</h3><p>Les feuilles souples, légèrement veloutées, dégagent une senteur verte et résineuse.</p><h3>Propriétés et usages</h3><p>La feuille de Terbas est appliquée sur la zone où les nerfs sont blessés. Elle double la vitesse naturelle de récupération de ces tissus, sans restaurer immédiatement une quantité déterminée de points de vie. Sa préparation simple en fait un soin de convalescence particulièrement intéressant lorsqu&#x27;on peut atteindre directement la blessure.</p><p><em>Référence botanique : Hands of the Healer, p. 140. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>",
-      "addictionFactor": 4,
+      "notes": "<h3>Description botanique</h3><p>Sous-arbrisseau rampant de cinq centimètres, portant des feuilles larges comme une main et constellées de taches blanches.</p><p><strong>Noms savants et autres noms :</strong> S. Nimros ; Q. Ninquerossé ; Bas</p><h3>Habitat et recherche</h3><p>Sur la litière humide des bois de feuillus tempérés, entre les fougères et les coussins de mousse.</p><h3>Caractéristiques sensorielles</h3><p>Les feuilles souples, légèrement veloutées, dégagent une senteur verte et résineuse.</p><h3>Propriétés et usages</h3><p>Les feuilles maintenues contre la région atteinte et humidifiées à l’eau chaude doublent la vitesse de récupération des lésions nerveuses. Il faut remplacer les feuilles toutes les deux heures jusqu’à la guérison souhaitée.</p><p><strong>Prix :</strong> 2 po pour couvrir un pied carré (environ 0,09 m²)</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Réparation nerveuse</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 140.</em></p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -60,13 +77,13 @@
     "fr": {
       "name": "Terbas",
       "system": {
-        "notes": "<h3>Description botanique</h3><p>Sous-arbrisseau rampant de cinq centimètres, portant des feuilles larges comme une main et constellées de taches blanches.</p><h3>Habitat et recherche</h3><p>Sur la litière humide des bois de feuillus tempérés, entre les fougères et les coussins de mousse.</p><h3>Caractéristiques sensorielles</h3><p>Les feuilles souples, légèrement veloutées, dégagent une senteur verte et résineuse.</p><h3>Propriétés et usages</h3><p>La feuille de Terbas est appliquée sur la zone où les nerfs sont blessés. Elle double la vitesse naturelle de récupération de ces tissus, sans restaurer immédiatement une quantité déterminée de points de vie. Sa préparation simple en fait un soin de convalescence particulièrement intéressant lorsqu&#x27;on peut atteindre directement la blessure.</p><p><em>Référence botanique : Hands of the Healer, p. 140. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>"
+        "notes": "<h3>Description botanique</h3><p>Sous-arbrisseau rampant de cinq centimètres, portant des feuilles larges comme une main et constellées de taches blanches.</p><p><strong>Noms savants et autres noms :</strong> S. Nimros ; Q. Ninquerossé ; Bas</p><h3>Habitat et recherche</h3><p>Sur la litière humide des bois de feuillus tempérés, entre les fougères et les coussins de mousse.</p><h3>Caractéristiques sensorielles</h3><p>Les feuilles souples, légèrement veloutées, dégagent une senteur verte et résineuse.</p><h3>Propriétés et usages</h3><p>Les feuilles maintenues contre la région atteinte et humidifiées à l’eau chaude doublent la vitesse de récupération des lésions nerveuses. Il faut remplacer les feuilles toutes les deux heures jusqu’à la guérison souhaitée.</p><p><strong>Prix :</strong> 2 po pour couvrir un pied carré (environ 0,09 m²)</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Réparation nerveuse</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 140.</em></p>"
       }
     },
     "en": {
       "name": "Terbas",
       "system": {
-        "notes": "<h3>Botanical description</h3><p>A creeping dwarf shrub only five centimetres high, with hand-sized leaves flecked with white.</p><h3>Habitat and gathering</h3><p>Seek damp leaf litter in temperate deciduous woodland, between ferns and cushions of moss.</p><h3>Sensory characteristics</h3><p>The soft, slightly velvety leaves give off a fresh, resinous scent.</p><h3>Properties and uses</h3><p>A Terbas leaf is applied to an area of nerve damage. It doubles the natural rate at which nervous tissue recovers, without immediately restoring a fixed number of concussion hits. Its uncomplicated application makes it useful for convalescence when the injury can be reached directly.</p><p><em>Botanical reference: Hands of the Healer, p. 140. Undocumented identification, microhabitat and sensory details are editorial additions for play.</em></p>"
+        "notes": "<h3>Botanical description</h3><p>A creeping dwarf shrub only five centimetres high, with hand-sized leaves flecked with white.</p><p><strong>Learned and other names :</strong> S. Nimros; Q. Ninquerossé; Bas</p><h3>Habitat and gathering</h3><p>Seek damp leaf litter in temperate deciduous woodland, between ferns and cushions of moss.</p><h3>Sensory characteristics</h3><p>The soft, slightly velvety leaves give off a fresh, resinous scent.</p><h3>Properties and uses</h3><p>Leaves secured around the affected region and moistened with hot water double the recovery rate from nerve damage. Replace the leaves every two hours until adequate healing is achieved.</p><p><strong>Price :</strong> 2 gp per square foot</p><p><strong>Finding difficulty :</strong> Light</p><p><strong>Type :</strong> Nerve repair</p><p><strong>Original references :</strong> MERP</p><p><em>Botanical reference: Hands of the Healer, p. 140.</em></p>"
       }
     }
   },

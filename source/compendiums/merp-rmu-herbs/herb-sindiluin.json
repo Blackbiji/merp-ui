@@ -14,7 +14,7 @@
       "merp-ui": {
         "key": "herb-sindiluin",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
+        "contentVersion": 2,
         "source": "Hands of the Healer, p. 135",
         "sourceCode": "",
         "sourceCost": "45 sp/dose",
@@ -32,12 +32,27 @@
           "Sanso",
           "Sindaluin"
         ],
-        "rmUConversionStatus": "pending",
-        "sourceAddictionFactor": null,
         "botanicalReference": {
           "work": "Hands of the Healer",
           "printedPages": "135",
           "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "135",
+          "names": {
+            "fr": "S. Mithluin ; Q. « Gris-bleu » ; Sanso, Sindaluin",
+            "en": "S. Mithluin; Q. “Grey-blue”; Sanso, Sindaluin"
+          },
+          "type": {
+            "fr": "Soins circulatoires",
+            "en": "Circulatory relief"
+          },
+          "originalReferences": "ToMe, Arnor, Shire",
+          "cost": {
+            "fr": "45 pa/dose",
+            "en": "45 sp/dose"
+          },
+          "findDifficulty": "Very Hard"
         }
       }
     },
@@ -54,7 +69,7 @@
       "prep": "apply",
       "season": "",
       "cost": "45sp",
-      "notes": "<h3>Description botanique</h3><p>Petite herbe peu voyante dont les minuscules fleurs bleues de printemps ne durent que peu de temps.</p><h3>Habitat et recherche</h3><p>Dans les prairies ouvertes et ensoleillées et les clairières, où elle se confond facilement avec les autres herbes.</p><h3>Caractéristiques sensorielles</h3><p>Le parfum floral est très discret ; le feuillage présente une note amère.</p><h3>Propriétés et usages</h3><p>Une préparation complexe, dont les guérisseurs gardent le secret, donne un coagulant capable d’arrêter les hémorragies dans MERP. La partie exacte employée n’est pas précisée dans la source.</p><p>Données MERP historiques : conversion mécanique RMU et facteur d’accoutumance à valider par le Meneur. Aucun effet automatique n’est fourni.</p><p><em>Référence botanique : Hands of the Healer, p. 135. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>",
+      "notes": "<h3>Description botanique</h3><p>Petite herbe peu voyante dont les minuscules fleurs bleues de printemps ne durent que peu de temps.</p><p><strong>Noms savants et autres noms :</strong> S. Mithluin ; Q. « Gris-bleu » ; Sanso, Sindaluin</p><h3>Habitat et recherche</h3><p>Dans les prairies ouvertes et ensoleillées et les clairières, où elle se confond facilement avec les autres herbes.</p><h3>Caractéristiques sensorielles</h3><p>Le parfum floral est très discret ; le feuillage présente une note amère.</p><h3>Propriétés et usages</h3><p>Une préparation complexe, dont les guérisseurs experts gardent jalousement le secret, produit un coagulant capable d’arrêter toute hémorragie lorsqu’il est appliqué sur une plaie.</p><p><strong>Prix :</strong> 45 pa/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Soins circulatoires</p><p><strong>Références d’origine :</strong> ToMe, Arnor, Shire</p><p><em>Référence botanique : Hands of the Healer, p. 135.</em></p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -65,13 +80,13 @@
     "fr": {
       "name": "Sindiluin (Sanso, Sindaluin)",
       "system": {
-        "notes": "<h3>Description botanique</h3><p>Petite herbe peu voyante dont les minuscules fleurs bleues de printemps ne durent que peu de temps.</p><h3>Habitat et recherche</h3><p>Dans les prairies ouvertes et ensoleillées et les clairières, où elle se confond facilement avec les autres herbes.</p><h3>Caractéristiques sensorielles</h3><p>Le parfum floral est très discret ; le feuillage présente une note amère.</p><h3>Propriétés et usages</h3><p>Une préparation complexe, dont les guérisseurs gardent le secret, donne un coagulant capable d’arrêter les hémorragies dans MERP. La partie exacte employée n’est pas précisée dans la source.</p><p>Données MERP historiques : conversion mécanique RMU et facteur d’accoutumance à valider par le Meneur. Aucun effet automatique n’est fourni.</p><p><em>Référence botanique : Hands of the Healer, p. 135. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>"
+        "notes": "<h3>Description botanique</h3><p>Petite herbe peu voyante dont les minuscules fleurs bleues de printemps ne durent que peu de temps.</p><p><strong>Noms savants et autres noms :</strong> S. Mithluin ; Q. « Gris-bleu » ; Sanso, Sindaluin</p><h3>Habitat et recherche</h3><p>Dans les prairies ouvertes et ensoleillées et les clairières, où elle se confond facilement avec les autres herbes.</p><h3>Caractéristiques sensorielles</h3><p>Le parfum floral est très discret ; le feuillage présente une note amère.</p><h3>Propriétés et usages</h3><p>Une préparation complexe, dont les guérisseurs experts gardent jalousement le secret, produit un coagulant capable d’arrêter toute hémorragie lorsqu’il est appliqué sur une plaie.</p><p><strong>Prix :</strong> 45 pa/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Soins circulatoires</p><p><strong>Références d’origine :</strong> ToMe, Arnor, Shire</p><p><em>Référence botanique : Hands of the Healer, p. 135.</em></p>"
       }
     },
     "en": {
       "name": "Sindiluin (Sanso, Sindaluin)",
       "system": {
-        "notes": "<h3>Botanical description</h3><p>An inconspicuous little herb with tiny, short-lived blue spring flowers.</p><h3>Habitat and gathering</h3><p>Seek sunny open meadows and clearings, where it readily blends into other vegetation.</p><h3>Sensory characteristics</h3><p>It has a very faint floral scent and a bitter note to the foliage.</p><h3>Properties and uses</h3><p>A complex preparation, whose secret healers guard, produces a coagulant able to stop bleeding in MERP. The source does not identify the precise plant part used.</p><p>Legacy MERP data: RMU mechanical conversion and addiction factor remain subject to GM validation. No automated effect is provided.</p><p><em>Botanical reference: Hands of the Healer, p. 135. Undocumented identification, microhabitat and sensory details are editorial additions for play.</em></p>"
+        "notes": "<h3>Botanical description</h3><p>An inconspicuous little herb with tiny, short-lived blue spring flowers.</p><p><strong>Learned and other names :</strong> S. Mithluin; Q. “Grey-blue”; Sanso, Sindaluin</p><h3>Habitat and gathering</h3><p>Seek sunny open meadows and clearings, where it readily blends into other vegetation.</p><h3>Sensory characteristics</h3><p>It has a very faint floral scent and a bitter note to the foliage.</p><h3>Properties and uses</h3><p>A complex preparation, whose secret skilled healers guard jealously, produces a coagulant that stops all bleeding when applied to a wound.</p><p><strong>Price :</strong> 45 sp/dose</p><p><strong>Finding difficulty :</strong> Very Hard</p><p><strong>Type :</strong> Circulatory relief</p><p><strong>Original references :</strong> ToMe, Arnor, Shire</p><p><em>Botanical reference: Hands of the Healer, p. 135.</em></p>"
       }
     }
   },

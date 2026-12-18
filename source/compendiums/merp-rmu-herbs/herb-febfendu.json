@@ -14,25 +14,42 @@
       "merp-ui": {
         "key": "herb-febfendu",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 2,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "c-F-4-W",
-        "sourceCost": "90gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 103–104",
+        "sourceCode": "",
+        "sourceCost": "90 gp/dose",
         "sourceCategory": "Soins",
         "utilityGroups": [
           "Soins",
           "Muscles, nerfs & organes"
         ],
         "poisonType": null,
-        "climateCode": "c",
+        "climateCode": "",
         "localeCode": "F",
-        "regionCode": "W",
+        "regionCode": "",
         "sourceVariants": [],
         "sourceName": "Febfendu",
         "botanicalReference": {
           "work": "Hands of the Healer",
           "printedPages": "103–104",
           "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "103–104",
+          "names": {
+            "fr": "S. Nenlebed ; Q. Nellepsé ; Durossa",
+            "en": "S. Nenlebed; Q. Nellepsé; Durossa"
+          },
+          "type": {
+            "fr": "Réparation des organes",
+            "en": "Organ repair/preservation"
+          },
+          "originalReferences": "MERP",
+          "cost": {
+            "fr": "90 po/dose",
+            "en": "90 gp/dose"
+          },
+          "findDifficulty": "Medium"
         }
       }
     },
@@ -45,12 +62,12 @@
       "equipped": "carried",
       "biome": "F",
       "findDifficulty": "Medium",
-      "form": "Root",
-      "prep": "brew",
+      "form": "Fungus",
+      "prep": "apply",
       "season": "",
       "cost": "90gp",
-      "notes": "<h3>Description botanique</h3><p>Petit champignon blanc, dépourvu de chapeau distinct, qui se dresse en doigts pâles à la base des roseaux.</p><h3>Habitat et recherche</h3><p>Au pied des roseaux d’eau douce froide, dans la boue ombragée et les recoins protégés du courant.</p><h3>Caractéristiques sensorielles</h3><p>Sa chair est agréable crue mais devient amère à la cuisson.</p><h3>Propriétés et usages</h3><p>La décoction obtenue à partir de la champignon Febfendu peut rétablir l&#x27;ouïe perdue à la suite d&#x27;une lésion organique. Son emploi suppose donc d&#x27;identifier la cause de la surdité. Rare et précieuse, la substance est également associée à un risque important d&#x27;accoutumance.</p><p><em>Référence botanique : Hands of the Healer, p. 103–104. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>",
-      "addictionFactor": 24,
+      "notes": "<h3>Description botanique</h3><p>Petit champignon blanc, dépourvu de chapeau distinct, qui se dresse en doigts pâles à la base des roseaux.</p><p><strong>Noms savants et autres noms :</strong> S. Nenlebed ; Q. Nellepsé ; Durossa</p><h3>Habitat et recherche</h3><p>Au pied des roseaux d’eau douce froide, dans la boue ombragée et les recoins protégés du courant.</p><h3>Caractéristiques sensorielles</h3><p>Sa chair est agréable crue mais devient amère à la cuisson.</p><h3>Propriétés et usages</h3><p>La décoction refroidie, appliquée dans l’oreille endommagée, rétablit l’ouïe en une semaine.</p><p><strong>Autres usages :</strong> Le champignon cru est apprécié dans les salades, contrairement au champignon cuit, extrêmement amer.</p><p><strong>Précautions :</strong> Si la décoction est bue, un bourdonnement masque les sons pendant une semaine au maximum.</p><p><strong>Prix :</strong> 90 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Réparation des organes</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 103–104.</em></p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -60,13 +77,13 @@
     "fr": {
       "name": "Febfendu",
       "system": {
-        "notes": "<h3>Description botanique</h3><p>Petit champignon blanc, dépourvu de chapeau distinct, qui se dresse en doigts pâles à la base des roseaux.</p><h3>Habitat et recherche</h3><p>Au pied des roseaux d’eau douce froide, dans la boue ombragée et les recoins protégés du courant.</p><h3>Caractéristiques sensorielles</h3><p>Sa chair est agréable crue mais devient amère à la cuisson.</p><h3>Propriétés et usages</h3><p>La décoction obtenue à partir de la champignon Febfendu peut rétablir l&#x27;ouïe perdue à la suite d&#x27;une lésion organique. Son emploi suppose donc d&#x27;identifier la cause de la surdité. Rare et précieuse, la substance est également associée à un risque important d&#x27;accoutumance.</p><p><em>Référence botanique : Hands of the Healer, p. 103–104. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>"
+        "notes": "<h3>Description botanique</h3><p>Petit champignon blanc, dépourvu de chapeau distinct, qui se dresse en doigts pâles à la base des roseaux.</p><p><strong>Noms savants et autres noms :</strong> S. Nenlebed ; Q. Nellepsé ; Durossa</p><h3>Habitat et recherche</h3><p>Au pied des roseaux d’eau douce froide, dans la boue ombragée et les recoins protégés du courant.</p><h3>Caractéristiques sensorielles</h3><p>Sa chair est agréable crue mais devient amère à la cuisson.</p><h3>Propriétés et usages</h3><p>La décoction refroidie, appliquée dans l’oreille endommagée, rétablit l’ouïe en une semaine.</p><p><strong>Autres usages :</strong> Le champignon cru est apprécié dans les salades, contrairement au champignon cuit, extrêmement amer.</p><p><strong>Précautions :</strong> Si la décoction est bue, un bourdonnement masque les sons pendant une semaine au maximum.</p><p><strong>Prix :</strong> 90 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Réparation des organes</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 103–104.</em></p>"
       }
     },
     "en": {
       "name": "Febfendu",
       "system": {
-        "notes": "<h3>Botanical description</h3><p>A small white fungus without a distinct cap, rising like pale fingers at the base of reeds.</p><h3>Habitat and gathering</h3><p>Seek the foot of cold freshwater reeds, in shaded mud and pockets sheltered from the current.</p><h3>Sensory characteristics</h3><p>Its flesh is pleasant when raw but turns bitter when cooked.</p><h3>Properties and uses</h3><p>A decoction prepared from Febfendu fungus may restore hearing lost through physical injury. Treatment therefore depends on identifying the cause of deafness. Rare and valuable, the substance is associated with a significant risk of habituation.</p><p><em>Botanical reference: Hands of the Healer, p. 103–104. Undocumented identification, microhabitat and sensory details are editorial additions for play.</em></p>"
+        "notes": "<h3>Botanical description</h3><p>A small white fungus without a distinct cap, rising like pale fingers at the base of reeds.</p><p><strong>Learned and other names :</strong> S. Nenlebed; Q. Nellepsé; Durossa</p><h3>Habitat and gathering</h3><p>Seek the foot of cold freshwater reeds, in shaded mud and pockets sheltered from the current.</p><h3>Sensory characteristics</h3><p>Its flesh is pleasant when raw but turns bitter when cooked.</p><h3>Properties and uses</h3><p>The cooled decoction, applied to the injured ear, restores hearing within one week.</p><p><strong>Other uses :</strong> Raw fungus is enjoyed in salads, unlike cooked fungus, which is extremely bitter.</p><p><strong>Warnings :</strong> If the brew is drunk, ringing obscures other sounds for up to one week.</p><p><strong>Price :</strong> 90 gp/dose</p><p><strong>Finding difficulty :</strong> Medium</p><p><strong>Type :</strong> Organ repair/preservation</p><p><strong>Original references :</strong> MERP</p><p><em>Botanical reference: Hands of the Healer, p. 103–104.</em></p>"
       }
     }
   },

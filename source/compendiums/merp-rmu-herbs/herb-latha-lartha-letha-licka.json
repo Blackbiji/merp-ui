@@ -14,24 +14,41 @@
       "merp-ui": {
         "key": "herb-latha-lartha-letha-licka",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 2,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "c-F-4-N",
-        "sourceCost": "10sp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 116",
+        "sourceCode": "",
+        "sourceCost": "10 sp/dose",
         "sourceCategory": "Renforts & Altérations",
         "utilityGroups": [
           "Renforts & Altérations"
         ],
         "poisonType": null,
-        "climateCode": "c",
+        "climateCode": "",
         "localeCode": "F",
-        "regionCode": "N",
+        "regionCode": "",
         "sourceVariants": [],
         "sourceName": "Latha (Lartha, Letha, Licka)",
         "botanicalReference": {
           "work": "Hands of the Healer",
           "printedPages": "116",
           "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "116",
+          "names": {
+            "fr": "S. Nennech ; Q. Nendebté ; Lartha, Letha, Licka, Latha",
+            "en": "S. Nennech; Q. Nendebté; Lartha, Letha, Licka, Latha"
+          },
+          "type": {
+            "fr": "Remède polyvalent",
+            "en": "General purpose"
+          },
+          "originalReferences": "ToMe, Arnor, Shire",
+          "cost": {
+            "fr": "10 pa/dose",
+            "en": "10 sp/dose"
+          },
+          "findDifficulty": "Medium"
         }
       }
     },
@@ -45,11 +62,11 @@
       "biome": "F",
       "findDifficulty": "Medium",
       "form": "Stem",
-      "prep": "ingest",
+      "prep": "brew",
       "season": "",
       "cost": "10sp",
-      "notes": "<h3>Description botanique</h3><p>Roseau d’environ un mètre, brun à la base, gris-vert sur la partie médiane et brun sombre vers la pointe.</p><h3>Habitat et recherche</h3><p>Sur les marges froides des eaux douces, dans les portions clairsemées des roselières et les berges inondables.</p><h3>Caractéristiques sensorielles</h3><p>La préparation traditionnelle est âcre, astringente et notoirement désagréable.</p><h3>Propriétés et usages</h3><p>La <strong>tige se consomme directement</strong>. Elle confère environ <strong>+10 aux Jets de Résistance contre les maladies</strong>, <strong>soigne les refroidissements</strong> et <strong>rend 1 à 2 points de vie</strong> (dégâts de concussion). Des prises répétées peuvent provoquer une accoutumance.</p><p><em>Référence botanique : Hands of the Healer, p. 116. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>",
-      "addictionFactor": 4,
+      "notes": "<h3>Description botanique</h3><p>Roseau d’environ un mètre, brun à la base, gris-vert sur la partie médiane et brun sombre vers la pointe.</p><p><strong>Noms savants et autres noms :</strong> S. Nennech ; Q. Nendebté ; Lartha, Letha, Licka, Latha</p><h3>Habitat et recherche</h3><p>Sur les marges froides des eaux douces, dans les portions clairsemées des roselières et les berges inondables.</p><h3>Caractéristiques sensorielles</h3><p>La préparation traditionnelle est âcre, astringente et notoirement désagréable.</p><h3>Propriétés et usages</h3><p>La tige séchée et broyée fournit une décoction fort désagréable qui soulage les maux de tête, les douleurs dentaires et les refroidissements. Elle accorde <strong>+10</strong> aux Jets de Résistance contre les maladies et restaure <strong>1 à 2 points de vie</strong>.</p><p><strong>Prix :</strong> 10 pa/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Remède polyvalent</p><p><strong>Références d’origine :</strong> ToMe, Arnor, Shire</p><p><em>Référence botanique : Hands of the Healer, p. 116.</em></p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -59,13 +76,13 @@
     "fr": {
       "name": "Latha (Lartha, Letha, Licka)",
       "system": {
-        "notes": "<h3>Description botanique</h3><p>Roseau d’environ un mètre, brun à la base, gris-vert sur la partie médiane et brun sombre vers la pointe.</p><h3>Habitat et recherche</h3><p>Sur les marges froides des eaux douces, dans les portions clairsemées des roselières et les berges inondables.</p><h3>Caractéristiques sensorielles</h3><p>La préparation traditionnelle est âcre, astringente et notoirement désagréable.</p><h3>Propriétés et usages</h3><p>La <strong>tige se consomme directement</strong>. Elle confère environ <strong>+10 aux Jets de Résistance contre les maladies</strong>, <strong>soigne les refroidissements</strong> et <strong>rend 1 à 2 points de vie</strong> (dégâts de concussion). Des prises répétées peuvent provoquer une accoutumance.</p><p><em>Référence botanique : Hands of the Healer, p. 116. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>"
+        "notes": "<h3>Description botanique</h3><p>Roseau d’environ un mètre, brun à la base, gris-vert sur la partie médiane et brun sombre vers la pointe.</p><p><strong>Noms savants et autres noms :</strong> S. Nennech ; Q. Nendebté ; Lartha, Letha, Licka, Latha</p><h3>Habitat et recherche</h3><p>Sur les marges froides des eaux douces, dans les portions clairsemées des roselières et les berges inondables.</p><h3>Caractéristiques sensorielles</h3><p>La préparation traditionnelle est âcre, astringente et notoirement désagréable.</p><h3>Propriétés et usages</h3><p>La tige séchée et broyée fournit une décoction fort désagréable qui soulage les maux de tête, les douleurs dentaires et les refroidissements. Elle accorde <strong>+10</strong> aux Jets de Résistance contre les maladies et restaure <strong>1 à 2 points de vie</strong>.</p><p><strong>Prix :</strong> 10 pa/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Remède polyvalent</p><p><strong>Références d’origine :</strong> ToMe, Arnor, Shire</p><p><em>Référence botanique : Hands of the Healer, p. 116.</em></p>"
       }
     },
     "en": {
       "name": "Latha (Lartha, Letha, Licka)",
       "system": {
-        "notes": "<h3>Botanical description</h3><p>A reed about a metre high, brown at the base, grey-green midway up and dark brown towards the tip.</p><h3>Habitat and gathering</h3><p>Seek cold freshwater margins, sparse reedbeds and banks subject to flooding.</p><h3>Sensory characteristics</h3><p>The traditional preparation is acrid, astringent and notoriously unpleasant.</p><h3>Properties and uses</h3><p>The <strong>stem is eaten directly</strong>. It grants about <strong>+10 to Resistance Rolls against disease</strong>, <strong>cures colds</strong> and <strong>restores 1–2 concussion hits</strong>. Repeated doses can cause habituation.</p><p><em>Botanical reference: Hands of the Healer, p. 116. Undocumented identification, microhabitat and sensory details are editorial additions for play.</em></p>"
+        "notes": "<h3>Botanical description</h3><p>A reed about a metre high, brown at the base, grey-green midway up and dark brown towards the tip.</p><p><strong>Learned and other names :</strong> S. Nennech; Q. Nendebté; Lartha, Letha, Licka, Latha</p><h3>Habitat and gathering</h3><p>Seek cold freshwater margins, sparse reedbeds and banks subject to flooding.</p><h3>Sensory characteristics</h3><p>The traditional preparation is acrid, astringent and notoriously unpleasant.</p><h3>Properties and uses</h3><p>The dried, ground stalk yields an unpleasant brew that relieves headaches, toothache and colds, grants <strong>+10</strong> to Resistance Rolls against disease and restores 1<strong>–2</strong> hits.</p><p><strong>Price :</strong> 10 sp/dose</p><p><strong>Finding difficulty :</strong> Medium</p><p><strong>Type :</strong> General purpose</p><p><strong>Original references :</strong> ToMe, Arnor, Shire</p><p><em>Botanical reference: Hands of the Healer, p. 116.</em></p>"
       }
     }
   },

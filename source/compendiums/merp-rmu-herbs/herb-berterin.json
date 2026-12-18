@@ -14,25 +14,42 @@
       "merp-ui": {
         "key": "herb-berterin",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 2,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "m-D-3",
-        "sourceCost": "19gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 88–89",
+        "sourceCode": "",
+        "sourceCost": "19 gp/dose (covers a man-sized surface)",
         "sourceCategory": "Soins",
         "utilityGroups": [
           "Soins",
           "Muscles, nerfs & organes"
         ],
         "poisonType": null,
-        "climateCode": "m",
+        "climateCode": "",
         "localeCode": "D",
-        "regionCode": null,
+        "regionCode": "",
         "sourceVariants": [],
         "sourceName": "Berterin",
         "botanicalReference": {
           "work": "Hands of the Healer",
           "printedPages": "88–89",
           "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "88–89",
+          "names": {
+            "fr": "S. Baranas ; Q. Varnissé ; Rot-not",
+            "en": "S. Baranas; Q. Varnissé; Rot-not"
+          },
+          "type": {
+            "fr": "Préservation organique",
+            "en": "Organ preservation"
+          },
+          "originalReferences": "MERP",
+          "cost": {
+            "fr": "19 po/dose (surface d’un corps humain)",
+            "en": "19 gp/dose (covers a man-sized surface)"
+          },
+          "findDifficulty": "Light"
         }
       }
     },
@@ -49,8 +66,8 @@
       "prep": "brew",
       "season": "",
       "cost": "19gp",
-      "notes": "<h3>Description botanique</h3><p>Mousse brune dont l’aspect terne peut la faire passer pour morte. Les colonies saines restent néanmoins souples lorsqu’elles sont humides.</p><h3>Habitat et recherche</h3><p>Sur les pierres ombragées des bois frais, les souches pourrissantes et les amas de feuilles en décomposition.</p><h3>Caractéristiques sensorielles</h3><p>Une odeur d’humus et de bois détrempé accompagne la mousse fraîche.</p><h3>Propriétés et usages</h3><p>La mousse Berterin sert à préparer une décoction capable de préserver une matière organique pouvant atteindre la taille d&#x27;un corps humain. Son effet dure environ une journée : il s&#x27;agit d&#x27;une conservation, et non d&#x27;une guérison ou d&#x27;une résurrection. La substance présente par ailleurs un risque élevé d&#x27;accoutumance en cas d&#x27;utilisations répétées.</p><p><em>Référence botanique : Hands of the Healer, p. 88–89. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>",
-      "addictionFactor": 20,
+      "notes": "<h3>Description botanique</h3><p>Mousse brune dont l’aspect terne peut la faire passer pour morte. Les colonies saines restent néanmoins souples lorsqu’elles sont humides.</p><p><strong>Noms savants et autres noms :</strong> S. Baranas ; Q. Varnissé ; Rot-not</p><h3>Habitat et recherche</h3><p>Sur les pierres ombragées des bois frais, les souches pourrissantes et les amas de feuilles en décomposition.</p><h3>Caractéristiques sensorielles</h3><p>Une odeur d’humus et de bois détrempé accompagne la mousse fraîche.</p><h3>Propriétés et usages</h3><p>La décoction conserve les matières organiques pendant une journée lorsque toute leur surface extérieure en est enduite. Une dose suffit pour un objet de la taille d’un corps humain. Elle ne guérit pas et ne ressuscite pas.</p><p><strong>Prix :</strong> 19 po/dose (surface d’un corps humain)</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Préservation organique</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 88–89.</em></p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -60,13 +77,13 @@
     "fr": {
       "name": "Berterin",
       "system": {
-        "notes": "<h3>Description botanique</h3><p>Mousse brune dont l’aspect terne peut la faire passer pour morte. Les colonies saines restent néanmoins souples lorsqu’elles sont humides.</p><h3>Habitat et recherche</h3><p>Sur les pierres ombragées des bois frais, les souches pourrissantes et les amas de feuilles en décomposition.</p><h3>Caractéristiques sensorielles</h3><p>Une odeur d’humus et de bois détrempé accompagne la mousse fraîche.</p><h3>Propriétés et usages</h3><p>La mousse Berterin sert à préparer une décoction capable de préserver une matière organique pouvant atteindre la taille d&#x27;un corps humain. Son effet dure environ une journée : il s&#x27;agit d&#x27;une conservation, et non d&#x27;une guérison ou d&#x27;une résurrection. La substance présente par ailleurs un risque élevé d&#x27;accoutumance en cas d&#x27;utilisations répétées.</p><p><em>Référence botanique : Hands of the Healer, p. 88–89. Les précisions d’identification, de microhabitat et de senteur non documentées sont des enrichissements éditoriaux pour le jeu.</em></p>"
+        "notes": "<h3>Description botanique</h3><p>Mousse brune dont l’aspect terne peut la faire passer pour morte. Les colonies saines restent néanmoins souples lorsqu’elles sont humides.</p><p><strong>Noms savants et autres noms :</strong> S. Baranas ; Q. Varnissé ; Rot-not</p><h3>Habitat et recherche</h3><p>Sur les pierres ombragées des bois frais, les souches pourrissantes et les amas de feuilles en décomposition.</p><h3>Caractéristiques sensorielles</h3><p>Une odeur d’humus et de bois détrempé accompagne la mousse fraîche.</p><h3>Propriétés et usages</h3><p>La décoction conserve les matières organiques pendant une journée lorsque toute leur surface extérieure en est enduite. Une dose suffit pour un objet de la taille d’un corps humain. Elle ne guérit pas et ne ressuscite pas.</p><p><strong>Prix :</strong> 19 po/dose (surface d’un corps humain)</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Préservation organique</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 88–89.</em></p>"
       }
     },
     "en": {
       "name": "Berterin",
       "system": {
-        "notes": "<h3>Botanical description</h3><p>A brown moss whose dull appearance may make it seem dead. Healthy colonies remain pliable when damp.</p><h3>Habitat and gathering</h3><p>Seek shaded stones in cool woods, decaying stumps and accumulations of leaf mould.</p><h3>Sensory characteristics</h3><p>Fresh moss smells of humus and waterlogged wood.</p><h3>Properties and uses</h3><p>Berterin moss is prepared as a decoction capable of preserving organic matter up to the size of a human body. Its effect lasts for approximately one day: <strong>this is preservation, not healing or resurrection</strong>. Repeated use also entails a high risk of habituation.</p><p><em>Botanical reference: Hands of the Healer, p. 88–89. Undocumented identification, microhabitat and sensory details are editorial additions for play.</em></p>"
+        "notes": "<h3>Botanical description</h3><p>A brown moss whose dull appearance may make it seem dead. Healthy colonies remain pliable when damp.</p><p><strong>Learned and other names :</strong> S. Baranas; Q. Varnissé; Rot-not</p><h3>Habitat and gathering</h3><p>Seek shaded stones in cool woods, decaying stumps and accumulations of leaf mould.</p><h3>Sensory characteristics</h3><p>Fresh moss smells of humus and waterlogged wood.</p><h3>Properties and uses</h3><p>A decoction preserves organic matter for a day if its entire outer surface is bathed in the brew. One dose covers a man-sized object. It neither heals nor restores life.</p><p><strong>Price :</strong> 19 gp/dose (covers a man-sized surface)</p><p><strong>Finding difficulty :</strong> Light</p><p><strong>Type :</strong> Organ preservation</p><p><strong>Original references :</strong> MERP</p><p><em>Botanical reference: Hands of the Healer, p. 88–89.</em></p>"
       }
     }
   },

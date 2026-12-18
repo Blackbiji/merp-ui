@@ -14,24 +14,41 @@
       "merp-ui": {
         "key": "herb-flur-rort",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 2,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "c-H-6-NW",
-        "sourceCost": "21gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 105",
+        "sourceCode": "",
+        "sourceCost": "44 gp/dose",
         "sourceCategory": "Remèdes & Antidotes",
         "utilityGroups": [
           "Remèdes & Antidotes"
         ],
         "poisonType": null,
-        "climateCode": "c",
-        "localeCode": "H",
-        "regionCode": "NW",
+        "climateCode": "",
+        "localeCode": "S",
+        "regionCode": "",
         "sourceVariants": [],
         "sourceName": "Flúr Rort",
         "botanicalReference": {
-          "work": null,
-          "printedPages": null,
+          "work": "Hands of the Healer",
+          "printedPages": "105",
           "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "105",
+          "names": {
+            "fr": "S. Elugarn ; Q. Carnibelwa ; Flúr Roirt",
+            "en": "S. Elugarn; Q. Carnibelwa; Flúr Roirt"
+          },
+          "type": {
+            "fr": "Réparation nerveuse",
+            "en": "Nerve repair"
+          },
+          "originalReferences": "Arnor",
+          "cost": {
+            "fr": "44 po/dose",
+            "en": "44 gp/dose"
+          },
+          "findDifficulty": "Easy"
         }
       }
     },
@@ -42,14 +59,14 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "H",
-      "findDifficulty": "Very Hard",
+      "biome": "S",
+      "findDifficulty": "Easy",
       "form": "Flower",
       "prep": "liquid",
       "season": "",
-      "cost": "21gp",
-      "notes": "<h3>Description botanique</h3><p>Petite herbe aux feuilles fines gris-vert et à fleur bleu violacé au cœur presque blanc.</p><h3>Habitat et recherche</h3><p>Dans les landes froides et acides, entre les bruyères et les ajoncs bas, au creux des replis abrités.</p><h3>Caractéristiques sensorielles</h3><p>Une senteur discrète rappelle les bruyères sèches.</p><h3>Propriétés et usages</h3><p>Après préparation sous forme liquide, le Flúr Rort agit comme un <strong>antidote de niveau 12 contre les poisons nerveux</strong>. Cet usage réclame la préparation indiquée : la fleur brute n’est pas décrite comme un remède équivalent. L’emploi répété comporte un risque d’accoutumance.</p><p><em>Description et détails sensoriels originaux pour MERP-UI, cohérents avec l’habitat du catalogue.</em></p>",
-      "addictionFactor": 8,
+      "cost": "44gp",
+      "notes": "<h3>Description botanique</h3><p>Petite fleur de quinze centimètres environ, aux longues feuilles dentelées. Ses pétales sont bleus sur le dessus, roses au revers ; elle ne fleurit qu’au printemps.</p><p><strong>Noms savants et autres noms :</strong> S. Elugarn ; Q. Carnibelwa ; Flúr Roirt</p><h3>Habitat et recherche</h3><p>Dans les prairies ensoleillées, parmi les herbes rases à découvert.</p><h3>Caractéristiques sensorielles</h3><p>La fleur exhale un parfum léger et frais.</p><h3>Propriétés et usages</h3><p>La fleur réduite en pâte, mêlée à du vin puis filtrée, fournit un antidote de niveau 12 contre tous les poisons nerveux. La préparation se conserve un an.</p><p><strong>Autres usages :</strong> Offrir un petit bouquet signifie avec malice que le destinataire porte sur les nerfs.</p><p><strong>Prix :</strong> 44 po/dose</p><p><strong>Difficulté de recherche :</strong> Facile</p><p><strong>Type :</strong> Réparation nerveuse</p><p><strong>Références d’origine :</strong> Arnor</p><p><em>Référence botanique : Hands of the Healer, p. 105.</em></p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -59,13 +76,13 @@
     "fr": {
       "name": "Flúr Rort",
       "system": {
-        "notes": "<h3>Description botanique</h3><p>Petite herbe aux feuilles fines gris-vert et à fleur bleu violacé au cœur presque blanc.</p><h3>Habitat et recherche</h3><p>Dans les landes froides et acides, entre les bruyères et les ajoncs bas, au creux des replis abrités.</p><h3>Caractéristiques sensorielles</h3><p>Une senteur discrète rappelle les bruyères sèches.</p><h3>Propriétés et usages</h3><p>Après préparation sous forme liquide, le Flúr Rort agit comme un <strong>antidote de niveau 12 contre les poisons nerveux</strong>. Cet usage réclame la préparation indiquée : la fleur brute n’est pas décrite comme un remède équivalent. L’emploi répété comporte un risque d’accoutumance.</p><p><em>Description et détails sensoriels originaux pour MERP-UI, cohérents avec l’habitat du catalogue.</em></p>"
+        "notes": "<h3>Description botanique</h3><p>Petite fleur de quinze centimètres environ, aux longues feuilles dentelées. Ses pétales sont bleus sur le dessus, roses au revers ; elle ne fleurit qu’au printemps.</p><p><strong>Noms savants et autres noms :</strong> S. Elugarn ; Q. Carnibelwa ; Flúr Roirt</p><h3>Habitat et recherche</h3><p>Dans les prairies ensoleillées, parmi les herbes rases à découvert.</p><h3>Caractéristiques sensorielles</h3><p>La fleur exhale un parfum léger et frais.</p><h3>Propriétés et usages</h3><p>La fleur réduite en pâte, mêlée à du vin puis filtrée, fournit un antidote de niveau 12 contre tous les poisons nerveux. La préparation se conserve un an.</p><p><strong>Autres usages :</strong> Offrir un petit bouquet signifie avec malice que le destinataire porte sur les nerfs.</p><p><strong>Prix :</strong> 44 po/dose</p><p><strong>Difficulté de recherche :</strong> Facile</p><p><strong>Type :</strong> Réparation nerveuse</p><p><strong>Références d’origine :</strong> Arnor</p><p><em>Référence botanique : Hands of the Healer, p. 105.</em></p>"
       }
     },
     "en": {
       "name": "Flúr Rort",
       "system": {
-        "notes": "<h3>Botanical description</h3><p>A small herb with slender grey-green leaves and a violet-blue flower with a nearly white centre.</p><h3>Habitat and gathering</h3><p>Seek cold acidic heathland, between heather and low gorse, in sheltered hollows.</p><h3>Sensory characteristics</h3><p>Its faint scent recalls dry heather.</p><h3>Properties and uses</h3><p>Prepared as a liquid, Flúr Rort acts as a <strong>level 12 antidote to nerve poisons</strong>. The recorded remedy uses this liquid preparation; the unprepared flower is not described as having an equivalent effect. Repeated use may lead to habituation.</p><p><em>Original MERP-UI botanical and sensory details, consistent with the catalogue habitat.</em></p>"
+        "notes": "<h3>Botanical description</h3><p>A flower roughly fifteen centimetres tall, with long serrated leaves. Its petals are blue above and pink beneath; it blossoms only in spring.</p><p><strong>Learned and other names :</strong> S. Elugarn; Q. Carnibelwa; Flúr Roirt</p><h3>Habitat and gathering</h3><p>In sunny open meadows, among short grasses.</p><h3>Sensory characteristics</h3><p>The flower has a faint, fresh fragrance.</p><h3>Properties and uses</h3><p>The flower, ground to a paste, mixed with wine and strained, produces a level 12 antidote to all nerve poisons. The preparation keeps for up to one year.</p><p><strong>Other uses :</strong> Giving a small bouquet is a mischievous way of saying that someone is getting on one’s nerves.</p><p><strong>Price :</strong> 44 gp/dose</p><p><strong>Finding difficulty :</strong> Easy</p><p><strong>Type :</strong> Nerve repair</p><p><strong>Original references :</strong> Arnor</p><p><em>Botanical reference: Hands of the Healer, p. 105.</em></p>"
       }
     }
   },

@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "remedes-antidotes",
   "document": {
-    "name": "Melander",
+    "name": "Melandar (Malostiss)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,20 +14,43 @@
       "merp-ui": {
         "key": "herb-melander",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "c-F-3",
-        "sourceCost": "12sp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 121",
+        "sourceCode": "",
+        "sourceCost": "12 sp/dose",
         "sourceCategory": "Remèdes & Antidotes",
         "utilityGroups": [
           "Remèdes & Antidotes"
         ],
         "poisonType": null,
-        "climateCode": "c",
+        "climateCode": "",
         "localeCode": "F",
-        "regionCode": null,
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Melander"
+        "sourceName": "Melandar",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "121",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "121",
+          "names": {
+            "fr": "S. Lhidirith ; Q. Hlívecundo ; Baneward ; Malostiss",
+            "en": "S. Lhidirith ; Q. Hlívecundo ; Baneward ; Malostiss"
+          },
+          "type": {
+            "fr": "Altération physique",
+            "en": "Physical Alteration/Enhancement"
+          },
+          "originalReferences": "MERP",
+          "cost": {
+            "fr": "12 pa/dose",
+            "en": "12 sp/dose"
+          },
+          "findDifficulty": "Light",
+          "acquisitionDifficulty": "Light (summer); Extremely Hard (rest of the year)"
+        }
       }
     },
     "system": {
@@ -43,8 +66,8 @@
       "prep": "brew",
       "season": "",
       "cost": "12sp",
-      "notes": "<p>Le Melander est une mousse des berges et rivages d’eau douce des régions froides. Là où il pousse, sa récolte est relativement aisée.</p><p>Préparée en <strong>infusion</strong>, cette mousse confère un bonus d’environ <strong>+10 aux Jets de Résistance contre les maladies pendant 1 à 10 jours</strong>. Le bénéfice porte sur la résistance aux maladies, et non sur une guérison immédiate. Un usage répété peut entraîner une accoutumance.</p>",
-      "addictionFactor": 8,
+      "notes": "<h3>Description botanique</h3><p>Mousse vert vif contrastant avec la neige et la glace qui l'ensevelissent presque toute l'année. Pendant sa courte période de croissance, ses spores la poudrent de noir comme de la suie.</p><p><strong>Noms savants et autres noms :</strong> S. Lhidirith ; Q. Hlívecundo ; Baneward ; Malostiss</p><h3>Habitat et recherche</h3><p>Sur les berges des eaux douces des régions extrêmement froides. Recherche aisée en été, extrêmement difficile le reste de l'année.</p><h3>Caractéristiques sensorielles</h3><p>La tisane possède une saveur douce et modérée.</p><h3>Propriétés et usages</h3><p>Une décoction mijotée trente minutes accorde <strong>+10</strong> aux JR contre les maladies durant <strong>1 à 100 jours</strong>. La mousse séchée se conserve bien, ce qui explique les réserves des guérisseurs.</p><p><strong>Prix :</strong> 12 pa/dose</p><p><strong>Difficulté de recherche :</strong> Aisée en été ; extrêmement difficile le reste de l’année</p><p><strong>Type :</strong> Altération physique</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 121.</em></p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -52,15 +75,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Melander",
+      "name": "Melandar (Malostiss)",
       "system": {
-        "notes": "<p>Le Melander est une mousse des berges et rivages d’eau douce des régions froides. Là où il pousse, sa récolte est relativement aisée.</p><p>Préparée en <strong>infusion</strong>, cette mousse confère un bonus d’environ <strong>+10 aux Jets de Résistance contre les maladies pendant 1 à 10 jours</strong>. Le bénéfice porte sur la résistance aux maladies, et non sur une guérison immédiate. Un usage répété peut entraîner une accoutumance.</p>"
+        "notes": "<h3>Description botanique</h3><p>Mousse vert vif contrastant avec la neige et la glace qui l'ensevelissent presque toute l'année. Pendant sa courte période de croissance, ses spores la poudrent de noir comme de la suie.</p><p><strong>Noms savants et autres noms :</strong> S. Lhidirith ; Q. Hlívecundo ; Baneward ; Malostiss</p><h3>Habitat et recherche</h3><p>Sur les berges des eaux douces des régions extrêmement froides. Recherche aisée en été, extrêmement difficile le reste de l'année.</p><h3>Caractéristiques sensorielles</h3><p>La tisane possède une saveur douce et modérée.</p><h3>Propriétés et usages</h3><p>Une décoction mijotée trente minutes accorde <strong>+10</strong> aux JR contre les maladies durant <strong>1 à 100 jours</strong>. La mousse séchée se conserve bien, ce qui explique les réserves des guérisseurs.</p><p><strong>Prix :</strong> 12 pa/dose</p><p><strong>Difficulté de recherche :</strong> Aisée en été ; extrêmement difficile le reste de l’année</p><p><strong>Type :</strong> Altération physique</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 121.</em></p>"
       }
     },
     "en": {
-      "name": "Melander",
+      "name": "Melandar (Baneward)",
       "system": {
-        "notes": "<p>Melander is a moss found along freshwater banks and shores in cold climates. It is relatively easy to gather wherever it grows.</p><p>Brewed as an <strong>infusion</strong>, the moss provides approximately <strong>+10 to Resistance Rolls against disease for 1–10 days</strong>. This benefit improves resistance to disease rather than producing an immediate cure. Repeated use may cause habituation.</p>"
+        "notes": "<h3>Botanical description</h3><p>A bright green moss contrasting with the snow and ice covering it for most of the year. During its short growing season, black spores dust it like soot.</p><p><strong>Learned and other names:</strong> S. Lhidirith ; Q. Hlívecundo ; Baneward ; Malostiss</p><h3>Habitat and gathering</h3><p>Freshwater banks of extremely cold regions. Light to find in summer, Extremely Hard the rest of the year.</p><h3>Sensory characteristics</h3><p>The brew has a mild flavour.</p><h3>Properties and uses</h3><p>A decoction simmered for thirty minutes grants <strong>+10</strong> to disease RRs for 1<strong>–100</strong> days. Dried moss keeps well, hence healers’ stores.</p><p><strong>Price:</strong> 12 sp/dose</p><p><strong>Finding difficulty:</strong> Light (summer); Extremely Hard (rest of the year)</p><p><strong>Type:</strong> Physical Alteration/Enhancement</p><p><strong>Original references:</strong> MERP</p><p><em>Botanical reference: Hands of the Healer, p. 121.</em></p>"
       }
     }
   },

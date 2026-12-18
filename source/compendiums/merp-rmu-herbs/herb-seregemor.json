@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "poison-conversion",
   "document": {
-    "name": "Seregemor",
+    "name": "Morhereg (Seregmor, Sang-Noir)",
     "type": "herb",
     "img": "icons/commodities/flowers/flower-green.webp",
     "effects": [],
@@ -14,21 +14,42 @@
       "merp-ui": {
         "key": "herb-seregemor",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "c-H-6-NW",
-        "sourceCost": "180gp",
-        "sourceCategory": "Poisons",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 123",
+        "sourceCode": "",
+        "sourceCost": "102 gp/dose",
+        "sourceCategory": "Conversion",
         "utilityGroups": [
-          "Poisons",
           "Conversion"
         ],
         "poisonType": "Conversion",
-        "climateCode": "c",
-        "localeCode": "H",
-        "regionCode": "NW",
+        "climateCode": "",
+        "localeCode": "D",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Seregemor"
+        "sourceName": "Morhereg",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "123",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "123",
+          "names": {
+            "fr": "S. « Sang noir » / « Black-blood » ; Q. Mornasercé ; Seregmor",
+            "en": "S. « Sang noir » / « Black-blood » ; Q. Mornasercé ; Seregmor"
+          },
+          "type": {
+            "fr": "Poison",
+            "en": "Poison"
+          },
+          "originalReferences": "Arnor, Shire",
+          "cost": {
+            "fr": "102 po/dose",
+            "en": "102 gp/dose"
+          },
+          "findDifficulty": "Very Hard"
+        }
       }
     },
     "system": {
@@ -38,13 +59,13 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "H",
+      "biome": "D",
       "findDifficulty": "Very Hard",
       "form": "Flower",
       "prep": "paste",
       "season": "",
-      "cost": "180gp",
-      "notes": "<p>Le Seregemor est une fleur rare des <strong>landes et terrains broussailleux des régions froides</strong>, connue surtout dans le nord-ouest d'Endor. Sa présence dépend de milieux peu hospitaliers et sa récolte demande une recherche attentive parmi les plantes de bruyère.</p>\n<p>La pâte issue des fleurs provoque une altération particulièrement inquiétante du sang : celui-ci devient temporairement une <strong>substance noire incapable d'assurer normalement ses fonctions</strong>. La victime peut perdre ses moyens physiques et subir une forte dégradation de ses <strong>caractéristiques mentales</strong>. Même lorsque l'intoxication n'est pas mortelle, la récupération peut être <strong>très lente</strong>. La gravité de l'atteinte suit l'importance de l'échec au Jet de Résistance.</p>",
+      "cost": "102gp",
+      "notes": "<h3>Description botanique</h3><p>Petite fleur bleue de quinze centimètres, portant plusieurs feuilles courtes vert noirâtre.</p><p><strong>Noms savants et autres noms :</strong> S. « Sang noir » / « Black-blood » ; Q. Mornasercé ; Seregmor</p><h3>Habitat et recherche</h3><p>Dans les profondeurs des anciennes forêts de feuillus.</p><h3>Caractéristiques sensorielles</h3><p>La corolle bleue contraste avec le feuillage presque noir.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 1 remplaçant temporairement le sang par le Kalirion, liquide noir qui maintient la vie mais incapacite. Les caractéristiques mentales temporaires baissent de 50 sans descendre sous 1 (MERP : Intelligence, Intuition, Présence ; RMSS : Empathie, Intuition, Mémoire, Présence, Raisonnement). La coloration et le sang normaux reviennent en <strong>1 à 10 heures</strong> ; les caractéristiques récupèrent un point par jour.</p><p><strong>Prix :</strong> 102 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Poison</p><p><strong>Références d’origine :</strong> Arnor, Shire</p><p><em>Référence botanique : Hands of the Healer, p. 123.</em></p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -53,15 +74,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Seregemor",
+      "name": "Morhereg (Seregmor, Sang-Noir)",
       "system": {
-        "notes": "<p>Le Seregemor est une fleur rare des <strong>landes et terrains broussailleux des régions froides</strong>, connue surtout dans le nord-ouest d'Endor. Sa présence dépend de milieux peu hospitaliers et sa récolte demande une recherche attentive parmi les plantes de bruyère.</p>\n<p>La pâte issue des fleurs provoque une altération particulièrement inquiétante du sang : celui-ci devient temporairement une <strong>substance noire incapable d'assurer normalement ses fonctions</strong>. La victime peut perdre ses moyens physiques et subir une forte dégradation de ses <strong>caractéristiques mentales</strong>. Même lorsque l'intoxication n'est pas mortelle, la récupération peut être <strong>très lente</strong>. La gravité de l'atteinte suit l'importance de l'échec au Jet de Résistance.</p>"
+        "notes": "<h3>Description botanique</h3><p>Petite fleur bleue de quinze centimètres, portant plusieurs feuilles courtes vert noirâtre.</p><p><strong>Noms savants et autres noms :</strong> S. « Sang noir » / « Black-blood » ; Q. Mornasercé ; Seregmor</p><h3>Habitat et recherche</h3><p>Dans les profondeurs des anciennes forêts de feuillus.</p><h3>Caractéristiques sensorielles</h3><p>La corolle bleue contraste avec le feuillage presque noir.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 1 remplaçant temporairement le sang par le Kalirion, liquide noir qui maintient la vie mais incapacite. Les caractéristiques mentales temporaires baissent de 50 sans descendre sous 1 (MERP : Intelligence, Intuition, Présence ; RMSS : Empathie, Intuition, Mémoire, Présence, Raisonnement). La coloration et le sang normaux reviennent en <strong>1 à 10 heures</strong> ; les caractéristiques récupèrent un point par jour.</p><p><strong>Prix :</strong> 102 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Poison</p><p><strong>Références d’origine :</strong> Arnor, Shire</p><p><em>Référence botanique : Hands of the Healer, p. 123.</em></p>"
       }
     },
     "en": {
-      "name": "Seregemor",
+      "name": "Morhereg (Seregmor, Black-blood)",
       "system": {
-        "notes": "<p>Seregemor is a rare flower found among <strong>heaths and scrub in cold regions</strong>, especially in northwestern Endor. Its habitat is inhospitable, and gathering it requires a careful search among the low vegetation.</p>\n<p>Paste made from the flowers causes a disturbing transformation of the blood, which temporarily becomes a <strong>black substance unable to perform its normal functions</strong>. The victim may lose physical capabilities and suffer a severe impairment of <strong>mental stats</strong>. Recovery can be <strong>very slow</strong>, even when the poison does not prove fatal. The severity of the change follows the margin of failure on the Resistance Roll.</p>"
+        "notes": "<h3>Botanical description</h3><p>A small six-inch blue flower with several short greenish-black leaves.</p><p><strong>Learned and other names:</strong> S. « Sang noir » / « Black-blood » ; Q. Mornasercé ; Seregmor</p><h3>Habitat and gathering</h3><p>Deep within old-growth deciduous forests.</p><h3>Sensory characteristics</h3><p>The blue blossom contrasts with the almost black foliage.</p><h3>Properties and uses</h3><p>Fictional level 1 poison temporarily replacing blood with kalirion, a black liquid sustaining life but incapacitating. Temporary mental stats fall by 50 but not below 1 (MERP Intelligence, Intuition, Presence; RMSS Empathy, Intuition, Memory, Presence, Reasoning). Normal colour and blood return after 1<strong>–10</strong> hours; stats recover one point per day.</p><p><strong>Price:</strong> 102 gp/dose</p><p><strong>Finding difficulty:</strong> Very Hard</p><p><strong>Type:</strong> Poison</p><p><strong>Original references:</strong> Arnor, Shire</p><p><em>Botanical reference: Hands of the Healer, p. 123.</em></p>"
       }
     }
   },

@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "soins",
   "document": {
-    "name": "Pouce-de-Lune (Moonthumb / Ver Luisant / Glow Worm)",
+    "name": "Pouce-de-Lune (Moonthumb / Ver-Luisant)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,21 +14,42 @@
       "merp-ui": {
         "key": "herb-moonthumb-glow-worm",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "t-U-7-NE",
-        "sourceCost": "12gp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 123",
+        "sourceCode": "",
+        "sourceCost": "12 gp/each",
         "sourceCategory": "Soins",
         "utilityGroups": [
-          "Soins",
-          "Récupération"
+          "Soins"
         ],
         "poisonType": null,
-        "climateCode": "t",
+        "climateCode": "",
         "localeCode": "U",
-        "regionCode": "NE",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Moonthumb (Glow Worm)"
+        "sourceName": "Moonthumb",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "123",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "123",
+          "names": {
+            "fr": "S. Gulgalad ; Q. Calambé ; Light-tongue ; Glow Worm",
+            "en": "S. Gulgalad ; Q. Calambé ; Light-tongue ; Glow Worm"
+          },
+          "type": {
+            "fr": "Récupération des points de vie",
+            "en": "Concussion Relief"
+          },
+          "originalReferences": "Hands of the Healer (inédit / previously unreported)",
+          "cost": {
+            "fr": "12 po/champignon",
+            "en": "12 gp/each"
+          },
+          "findDifficulty": "Extremely Hard"
+        }
       }
     },
     "system": {
@@ -44,8 +65,8 @@
       "prep": "ingest",
       "season": "",
       "cost": "12gp",
-      "notes": "<p>Les herboristes recherchent cette ressource dans les milieux souterrains, principalement en climat tempéré frais. Sa présence est documentée dans le nord-est d’Endor.</p><p>Le champignon Pouce-de-Lune, parfois désigné comme Ver Luisant, restaure immédiatement 1 à 10 points de vie après ingestion. Il conserve ses vertus lorsqu&#x27;il est séché, qualité utile pour un produit provenant de milieux souterrains où sa récolte reste exceptionnellement difficile.</p>",
-      "addictionFactor": 4,
+      "notes": "<h3>Description botanique</h3><p>Petit champignon de la forme et de la taille d'un pouce, recourbé vers l'arrière comme un pied de champignon dépourvu de chapeau. Il pousse en colonies de plusieurs dizaines d'individus et brille faiblement.</p><p><strong>Noms savants et autres noms :</strong> S. Gulgalad ; Q. Calambé ; Light-tongue ; Glow Worm</p><h3>Habitat et recherche</h3><p>Dans les cavernes près des eaux courantes, dans l'obscurité totale indispensable à sa croissance.</p><h3>Caractéristiques sensorielles</h3><p>Faible lumière qui disparaît au séchage, insuffisante pour éclairer une galerie.</p><h3>Propriétés et usages</h3><p>La consommation restaure immédiatement <strong>1d10</strong> points de vie. Séché, le champignon perd sa luminosité mais conserve ses vertus curatives.</p><p><strong>Prix :</strong> 12 po/champignon</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Récupération des points de vie</p><p><strong>Références d’origine :</strong> Hands of the Healer (inédit)</p><p><em>Référence botanique : Hands of the Healer, p. 123.</em></p>",
+      "addictionFactor": 0,
       "effects": [
         {
           "effect": "heal-hits",
@@ -58,15 +79,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Pouce-de-Lune (Moonthumb / Ver Luisant / Glow Worm)",
+      "name": "Pouce-de-Lune (Moonthumb / Ver-Luisant)",
       "system": {
-        "notes": "<p>Les herboristes recherchent cette ressource dans les milieux souterrains, principalement en climat tempéré frais. Sa présence est documentée dans le nord-est d’Endor.</p><p>Le champignon Pouce-de-Lune, parfois désigné comme Ver Luisant, restaure immédiatement 1 à 10 points de vie après ingestion. Il conserve ses vertus lorsqu&#x27;il est séché, qualité utile pour un produit provenant de milieux souterrains où sa récolte reste exceptionnellement difficile.</p>"
+        "notes": "<h3>Description botanique</h3><p>Petit champignon de la forme et de la taille d'un pouce, recourbé vers l'arrière comme un pied de champignon dépourvu de chapeau. Il pousse en colonies de plusieurs dizaines d'individus et brille faiblement.</p><p><strong>Noms savants et autres noms :</strong> S. Gulgalad ; Q. Calambé ; Light-tongue ; Glow Worm</p><h3>Habitat et recherche</h3><p>Dans les cavernes près des eaux courantes, dans l'obscurité totale indispensable à sa croissance.</p><h3>Caractéristiques sensorielles</h3><p>Faible lumière qui disparaît au séchage, insuffisante pour éclairer une galerie.</p><h3>Propriétés et usages</h3><p>La consommation restaure immédiatement <strong>1d10</strong> points de vie. Séché, le champignon perd sa luminosité mais conserve ses vertus curatives.</p><p><strong>Prix :</strong> 12 po/champignon</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Récupération des points de vie</p><p><strong>Références d’origine :</strong> Hands of the Healer (inédit)</p><p><em>Référence botanique : Hands of the Healer, p. 123.</em></p>"
       }
     },
     "en": {
       "name": "Moonthumb (Glow Worm)",
       "system": {
-        "notes": "<p>This fungus is found chiefly in cool temperate climates, especially in underground environments, and is best known in north-eastern Endor. Even in suitable terrain, it remains extremely hard to find.</p><p>Moonthumb fungus, sometimes known as Glow Worm, immediately restores 1–10 concussion hits when eaten. It retains its potency after drying, a valuable property for a product of underground environments where gathering it is exceptionally difficult.</p>"
+        "notes": "<h3>Botanical description</h3><p>A thumb-sized fungus curved backwards like a capless toadstool stalk. It grows in groups of several dozen and gives off a faint light.</p><p><strong>Learned and other names:</strong> S. Gulgalad ; Q. Calambé ; Light-tongue ; Glow Worm</p><h3>Habitat and gathering</h3><p>Caverns near running water, in the total darkness necessary for growth.</p><h3>Sensory characteristics</h3><p>A faint glow lost on drying, too weak to light a passage.</p><h3>Properties and uses</h3><p>Eating it instantly restores <strong>1d10</strong> hits. Dried, the fungus loses its luminescence but retains healing properties.</p><p><strong>Price:</strong> 12 gp/each</p><p><strong>Finding difficulty:</strong> Extremely Hard</p><p><strong>Type:</strong> Concussion Relief</p><p><strong>Original references:</strong> Hands of the Healer (previously unreported)</p><p><em>Botanical reference: Hands of the Healer, p. 123.</em></p>"
       }
     }
   },

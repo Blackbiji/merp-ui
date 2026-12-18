@@ -1,0 +1,101 @@
+{
+  "key": "herb-lainimit",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "soins",
+  "document": {
+    "name": "Lainimit (Acajou / Welwal)",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-lainimit",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 1,
+        "utilityGroups": [
+          "Soins"
+        ],
+        "sourceVariants": [],
+        "source": "Hands of the Healer, p. 116",
+        "sourceCode": "",
+        "sourceCost": "1 gp/leaf",
+        "sourceCategory": "Soins",
+        "poisonType": null,
+        "climateCode": "",
+        "localeCode": "J",
+        "regionCode": "",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "116",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "116",
+          "names": {
+            "fr": "S. Tawarrosg ; Q. Ruxatavar ; Mahogany ; Welwal (feuilles / leaves)",
+            "en": "S. Tawarrosg ; Q. Ruxatavar ; Mahogany ; Welwal (feuilles / leaves)"
+          },
+          "type": {
+            "fr": "Récupération d’étourdissement",
+            "en": "Stun Relief"
+          },
+          "originalReferences": "ToMe, Shadow in the South",
+          "cost": {
+            "fr": "1 po/feuille",
+            "en": "1 gp/leaf"
+          },
+          "findDifficulty": "Easy",
+          "acquisitionDifficulty": "Easy (trees); difficult (fresh leaves, no exact rating)"
+        },
+        "sourceName": "Lainimit"
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "season": "",
+      "effects": [],
+      "table": "",
+      "level": 0,
+      "cost": "1gp",
+      "findDifficulty": "Easy",
+      "form": "Leaf",
+      "prep": "ingest",
+      "biome": "J",
+      "addictionFactor": 0,
+      "notes": "<h3>Description botanique</h3><p>Arbre majestueux de trente mètres dont l'écorce est brun rougeâtre ou fauve. Les feuilles recherchées, appelées Welwal, poussent exclusivement sur les branches supérieures.</p><p><strong>Noms savants et autres noms :</strong> S. Tawarrosg ; Q. Ruxatavar ; Mahogany ; Welwal (feuilles / leaves)</p><h3>Habitat et recherche</h3><p>Dans les forêts de feuillus de l'Extrême Sud. Repérer l'arbre est aisé ; récolter les feuilles Welwal en hauteur demande de l'habileté.</p><h3>Caractéristiques sensorielles</h3><p>Bois dur à grain serré, écorce aux tons chauds.</p><h3>Propriétés et usages</h3><p>La consommation d'une feuille Welwal fraîche réduit la durée d'étourdissement de trente secondes (trois rounds selon MERP).</p><p><strong>Autres usages :</strong> Le bois dur du Lainimit est recherché par les menuisiers et ébénistes.</p><p><strong>Précautions :</strong> Les feuilles efficaces poussent très haut et leur collecte est difficile.</p><p><strong>Prix :</strong> 1 po/feuille</p><p><strong>Difficulté de recherche :</strong> Facile (arbres) ; difficile (feuilles fraîches, sans degré précisé)</p><p><strong>Type :</strong> Récupération d’étourdissement</p><p><strong>Références d’origine :</strong> ToMe, Shadow in the South</p><p><em>Référence botanique : Hands of the Healer, p. 116.</em></p>"
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Lainimit (Acajou / Welwal)",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Arbre majestueux de trente mètres dont l'écorce est brun rougeâtre ou fauve. Les feuilles recherchées, appelées Welwal, poussent exclusivement sur les branches supérieures.</p><p><strong>Noms savants et autres noms :</strong> S. Tawarrosg ; Q. Ruxatavar ; Mahogany ; Welwal (feuilles / leaves)</p><h3>Habitat et recherche</h3><p>Dans les forêts de feuillus de l'Extrême Sud. Repérer l'arbre est aisé ; récolter les feuilles Welwal en hauteur demande de l'habileté.</p><h3>Caractéristiques sensorielles</h3><p>Bois dur à grain serré, écorce aux tons chauds.</p><h3>Propriétés et usages</h3><p>La consommation d'une feuille Welwal fraîche réduit la durée d'étourdissement de trente secondes (trois rounds selon MERP).</p><p><strong>Autres usages :</strong> Le bois dur du Lainimit est recherché par les menuisiers et ébénistes.</p><p><strong>Précautions :</strong> Les feuilles efficaces poussent très haut et leur collecte est difficile.</p><p><strong>Prix :</strong> 1 po/feuille</p><p><strong>Difficulté de recherche :</strong> Facile (arbres) ; difficile (feuilles fraîches, sans degré précisé)</p><p><strong>Type :</strong> Récupération d’étourdissement</p><p><strong>Références d’origine :</strong> ToMe, Shadow in the South</p><p><em>Référence botanique : Hands of the Healer, p. 116.</em></p>"
+      }
+    },
+    "en": {
+      "name": "Lainimit (Mahogany / Welwal)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A stately tree reaching a hundred feet, with reddish-brown or tan bark. The desired leaves, called welwal, grow on the highest branches.</p><p><strong>Learned and other names:</strong> S. Tawarrosg ; Q. Ruxatavar ; Mahogany ; Welwal (feuilles / leaves)</p><h3>Habitat and gathering</h3><p>Deciduous forests of the Utter South. The tree is easy to find, but gathering welwal leaves high in the crown requires skill.</p><h3>Sensory characteristics</h3><p>Hard close-grained wood and warm-toned bark.</p><h3>Properties and uses</h3><p>Eating a fresh welwal leaf reduces stun duration by thirty seconds (three rounds in MERP).</p><p><strong>Other uses:</strong> Lainimit hardwood is sought after by carpenters and cabinet-makers.</p><p><strong>Warnings:</strong> Effective leaves grow very high and are difficult to gather.</p><p><strong>Price:</strong> 1 gp/leaf</p><p><strong>Finding difficulty:</strong> Easy (trees); difficult (fresh leaves, no exact rating)</p><p><strong>Type:</strong> Stun Relief</p><p><strong>Original references:</strong> ToMe, Shadow in the South</p><p><em>Botanical reference: Hands of the Healer, p. 116.</em></p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Soins"
+    ],
+    "en": [
+      "Healing"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "soins"
+  ]
+}

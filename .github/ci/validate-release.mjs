@@ -32,4 +32,4 @@ assert.equal(audit.packs.find(p=>p.pack==='merp-rmu-coins')?.logical?.types?.['!
 assert.equal(audit.packs.find(p=>p.pack==='merp-rmu-herbs')?.logical?.types?.['!items'], manifest.packs.find(p=>p.name==='merp-rmu-herbs').sources.length);
 const lore=audit.packs.find(p=>p.pack==='merp-ui-lore')?.logical?.types;const creatures=audit.packs.find(p=>p.pack==='merp-ui-creatures')?.logical?.types;
 assert.equal(lore?.['!tables.results'],1055);assert.equal(lore?.['!tables'],2);assert.equal(creatures?.['!folders'],26);assert.equal(creatures?.['!actors'],2);assert.equal(creatures?.['!actors.items'],55);
-console.log(`MERP-ui ${mod.version}: 541 sources, 12 packs (including 6 coin Items) and creature records verified.`);
+console.log(`MERP-ui ${mod.version}: 570 sources, 12 packs (including 6 coin Items) and creature records verified.`);

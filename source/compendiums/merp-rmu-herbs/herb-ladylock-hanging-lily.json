@@ -1,9 +1,9 @@
 {
   "key": "herb-ladylock-hanging-lily",
   "sourceFile": "data/merp-rmu/herbs-v1.json",
-  "folderKey": "remedes-antidotes",
+  "folderKey": "soins",
   "document": {
-    "name": "Boucle-de-Dame (Ladylock / Lys Suspendu / Hanging Lily)",
+    "name": "Mèche-de-Dame (Ladylock / Lis Suspendu)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,21 +14,42 @@
       "merp-ui": {
         "key": "herb-ladylock-hanging-lily",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "m-D-6-U",
-        "sourceCost": "4gp",
-        "sourceCategory": "Remèdes & Antidotes",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 116",
+        "sourceCode": "",
+        "sourceCost": "4 gp/dose",
+        "sourceCategory": "Soins",
         "utilityGroups": [
-          "Remèdes & Antidotes",
           "Soins"
         ],
         "poisonType": null,
-        "climateCode": "m",
+        "climateCode": "",
         "localeCode": "D",
-        "regionCode": "U",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Ladylock (Hanging Lily)"
+        "sourceName": "Ladylock",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "116",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "116",
+          "names": {
+            "fr": "S. Finhiril ; Q. Herifindé ; Hanging Lily",
+            "en": "S. Finhiril ; Q. Herifindé ; Hanging Lily"
+          },
+          "type": {
+            "fr": "Soins circulatoires",
+            "en": "Circulatory Relief"
+          },
+          "originalReferences": "Hands of the Healer (inédit / previously unreported)",
+          "cost": {
+            "fr": "4 po/dose",
+            "en": "4 gp/dose"
+          },
+          "findDifficulty": "Very Hard"
+        }
       }
     },
     "system": {
@@ -41,10 +62,10 @@
       "biome": "D",
       "findDifficulty": "Very Hard",
       "form": "Moss",
-      "prep": "brew",
+      "prep": "apply",
       "season": "",
       "cost": "4gp",
-      "notes": "<p>La Boucle-de-Dame, également nommée Lys Suspendu (<em>Hanging Lily</em>), est une mousse des forêts de feuillus et des boisements mixtes d’Endor. Elle affectionne les climats tempérés doux et reste très difficile à repérer dans son milieu naturel.</p><p>Cette mousse doit être <strong>séchée, moulue puis infusée</strong>. La boisson ainsi obtenue peut faire sortir du coma une personne victime du <strong>Saewedhil</strong> en <strong>deux à quatre heures</strong>. L’effet mentionné vise précisément ce type de coma ; les données ne lui attribuent pas une efficacité générale contre toutes les pertes de conscience.</p>",
+      "notes": "<h3>Description botanique</h3><p>Plante gris verdâtre rappelant une mousse qui pend en longues mèches des branches de très vieux arbres feuillus.</p><p><strong>Noms savants et autres noms :</strong> S. Finhiril ; Q. Herifindé ; Hanging Lily</p><h3>Habitat et recherche</h3><p>Dans les forêts de feuillus, sous les hautes branches des arbres les plus anciens et imposants.</p><h3>Caractéristiques sensorielles</h3><p>Texture sèche au toucher, mèches gris-vert.</p><h3>Propriétés et usages</h3><p>Trempée quelques minutes dans de l'eau chaude non brûlante puis posée sur une plaie, elle arrête le saignement en une minute. Une tisane de la plante séchée rend la conscience à une victime du Saewedhil en <strong>2 à 4 heures</strong>.</p><p><strong>Prix :</strong> 4 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Soins circulatoires</p><p><strong>Références d’origine :</strong> Hands of the Healer (inédit)</p><p><em>Référence botanique : Hands of the Healer, p. 116.</em></p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -53,27 +74,27 @@
   },
   "localizations": {
     "fr": {
-      "name": "Boucle-de-Dame (Ladylock / Lys Suspendu / Hanging Lily)",
+      "name": "Mèche-de-Dame (Ladylock / Lis Suspendu)",
       "system": {
-        "notes": "<p>La Boucle-de-Dame, également nommée Lys Suspendu (<em>Hanging Lily</em>), est une mousse des forêts de feuillus et des boisements mixtes d’Endor. Elle affectionne les climats tempérés doux et reste très difficile à repérer dans son milieu naturel.</p><p>Cette mousse doit être <strong>séchée, moulue puis infusée</strong>. La boisson ainsi obtenue peut faire sortir du coma une personne victime du <strong>Saewedhil</strong> en <strong>deux à quatre heures</strong>. L’effet mentionné vise précisément ce type de coma ; les données ne lui attribuent pas une efficacité générale contre toutes les pertes de conscience.</p>"
+        "notes": "<h3>Description botanique</h3><p>Plante gris verdâtre rappelant une mousse qui pend en longues mèches des branches de très vieux arbres feuillus.</p><p><strong>Noms savants et autres noms :</strong> S. Finhiril ; Q. Herifindé ; Hanging Lily</p><h3>Habitat et recherche</h3><p>Dans les forêts de feuillus, sous les hautes branches des arbres les plus anciens et imposants.</p><h3>Caractéristiques sensorielles</h3><p>Texture sèche au toucher, mèches gris-vert.</p><h3>Propriétés et usages</h3><p>Trempée quelques minutes dans de l'eau chaude non brûlante puis posée sur une plaie, elle arrête le saignement en une minute. Une tisane de la plante séchée rend la conscience à une victime du Saewedhil en <strong>2 à 4 heures</strong>.</p><p><strong>Prix :</strong> 4 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Soins circulatoires</p><p><strong>Références d’origine :</strong> Hands of the Healer (inédit)</p><p><em>Référence botanique : Hands of the Healer, p. 116.</em></p>"
       }
     },
     "en": {
       "name": "Ladylock (Hanging Lily)",
       "system": {
-        "notes": "<p>Ladylock, also called <em>Hanging Lily</em>, is a moss found in deciduous and mixed forests across Endor. It favours mild temperate climates and remains very difficult to identify and gather in its natural habitat.</p><p>The moss is <strong>dried, ground and brewed</strong> into a tea. This preparation can bring a victim of <strong>Saewedhil</strong> out of a coma within <strong>two to four hours</strong>. The recorded effect concerns this specific cause of coma; the source does not establish a general cure for every form of unconsciousness.</p>"
+        "notes": "<h3>Botanical description</h3><p>A grey-green moss-like plant hanging in long strands from the branches of ancient deciduous trees.</p><p><strong>Learned and other names:</strong> S. Finhiril ; Q. Herifindé ; Hanging Lily</p><h3>Habitat and gathering</h3><p>Deciduous forests, dangling from the branches of the oldest and largest trees.</p><h3>Sensory characteristics</h3><p>Dry to the touch, with grey-green trailing strands.</p><h3>Properties and uses</h3><p>Soaked for a few minutes in warm but not scalding water and laid on a wound, it halts bleeding in one minute. Tea from the dried plant brings a saewedhil victim out of coma in 2<strong>–4</strong> hours.</p><p><strong>Price:</strong> 4 gp/dose</p><p><strong>Finding difficulty:</strong> Very Hard</p><p><strong>Type:</strong> Circulatory Relief</p><p><strong>Original references:</strong> Hands of the Healer (previously unreported)</p><p><em>Botanical reference: Hands of the Healer, p. 116.</em></p>"
       }
     }
   },
   "compendiumFolderPath": {
     "fr": [
-      "Remèdes & Antidotes"
+      "Soins"
     ],
     "en": [
-      "Remedies & Antidotes"
+      "Healing"
     ]
   },
   "compendiumFolderKeyPath": [
-    "remedes-antidotes"
+    "soins"
   ]
 }

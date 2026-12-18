@@ -14,21 +14,42 @@
       "merp-ui": {
         "key": "herb-lus",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "t-T-3-NW",
-        "sourceCost": "31gp",
-        "sourceCategory": "Poisons",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 119",
+        "sourceCode": "",
+        "sourceCost": "3 gp/dose",
+        "sourceCategory": "Circulatoires",
         "utilityGroups": [
-          "Poisons",
-          "Circulatoire"
+          "Circulatoires"
         ],
         "poisonType": "Circulatoire",
-        "climateCode": "t",
-        "localeCode": "T",
-        "regionCode": "NW",
+        "climateCode": "",
+        "localeCode": "D",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Lus"
+        "sourceName": "Lus",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "119",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "119",
+          "names": {
+            "fr": "S. Aechereg ; Q. Sercaica ; Lissis",
+            "en": "S. Aechereg ; Q. Sercaica ; Lissis"
+          },
+          "type": {
+            "fr": "Poison",
+            "en": "Poison"
+          },
+          "originalReferences": "ToMe, Arnor",
+          "cost": {
+            "fr": "3 po/dose",
+            "en": "3 gp/dose"
+          },
+          "findDifficulty": "Light"
+        }
       }
     },
     "system": {
@@ -38,30 +59,30 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "T",
+      "biome": "D",
       "findDifficulty": "Light",
-      "form": "Flowers",
+      "form": "Flower",
       "prep": "paste",
       "season": "",
-      "cost": "31gp",
-      "notes": "<p>Le Lus pousse dans les <strong>hautes herbes des régions tempérées fraîches</strong>. Il est notamment connu dans le nord-ouest d'Endor et dans les traditions de <strong>Saralainn</strong>, où sa récolte et ses dangers peuvent être familiers à certains habitants. Sa floraison le rend plus facile à rechercher que de nombreuses espèces rares, sans dispenser de l'identifier correctement.</p>\n<p>Ses fleurs sont transformées en pâte. Le Lus altère gravement la vue et l'état de conscience de la victime. Selon l'importance de l'échec au Jet de Résistance, l'intoxication peut provoquer une <strong>cécité temporaire ou durable</strong>, un <strong>coma</strong>, voire la <strong>mort</strong>. Le Meneur distingue les effets propres au Lus des conséquences générales des poisons circulatoires.</p>",
+      "cost": "3gp",
+      "notes": "<h3>Description botanique</h3><p>Arbuste bas rappelant l'ajonc, couvert de petites fleurs mauves au début du printemps.</p><p><strong>Noms savants et autres noms :</strong> S. Aechereg ; Q. Sercaica ; Lissis</p><h3>Habitat et recherche</h3><p>En lisière des forêts tempérées, notamment en Eriador.</p><h3>Caractéristiques sensorielles</h3><p>Floraison mauve, substance fictive de couleur rose aisément repérable.</p><h3>Propriétés et usages</h3><p>Poison fictif de contact de niveau 6. Échec au JR de 1 à 10 : cécité pendant <strong>1 à 4 jours</strong> ; de 11 à 20 : cécité d'un œil ou des deux ; de 21 à 50 : coma et cécité ; au-delà de 50 : décès en <strong>1 à 12 rounds</strong>. Le seul antidote est un mélange d'Atigax, Klagul, Megilloth et Aldaka, qui rétablit la vue, réveille du coma ou inverse le poison s'il est administré dans les douze premiers rounds.</p><p><strong>Précautions :</strong> La couleur rose rend le poison facilement identifiable.</p><p><strong>Prix :</strong> 3 po/dose</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Poison</p><p><strong>Références d’origine :</strong> ToMe, Arnor</p><p><em>Référence botanique : Hands of the Healer, p. 119.</em></p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
-      "level": 4
+      "level": 6
     }
   },
   "localizations": {
     "fr": {
       "name": "Lus",
       "system": {
-        "notes": "<p>Le Lus pousse dans les <strong>hautes herbes des régions tempérées fraîches</strong>. Il est notamment connu dans le nord-ouest d'Endor et dans les traditions de <strong>Saralainn</strong>, où sa récolte et ses dangers peuvent être familiers à certains habitants. Sa floraison le rend plus facile à rechercher que de nombreuses espèces rares, sans dispenser de l'identifier correctement.</p>\n<p>Ses fleurs sont transformées en pâte. Le Lus altère gravement la vue et l'état de conscience de la victime. Selon l'importance de l'échec au Jet de Résistance, l'intoxication peut provoquer une <strong>cécité temporaire ou durable</strong>, un <strong>coma</strong>, voire la <strong>mort</strong>. Le Meneur distingue les effets propres au Lus des conséquences générales des poisons circulatoires.</p>"
+        "notes": "<h3>Description botanique</h3><p>Arbuste bas rappelant l'ajonc, couvert de petites fleurs mauves au début du printemps.</p><p><strong>Noms savants et autres noms :</strong> S. Aechereg ; Q. Sercaica ; Lissis</p><h3>Habitat et recherche</h3><p>En lisière des forêts tempérées, notamment en Eriador.</p><h3>Caractéristiques sensorielles</h3><p>Floraison mauve, substance fictive de couleur rose aisément repérable.</p><h3>Propriétés et usages</h3><p>Poison fictif de contact de niveau 6. Échec au JR de 1 à 10 : cécité pendant <strong>1 à 4 jours</strong> ; de 11 à 20 : cécité d'un œil ou des deux ; de 21 à 50 : coma et cécité ; au-delà de 50 : décès en <strong>1 à 12 rounds</strong>. Le seul antidote est un mélange d'Atigax, Klagul, Megilloth et Aldaka, qui rétablit la vue, réveille du coma ou inverse le poison s'il est administré dans les douze premiers rounds.</p><p><strong>Précautions :</strong> La couleur rose rend le poison facilement identifiable.</p><p><strong>Prix :</strong> 3 po/dose</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Poison</p><p><strong>Références d’origine :</strong> ToMe, Arnor</p><p><em>Référence botanique : Hands of the Healer, p. 119.</em></p>"
       }
     },
     "en": {
       "name": "Lus",
       "system": {
-        "notes": "<p>Lus grows amid <strong>tall grass in cool temperate regions</strong>. It is particularly known in northwestern Endor and in the traditions of <strong>Saralainn</strong>, where some inhabitants may be familiar with both its harvesting and its dangers. Its flowers make it easier to locate than many rare plants, although correct identification is still important.</p>\n<p>The flowers are made into a paste. Lus seriously damages the victim's <strong>eyesight and consciousness</strong>. Depending on the margin by which the Resistance Roll is failed, poisoning may cause <strong>temporary or lasting blindness</strong>, a <strong>coma</strong>, or even <strong>death</strong>. Its distinctive effects should be distinguished from those common to circulatory poisons.</p>"
+        "notes": "<h3>Botanical description</h3><p>A low gorse-like shrub covered in small mauve flowers in early spring.</p><p><strong>Learned and other names:</strong> S. Aechereg ; Q. Sercaica ; Lissis</p><h3>Habitat and gathering</h3><p>Temperate woodland edges, notably in Eriador.</p><h3>Sensory characteristics</h3><p>Mauve blossom, yielding an easily recognised pink fictional substance.</p><h3>Properties and uses</h3><p>Fictional level 6 contact poison. RR failure 1<strong>–10</strong>: blindness for 1<strong>–4</strong> days; 11<strong>–20</strong>: blindness in one or both eyes; 21<strong>–50</strong>: coma and blindness; over 50: death in 1<strong>–12</strong> rounds. The only antidote is a mixture of atigax, klagul, megilloth and aldaka, which restores sight, reverses coma or reverses the poison if administered within the first twelve rounds.</p><p><strong>Warnings:</strong> Its pink colour makes the poison readily identifiable.</p><p><strong>Price:</strong> 3 gp/dose</p><p><strong>Finding difficulty:</strong> Light</p><p><strong>Type:</strong> Poison</p><p><strong>Original references:</strong> ToMe, Arnor</p><p><em>Botanical reference: Hands of the Healer, p. 119.</em></p>"
       }
     }
   },

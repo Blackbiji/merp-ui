@@ -1,0 +1,100 @@
+{
+  "key": "herb-nelluin",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "soins",
+  "document": {
+    "name": "Nelluin (Dent-Bleue)",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-nelluin",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 1,
+        "utilityGroups": [
+          "Soins"
+        ],
+        "sourceVariants": [],
+        "source": "Hands of the Healer, p. 125",
+        "sourceCode": "",
+        "sourceCost": "60 gp/dose",
+        "sourceCategory": "Soins",
+        "poisonType": null,
+        "climateCode": "",
+        "localeCode": "C",
+        "regionCode": "",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "125",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "125",
+          "names": {
+            "fr": "S. Blue Tooth ; Q. Luinelet ; Maynact",
+            "en": "S. Blue Tooth ; Q. Luinelet ; Maynact"
+          },
+          "type": {
+            "fr": "Réparation nerveuse",
+            "en": "Nerve Repair"
+          },
+          "originalReferences": "MERP",
+          "cost": {
+            "fr": "60 po/dose",
+            "en": "60 gp/dose"
+          },
+          "findDifficulty": "Very Hard"
+        },
+        "sourceName": "Nelluin"
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "season": "",
+      "effects": [],
+      "table": "",
+      "level": 0,
+      "cost": "60gp",
+      "findDifficulty": "Very Hard",
+      "form": "Lichen",
+      "prep": "brew",
+      "biome": "C",
+      "addictionFactor": 0,
+      "notes": "<h3>Description botanique</h3><p>Lichen bleu foncé formant des plaques irrégulières et rugueuses sur l'écorce des épicéas.</p><p><strong>Noms savants et autres noms :</strong> S. Blue Tooth ; Q. Luinelet ; Maynact</p><h3>Habitat et recherche</h3><p>Sur le côté sud des troncs d'épicéas, assez près du sol.</p><h3>Caractéristiques sensorielles</h3><p>Surface rêche et coloration bleue profonde.</p><h3>Propriétés et usages</h3><p>Une tasse de la tisane fictive guérit toute lésion nerveuse.</p><p><strong>Précautions :</strong> Le remède colore définitivement les dents en bleu clair.</p><p><strong>Prix :</strong> 60 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Réparation nerveuse</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 125.</em></p>"
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Nelluin (Dent-Bleue)",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Lichen bleu foncé formant des plaques irrégulières et rugueuses sur l'écorce des épicéas.</p><p><strong>Noms savants et autres noms :</strong> S. Blue Tooth ; Q. Luinelet ; Maynact</p><h3>Habitat et recherche</h3><p>Sur le côté sud des troncs d'épicéas, assez près du sol.</p><h3>Caractéristiques sensorielles</h3><p>Surface rêche et coloration bleue profonde.</p><h3>Propriétés et usages</h3><p>Une tasse de la tisane fictive guérit toute lésion nerveuse.</p><p><strong>Précautions :</strong> Le remède colore définitivement les dents en bleu clair.</p><p><strong>Prix :</strong> 60 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Réparation nerveuse</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 125.</em></p>"
+      }
+    },
+    "en": {
+      "name": "Nelluin (Blue Tooth)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A dark blue lichen forming irregular rough patches on spruce bark.</p><p><strong>Learned and other names:</strong> S. Blue Tooth ; Q. Luinelet ; Maynact</p><h3>Habitat and gathering</h3><p>Low on the southern side of spruce trunks.</p><h3>Sensory characteristics</h3><p>Rough surface and deep blue colour.</p><h3>Properties and uses</h3><p>One cup of the fictional tea heals any nerve damage.</p><p><strong>Warnings:</strong> The remedy permanently stains teeth light blue.</p><p><strong>Price:</strong> 60 gp/dose</p><p><strong>Finding difficulty:</strong> Very Hard</p><p><strong>Type:</strong> Nerve Repair</p><p><strong>Original references:</strong> MERP</p><p><em>Botanical reference: Hands of the Healer, p. 125.</em></p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Soins"
+    ],
+    "en": [
+      "Healing"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "soins"
+  ]
+}

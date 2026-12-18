@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "renforts-alterations",
   "document": {
-    "name": "Megillos",
+    "name": "Megilloth (Fleur-d’Épée)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,20 +14,42 @@
       "merp-ui": {
         "key": "herb-megillos",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "c-M-3-U",
-        "sourceCost": "12sp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 120–121",
+        "sourceCode": "",
+        "sourceCost": "12 sp/dose",
         "sourceCategory": "Renforts & Altérations",
         "utilityGroups": [
           "Renforts & Altérations"
         ],
         "poisonType": null,
-        "climateCode": "c",
+        "climateCode": "",
         "localeCode": "M",
-        "regionCode": "U",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Megillos"
+        "sourceName": "Megilloth",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "120–121",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "120–121",
+          "names": {
+            "fr": "S. « Fleur d’épée » / « Swordflower » ; Q. Macillété ; Eagle-eye ; Miekkalehti",
+            "en": "S. « Fleur d’épée » / « Swordflower » ; Q. Macillété ; Eagle-eye ; Miekkalehti"
+          },
+          "type": {
+            "fr": "Altération physique",
+            "en": "Physical Alteration/Enhancement"
+          },
+          "originalReferences": "MERP, Greater Harad, Northern Waste",
+          "cost": {
+            "fr": "12 pa/dose",
+            "en": "12 sp/dose"
+          },
+          "findDifficulty": "Light"
+        }
       }
     },
     "system": {
@@ -43,8 +65,8 @@
       "prep": "ingest",
       "season": "",
       "cost": "12sp",
-      "notes": "<p>Le <strong>Megillos</strong> porte des feuilles dans les régions montagneuses au climat froid, à travers Endor. Sa récolte demeure assez aisée là où ces conditions se rencontrent.</p><p>Une feuille <strong>consommée directement</strong> <strong>double la portée de la vision</strong> et procure environ <strong>+25 aux jets de Perception visuelle pendant dix minutes</strong>. Cet effet est bref et limité à la vue. La fiche signale un risque notable de dépendance en cas d’usage répété.</p>",
-      "addictionFactor": 19,
+      "notes": "<h3>Description botanique</h3><p>La majeure partie de la plante se trouve sous terre, sous la forme d'un gros tubercule. En surface, trois feuilles ovales flasques, une courte tige brune et des fleurs printanières passent facilement pour une herbe quelconque.</p><p><strong>Noms savants et autres noms :</strong> S. « Fleur d’épée » / « Swordflower » ; Q. Macillété ; Eagle-eye ; Miekkalehti</p><h3>Habitat et recherche</h3><p>Sur les vires et escarpements rocheux des hautes montagnes, parfois dans les prairies.</p><h3>Caractéristiques sensorielles</h3><p>Feuilles très amères ; racine savoureuse une fois rôtie.</p><h3>Propriétés et usages</h3><p>Les feuilles fraîches accroissent la portée et l'acuité visuelles de 50 à <strong>500 %</strong> pendant dix minutes. Rôties, elles doublent la portée de la vision pendant quatre à huit heures.</p><p><strong>Autres usages :</strong> La racine rôtie offre un repas apprécié.</p><p><strong>Précautions :</strong> Plus d'une feuille par jour provoque des vertiges et 50 % de risque de ne pouvoir rester debout pendant une heure.</p><p><strong>Prix :</strong> 12 pa/dose</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Altération physique</p><p><strong>Références d’origine :</strong> MERP, Greater Harad, Northern Waste</p><p><em>Référence botanique : Hands of the Healer, p. 120–121.</em></p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -52,15 +74,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Megillos",
+      "name": "Megilloth (Fleur-d’Épée)",
       "system": {
-        "notes": "<p>Le <strong>Megillos</strong> porte des feuilles dans les régions montagneuses au climat froid, à travers Endor. Sa récolte demeure assez aisée là où ces conditions se rencontrent.</p><p>Une feuille <strong>consommée directement</strong> <strong>double la portée de la vision</strong> et procure environ <strong>+25 aux jets de Perception visuelle pendant dix minutes</strong>. Cet effet est bref et limité à la vue. La fiche signale un risque notable de dépendance en cas d’usage répété.</p>"
+        "notes": "<h3>Description botanique</h3><p>La majeure partie de la plante se trouve sous terre, sous la forme d'un gros tubercule. En surface, trois feuilles ovales flasques, une courte tige brune et des fleurs printanières passent facilement pour une herbe quelconque.</p><p><strong>Noms savants et autres noms :</strong> S. « Fleur d’épée » / « Swordflower » ; Q. Macillété ; Eagle-eye ; Miekkalehti</p><h3>Habitat et recherche</h3><p>Sur les vires et escarpements rocheux des hautes montagnes, parfois dans les prairies.</p><h3>Caractéristiques sensorielles</h3><p>Feuilles très amères ; racine savoureuse une fois rôtie.</p><h3>Propriétés et usages</h3><p>Les feuilles fraîches accroissent la portée et l'acuité visuelles de 50 à <strong>500 %</strong> pendant dix minutes. Rôties, elles doublent la portée de la vision pendant quatre à huit heures.</p><p><strong>Autres usages :</strong> La racine rôtie offre un repas apprécié.</p><p><strong>Précautions :</strong> Plus d'une feuille par jour provoque des vertiges et 50 % de risque de ne pouvoir rester debout pendant une heure.</p><p><strong>Prix :</strong> 12 pa/dose</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Altération physique</p><p><strong>Références d’origine :</strong> MERP, Greater Harad, Northern Waste</p><p><em>Référence botanique : Hands of the Healer, p. 120–121.</em></p>"
       }
     },
     "en": {
-      "name": "Megillos",
+      "name": "Megilloth (Swordflower)",
       "system": {
-        "notes": "<p><strong>Megillos</strong> bears leaves in cold mountain regions throughout Endor. It is fairly easy to gather wherever these conditions occur.</p><p>A leaf <strong>eaten directly</strong> <strong>doubles visual range</strong> and grants about <strong>+25 to visual Perception rolls for ten minutes</strong>. This enhancement is brief and limited to sight. The entry records a significant risk of dependence with repeated use.</p>"
+        "notes": "<h3>Botanical description</h3><p>Most of the plant is a massive underground tuber. Above ground, three limp oval leaves, a short brown stalk and spring flowers are easily dismissed as weeds.</p><p><strong>Learned and other names:</strong> S. « Fleur d’épée » / « Swordflower » ; Q. Macillété ; Eagle-eye ; Miekkalehti</p><h3>Habitat and gathering</h3><p>Rocky crags and ledges in the high mountains, sometimes grassland.</p><h3>Sensory characteristics</h3><p>Very bitter leaves; the roasted root is flavoursome.</p><h3>Properties and uses</h3><p>Fresh leaves increase visual range and acuity by 50<strong>–500</strong>% for ten minutes. Roasted leaves double visual range for four to eight hours.</p><p><strong>Other uses:</strong> The roasted root provides a tasty meal.</p><p><strong>Warnings:</strong> More than one leaf per day causes vertigo and a 50% chance of being unable to remain standing for one hour.</p><p><strong>Price:</strong> 12 sp/dose</p><p><strong>Finding difficulty:</strong> Light</p><p><strong>Type:</strong> Physical Alteration/Enhancement</p><p><strong>Original references:</strong> MERP, Greater Harad, Northern Waste</p><p><em>Botanical reference: Hands of the Healer, p. 120–121.</em></p>"
       }
     }
   },

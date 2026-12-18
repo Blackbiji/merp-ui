@@ -14,21 +14,42 @@
       "merp-ui": {
         "key": "herb-kly",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "s-H-5",
-        "sourceCost": "154gp",
-        "sourceCategory": "Poisons",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 115",
+        "sourceCode": "",
+        "sourceCost": "155 gp/dose",
+        "sourceCategory": "Respiratoires",
         "utilityGroups": [
-          "Poisons",
-          "Respiratoire"
+          "Respiratoires"
         ],
         "poisonType": "Respiratoire",
-        "climateCode": "s",
-        "localeCode": "H",
-        "regionCode": null,
+        "climateCode": "",
+        "localeCode": "X",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Kly"
+        "sourceName": "Kly",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "115",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "115",
+          "names": {
+            "fr": "S. Hwindos ; Q. Hwindatussa ; Berrydeath ; Kla",
+            "en": "S. Hwindos ; Q. Hwindatussa ; Berrydeath ; Kla"
+          },
+          "type": {
+            "fr": "Poison",
+            "en": "Poison"
+          },
+          "originalReferences": "MERP",
+          "cost": {
+            "fr": "155 po/dose",
+            "en": "155 gp/dose"
+          },
+          "findDifficulty": "Hard"
+        }
       }
     },
     "system": {
@@ -38,13 +59,13 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "P",
+      "biome": "X",
       "findDifficulty": "Hard",
       "form": "Berry",
       "prep": "paste",
       "season": "Milieu de l’été à début de l’automne",
-      "cost": "154gp",
-      "notes": "<p>Le Kly se rencontre dans les <strong>prairies et les steppes</strong>, où ses baies sont disponibles surtout <strong>du milieu de l'été au début de l'automne</strong>. La recherche demande une bonne reconnaissance de l'espèce ; les fruits ne peuvent être récoltés en quantité utile qu'au moment approprié.</p>\n<p>Les baies produisent une préparation de couleur <strong>brune</strong>. En cas d'échec au Jet de Résistance, le poison inflige immédiatement <strong>3 à 300 points de dégâts</strong>, une quantité exceptionnellement élevée pour un poison de niveau 3. Ses autres effets respiratoires sont cependant limités au <strong>degré léger</strong> dans RMU. Cette particularité fait du Kly un poison capable de provoquer des blessures considérables, tout en limitant les autres troubles respiratoires au degré léger.</p>",
+      "cost": "155gp",
+      "notes": "<h3>Description botanique</h3><p>Buisson aux longues tiges arquées issues d'un même pied et se rejoignant au sommet. Les petites feuilles ovales entourent des grappes de cinq baies pourpres éclatantes. Après quelques années, le pied sèche, se détache et roule au vent.</p><p><strong>Noms savants et autres noms :</strong> S. Hwindos ; Q. Hwindatussa ; Berrydeath ; Kla</p><h3>Habitat et recherche</h3><p>Dans les landes buissonnantes et les broussailles semi-arides.</p><h3>Caractéristiques sensorielles</h3><p>Baies pourpres très voyantes ; silhouette arrondie remarquable.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 3. Une exposition entraîne <strong>3 à 300 points de vie</strong> perdus au cours de la minute suivante. La fumée de Kingslock séché interrompt les dégâts restants si elle est respirée avant la fin de cette minute. La substance toxique conserve ses propriétés deux semaines.</p><p><strong>Précautions :</strong> Le poison peut être absorbé par la peau.</p><p><strong>Prix :</strong> 155 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Poison</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 115.</em></p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -55,13 +76,13 @@
     "fr": {
       "name": "Kly",
       "system": {
-        "notes": "<p>Le Kly se rencontre dans les <strong>prairies et les steppes</strong>, où ses baies sont disponibles surtout <strong>du milieu de l'été au début de l'automne</strong>. La recherche demande une bonne reconnaissance de l'espèce ; les fruits ne peuvent être récoltés en quantité utile qu'au moment approprié.</p>\n<p>Les baies produisent une préparation de couleur <strong>brune</strong>. En cas d'échec au Jet de Résistance, le poison inflige immédiatement <strong>3 à 300 points de dégâts</strong>, une quantité exceptionnellement élevée pour un poison de niveau 3. Ses autres effets respiratoires sont cependant limités au <strong>degré léger</strong> dans RMU. Cette particularité fait du Kly un poison capable de provoquer des blessures considérables, tout en limitant les autres troubles respiratoires au degré léger.</p>"
+        "notes": "<h3>Description botanique</h3><p>Buisson aux longues tiges arquées issues d'un même pied et se rejoignant au sommet. Les petites feuilles ovales entourent des grappes de cinq baies pourpres éclatantes. Après quelques années, le pied sèche, se détache et roule au vent.</p><p><strong>Noms savants et autres noms :</strong> S. Hwindos ; Q. Hwindatussa ; Berrydeath ; Kla</p><h3>Habitat et recherche</h3><p>Dans les landes buissonnantes et les broussailles semi-arides.</p><h3>Caractéristiques sensorielles</h3><p>Baies pourpres très voyantes ; silhouette arrondie remarquable.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 3. Une exposition entraîne <strong>3 à 300 points de vie</strong> perdus au cours de la minute suivante. La fumée de Kingslock séché interrompt les dégâts restants si elle est respirée avant la fin de cette minute. La substance toxique conserve ses propriétés deux semaines.</p><p><strong>Précautions :</strong> Le poison peut être absorbé par la peau.</p><p><strong>Prix :</strong> 155 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Poison</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 115.</em></p>"
       }
     },
     "en": {
       "name": "Kly",
       "system": {
-        "notes": "<p>Kly grows in <strong>grasslands and steppes</strong>, with berries available mainly <strong>from mid-summer to early autumn</strong>. Finding the species requires care, and its fruit can be gathered in useful amounts only during the appropriate season.</p>\n<p>The berries produce a <strong>brown paste</strong>. A failed Resistance Roll immediately causes <strong>3–300 concussion hits</strong>, an unusually large amount for a level 3 poison. Its other respiratory effects are nonetheless limited to <strong>Mild</strong> under RMU. Kly can therefore inflict extraordinary direct damage without allowing the most serious general respiratory manifestations.</p>"
+        "notes": "<h3>Botanical description</h3><p>A bush with long outward-curving stems meeting at their tips. Small oval leaves surround clusters of five brilliant purple berries. After several years the plant dies, dries out, breaks loose and rolls in the wind.</p><p><strong>Learned and other names:</strong> S. Hwindos ; Q. Hwindatussa ; Berrydeath ; Kla</p><h3>Habitat and gathering</h3><p>Semi-arid scrubland and bush country.</p><h3>Sensory characteristics</h3><p>Conspicuous purple berries and a distinctive rounded silhouette.</p><h3>Properties and uses</h3><p>Fictional level 3 poison. Exposure causes 3<strong>–300</strong> hits over the next minute. Smoke from dried kingslock stops remaining damage if inhaled before the end of that minute. The toxic substance retains its potency for two weeks.</p><p><strong>Warnings:</strong> The poison may be absorbed through the skin.</p><p><strong>Price:</strong> 155 gp/dose</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Poison</p><p><strong>Original references:</strong> MERP</p><p><em>Botanical reference: Hands of the Healer, p. 115.</em></p>"
       }
     }
   },

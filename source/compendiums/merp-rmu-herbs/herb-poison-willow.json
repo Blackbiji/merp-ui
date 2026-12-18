@@ -1,0 +1,100 @@
+{
+  "key": "herb-poison-willow",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "poisons",
+  "document": {
+    "name": "Saule-Vénéneux (Saule Noir)",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-poison-willow",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 1,
+        "utilityGroups": [
+          "Poisons"
+        ],
+        "sourceVariants": [],
+        "source": "Hands of the Healer, p. 129",
+        "sourceCode": "",
+        "sourceCost": "2 sp/dose",
+        "sourceCategory": "Poisons",
+        "poisonType": null,
+        "climateCode": "",
+        "localeCode": "F",
+        "regionCode": "",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "129",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "129",
+          "names": {
+            "fr": "S. Mordathar ; Q. Moritasar ; Black Willow",
+            "en": "S. Mordathar ; Q. Moritasar ; Black Willow"
+          },
+          "type": {
+            "fr": "Poison",
+            "en": "Poison"
+          },
+          "originalReferences": "Hands of the Healer (inédit / previously unreported)",
+          "cost": {
+            "fr": "2 pa/dose",
+            "en": "2 sp/dose"
+          },
+          "findDifficulty": "Medium"
+        },
+        "sourceName": "Poison Willow"
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "season": "",
+      "effects": [],
+      "table": "",
+      "level": 2,
+      "cost": "2sp",
+      "findDifficulty": "Medium",
+      "form": "Leaf",
+      "prep": "apply",
+      "biome": "F",
+      "addictionFactor": 0,
+      "notes": "<h3>Description botanique</h3><p>Petit arbre au port retombant qui rappelle le saule pleureur, dont la hauteur ne dépasse guère sept mètres cinquante. Ses feuilles jaune verdâtre, luisantes, présentent sur toute leur bordure un mince liseré orange.</p><p><strong>Noms savants et autres noms :</strong> S. Mordathar ; Q. Moritasar ; Black Willow</p><h3>Habitat et recherche</h3><p>Rivages des étendues d'eau douce tropicales et bords des cours d'eau.</p><h3>Caractéristiques sensorielles</h3><p>Feuilles huileuses et brillantes, bord orange distinctif.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 2 : le contact cutané provoque au bout d'une heure des cloques douloureuses ; l'inflammation dure une semaine. Un cataplasme de Feuille-de-Fer (Ironleaf) guérit cette affection en jeu.</p><p><strong>Prix :</strong> 2 pa/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Poison</p><p><strong>Références d’origine :</strong> Hands of the Healer (inédit)</p><p><em>Référence botanique : Hands of the Healer, p. 129.</em></p>"
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Saule-Vénéneux (Saule Noir)",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Petit arbre au port retombant qui rappelle le saule pleureur, dont la hauteur ne dépasse guère sept mètres cinquante. Ses feuilles jaune verdâtre, luisantes, présentent sur toute leur bordure un mince liseré orange.</p><p><strong>Noms savants et autres noms :</strong> S. Mordathar ; Q. Moritasar ; Black Willow</p><h3>Habitat et recherche</h3><p>Rivages des étendues d'eau douce tropicales et bords des cours d'eau.</p><h3>Caractéristiques sensorielles</h3><p>Feuilles huileuses et brillantes, bord orange distinctif.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 2 : le contact cutané provoque au bout d'une heure des cloques douloureuses ; l'inflammation dure une semaine. Un cataplasme de Feuille-de-Fer (Ironleaf) guérit cette affection en jeu.</p><p><strong>Prix :</strong> 2 pa/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Poison</p><p><strong>Références d’origine :</strong> Hands of the Healer (inédit)</p><p><em>Référence botanique : Hands of the Healer, p. 129.</em></p>"
+      }
+    },
+    "en": {
+      "name": "Poison Willow (Black Willow)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A small weeping-willow-like tree rarely taller than twenty-five feet. Its shiny yellow-green leaves are rimmed with a narrow strip of orange tissue.</p><p><strong>Learned and other names:</strong> S. Mordathar ; Q. Moritasar ; Black Willow</p><h3>Habitat and gathering</h3><p>Shores of tropical freshwater bodies and riverbanks.</p><h3>Sensory characteristics</h3><p>Oily glossy leaves with a distinctive orange margin.</p><h3>Properties and uses</h3><p>Fictional level 2 poison: skin contact results in painful blisters after one hour; inflammation lasts one week. An ironleaf poultice cures the condition in game.</p><p><strong>Price:</strong> 2 sp/dose</p><p><strong>Finding difficulty:</strong> Medium</p><p><strong>Type:</strong> Poison</p><p><strong>Original references:</strong> Hands of the Healer (previously unreported)</p><p><em>Botanical reference: Hands of the Healer, p. 129.</em></p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Poisons"
+    ],
+    "en": [
+      "Poisons"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "poisons"
+  ]
+}

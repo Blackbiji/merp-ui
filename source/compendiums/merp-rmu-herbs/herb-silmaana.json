@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "poison-reduction",
   "document": {
-    "name": "Silmaana",
+    "name": "Silmirë (Joyau-d’Argent)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,21 +14,42 @@
       "merp-ui": {
         "key": "herb-silmaana",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "m-T-2",
-        "sourceCost": "4gp",
-        "sourceCategory": "Poisons",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 135",
+        "sourceCode": "",
+        "sourceCost": "4 gp/dose",
+        "sourceCategory": "Réduction",
         "utilityGroups": [
-          "Poisons",
           "Réduction"
         ],
         "poisonType": "Réduction",
-        "climateCode": "m",
-        "localeCode": "T",
-        "regionCode": null,
+        "climateCode": "",
+        "localeCode": "G",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Silmaana"
+        "sourceName": "Silmirë",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "135",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "135",
+          "names": {
+            "fr": "S. Silemmir ; Q. Joyau d'argent / Silver Jewel ; Scirana ; Silmana ; Silmaana",
+            "en": "S. Silemmir ; Q. Joyau d'argent / Silver Jewel ; Scirana ; Silmana ; Silmaana"
+          },
+          "type": {
+            "fr": "Poison",
+            "en": "Poison"
+          },
+          "originalReferences": "MERP",
+          "cost": {
+            "fr": "4 po/dose",
+            "en": "4 gp/dose"
+          },
+          "findDifficulty": "Easy"
+        }
       }
     },
     "system": {
@@ -38,13 +59,13 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "P",
+      "biome": "G",
       "findDifficulty": "Easy",
-      "form": "Stalk",
+      "form": "Stem",
       "prep": "powder",
       "season": "",
       "cost": "4gp",
-      "notes": "<p>La Silmaana pousse dans les <strong>prairies et les steppes</strong>, où ses tiges peuvent être recueillies par un chercheur connaissant l'espèce. Sa facilité relative de récolte contraste avec la gravité de ses effets lorsqu'elle est préparée comme poison.</p>\n<p>Les tiges fournissent une <strong>poudre argentée</strong> qui endommage la peau et laisse des <strong>cicatrices</strong>. Elle inflige immédiatement <strong>2 à 20 points de dégâts</strong>. Les autres manifestations de l'intoxication relèvent des poisons de réduction, mais la table RMU précise qu'elles restent limitées à une <strong>gravité modérée</strong>. Les blessures cutanées et les dégâts immédiats demeurent applicables en cas d'échec au Jet de Résistance.</p>",
+      "notes": "<h3>Description botanique</h3><p>Grande plante d'environ un mètre cinquante, dont les nombreuses tiges segmentées portent de petites feuilles en losange au niveau des nœuds. En été, au sommet se déploient des fleurs jaunes auxquelles succèdent, deux semaines plus tard, des dizaines de graines noires.</p><p><strong>Noms savants et autres noms :</strong> S. Silemmir ; Q. Joyau d'argent / Silver Jewel ; Scirana ; Silmana ; Silmaana</p><h3>Habitat et recherche</h3><p>Prairies tempérées et surtout herbes hautes où les tiges se mêlent aux graminées.</p><h3>Caractéristiques sensorielles</h3><p>Saveur amère de la substance fictive, fleurs jaunes lumineuses et graines noires.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 9. Par voie orale, il inflige <strong>2 à 20 points de vie</strong> perdus ; sous sa forme de contact, il inflige <strong>1 à 4 points de vie</strong> par zone atteinte et provoque cloques et cicatrices durables. Le Gousset-du-Cerf (Stag’s Purse), renouvelé toutes les heures pendant quatre heures, soulage les cloques et prévient les cicatrices en jeu.</p><p><strong>Prix :</strong> 4 po/dose</p><p><strong>Difficulté de recherche :</strong> Facile</p><p><strong>Type :</strong> Poison</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 135.</em></p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -53,15 +74,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Silmaana",
+      "name": "Silmirë (Joyau-d’Argent)",
       "system": {
-        "notes": "<p>La Silmaana pousse dans les <strong>prairies et les steppes</strong>, où ses tiges peuvent être recueillies par un chercheur connaissant l'espèce. Sa facilité relative de récolte contraste avec la gravité de ses effets lorsqu'elle est préparée comme poison.</p>\n<p>Les tiges fournissent une <strong>poudre argentée</strong> qui endommage la peau et laisse des <strong>cicatrices</strong>. Elle inflige immédiatement <strong>2 à 20 points de dégâts</strong>. Les autres manifestations de l'intoxication relèvent des poisons de réduction, mais la table RMU précise qu'elles restent limitées à une <strong>gravité modérée</strong>. Les blessures cutanées et les dégâts immédiats demeurent applicables en cas d'échec au Jet de Résistance.</p>"
+        "notes": "<h3>Description botanique</h3><p>Grande plante d'environ un mètre cinquante, dont les nombreuses tiges segmentées portent de petites feuilles en losange au niveau des nœuds. En été, au sommet se déploient des fleurs jaunes auxquelles succèdent, deux semaines plus tard, des dizaines de graines noires.</p><p><strong>Noms savants et autres noms :</strong> S. Silemmir ; Q. Joyau d'argent / Silver Jewel ; Scirana ; Silmana ; Silmaana</p><h3>Habitat et recherche</h3><p>Prairies tempérées et surtout herbes hautes où les tiges se mêlent aux graminées.</p><h3>Caractéristiques sensorielles</h3><p>Saveur amère de la substance fictive, fleurs jaunes lumineuses et graines noires.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 9. Par voie orale, il inflige <strong>2 à 20 points de vie</strong> perdus ; sous sa forme de contact, il inflige <strong>1 à 4 points de vie</strong> par zone atteinte et provoque cloques et cicatrices durables. Le Gousset-du-Cerf (Stag’s Purse), renouvelé toutes les heures pendant quatre heures, soulage les cloques et prévient les cicatrices en jeu.</p><p><strong>Prix :</strong> 4 po/dose</p><p><strong>Difficulté de recherche :</strong> Facile</p><p><strong>Type :</strong> Poison</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 135.</em></p>"
       }
     },
     "en": {
-      "name": "Silmaana",
+      "name": "Silmirë (Scirana / Silmana)",
       "system": {
-        "notes": "<p>Silmaana grows in <strong>grasslands and steppes</strong>, where someone familiar with the species can gather its stalks. The relative ease of finding the plant contrasts with the severity of its effects when prepared as a poison.</p>\n<p>The stalks yield a <strong>silvery powder</strong> that damages the skin and leaves <strong>scars</strong>. It immediately inflicts <strong>2–20 concussion hits</strong>. Other symptoms are those of reduction poisons, although the RMU table limits them to <strong>moderate severity</strong>. Skin damage and the immediate hits still apply after a failed Resistance Roll.</p>"
+        "notes": "<h3>Botanical description</h3><p>A tall plant about five feet high whose segmented stems bear small diamond-shaped leaves at the nodes. Bright yellow flowers crown it in summer; dozens of black seeds fall a fortnight later.</p><p><strong>Learned and other names:</strong> S. Silemmir ; Q. Joyau d'argent / Silver Jewel ; Scirana ; Silmana ; Silmaana</p><h3>Habitat and gathering</h3><p>Temperate grasslands, particularly long grass where stems blend amongst grasses.</p><h3>Sensory characteristics</h3><p>Bitter taste of the fictional substance, bright yellow flowers and black seeds.</p><h3>Properties and uses</h3><p>Fictional level 9 poison. Orally it causes 2<strong>–20</strong> hits; in contact form it causes 1<strong>–4</strong> hits per affected area with blisters and long-lasting scars. Stag's purse, renewed hourly for four hours, eases blisters and prevents scarring in game.</p><p><strong>Price:</strong> 4 gp/dose</p><p><strong>Finding difficulty:</strong> Easy</p><p><strong>Type:</strong> Poison</p><p><strong>Original references:</strong> MERP</p><p><em>Botanical reference: Hands of the Healer, p. 135.</em></p>"
       }
     }
   },

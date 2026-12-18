@@ -1,0 +1,103 @@
+{
+  "key": "herb-shagu-bitter",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "poison-musculaires",
+  "document": {
+    "name": "Amer-de-Shagu",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-shagu-bitter",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 1,
+        "utilityGroups": [
+          "Musculaires"
+        ],
+        "sourceVariants": [],
+        "source": "Hands of the Healer, p. 134",
+        "sourceCode": "",
+        "sourceCost": "22 gp/dose",
+        "sourceCategory": "Musculaires",
+        "poisonType": "Musculaire",
+        "climateCode": "",
+        "localeCode": "U",
+        "regionCode": "",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "134",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "134",
+          "names": {
+            "fr": "S. Erchalen ; Q. Ellaica ; Shagu’s Butter",
+            "en": "S. Erchalen ; Q. Ellaica ; Shagu’s Butter"
+          },
+          "type": {
+            "fr": "Poison",
+            "en": "Poison"
+          },
+          "originalReferences": "Mount Gundabad",
+          "cost": {
+            "fr": "22 po/dose",
+            "en": "22 gp/dose"
+          },
+          "findDifficulty": "Very Hard"
+        },
+        "sourceName": "Shagu-bitter"
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "season": "",
+      "effects": [],
+      "table": "",
+      "level": 9,
+      "cost": "22gp",
+      "findDifficulty": "Very Hard",
+      "form": "Mushroom",
+      "prep": "paste",
+      "biome": "U",
+      "addictionFactor": 0,
+      "notes": "<h3>Description botanique</h3><p>Champignon vert pâle, généralement solitaire, portant un chapeau de quinze centimètres de diamètre sur un pied d'environ trente centimètres.</p><p><strong>Noms savants et autres noms :</strong> S. Erchalen ; Q. Ellaica ; Shagu’s Butter</p><h3>Habitat et recherche</h3><p>Dans les cavités souterraines, à l'écart de la lumière.</p><h3>Caractéristiques sensorielles</h3><p>Chair amère ; teinte vert pâle reconnaissable.</p><h3>Propriétés et usages</h3><p>Poison fictif paralysant de niveau 9. Son seul antidote connu est la tisane de Slimy Gorkin. Si la victime survit, les effets cessent au bout de quarante-huit heures.</p><p><strong>Prix :</strong> 22 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Poison</p><p><strong>Références d’origine :</strong> Mount Gundabad</p><p><em>Référence botanique : Hands of the Healer, p. 134.</em></p>"
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Amer-de-Shagu",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Champignon vert pâle, généralement solitaire, portant un chapeau de quinze centimètres de diamètre sur un pied d'environ trente centimètres.</p><p><strong>Noms savants et autres noms :</strong> S. Erchalen ; Q. Ellaica ; Shagu’s Butter</p><h3>Habitat et recherche</h3><p>Dans les cavités souterraines, à l'écart de la lumière.</p><h3>Caractéristiques sensorielles</h3><p>Chair amère ; teinte vert pâle reconnaissable.</p><h3>Propriétés et usages</h3><p>Poison fictif paralysant de niveau 9. Son seul antidote connu est la tisane de Slimy Gorkin. Si la victime survit, les effets cessent au bout de quarante-huit heures.</p><p><strong>Prix :</strong> 22 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Poison</p><p><strong>Références d’origine :</strong> Mount Gundabad</p><p><em>Référence botanique : Hands of the Healer, p. 134.</em></p>"
+      }
+    },
+    "en": {
+      "name": "Shagu-bitter (Shagu’s Butter)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A pale green, usually solitary mushroom with a six-inch cap on a one-foot stalk.</p><p><strong>Learned and other names:</strong> S. Erchalen ; Q. Ellaica ; Shagu’s Butter</p><h3>Habitat and gathering</h3><p>In underground cavities away from light.</p><h3>Sensory characteristics</h3><p>Bitter flesh and distinctive pale green colour.</p><h3>Properties and uses</h3><p>Fictional paralytic poison of level 9. Its only known antidote is slimy gorkin tea. If the victim survives, the effects cease after forty-eight hours.</p><p><strong>Price:</strong> 22 gp/dose</p><p><strong>Finding difficulty:</strong> Very Hard</p><p><strong>Type:</strong> Poison</p><p><strong>Original references:</strong> Mount Gundabad</p><p><em>Botanical reference: Hands of the Healer, p. 134.</em></p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Poisons",
+      "Musculaires"
+    ],
+    "en": [
+      "Poisons",
+      "Muscle"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "poisons",
+    "poison-musculaires"
+  ]
+}

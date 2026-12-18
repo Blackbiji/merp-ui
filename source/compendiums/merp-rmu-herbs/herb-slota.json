@@ -14,21 +14,42 @@
       "merp-ui": {
         "key": "herb-slota",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "t-D-7",
-        "sourceCost": "36gp",
-        "sourceCategory": "Poisons",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 137",
+        "sourceCode": "",
+        "sourceCost": "36 gp/dose",
+        "sourceCategory": "Réduction",
         "utilityGroups": [
-          "Poisons",
           "Réduction"
         ],
         "poisonType": "Réduction",
-        "climateCode": "t",
+        "climateCode": "",
         "localeCode": "D",
-        "regionCode": null,
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Slota"
+        "sourceName": "Slota",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "137",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "137",
+          "names": {
+            "fr": "S. Ungoldos ; Q. Ungwetussa ; Slotana",
+            "en": "S. Ungoldos ; Q. Ungwetussa ; Slotana"
+          },
+          "type": {
+            "fr": "Poison",
+            "en": "Poison"
+          },
+          "originalReferences": "MERP",
+          "cost": {
+            "fr": "36 po/dose",
+            "en": "36 gp/dose"
+          },
+          "findDifficulty": "Extremely Hard"
+        }
       }
     },
     "system": {
@@ -38,13 +59,13 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "F",
+      "biome": "D",
       "findDifficulty": "Extremely Hard",
       "form": "Spider",
       "prep": "paste",
       "season": "",
       "cost": "36gp",
-      "notes": "<p>Le Slota provient d'une <strong>araignée des forêts tempérées</strong>, vivant notamment dans les bois de feuillus ou les forêts mixtes. Il s'agit d'un venin d'origine animale, dont la récolte dépend de la présence de cette espèce et des possibilités de l'identifier.</p>\n<p>La pâte qui en est tirée est associée à une intoxication particulièrement insidieuse. Dans son effet extrême, la <strong>paralysie s'installe lentement, sur environ une journée</strong>, puis la victime peut mourir <strong>en 1 à 10 jours</strong>. Cette évolution différée permet à des symptômes graves de se manifester longtemps après l'exposition initiale. Les effets précis restent soumis au Jet de Résistance de niveau 5.</p>",
+      "notes": "<h3>Description botanique</h3><p>Le Slota désigne à la fois un grand arbuste aux branches longues et peu feuillues et l'araignée noire de la taille d'un ongle, aux huit yeux rouge vif, qui tisse de vastes toiles dans ses rameaux.</p><p><strong>Noms savants et autres noms :</strong> S. Ungoldos ; Q. Ungwetussa ; Slotana</p><h3>Habitat et recherche</h3><p>Forêts tempérées de feuillus, généralement sur les berges ombragées des rivières.</p><h3>Caractéristiques sensorielles</h3><p>Rameaux dénudés en grande partie ; soies de toiles visibles et yeux rouges de l'araignée.</p><h3>Propriétés et usages</h3><p>Le venin fictif de l'araignée est un poison de niveau 5 qui agit après blessure ou morsure et non par ingestion ou contact : paralysie complète de dix minutes, puis aggravation pouvant mener à l'arrêt respiratoire et cardiaque dans les vingt-quatre heures. Le Gant-de-Crapaud (Toad’s Glove) est réputé antidote ; les puissantes herbes de Restitution de la vie constituent l'autre espoir.</p><p><strong>Précautions :</strong> L'araignée défend sa toile avec agressivité.</p><p><strong>Prix :</strong> 36 po/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Poison</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 137.</em></p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -55,13 +76,13 @@
     "fr": {
       "name": "Slota",
       "system": {
-        "notes": "<p>Le Slota provient d'une <strong>araignée des forêts tempérées</strong>, vivant notamment dans les bois de feuillus ou les forêts mixtes. Il s'agit d'un venin d'origine animale, dont la récolte dépend de la présence de cette espèce et des possibilités de l'identifier.</p>\n<p>La pâte qui en est tirée est associée à une intoxication particulièrement insidieuse. Dans son effet extrême, la <strong>paralysie s'installe lentement, sur environ une journée</strong>, puis la victime peut mourir <strong>en 1 à 10 jours</strong>. Cette évolution différée permet à des symptômes graves de se manifester longtemps après l'exposition initiale. Les effets précis restent soumis au Jet de Résistance de niveau 5.</p>"
+        "notes": "<h3>Description botanique</h3><p>Le Slota désigne à la fois un grand arbuste aux branches longues et peu feuillues et l'araignée noire de la taille d'un ongle, aux huit yeux rouge vif, qui tisse de vastes toiles dans ses rameaux.</p><p><strong>Noms savants et autres noms :</strong> S. Ungoldos ; Q. Ungwetussa ; Slotana</p><h3>Habitat et recherche</h3><p>Forêts tempérées de feuillus, généralement sur les berges ombragées des rivières.</p><h3>Caractéristiques sensorielles</h3><p>Rameaux dénudés en grande partie ; soies de toiles visibles et yeux rouges de l'araignée.</p><h3>Propriétés et usages</h3><p>Le venin fictif de l'araignée est un poison de niveau 5 qui agit après blessure ou morsure et non par ingestion ou contact : paralysie complète de dix minutes, puis aggravation pouvant mener à l'arrêt respiratoire et cardiaque dans les vingt-quatre heures. Le Gant-de-Crapaud (Toad’s Glove) est réputé antidote ; les puissantes herbes de Restitution de la vie constituent l'autre espoir.</p><p><strong>Précautions :</strong> L'araignée défend sa toile avec agressivité.</p><p><strong>Prix :</strong> 36 po/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Poison</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 137.</em></p>"
       }
     },
     "en": {
       "name": "Slota",
       "system": {
-        "notes": "<p>Slota is obtained from a <strong>spider of temperate forests</strong>, particularly broadleaf and mixed woodland. It is an animal venom, so obtaining it depends on the presence and identification of the appropriate spider.</p>\n<p>The resulting paste is associated with an especially insidious poisoning. At its extreme, <strong>paralysis develops slowly over about one day</strong>, after which the victim may die <strong>within 1–10 days</strong>. This delayed course means severe symptoms can emerge long after exposure. The specific effects are subject to the level 5 Resistance Roll.</p>"
+        "notes": "<h3>Botanical description</h3><p>Slota refers both to a tall sparse-leaved shrub with long branches and to the black thumbnail-sized spider with eight vivid red eyes that spins extensive webs in it.</p><p><strong>Learned and other names:</strong> S. Ungoldos ; Q. Ungwetussa ; Slotana</p><h3>Habitat and gathering</h3><p>Temperate deciduous forests, usually near shaded riverbanks.</p><h3>Sensory characteristics</h3><p>Mostly bare branches, visible web strands and the spider's red eyes.</p><h3>Properties and uses</h3><p>The spider's fictional level 5 venom acts through wounds or bites, not ingestion or contact: ten minutes of complete paralysis, then deterioration culminating in possible respiratory and cardiac arrest within twenty-four hours. Toad's glove is reputed to be an antidote; powerful lifegiving herbs are the other hope.</p><p><strong>Warnings:</strong> The spider aggressively defends its web.</p><p><strong>Price:</strong> 36 gp/dose</p><p><strong>Finding difficulty:</strong> Extremely Hard</p><p><strong>Type:</strong> Poison</p><p><strong>Original references:</strong> MERP</p><p><em>Botanical reference: Hands of the Healer, p. 137.</em></p>"
       }
     }
   },

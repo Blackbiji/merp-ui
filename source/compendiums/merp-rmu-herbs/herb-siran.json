@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "soins",
   "document": {
-    "name": "Siran",
+    "name": "Siran (Ragarlik)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,21 +14,42 @@
       "merp-ui": {
         "key": "herb-siran",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "s-S-6-M",
-        "sourceCost": "80gp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 136",
+        "sourceCode": "",
+        "sourceCost": "80 gp/dose",
         "sourceCategory": "Soins",
         "utilityGroups": [
-          "Soins",
-          "Muscles, nerfs & organes"
+          "Soins"
         ],
         "poisonType": null,
-        "climateCode": "s",
-        "localeCode": "S",
-        "regionCode": "M",
+        "climateCode": "",
+        "localeCode": "G",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Siran"
+        "sourceName": "Siran",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "136",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "136",
+          "names": {
+            "fr": "S. Eithanem ; Q. Nastanengwé ; Ragarlik",
+            "en": "S. Eithanem ; Q. Nastanengwé ; Ragarlik"
+          },
+          "type": {
+            "fr": "Réparation et préservation des organes",
+            "en": "Organ Repair/Preservation"
+          },
+          "originalReferences": "MERP",
+          "cost": {
+            "fr": "80 po/dose",
+            "en": "80 gp/dose"
+          },
+          "findDifficulty": "Very Hard"
+        }
       }
     },
     "system": {
@@ -38,14 +59,14 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "S",
+      "biome": "G",
       "findDifficulty": "Very Hard",
       "form": "Clove",
       "prep": "ingest",
       "season": "",
       "cost": "80gp",
-      "notes": "<p>Les herboristes recherchent cette ressource dans les prairies à végétation basse, principalement en climat semi-aride. Sa présence est documentée dans le centre d’Endor.</p><p>La substance Siran peut restaurer un organe ou une partie du corps gravement endommagée. Elle entraîne toutefois une fragilité temporaire de la peau et peut provoquer de sévères réactions lors d&#x27;une exposition au soleil. Son Facteur d&#x27;Accoutumance est extrêmement élevé : un traitement aussi puissant expose à de lourdes conséquences lors des usages répétés.</p>",
-      "addictionFactor": 31,
+      "notes": "<h3>Description botanique</h3><p>Herbe ressemblant à l'ail, haute d'une trentaine de centimètres. Le bulbe brunâtre se divise en gousses et libère une forte odeur d'oignon lorsqu'il est endommagé.</p><p><strong>Noms savants et autres noms :</strong> S. Eithanem ; Q. Nastanengwé ; Ragarlik</p><h3>Habitat et recherche</h3><p>Dans les herbages courts et semi-arides, parmi les plantes éparses des sols secs.</p><h3>Caractéristiques sensorielles</h3><p>Odeur d'oignon extrêmement forte, saveur piquante et tenace.</p><h3>Propriétés et usages</h3><p>Une gousse restaure la fonction d'un organe atteint en une heure. Une gousse est requise par organe ; les gousses supplémentaires n'apportent aucun bénéfice.</p><p><strong>Précautions :</strong> Dès le lendemain, des plaies vertes suintantes et nauséabondes couvrent le visage et les mains : −10 % à la Présence, une semaine par gousse. Les lésions indolores s'estompent progressivement ; certains guérisseurs disposent d'un baume qui neutralise l'odeur.</p><p><strong>Prix :</strong> 80 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Réparation et préservation des organes</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 136.</em></p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -53,15 +74,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Siran",
+      "name": "Siran (Ragarlik)",
       "system": {
-        "notes": "<p>Les herboristes recherchent cette ressource dans les prairies à végétation basse, principalement en climat semi-aride. Sa présence est documentée dans le centre d’Endor.</p><p>La substance Siran peut restaurer un organe ou une partie du corps gravement endommagée. Elle entraîne toutefois une fragilité temporaire de la peau et peut provoquer de sévères réactions lors d&#x27;une exposition au soleil. Son Facteur d&#x27;Accoutumance est extrêmement élevé : un traitement aussi puissant expose à de lourdes conséquences lors des usages répétés.</p>"
+        "notes": "<h3>Description botanique</h3><p>Herbe ressemblant à l'ail, haute d'une trentaine de centimètres. Le bulbe brunâtre se divise en gousses et libère une forte odeur d'oignon lorsqu'il est endommagé.</p><p><strong>Noms savants et autres noms :</strong> S. Eithanem ; Q. Nastanengwé ; Ragarlik</p><h3>Habitat et recherche</h3><p>Dans les herbages courts et semi-arides, parmi les plantes éparses des sols secs.</p><h3>Caractéristiques sensorielles</h3><p>Odeur d'oignon extrêmement forte, saveur piquante et tenace.</p><h3>Propriétés et usages</h3><p>Une gousse restaure la fonction d'un organe atteint en une heure. Une gousse est requise par organe ; les gousses supplémentaires n'apportent aucun bénéfice.</p><p><strong>Précautions :</strong> Dès le lendemain, des plaies vertes suintantes et nauséabondes couvrent le visage et les mains : −10 % à la Présence, une semaine par gousse. Les lésions indolores s'estompent progressivement ; certains guérisseurs disposent d'un baume qui neutralise l'odeur.</p><p><strong>Prix :</strong> 80 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Réparation et préservation des organes</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 136.</em></p>"
       }
     },
     "en": {
-      "name": "Siran",
+      "name": "Siran (Ragarlik)",
       "system": {
-        "notes": "<p>This clove is found chiefly in semi-arid climates, especially in short-grass plains, and is best known in central Endor. Even in suitable terrain, it remains very hard to find.</p><p>Siran can restore an organ or body part that has suffered severe damage. However, it temporarily weakens the skin and may provoke serious reactions to sunlight. Its Addiction Factor is exceptionally high: repeated use of such a potent remedy has grave consequences.</p>"
+        "notes": "<h3>Botanical description</h3><p>A garlic-like herb reaching a foot high. Its brownish bulb separates into cloves and gives off a strong onion smell when bruised.</p><p><strong>Learned and other names:</strong> S. Eithanem ; Q. Nastanengwé ; Ragarlik</p><h3>Habitat and gathering</h3><p>Short semi-arid grassland amongst sparse plants on dry ground.</p><h3>Sensory characteristics</h3><p>Extremely strong onion smell and lingering pungency.</p><h3>Properties and uses</h3><p>One clove restores a damaged organ to functionality within one hour. One clove is needed for each organ; additional cloves confer no benefit.</p><p><strong>Warnings:</strong> From the following day, greenish, foul-smelling weeping sores cover the face and hands: −10% Presence, lasting one week per clove. The painless sores gradually fade; some healers possess salve to neutralise the smell.</p><p><strong>Price:</strong> 80 gp/dose</p><p><strong>Finding difficulty:</strong> Very Hard</p><p><strong>Type:</strong> Organ Repair/Preservation</p><p><strong>Original references:</strong> MERP</p><p><em>Botanical reference: Hands of the Healer, p. 136.</em></p>"
       }
     }
   },

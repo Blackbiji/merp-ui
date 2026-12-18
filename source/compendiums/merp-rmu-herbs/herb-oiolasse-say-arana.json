@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "preservation-survie",
   "document": {
-    "name": "Oiolassë (Say-arana)",
+    "name": "Oiolassë (Joie Éternelle)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,20 +14,42 @@
       "merp-ui": {
         "key": "herb-oiolasse-say-arana",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "f-F-8-U",
-        "sourceCost": "600gp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 127",
+        "sourceCode": "",
+        "sourceCost": "600 gp/dose",
         "sourceCategory": "Préservation & Survie",
         "utilityGroups": [
           "Préservation & Survie"
         ],
         "poisonType": null,
-        "climateCode": "f",
+        "climateCode": "",
         "localeCode": "F",
-        "regionCode": "U",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Oiolassë (Say-arana)"
+        "sourceName": "Oiolassë",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "127",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "127",
+          "names": {
+            "fr": "S. Uilas ; Q. Joie éternelle / Everjoy ; Say-arana",
+            "en": "S. Uilas ; Q. Joie éternelle / Everjoy ; Say-arana"
+          },
+          "type": {
+            "fr": "Préservation de la vie",
+            "en": "Life Preservation"
+          },
+          "originalReferences": "MERP",
+          "cost": {
+            "fr": "600 po/dose",
+            "en": "600 gp/dose"
+          },
+          "findDifficulty": "Sheer Folly"
+        }
       }
     },
     "system": {
@@ -43,8 +65,8 @@
       "prep": "ingest",
       "season": "",
       "cost": "600gp",
-      "notes": "<p>L’<strong>Oiolassë</strong>, également appelée <em>Say-arana</em>, se rencontre dans les régions glaciales d’Endor, sur les berges et aux abords des étendues d’eau douce. Ses gousses sont presque impossibles à récolter en raison de l’extrême rareté de la plante.</p><p>Chez les <strong>Elfes</strong>, l’ingestion d’une gousse <strong>empêche l’aggravation des blessures pendant deux jours</strong> et permet aux soins de produire leur <strong>pleine efficacité</strong>. La fiche ne précise pas d’effet équivalent pour les autres peuples. Les prises répétées présentent un risque notable de dépendance.</p>",
-      "addictionFactor": 22,
+      "notes": "<h3>Description botanique</h3><p>Le bulbe de cette grande herbe produit une hampe unique haute de trente centimètres à un mètre cinquante. Ses longues feuilles effilées de trente à soixante centimètres, bordées de dents fines, sont parcourues de nervures blanches. De petites fleurs jaunes éclosent au milieu de l'été. Le bulbe se divise en plusieurs dizaines de gousses semblables à celles d'une énorme tête d'ail. Durant la brève saison végétative, la plante peut croître de trente centimètres par jour.</p><p><strong>Noms savants et autres noms :</strong> S. Uilas ; Q. Joie éternelle / Everjoy ; Say-arana</p><h3>Habitat et recherche</h3><p>Sur les côtes et les berges des étendues d'eau douce du Grand Nord. Examiner les terrains dégelés au cours du court été septentrional.</p><h3>Caractéristiques sensorielles</h3><p>Nervures blanches saillantes, petites fleurs jaunes et gousses fermes ; une odeur végétale fraîche se dégage du bulbe brisé.</p><h3>Propriétés et usages</h3><p>Une gousse protège un Elfe contre tout dommage ou dégradation, quelle que soit la gravité de ses blessures, pendant deux jours. Durant cette période les herbes curatives et la magie de guérison agissent à leur puissance maximale. Aucun effet équivalent chez les autres peuples n'est indiqué.</p><p><strong>Prix :</strong> 600 po/dose</p><p><strong>Difficulté de recherche :</strong> Folie pure</p><p><strong>Type :</strong> Préservation de la vie</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 127.</em></p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -52,15 +74,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Oiolassë (Say-arana)",
+      "name": "Oiolassë (Joie Éternelle)",
       "system": {
-        "notes": "<p>L’<strong>Oiolassë</strong>, également appelée <em>Say-arana</em>, se rencontre dans les régions glaciales d’Endor, sur les berges et aux abords des étendues d’eau douce. Ses gousses sont presque impossibles à récolter en raison de l’extrême rareté de la plante.</p><p>Chez les <strong>Elfes</strong>, l’ingestion d’une gousse <strong>empêche l’aggravation des blessures pendant deux jours</strong> et permet aux soins de produire leur <strong>pleine efficacité</strong>. La fiche ne précise pas d’effet équivalent pour les autres peuples. Les prises répétées présentent un risque notable de dépendance.</p>"
+        "notes": "<h3>Description botanique</h3><p>Le bulbe de cette grande herbe produit une hampe unique haute de trente centimètres à un mètre cinquante. Ses longues feuilles effilées de trente à soixante centimètres, bordées de dents fines, sont parcourues de nervures blanches. De petites fleurs jaunes éclosent au milieu de l'été. Le bulbe se divise en plusieurs dizaines de gousses semblables à celles d'une énorme tête d'ail. Durant la brève saison végétative, la plante peut croître de trente centimètres par jour.</p><p><strong>Noms savants et autres noms :</strong> S. Uilas ; Q. Joie éternelle / Everjoy ; Say-arana</p><h3>Habitat et recherche</h3><p>Sur les côtes et les berges des étendues d'eau douce du Grand Nord. Examiner les terrains dégelés au cours du court été septentrional.</p><h3>Caractéristiques sensorielles</h3><p>Nervures blanches saillantes, petites fleurs jaunes et gousses fermes ; une odeur végétale fraîche se dégage du bulbe brisé.</p><h3>Propriétés et usages</h3><p>Une gousse protège un Elfe contre tout dommage ou dégradation, quelle que soit la gravité de ses blessures, pendant deux jours. Durant cette période les herbes curatives et la magie de guérison agissent à leur puissance maximale. Aucun effet équivalent chez les autres peuples n'est indiqué.</p><p><strong>Prix :</strong> 600 po/dose</p><p><strong>Difficulté de recherche :</strong> Folie pure</p><p><strong>Type :</strong> Préservation de la vie</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 127.</em></p>"
       }
     },
     "en": {
-      "name": "Oiolassë (Say-arana)",
+      "name": "Oiolassë (Say-arana / Everjoy)",
       "system": {
-        "notes": "<p><strong>Oiolassë</strong>, also called <em>Say-arana</em>, grows in the frigid regions of Endor, along freshwater banks and shores. Its cloves are almost impossible to gather because the plant is exceptionally rare.</p><p>Among <strong>Elves</strong>, ingesting a clove <strong>prevents wounds from worsening for two days</strong> and allows healing to work at <strong>full effectiveness</strong>. The entry does not specify an equivalent effect for other peoples. Repeated doses carry a significant risk of dependence.</p>"
+        "notes": "<h3>Botanical description</h3><p>The bulb of this tall herb produces a single stem from one to five feet high. Its tapered leaves, one to two feet long and one to two inches wide, have toothed margins and white veins. Small yellow flowers open in midsummer. The bulb separates into several dozen cloves like an enormous head of garlic. During the short growing season the plant may gain a foot in a day.</p><p><strong>Learned and other names:</strong> S. Uilas ; Q. Joie éternelle / Everjoy ; Say-arana</p><h3>Habitat and gathering</h3><p>Along the shores and banks of freshwater bodies in the Far North. Look on thawed ground during the brief northern summer.</p><h3>Sensory characteristics</h3><p>Prominent white veins, small yellow flowers and firm cloves; a fresh green scent rises from the broken bulb.</p><h3>Properties and uses</h3><p>One clove protects an Elf from any harm or degeneration, however grievous their injuries, for two days. During this period healing herbs and magic work at maximum potency. No equivalent effect is specified for other peoples.</p><p><strong>Price:</strong> 600 gp/dose</p><p><strong>Finding difficulty:</strong> Sheer Folly</p><p><strong>Type:</strong> Life Preservation</p><p><strong>Original references:</strong> MERP</p><p><em>Botanical reference: Hands of the Healer, p. 127.</em></p>"
       }
     }
   },

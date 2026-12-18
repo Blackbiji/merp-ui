@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "soins",
   "document": {
-    "name": "Épine-de-Mer (Seathorn)",
+    "name": "Épine-de-Mer",
     "type": "herb",
     "img": "icons/consumables/nuts/chestnut-roasted-brown-white.webp",
     "effects": [],
@@ -14,21 +14,42 @@
       "merp-ui": {
         "key": "herb-seathorn",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "t-O-6-U",
-        "sourceCost": "35gp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 133–134",
+        "sourceCode": "",
+        "sourceCost": "35 gp/dose",
         "sourceCategory": "Soins",
         "utilityGroups": [
-          "Soins",
-          "Récupération"
+          "Soins"
         ],
         "poisonType": null,
-        "climateCode": "t",
+        "climateCode": "",
         "localeCode": "O",
-        "regionCode": "U",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Seathorn"
+        "sourceName": "Seathorn",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "133–134",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "133–134",
+          "names": {
+            "fr": "S. Aeraeg ; Q. Earaica ; Rat’s Nest of the Ocean",
+            "en": "S. Aeraeg ; Q. Earaica ; Rat’s Nest of the Ocean"
+          },
+          "type": {
+            "fr": "Soins des contusions",
+            "en": "Concussion Relief"
+          },
+          "originalReferences": "LOR",
+          "cost": {
+            "fr": "35 po/dose",
+            "en": "35 gp/dose"
+          },
+          "findDifficulty": "Very Hard"
+        }
       }
     },
     "system": {
@@ -44,8 +65,8 @@
       "prep": "ingest",
       "season": "",
       "cost": "35gp",
-      "notes": "<p>La récolte est attestée sur les côtes et les rivages salés, en climat tempéré frais. Cette ressource est connue dans plusieurs régions d’Endor.</p><p>L&#x27;Épine-de-Mer forme un nodule marin parfois comparé à un coquillage fixé à la roche. Il faut briser sa partie extérieure pour en consommer la chair, qui restaure 1 à 6 points de vie. La substance se conserve plusieurs mois avant de se dessécher, mais son accès dépend des milieux côtiers où elle se développe.</p>",
-      "addictionFactor": 3,
+      "notes": "<h3>Description botanique</h3><p>Plante marine flottante brune qui forme un écheveau d'épines aiguës pouvant atteindre deux centimètres et demi. De petites feuilles brunes se perdent dans l'enchevêtrement ; des nodules blancs ponctués d'un orifice brun contiennent les fruits.</p><p><strong>Noms savants et autres noms :</strong> S. Aeraeg ; Q. Earaica ; Rat’s Nest of the Ocean</p><h3>Habitat et recherche</h3><p>Mers tempérées et épaves de végétation rejetées sur les plages par les marées.</p><h3>Caractéristiques sensorielles</h3><p>Toucher piquant et enchevêtrement brun ; nodules blancs à coque résistante.</p><h3>Propriétés et usages</h3><p>La chair d'un nodule ouvert rend <strong>1 à 6 points de vie</strong> lorsqu'elle est consommée dans le jeu. Protégé par sa coque, le nodule se conserve plusieurs mois avant de se dessécher.</p><p><strong>Précautions :</strong> Avaler le nodule entier est inefficace. Saisir l'enchevêtrement à mains nues cause 1 point de vie perdu ; les marchands avertis utilisent un bâton fourchu.</p><p><strong>Prix :</strong> 35 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Soins des contusions</p><p><strong>Références d’origine :</strong> LOR</p><p><em>Référence botanique : Hands of the Healer, p. 133–134.</em></p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -53,15 +74,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Épine-de-Mer (Seathorn)",
+      "name": "Épine-de-Mer",
       "system": {
-        "notes": "<p>La récolte est attestée sur les côtes et les rivages salés, en climat tempéré frais. Cette ressource est connue dans plusieurs régions d’Endor.</p><p>L&#x27;Épine-de-Mer forme un nodule marin parfois comparé à un coquillage fixé à la roche. Il faut briser sa partie extérieure pour en consommer la chair, qui restaure 1 à 6 points de vie. La substance se conserve plusieurs mois avant de se dessécher, mais son accès dépend des milieux côtiers où elle se développe.</p>"
+        "notes": "<h3>Description botanique</h3><p>Plante marine flottante brune qui forme un écheveau d'épines aiguës pouvant atteindre deux centimètres et demi. De petites feuilles brunes se perdent dans l'enchevêtrement ; des nodules blancs ponctués d'un orifice brun contiennent les fruits.</p><p><strong>Noms savants et autres noms :</strong> S. Aeraeg ; Q. Earaica ; Rat’s Nest of the Ocean</p><h3>Habitat et recherche</h3><p>Mers tempérées et épaves de végétation rejetées sur les plages par les marées.</p><h3>Caractéristiques sensorielles</h3><p>Toucher piquant et enchevêtrement brun ; nodules blancs à coque résistante.</p><h3>Propriétés et usages</h3><p>La chair d'un nodule ouvert rend <strong>1 à 6 points de vie</strong> lorsqu'elle est consommée dans le jeu. Protégé par sa coque, le nodule se conserve plusieurs mois avant de se dessécher.</p><p><strong>Précautions :</strong> Avaler le nodule entier est inefficace. Saisir l'enchevêtrement à mains nues cause 1 point de vie perdu ; les marchands avertis utilisent un bâton fourchu.</p><p><strong>Prix :</strong> 35 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Soins des contusions</p><p><strong>Références d’origine :</strong> LOR</p><p><em>Référence botanique : Hands of the Healer, p. 133–134.</em></p>"
       }
     },
     "en": {
-      "name": "Seathorn",
+      "name": "Seathorn (Rat’s Nest of the Ocean)",
       "system": {
-        "notes": "<p>This nodule is found chiefly in cool temperate climates, especially in sea coasts and saltwater shores, and is best known throughout Endor. Even in suitable terrain, it remains very hard to find.</p><p>Seathorn forms a marine nodule sometimes likened to a shell fixed to rock. Its outer layer must be broken open so that the flesh inside can be eaten, restoring 1–6 concussion hits. The substance keeps for several months before drying out, but can only be gathered in the coastal environments where it grows.</p>"
+        "notes": "<h3>Botanical description</h3><p>A brown floating marine plant forming a tangle of sharp spines up to an inch long. Tiny brown leaves merge with the stems; white nodules with a small brown opening contain the fruit.</p><p><strong>Learned and other names:</strong> S. Aeraeg ; Q. Earaica ; Rat’s Nest of the Ocean</p><h3>Habitat and gathering</h3><p>Temperate seas and drifting vegetation washed ashore by the tides.</p><h3>Sensory characteristics</h3><p>Prickly tangled brown mass; white nodules with tough shells.</p><h3>Properties and uses</h3><p>The flesh of an opened nodule restores 1<strong>–6</strong> hits when eaten in game. Protected by its shell, a nodule lasts several months before drying up.</p><p><strong>Warnings:</strong> Swallowing the nodule whole has no effect. Grasping the tangle bare-handed causes 1 hit; knowledgeable merchants use a forked stick.</p><p><strong>Price:</strong> 35 gp/dose</p><p><strong>Finding difficulty:</strong> Very Hard</p><p><strong>Type:</strong> Concussion Relief</p><p><strong>Original references:</strong> LOR</p><p><em>Botanical reference: Hands of the Healer, p. 133–134.</em></p>"
       }
     }
   },

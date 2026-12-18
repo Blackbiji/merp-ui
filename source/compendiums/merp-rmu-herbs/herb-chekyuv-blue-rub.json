@@ -14,21 +14,43 @@
       "merp-ui": {
         "key": "herb-chekyuv-blue-rub",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "m-F-2-E",
-        "sourceCost": "1sp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 94–95",
+        "sourceCode": "",
+        "sourceCost": "1 sp/dose",
         "sourceCategory": "Soins",
         "utilityGroups": [
           "Soins",
           "Hémorragies & circulation"
         ],
         "poisonType": null,
-        "climateCode": "m",
+        "climateCode": "",
         "localeCode": "F",
-        "regionCode": "E",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Chékyûv (Blue Rub)"
+        "sourceName": "Chékyûv",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "94–95",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "94–95",
+          "names": {
+            "fr": "S. Ongluin ; Q. Luinondo ; Blue Rub",
+            "en": "S. Ongluin ; Q. Luinondo ; Blue Rub"
+          },
+          "type": {
+            "fr": "Soins circulatoires",
+            "en": "Circulatory Relief"
+          },
+          "originalReferences": "Hands of the Healer (inédit / previously unreported)",
+          "cost": {
+            "fr": "1 pa/dose",
+            "en": "1 sp/dose"
+          },
+          "findDifficulty": "Easy"
+        }
       }
     },
     "system": {
@@ -44,8 +66,8 @@
       "prep": "apply",
       "season": "",
       "cost": "1sp",
-      "notes": "<p>Cette plante est signalée sur les berges des cours d’eau douce, dans les zones à climat tempéré doux. Les traditions de récolte la situent notamment dans l’est d’Endor.</p><p>Le lichen Chékyûv est frotté directement sur la plaie. Il diminue l&#x27;hémorragie d&#x27;environ deux points par round, sans l&#x27;arrêter nécessairement d&#x27;un seul coup. Le traitement provoque cependant une forte léthargie qui dure approximativement une heure. Un guérisseur doit tenir compte de cet état lorsqu&#x27;il soigne quelqu&#x27;un qui devra encore marcher ou se défendre.</p>",
-      "addictionFactor": 1,
+      "notes": "<h3>Description botanique</h3><p>Lichen bleu foncé épousant la surface des pierres humides au point de se confondre avec la roche. Il se transplante facilement.</p><p><strong>Noms savants et autres noms :</strong> S. Ongluin ; Q. Luinondo ; Blue Rub</p><h3>Habitat et recherche</h3><p>Près des habitations des Orientaux, particulièrement dans l'intérieur ombragé des puits.</p><h3>Caractéristiques sensorielles</h3><p>Texture minérale et humide ; couleur bleu sombre.</p><h3>Propriétés et usages</h3><p>Appliqué immédiatement après récolte sur une égratignure ou une coupure, le lichen entraîne une légère léthargie durant une heure. L'égratignure disparaît dans les vingt-quatre heures. Il favorise modestement la réparation des vaisseaux sanguins, apaise le patient et stimule sa guérison naturelle.</p><p><strong>Prix :</strong> 1 pa/dose</p><p><strong>Difficulté de recherche :</strong> Facile</p><p><strong>Type :</strong> Soins circulatoires</p><p><strong>Références d’origine :</strong> Hands of the Healer (inédit)</p><p><em>Référence botanique : Hands of the Healer, p. 94–95.</em></p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -55,13 +77,13 @@
     "fr": {
       "name": "Chékyûv (Baume Bleu / Blue Rub)",
       "system": {
-        "notes": "<p>Cette plante est signalée sur les berges des cours d’eau douce, dans les zones à climat tempéré doux. Les traditions de récolte la situent notamment dans l’est d’Endor.</p><p>Le lichen Chékyûv est frotté directement sur la plaie. Il diminue l&#x27;hémorragie d&#x27;environ deux points par round, sans l&#x27;arrêter nécessairement d&#x27;un seul coup. Le traitement provoque cependant une forte léthargie qui dure approximativement une heure. Un guérisseur doit tenir compte de cet état lorsqu&#x27;il soigne quelqu&#x27;un qui devra encore marcher ou se défendre.</p>"
+        "notes": "<h3>Description botanique</h3><p>Lichen bleu foncé épousant la surface des pierres humides au point de se confondre avec la roche. Il se transplante facilement.</p><p><strong>Noms savants et autres noms :</strong> S. Ongluin ; Q. Luinondo ; Blue Rub</p><h3>Habitat et recherche</h3><p>Près des habitations des Orientaux, particulièrement dans l'intérieur ombragé des puits.</p><h3>Caractéristiques sensorielles</h3><p>Texture minérale et humide ; couleur bleu sombre.</p><h3>Propriétés et usages</h3><p>Appliqué immédiatement après récolte sur une égratignure ou une coupure, le lichen entraîne une légère léthargie durant une heure. L'égratignure disparaît dans les vingt-quatre heures. Il favorise modestement la réparation des vaisseaux sanguins, apaise le patient et stimule sa guérison naturelle.</p><p><strong>Prix :</strong> 1 pa/dose</p><p><strong>Difficulté de recherche :</strong> Facile</p><p><strong>Type :</strong> Soins circulatoires</p><p><strong>Références d’origine :</strong> Hands of the Healer (inédit)</p><p><em>Référence botanique : Hands of the Healer, p. 94–95.</em></p>"
       }
     },
     "en": {
       "name": "Chékyûv (Blue Rub)",
       "system": {
-        "notes": "<p>This lichen is found chiefly in mild temperate climates, especially in freshwater banks and shores, and is best known in eastern Endor. Even in suitable terrain, it remains easy to find.</p><p>Chékyûv lichen is rubbed directly onto a wound. It reduces bleeding by about two hits per round, rather than necessarily stopping it at once. The treatment also causes severe lethargy for approximately an hour, an important consideration if the patient must continue walking or fighting.</p>"
+        "notes": "<h3>Botanical description</h3><p>A dark blue lichen adhering so closely to damp stone that it may be mistaken for the rock itself. It is readily transplanted.</p><p><strong>Learned and other names:</strong> S. Ongluin ; Q. Luinondo ; Blue Rub</p><h3>Habitat and gathering</h3><p>Near Easterling dwellings, especially the shaded interior of wells.</p><h3>Sensory characteristics</h3><p>A damp mineral texture and dark blue colour.</p><h3>Properties and uses</h3><p>Applied immediately after gathering to a scratch or cut, the lichen causes slight lethargy for one hour. The scratch disappears within twenty-four hours. It modestly aids blood vessel healing, sedates the patient and stimulates natural recovery.</p><p><strong>Price:</strong> 1 sp/dose</p><p><strong>Finding difficulty:</strong> Easy</p><p><strong>Type:</strong> Circulatory Relief</p><p><strong>Original references:</strong> Hands of the Healer (previously unreported)</p><p><em>Botanical reference: Hands of the Healer, p. 94–95.</em></p>"
       }
     }
   },

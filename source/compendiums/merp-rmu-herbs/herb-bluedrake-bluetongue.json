@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "soins",
   "document": {
-    "name": "Bluedrake (Langue Bleue / Bluetongue)",
+    "name": "Langue bleue (Bluedrake / Bluetongue)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,21 +14,43 @@
       "merp-ui": {
         "key": "herb-bluedrake-bluetongue",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "t-F-7-NW",
-        "sourceCost": "50gp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 90",
+        "sourceCode": "",
+        "sourceCost": "50 gp/dose",
         "sourceCategory": "Soins",
         "utilityGroups": [
           "Soins",
           "Brûlures & exposition"
         ],
         "poisonType": null,
-        "climateCode": "t",
+        "climateCode": "",
         "localeCode": "F",
-        "regionCode": "NW",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Bluedrake (Bluetongue)"
+        "sourceName": "Bluedrake",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "90",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "90",
+          "names": {
+            "fr": "S. Urli ; Q. Urelis ; Bluetongue",
+            "en": "S. Urli ; Q. Urelis ; Bluetongue"
+          },
+          "type": {
+            "fr": "Brûlures et exposition",
+            "en": "Burn/Exposure Relief"
+          },
+          "originalReferences": "Hands of the Healer (inédit / previously unreported)",
+          "cost": {
+            "fr": "50 po/dose",
+            "en": "50 gp/dose"
+          },
+          "findDifficulty": "Extremely Hard"
+        }
       }
     },
     "system": {
@@ -44,7 +66,7 @@
       "prep": "apply",
       "season": "",
       "cost": "50gp",
-      "notes": "<p>La récolte est attestée sur les berges des cours d’eau douce, en climat tempéré frais. Cette ressource est connue dans le nord-ouest d’Endor.</p><p>Le nectar de Bluedrake est versé sur la brûlure et laissé au contact de la peau pendant six heures. Il atténue la douleur par un effet d&#x27;engourdissement et favorise la guérison des tissus. La substance peut se conserver jusqu&#x27;à neuf mois, ce qui permet d&#x27;en garder une réserve malgré la très grande difficulté de récolte de la plante.</p>",
+      "notes": "<h3>Description botanique</h3><p>Plante d'une trentaine de centimètres portant une fleur d'un bleu vif, renflée comme un petit vase et occupant la moitié de sa hauteur. Sa coupe est à moitié remplie de nectar où se piègent les insectes.</p><p><strong>Noms savants et autres noms :</strong> S. Urli ; Q. Urelis ; Bluetongue</p><h3>Habitat et recherche</h3><p>Dans les marais, les tourbières humides et les endroits où l'eau stagne.</p><h3>Caractéristiques sensorielles</h3><p>Le nectar est épais et légèrement sucré, la fleur d'un bleu saisissant.</p><h3>Propriétés et usages</h3><p>Appliqué sur une brûlure, le nectar en insensibilise la surface et la guérit quelle que soit sa gravité, après six heures sans dérangement. La fleur met une semaine à reconstituer son nectar, qui se conserve neuf mois.</p><p><strong>Prix :</strong> 50 po/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Brûlures et exposition</p><p><strong>Références d’origine :</strong> Hands of the Healer (inédit)</p><p><em>Référence botanique : Hands of the Healer, p. 90.</em></p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -55,13 +77,13 @@
     "fr": {
       "name": "Langue bleue (Bluedrake / Bluetongue)",
       "system": {
-        "notes": "<p>La récolte est attestée sur les berges des cours d’eau douce, en climat tempéré frais. Cette ressource est connue dans le nord-ouest d’Endor.</p><p>Le nectar de Bluedrake est versé sur la brûlure et laissé au contact de la peau pendant six heures. Il atténue la douleur par un effet d&#x27;engourdissement et favorise la guérison des tissus. La substance peut se conserver jusqu&#x27;à neuf mois, ce qui permet d&#x27;en garder une réserve malgré la très grande difficulté de récolte de la plante.</p>"
+        "notes": "<h3>Description botanique</h3><p>Plante d'une trentaine de centimètres portant une fleur d'un bleu vif, renflée comme un petit vase et occupant la moitié de sa hauteur. Sa coupe est à moitié remplie de nectar où se piègent les insectes.</p><p><strong>Noms savants et autres noms :</strong> S. Urli ; Q. Urelis ; Bluetongue</p><h3>Habitat et recherche</h3><p>Dans les marais, les tourbières humides et les endroits où l'eau stagne.</p><h3>Caractéristiques sensorielles</h3><p>Le nectar est épais et légèrement sucré, la fleur d'un bleu saisissant.</p><h3>Propriétés et usages</h3><p>Appliqué sur une brûlure, le nectar en insensibilise la surface et la guérit quelle que soit sa gravité, après six heures sans dérangement. La fleur met une semaine à reconstituer son nectar, qui se conserve neuf mois.</p><p><strong>Prix :</strong> 50 po/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Brûlures et exposition</p><p><strong>Références d’origine :</strong> Hands of the Healer (inédit)</p><p><em>Référence botanique : Hands of the Healer, p. 90.</em></p>"
       }
     },
     "en": {
       "name": "Bluedrake (Bluetongue)",
       "system": {
-        "notes": "<p>This nectar is found chiefly in cool temperate climates, especially in freshwater banks and shores, and is best known in north-western Endor. Even in suitable terrain, it remains extremely hard to find.</p><p>Bluedrake nectar is poured over a burn and left against the skin for six hours. Its numbing effect eases pain while promoting the healing of the tissues. It remains potent for as long as nine months, allowing healers to maintain a reserve despite the plant&#x27;s exceptional rarity.</p>"
+        "notes": "<h3>Botanical description</h3><p>A foot-high plant bearing a bright blue swollen vase-like flower, half its height. The cup is half full of nectar in which insects become trapped.</p><p><strong>Learned and other names:</strong> S. Urli ; Q. Urelis ; Bluetongue</p><h3>Habitat and gathering</h3><p>Marshes, wet bogs and areas of standing water.</p><h3>Sensory characteristics</h3><p>The nectar is thick and faintly sweet; the blossom is a striking blue.</p><h3>Properties and uses</h3><p>Nectar applied to any burn, however severe, numbs it and heals it if left undisturbed for six hours. The flower replenishes in one week; stored nectar remains potent for nine months.</p><p><strong>Price:</strong> 50 gp/dose</p><p><strong>Finding difficulty:</strong> Extremely Hard</p><p><strong>Type:</strong> Burn/Exposure Relief</p><p><strong>Original references:</strong> Hands of the Healer (previously unreported)</p><p><em>Botanical reference: Hands of the Healer, p. 90.</em></p>"
       }
     }
   },

@@ -14,21 +14,43 @@
       "merp-ui": {
         "key": "herb-dragon-grass",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "c-O-2-U",
-        "sourceCost": "3sp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 100",
+        "sourceCode": "",
+        "sourceCost": "3 sp/dose; 5 sp/stalk",
         "sourceCategory": "Soins",
         "utilityGroups": [
           "Soins",
           "Brûlures & exposition"
         ],
         "poisonType": null,
-        "climateCode": "c",
-        "localeCode": "O",
-        "regionCode": "U",
+        "climateCode": "",
+        "localeCode": "F",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Dragon Grass"
+        "sourceName": "Dragon Grass",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "100",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "100",
+          "names": {
+            "fr": "S. Lhucthar ; Q. Lécesalgué",
+            "en": "S. Lhucthar ; Q. Lécesalgué"
+          },
+          "type": {
+            "fr": "Brûlures et exposition",
+            "en": "Burn/Exposure Relief"
+          },
+          "originalReferences": "Grey Mountains",
+          "cost": {
+            "fr": "3 pa/dose ; 5 pa/tige",
+            "en": "3 sp/dose; 5 sp/stalk"
+          },
+          "findDifficulty": "Easy"
+        }
       }
     },
     "system": {
@@ -38,13 +60,13 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "O",
+      "biome": "F",
       "findDifficulty": "Easy",
-      "form": "Seeds",
+      "form": "Seed",
       "prep": "apply",
       "season": "",
       "cost": "3sp",
-      "notes": "<p>La récolte est attestée sur les côtes et les rivages salés, en climat froid. Cette ressource est connue dans plusieurs régions d’Endor.</p><p>Les graines d&#x27;Herbe-Dragon sont broyées puis répandues sur les surfaces brûlées. Elles n&#x27;effacent pas à elles seules les lésions : leur propriété principale consiste à calmer la douleur pendant environ douze heures. Une récolte correctement conservée garde ses vertus jusqu&#x27;à un an, ce qui en fait une réserve utile pour les trousseaux des guérisseurs.</p>",
+      "notes": "<h3>Description botanique</h3><p>Graminée géante poussant au début du printemps et atteignant 2,40 à 3 m en milieu d'été. Ses tiges brun verdâtre, larges comme un poignet à la base, portent de longues feuilles vertes de 90 à 120 cm.</p><p><strong>Noms savants et autres noms :</strong> S. Lhucthar ; Q. Lécesalgué</p><h3>Habitat et recherche</h3><p>Dans les zones humides glaciales, où elle forme des barrières végétales difficilement franchissables sans lame.</p><h3>Caractéristiques sensorielles</h3><p>Le vent dans ses feuilles produit un vacarme impressionnant.</p><h3>Propriétés et usages</h3><p>Les graines d'automne réduites en poudre et appliquées sur une brûlure en soulagent la douleur pendant douze heures. Elles conservent leur efficacité un an.</p><p><strong>Prix :</strong> 3 pa/dose ; 5 pa/tige</p><p><strong>Difficulté de recherche :</strong> Facile</p><p><strong>Type :</strong> Brûlures et exposition</p><p><strong>Références d’origine :</strong> Grey Mountains</p><p><em>Référence botanique : Hands of the Healer, p. 100.</em></p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -55,13 +77,13 @@
     "fr": {
       "name": "Herbe-Dragon (Dragon Grass)",
       "system": {
-        "notes": "<p>La récolte est attestée sur les côtes et les rivages salés, en climat froid. Cette ressource est connue dans plusieurs régions d’Endor.</p><p>Les graines d&#x27;Herbe-Dragon sont broyées puis répandues sur les surfaces brûlées. Elles n&#x27;effacent pas à elles seules les lésions : leur propriété principale consiste à calmer la douleur pendant environ douze heures. Une récolte correctement conservée garde ses vertus jusqu&#x27;à un an, ce qui en fait une réserve utile pour les trousseaux des guérisseurs.</p>"
+        "notes": "<h3>Description botanique</h3><p>Graminée géante poussant au début du printemps et atteignant 2,40 à 3 m en milieu d'été. Ses tiges brun verdâtre, larges comme un poignet à la base, portent de longues feuilles vertes de 90 à 120 cm.</p><p><strong>Noms savants et autres noms :</strong> S. Lhucthar ; Q. Lécesalgué</p><h3>Habitat et recherche</h3><p>Dans les zones humides glaciales, où elle forme des barrières végétales difficilement franchissables sans lame.</p><h3>Caractéristiques sensorielles</h3><p>Le vent dans ses feuilles produit un vacarme impressionnant.</p><h3>Propriétés et usages</h3><p>Les graines d'automne réduites en poudre et appliquées sur une brûlure en soulagent la douleur pendant douze heures. Elles conservent leur efficacité un an.</p><p><strong>Prix :</strong> 3 pa/dose ; 5 pa/tige</p><p><strong>Difficulté de recherche :</strong> Facile</p><p><strong>Type :</strong> Brûlures et exposition</p><p><strong>Références d’origine :</strong> Grey Mountains</p><p><em>Référence botanique : Hands of the Healer, p. 100.</em></p>"
       }
     },
     "en": {
       "name": "Dragon Grass",
       "system": {
-        "notes": "<p>This seeds is found chiefly in cold climates, especially in sea coasts and saltwater shores, and is best known throughout Endor. Even in suitable terrain, it remains easy to find.</p><p>Dragon Grass seeds are crushed and scattered over burned areas. They do not heal the injury outright; their principal benefit is relief from pain for about twelve hours. Properly stored seeds retain their properties for up to a year, making them useful in a healer&#x27;s travelling supplies.</p>"
+        "notes": "<h3>Botanical description</h3><p>A giant grass sprouting in early spring and reaching eight to ten feet by midsummer. Brownish-green stems, wrist-thick at the base, bear long green leaves three to four feet long.</p><p><strong>Learned and other names:</strong> S. Lhucthar ; Q. Lécesalgué</p><h3>Habitat and gathering</h3><p>Frigid wetlands, forming stands scarcely passable without a blade.</p><h3>Sensory characteristics</h3><p>Wind through the leaves creates a tremendous din.</p><h3>Properties and uses</h3><p>Powdered autumn seeds applied to burns relieve pain for twelve hours. They remain potent for a year.</p><p><strong>Price:</strong> 3 sp/dose; 5 sp/stalk</p><p><strong>Finding difficulty:</strong> Easy</p><p><strong>Type:</strong> Burn/Exposure Relief</p><p><strong>Original references:</strong> Grey Mountains</p><p><em>Botanical reference: Hands of the Healer, p. 100.</em></p>"
       }
     }
   },

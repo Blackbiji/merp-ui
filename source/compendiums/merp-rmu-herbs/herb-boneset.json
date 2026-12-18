@@ -14,21 +14,43 @@
       "merp-ui": {
         "key": "herb-boneset",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "t-M-4-W",
-        "sourceCost": "14gp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 91",
+        "sourceCode": "",
+        "sourceCost": "14 gp/dose",
         "sourceCategory": "Soins",
         "utilityGroups": [
           "Soins",
           "Os & fractures"
         ],
         "poisonType": null,
-        "climateCode": "t",
+        "climateCode": "",
         "localeCode": "M",
-        "regionCode": "W",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Boneset"
+        "sourceName": "Boneset",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "91",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "91",
+          "names": {
+            "fr": "S. Lasgom ; Q. Axosulca",
+            "en": "S. Lasgom ; Q. Axosulca"
+          },
+          "type": {
+            "fr": "Réparation osseuse",
+            "en": "Bone Repair"
+          },
+          "originalReferences": "ToMe",
+          "cost": {
+            "fr": "14 po/dose",
+            "en": "14 gp/dose"
+          },
+          "findDifficulty": "Medium"
+        }
       }
     },
     "system": {
@@ -44,8 +66,8 @@
       "prep": "ingest",
       "season": "",
       "cost": "14gp",
-      "notes": "<p>Cette plante est signalée dans les montagnes, dans les zones à climat tempéré frais. Les traditions de récolte la situent notamment dans l’ouest d’Endor.</p><p>La racine de Ressoude-Os, particulièrement connue dans les vallées méridionales des Montagnes Blanches, est consommée pour favoriser la réparation des fractures. Elle triple la vitesse naturelle de guérison des os, à condition que les soins ordinaires aient assuré leur bonne position. Elle convient ainsi aux blessures dont le traitement réclamerait normalement une longue immobilisation.</p>",
-      "addictionFactor": 1,
+      "notes": "<h3>Description botanique</h3><p>Arbuste bas d'environ soixante centimètres, au bois rougeâtre. De petites feuilles parfaitement rondes se groupent par neuf aux extrémités des rameaux.</p><p><strong>Noms savants et autres noms :</strong> S. Lasgom ; Q. Axosulca</p><h3>Habitat et recherche</h3><p>Sur les versants exposés au Sud dans les vallées des Montagnes Blanches.</p><h3>Caractéristiques sensorielles</h3><p>Bois ferme et rougeâtre, feuilles lisses aux contours réguliers.</p><h3>Propriétés et usages</h3><p>La racine fraîche ou séchée accélère la consolidation des fractures à trois fois le rythme normal. Les doses supplémentaires ne se cumulent pas.</p><p><strong>Précautions :</strong> Les os doivent être correctement remis en place avant le traitement, ou ils se consolident mal.</p><p><strong>Prix :</strong> 14 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Réparation osseuse</p><p><strong>Références d’origine :</strong> ToMe</p><p><em>Référence botanique : Hands of the Healer, p. 91.</em></p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -55,13 +77,13 @@
     "fr": {
       "name": "Ressoude-Os (Boneset)",
       "system": {
-        "notes": "<p>Cette plante est signalée dans les montagnes, dans les zones à climat tempéré frais. Les traditions de récolte la situent notamment dans l’ouest d’Endor.</p><p>La racine de Ressoude-Os, particulièrement connue dans les vallées méridionales des Montagnes Blanches, est consommée pour favoriser la réparation des fractures. Elle triple la vitesse naturelle de guérison des os, à condition que les soins ordinaires aient assuré leur bonne position. Elle convient ainsi aux blessures dont le traitement réclamerait normalement une longue immobilisation.</p>"
+        "notes": "<h3>Description botanique</h3><p>Arbuste bas d'environ soixante centimètres, au bois rougeâtre. De petites feuilles parfaitement rondes se groupent par neuf aux extrémités des rameaux.</p><p><strong>Noms savants et autres noms :</strong> S. Lasgom ; Q. Axosulca</p><h3>Habitat et recherche</h3><p>Sur les versants exposés au Sud dans les vallées des Montagnes Blanches.</p><h3>Caractéristiques sensorielles</h3><p>Bois ferme et rougeâtre, feuilles lisses aux contours réguliers.</p><h3>Propriétés et usages</h3><p>La racine fraîche ou séchée accélère la consolidation des fractures à trois fois le rythme normal. Les doses supplémentaires ne se cumulent pas.</p><p><strong>Précautions :</strong> Les os doivent être correctement remis en place avant le traitement, ou ils se consolident mal.</p><p><strong>Prix :</strong> 14 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Réparation osseuse</p><p><strong>Références d’origine :</strong> ToMe</p><p><em>Référence botanique : Hands of the Healer, p. 91.</em></p>"
       }
     },
     "en": {
       "name": "Boneset",
       "system": {
-        "notes": "<p>This root is found chiefly in cool temperate climates, especially in mountains, and is best known in western Endor. Even in suitable terrain, it remains of medium difficulty to find.</p><p>The root of Boneset, best known from the southern valleys of the White Mountains, is swallowed to encourage broken bones to mend. It triples the natural rate of bone healing, provided the fragments have first been correctly aligned by ordinary treatment. It is therefore valuable for injuries that would otherwise require prolonged immobilisation.</p>"
+        "notes": "<h3>Botanical description</h3><p>A low shrub rarely exceeding two feet, with reddish woody stems. Small perfectly round leaves cluster in nines at the stem tips.</p><p><strong>Learned and other names:</strong> S. Lasgom ; Q. Axosulca</p><h3>Habitat and gathering</h3><p>South-facing valleys of the White Mountains.</p><h3>Sensory characteristics</h3><p>Firm reddish wood and smooth, evenly rounded leaves.</p><h3>Properties and uses</h3><p>The fresh or dried root speeds fracture healing to three times the normal rate. Additional doses do not stack.</p><p><strong>Warnings:</strong> Bones must be properly set before treatment, or they heal incorrectly.</p><p><strong>Price:</strong> 14 gp/dose</p><p><strong>Finding difficulty:</strong> Medium</p><p><strong>Type:</strong> Bone Repair</p><p><strong>Original references:</strong> ToMe</p><p><em>Botanical reference: Hands of the Healer, p. 91.</em></p>"
       }
     }
   },

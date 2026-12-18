@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "renforts-alterations",
   "document": {
-    "name": "Kilmakur",
+    "name": "Caradhrain (Kilmakur)",
     "type": "herb",
     "img": "icons/consumables/nuts/chestnut-roasted-brown-white.webp",
     "effects": [],
@@ -14,20 +14,42 @@
       "merp-ui": {
         "key": "herb-kilmakur",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "h-S-7-SE",
-        "sourceCost": "65gp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 93–94",
+        "sourceCode": "",
+        "sourceCost": "65 gp/root; 3 for a whole Man",
         "sourceCategory": "Renforts & Altérations",
         "utilityGroups": [
           "Renforts & Altérations"
         ],
         "poisonType": null,
-        "climateCode": "h",
+        "climateCode": "",
         "localeCode": "S",
-        "regionCode": "SE",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Kilmakur"
+        "sourceName": "Caradhrain",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "93–94",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "93–94",
+          "names": {
+            "fr": "S. « Bord rouge » / « Red Border » ; Q. Carniréna ; Heat-bane ; Flame-thief ; Kilmakur",
+            "en": "S. « Bord rouge » / « Red Border » ; Q. Carniréna ; Heat-bane ; Flame-thief ; Kilmakur"
+          },
+          "type": {
+            "fr": "Altération physique",
+            "en": "Physical Alteration/Enhancement"
+          },
+          "originalReferences": "MERP",
+          "cost": {
+            "fr": "65 po/racine ; 3 pour un Humain entier",
+            "en": "65 gp/root; 3 for a whole Man"
+          },
+          "findDifficulty": "Hard"
+        }
       }
     },
     "system": {
@@ -38,13 +60,13 @@
       "weightUnit": "oz",
       "equipped": "carried",
       "biome": "S",
-      "findDifficulty": "Extremely Hard",
+      "findDifficulty": "Hard",
       "form": "Root",
-      "prep": "brew",
+      "prep": "apply",
       "season": "",
       "cost": "65gp",
-      "notes": "<p>Le <strong>Kilmakur</strong> fournit une racine que l’on rencontre dans les prairies rases des régions chaudes et humides du sud-est d’Endor. Sa récolte demeure extrêmement difficile, même dans les lieux propices.</p><p>La racine est <strong>préparée en décoction ou en infusion</strong>. La boisson <strong>protège des flammes et de la chaleur d’origine naturelle pendant 1 à 10 heures</strong>. Cette protection est limitée à ces dangers naturels tels qu’ils sont décrits dans la fiche. Le Kilmakur présente un <strong>facteur d’accoutumance très élevé</strong>.</p>",
-      "addictionFactor": 33,
+      "notes": "<h3>Description botanique</h3><p>Graminée courte peu remarquable, hormis le liseré rouge de ses feuilles. Sous terre se développe un gros tubercule.</p><p><strong>Noms savants et autres noms :</strong> S. « Bord rouge » / « Red Border » ; Q. Carniréna ; Heat-bane ; Flame-thief ; Kilmakur</p><h3>Habitat et recherche</h3><p>Dans les prairies des régions tropicales. Courante mais difficile à distinguer des graminées voisines.</p><h3>Caractéristiques sensorielles</h3><p>Le tubercule donne une huile après traitement ; les feuilles sont bordées de rouge.</p><h3>Propriétés et usages</h3><p>La boisson d'une racine, associée à un baume d'une seconde racine, protège de la chaleur et du feu ordinaires pendant <strong>1 à 10 heures</strong>. Chaque racine externe couvre la moitié d'un Humain ; trois racines protègent donc complètement un Humain, deux la moitié de son corps ou un Hobbit ou Nain. Permet de traverser un feu ordinaire et de tenir un métal porté au rouge jusqu'à une minute. La chaleur d'une forge reste pénible ; celle d'un volcan ou d'un dragon est mortelle. La protection ne permet pas de toucher le feu magique d'un Balrog. Manger ou se laver met fin à l'effet.</p><p><strong>Précautions :</strong> Les vêtements et l'armure peuvent brûler ou chauffer la peau non protégée.</p><p><strong>Prix :</strong> 65 po/racine ; 3 pour un Humain entier</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Altération physique</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 93–94.</em></p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -52,15 +74,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Kilmakur",
+      "name": "Caradhrain (Kilmakur)",
       "system": {
-        "notes": "<p>Le <strong>Kilmakur</strong> fournit une racine que l’on rencontre dans les prairies rases des régions chaudes et humides du sud-est d’Endor. Sa récolte demeure extrêmement difficile, même dans les lieux propices.</p><p>La racine est <strong>préparée en décoction ou en infusion</strong>. La boisson <strong>protège des flammes et de la chaleur d’origine naturelle pendant 1 à 10 heures</strong>. Cette protection est limitée à ces dangers naturels tels qu’ils sont décrits dans la fiche. Le Kilmakur présente un <strong>facteur d’accoutumance très élevé</strong>.</p>"
+        "notes": "<h3>Description botanique</h3><p>Graminée courte peu remarquable, hormis le liseré rouge de ses feuilles. Sous terre se développe un gros tubercule.</p><p><strong>Noms savants et autres noms :</strong> S. « Bord rouge » / « Red Border » ; Q. Carniréna ; Heat-bane ; Flame-thief ; Kilmakur</p><h3>Habitat et recherche</h3><p>Dans les prairies des régions tropicales. Courante mais difficile à distinguer des graminées voisines.</p><h3>Caractéristiques sensorielles</h3><p>Le tubercule donne une huile après traitement ; les feuilles sont bordées de rouge.</p><h3>Propriétés et usages</h3><p>La boisson d'une racine, associée à un baume d'une seconde racine, protège de la chaleur et du feu ordinaires pendant <strong>1 à 10 heures</strong>. Chaque racine externe couvre la moitié d'un Humain ; trois racines protègent donc complètement un Humain, deux la moitié de son corps ou un Hobbit ou Nain. Permet de traverser un feu ordinaire et de tenir un métal porté au rouge jusqu'à une minute. La chaleur d'une forge reste pénible ; celle d'un volcan ou d'un dragon est mortelle. La protection ne permet pas de toucher le feu magique d'un Balrog. Manger ou se laver met fin à l'effet.</p><p><strong>Précautions :</strong> Les vêtements et l'armure peuvent brûler ou chauffer la peau non protégée.</p><p><strong>Prix :</strong> 65 po/racine ; 3 pour un Humain entier</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Altération physique</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 93–94.</em></p>"
       }
     },
     "en": {
-      "name": "Kilmakur",
+      "name": "Caradhrain (Kilmakur)",
       "system": {
-        "notes": "<p><strong>Kilmakur</strong> yields a root found in the short-grass plains of hot, humid south-eastern Endor. Gathering it remains extremely difficult, even in favourable locations.</p><p>The root is <strong>prepared as a decoction or infusion</strong>. The drink <strong>protects against natural flames and heat for 1–10 hours</strong>. This protection is limited to the natural hazards stated in the entry. Kilmakur carries a <strong>very high addiction factor</strong>.</p>"
+        "notes": "<h3>Botanical description</h3><p>An inconspicuous short grass except for the red margins on its blades. A large tuber grows below ground.</p><p><strong>Learned and other names:</strong> S. « Bord rouge » / « Red Border » ; Q. Carniréna ; Heat-bane ; Flame-thief ; Kilmakur</p><h3>Habitat and gathering</h3><p>Tropical grasslands. Common but difficult to distinguish from neighbouring grasses.</p><h3>Sensory characteristics</h3><p>The tuber yields oil after preparation; the leaves are red-edged.</p><h3>Properties and uses</h3><p>A drink from one root combined with a salve from another protects against ordinary heat and flame for 1<strong>–10</strong> hours. An external root covers half a Man; thus three roots protect a whole Man, two half a Man or a Hobbit or Dwarf. It permits passage through ordinary fire and holding red-hot metal for up to one minute. Forge heat remains uncomfortable; volcanic or dragon fire kills. A Balrog’s magical fire cannot be touched safely. Eating or washing ends the effect.</p><p><strong>Warnings:</strong> Clothing and armour may ignite or burn unprotected skin.</p><p><strong>Price:</strong> 65 gp/root; 3 for a whole Man</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Physical Alteration/Enhancement</p><p><strong>Original references:</strong> MERP</p><p><em>Botanical reference: Hands of the Healer, p. 93–94.</em></p>"
       }
     }
   },

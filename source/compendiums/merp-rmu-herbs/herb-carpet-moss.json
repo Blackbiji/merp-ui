@@ -14,21 +14,43 @@
       "merp-ui": {
         "key": "herb-carpet-moss",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "t-U-2-NW",
-        "sourceCost": "4sp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 94",
+        "sourceCode": "",
+        "sourceCost": "4 sp/strip",
         "sourceCategory": "Soins",
         "utilityGroups": [
           "Soins",
           "Os & fractures"
         ],
         "poisonType": null,
-        "climateCode": "t",
+        "climateCode": "",
         "localeCode": "U",
-        "regionCode": "NW",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Carpet Moss"
+        "sourceName": "Carpet Moss",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "94",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "94",
+          "names": {
+            "fr": "S. Fangluin ; Q. Laicafanga",
+            "en": "S. Fangluin ; Q. Laicafanga"
+          },
+          "type": {
+            "fr": "Réparation osseuse",
+            "en": "Bone Repair"
+          },
+          "originalReferences": "Moria",
+          "cost": {
+            "fr": "4 pa/bande",
+            "en": "4 sp/strip"
+          },
+          "findDifficulty": "Easy"
+        }
       }
     },
     "system": {
@@ -44,8 +66,8 @@
       "prep": "apply",
       "season": "",
       "cost": "4sp",
-      "notes": "<p>La récolte est attestée dans les milieux souterrains, en climat tempéré frais. Cette ressource est connue dans le nord-ouest d’Endor.</p><p>Ce lichen est disposé autour d&#x27;une fracture dont les fragments ont déjà été convenablement remis en place. Il facilite les soins de réduction et double la vitesse naturelle de consolidation osseuse. Contrairement à plusieurs préparations qui doivent être employées fraîches, la Mousse-Tapis conserve ses propriétés pendant environ un an lorsqu&#x27;elle est correctement stockée.</p>",
-      "addictionFactor": 1,
+      "notes": "<h3>Description botanique</h3><p>Lichen velu vert grisâtre formant de larges tapis, parfois de la taille d'un Hobbit. Au toucher il libère une poussière vert pâle.</p><p><strong>Noms savants et autres noms :</strong> S. Fangluin ; Q. Laicafanga</p><h3>Habitat et recherche</h3><p>Sous terre, sur les pierres lisses, humides et riches en calcaire.</p><h3>Caractéristiques sensorielles</h3><p>Feutrage doux et poudreux, légèrement terreux.</p><h3>Propriétés et usages</h3><p>Appliquées en bandes épaisses sur une fracture, face poudreuse contre le membre, les plaques facilitent la remise en place et doublent la vitesse de consolidation. Le lichen se conserve un an.</p><p><strong>Prix :</strong> 4 pa/bande</p><p><strong>Difficulté de recherche :</strong> Facile</p><p><strong>Type :</strong> Réparation osseuse</p><p><strong>Références d’origine :</strong> Moria</p><p><em>Référence botanique : Hands of the Healer, p. 94.</em></p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -55,13 +77,13 @@
     "fr": {
       "name": "Mousse-Tapis (Carpet Moss)",
       "system": {
-        "notes": "<p>La récolte est attestée dans les milieux souterrains, en climat tempéré frais. Cette ressource est connue dans le nord-ouest d’Endor.</p><p>Ce lichen est disposé autour d&#x27;une fracture dont les fragments ont déjà été convenablement remis en place. Il facilite les soins de réduction et double la vitesse naturelle de consolidation osseuse. Contrairement à plusieurs préparations qui doivent être employées fraîches, la Mousse-Tapis conserve ses propriétés pendant environ un an lorsqu&#x27;elle est correctement stockée.</p>"
+        "notes": "<h3>Description botanique</h3><p>Lichen velu vert grisâtre formant de larges tapis, parfois de la taille d'un Hobbit. Au toucher il libère une poussière vert pâle.</p><p><strong>Noms savants et autres noms :</strong> S. Fangluin ; Q. Laicafanga</p><h3>Habitat et recherche</h3><p>Sous terre, sur les pierres lisses, humides et riches en calcaire.</p><h3>Caractéristiques sensorielles</h3><p>Feutrage doux et poudreux, légèrement terreux.</p><h3>Propriétés et usages</h3><p>Appliquées en bandes épaisses sur une fracture, face poudreuse contre le membre, les plaques facilitent la remise en place et doublent la vitesse de consolidation. Le lichen se conserve un an.</p><p><strong>Prix :</strong> 4 pa/bande</p><p><strong>Difficulté de recherche :</strong> Facile</p><p><strong>Type :</strong> Réparation osseuse</p><p><strong>Références d’origine :</strong> Moria</p><p><em>Référence botanique : Hands of the Healer, p. 94.</em></p>"
       }
     },
     "en": {
       "name": "Carpet Moss",
       "system": {
-        "notes": "<p>This lichen is found chiefly in cool temperate climates, especially in underground environments, and is best known in north-western Endor. Even in suitable terrain, it remains easy to find.</p><p>This lichen is placed around a fracture after its fragments have been correctly set. It supports the treatment and doubles the natural rate of bone knitting. Unlike remedies that must be used fresh, Carpet Moss retains its potency for approximately a year when stored properly.</p>"
+        "notes": "<h3>Botanical description</h3><p>A furry, pale grey-green lichen forming mats as large as a Hobbit. Touch releases pale green powder.</p><p><strong>Learned and other names:</strong> S. Fangluin ; Q. Laicafanga</p><h3>Habitat and gathering</h3><p>Underground on smooth, damp, calcium-rich rock.</p><h3>Sensory characteristics</h3><p>Soft, powdery felting with a faint earthy quality.</p><h3>Properties and uses</h3><p>Thick strips placed powdery side against a fracture aid bone-setting and double the healing rate. Harvested lichen remains potent for one year.</p><p><strong>Price:</strong> 4 sp/strip</p><p><strong>Finding difficulty:</strong> Easy</p><p><strong>Type:</strong> Bone Repair</p><p><strong>Original references:</strong> Moria</p><p><em>Botanical reference: Hands of the Healer, p. 94.</em></p>"
       }
     }
   },

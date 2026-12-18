@@ -14,20 +14,42 @@
       "merp-ui": {
         "key": "herb-breldiar",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "m-V-4-U",
-        "sourceCost": "25gp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 92",
+        "sourceCode": "",
+        "sourceCost": "25 gp/dose",
         "sourceCategory": "Renforts & Altérations",
         "utilityGroups": [
           "Renforts & Altérations"
         ],
         "poisonType": null,
-        "climateCode": "m",
+        "climateCode": "",
         "localeCode": "V",
-        "regionCode": "U",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Breldiar"
+        "sourceName": "Breldiar",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "92",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "92",
+          "names": {
+            "fr": "S. Saunor ; Q. Néreséva ; Bréala ; Sinitahti",
+            "en": "S. Saunor ; Q. Néreséva ; Bréala ; Sinitahti"
+          },
+          "type": {
+            "fr": "Drogue",
+            "en": "Drug"
+          },
+          "originalReferences": "MERP, Minas Ithil",
+          "cost": {
+            "fr": "25 po/dose",
+            "en": "25 gp/dose"
+          },
+          "findDifficulty": "Medium"
+        }
       }
     },
     "system": {
@@ -43,8 +65,8 @@
       "prep": "ingest",
       "season": "",
       "cost": "25gp",
-      "notes": "<p>Le <strong>Breldiar</strong> est une fleur que l’on rencontre sur les terrains volcaniques des régions tempérées douces d’Endor. Elle reste d’une difficulté moyenne à trouver dans les zones favorables à sa croissance.</p><p>La fleur <strong>se consomme directement</strong>. Elle provoque pendant <strong>une heure</strong> une euphorie dont les effets sont contrastés : les <strong>manœuvres et le combat rapproché subissent environ −30</strong>, tandis que les <strong>attaques à distance et certains usages de la magie bénéficient d’environ +50</strong>. Un emploi régulier peut entraîner une accoutumance.</p>",
-      "addictionFactor": 7,
+      "notes": "<h3>Description botanique</h3><p>Liane de plusieurs pieds, à tige et corolles noires au cœur blanc. Ses feuilles vert sombre sont en forme de cœur ; elle fleurit au printemps.</p><p><strong>Noms savants et autres noms :</strong> S. Saunor ; Q. Néreséva ; Bréala ; Sinitahti</p><h3>Habitat et recherche</h3><p>Sur les arêtes rocheuses et les falaises des terrains volcaniques.</p><h3>Caractéristiques sensorielles</h3><p>Le contraste entre les fleurs noires et leur cœur blanc est remarquable ; la sève est corrosive dans le jeu.</p><h3>Propriétés et usages</h3><p>Aucun usage médicinal. La fleur provoque une euphorie d'une heure : <strong>−30</strong> aux manœuvres et au combat de mêlée, mais <strong>+50</strong> aux sorts et aux attaques à distance du fait d'une perception ralentie du temps.</p><p><strong>Précautions :</strong> La sève d'une plante blessée inflige 1 point de vie par round sur la peau tant qu'elle n'a pas été rincée à l'eau.</p><p><strong>Prix :</strong> 25 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Drogue</p><p><strong>Références d’origine :</strong> MERP, Minas Ithil</p><p><em>Référence botanique : Hands of the Healer, p. 92.</em></p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -54,13 +76,13 @@
     "fr": {
       "name": "Breldiar",
       "system": {
-        "notes": "<p>Le <strong>Breldiar</strong> est une fleur que l’on rencontre sur les terrains volcaniques des régions tempérées douces d’Endor. Elle reste d’une difficulté moyenne à trouver dans les zones favorables à sa croissance.</p><p>La fleur <strong>se consomme directement</strong>. Elle provoque pendant <strong>une heure</strong> une euphorie dont les effets sont contrastés : les <strong>manœuvres et le combat rapproché subissent environ −30</strong>, tandis que les <strong>attaques à distance et certains usages de la magie bénéficient d’environ +50</strong>. Un emploi régulier peut entraîner une accoutumance.</p>"
+        "notes": "<h3>Description botanique</h3><p>Liane de plusieurs pieds, à tige et corolles noires au cœur blanc. Ses feuilles vert sombre sont en forme de cœur ; elle fleurit au printemps.</p><p><strong>Noms savants et autres noms :</strong> S. Saunor ; Q. Néreséva ; Bréala ; Sinitahti</p><h3>Habitat et recherche</h3><p>Sur les arêtes rocheuses et les falaises des terrains volcaniques.</p><h3>Caractéristiques sensorielles</h3><p>Le contraste entre les fleurs noires et leur cœur blanc est remarquable ; la sève est corrosive dans le jeu.</p><h3>Propriétés et usages</h3><p>Aucun usage médicinal. La fleur provoque une euphorie d'une heure : <strong>−30</strong> aux manœuvres et au combat de mêlée, mais <strong>+50</strong> aux sorts et aux attaques à distance du fait d'une perception ralentie du temps.</p><p><strong>Précautions :</strong> La sève d'une plante blessée inflige 1 point de vie par round sur la peau tant qu'elle n'a pas été rincée à l'eau.</p><p><strong>Prix :</strong> 25 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Drogue</p><p><strong>Références d’origine :</strong> MERP, Minas Ithil</p><p><em>Référence botanique : Hands of the Healer, p. 92.</em></p>"
       }
     },
     "en": {
       "name": "Breldiar",
       "system": {
-        "notes": "<p><strong>Breldiar</strong> is a flower found on volcanic ground in the mild temperate regions of Endor. It is moderately difficult to discover where conditions favour its growth.</p><p>The flower is <strong>eaten directly</strong>. For <strong>one hour</strong>, it produces euphoria with opposing effects: <strong>maneuvers and melee combat suffer a penalty of about −30</strong>, while <strong>missile attacks and certain uses of magic gain about +50</strong>. Regular use may cause habituation.</p>"
+        "notes": "<h3>Botanical description</h3><p>A vine several feet long with black stems and black spring flowers with white centres. Its dark green leaves are heart-shaped.</p><p><strong>Learned and other names:</strong> S. Saunor ; Q. Néreséva ; Bréala ; Sinitahti</p><h3>Habitat and gathering</h3><p>Sharp ridges and cliffs in volcanic terrain.</p><h3>Sensory characteristics</h3><p>The black flowers contrast with white centres; the sap is corrosive in the game.</p><h3>Properties and uses</h3><p>No medicinal use. The flower induces euphoria for one hour: <strong>−30</strong> to manoeuvres and melee, but <strong>+50</strong> to spells and missile attacks as time seems to slow.</p><p><strong>Warnings:</strong> Sap from an injured plant inflicts 1 hit per round on skin until washed away with water.</p><p><strong>Price:</strong> 25 gp/dose</p><p><strong>Finding difficulty:</strong> Medium</p><p><strong>Type:</strong> Drug</p><p><strong>Original references:</strong> MERP, Minas Ithil</p><p><em>Botanical reference: Hands of the Healer, p. 92.</em></p>"
       }
     }
   },

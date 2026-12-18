@@ -14,20 +14,42 @@
       "merp-ui": {
         "key": "herb-boskone-danella",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "t-H-8-NW",
-        "sourceCost": "78gp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 91–92",
+        "sourceCode": "",
+        "sourceCost": "80 gp/dose",
         "sourceCategory": "Renforts & Altérations",
         "utilityGroups": [
           "Renforts & Altérations"
         ],
         "poisonType": null,
-        "climateCode": "t",
-        "localeCode": "H",
-        "regionCode": "NW",
+        "climateCode": "",
+        "localeCode": "D",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Boskone (Da’Nella)"
+        "sourceName": "Boskone",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "91–92",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "91–92",
+          "names": {
+            "fr": "S. Amlothluin ; Q. Aldaseron ; Da’Nella",
+            "en": "S. Amlothluin ; Q. Aldaseron ; Da’Nella"
+          },
+          "type": {
+            "fr": "Altération physique",
+            "en": "Physical Alteration/Enhancement"
+          },
+          "originalReferences": "ToMe, Arnor",
+          "cost": {
+            "fr": "80 po/dose",
+            "en": "80 gp/dose"
+          },
+          "findDifficulty": "Sheer Folly"
+        }
       }
     },
     "system": {
@@ -37,14 +59,14 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "H",
+      "biome": "D",
       "findDifficulty": "Sheer Folly",
-      "form": "Flowers",
-      "prep": "ingest",
+      "form": "Flower",
+      "prep": "inhale",
       "season": "",
-      "cost": "78gp",
-      "notes": "<p>Le <strong>Boskone</strong>, également appelé <em>Da’Nella</em>, pousse dans les landes et les broussailles du nord-ouest d’Endor, sous un climat tempéré frais. Ses fleurs sont notamment associées à la <strong>Vieille Forêt</strong> et à <strong>Eryn Vorn</strong>. Leur rareté rend la récolte presque impossible.</p><p>Les fleurs sont <strong>séchées, réduites en poudre puis inhalées</strong>. Pendant <strong>10 à 20 rounds</strong>, la personne qui les utilise perçoit la présence des êtres doués de pensée à proximité et acquiert une idée générale de leurs actions. Une <strong>violente migraine</strong> survient fréquemment après cet effet. Les prises répétées présentent un risque notable de dépendance.</p>",
-      "addictionFactor": 18,
+      "cost": "80gp",
+      "notes": "<h3>Description botanique</h3><p>Petite orchidée épiphyte aux feuilles larges comme un pouce, portant des fleurs bleu éclatant pendant presque toute l'année.</p><p><strong>Noms savants et autres noms :</strong> S. Amlothluin ; Q. Aldaseron ; Da’Nella</p><h3>Habitat et recherche</h3><p>Dans les dernières forêts primaires d'Eriador, sur le dessus des branches latérales des arbres anciens les plus hauts, à plus de trente mètres du sol.</p><h3>Caractéristiques sensorielles</h3><p>La floraison bleue tranche sur l'écorce ; les fleurs sèches donnent une poudre fine.</p><h3>Propriétés et usages</h3><p>Dans le jeu, la préparation accroît les perceptions comme les effets Presence Awareness, Nature’s Ways/Nature’s Awareness et Essence Perceptions cités par ICE. Elle agit pendant <strong>10 à 20 rounds</strong>, puis vient un mal de tête donnant <strong>−30</strong> pendant <strong>1 à 8 heures</strong>.</p><p><strong>Précautions :</strong> Plus de deux utilisations mensuelles présentent un risque de dépendance. Le sevrage entraîne une semaine de nausées et de céphalées incapacitantes.</p><p><strong>Prix :</strong> 80 po/dose</p><p><strong>Difficulté de recherche :</strong> Folie pure</p><p><strong>Type :</strong> Altération physique</p><p><strong>Références d’origine :</strong> ToMe, Arnor</p><p><em>Référence botanique : Hands of the Healer, p. 91–92.</em></p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -54,13 +76,13 @@
     "fr": {
       "name": "Boskone (Da’Nella)",
       "system": {
-        "notes": "<p>Le <strong>Boskone</strong>, également appelé <em>Da’Nella</em>, pousse dans les landes et les broussailles du nord-ouest d’Endor, sous un climat tempéré frais. Ses fleurs sont notamment associées à la <strong>Vieille Forêt</strong> et à <strong>Eryn Vorn</strong>. Leur rareté rend la récolte presque impossible.</p><p>Les fleurs sont <strong>séchées, réduites en poudre puis inhalées</strong>. Pendant <strong>10 à 20 rounds</strong>, la personne qui les utilise perçoit la présence des êtres doués de pensée à proximité et acquiert une idée générale de leurs actions. Une <strong>violente migraine</strong> survient fréquemment après cet effet. Les prises répétées présentent un risque notable de dépendance.</p>"
+        "notes": "<h3>Description botanique</h3><p>Petite orchidée épiphyte aux feuilles larges comme un pouce, portant des fleurs bleu éclatant pendant presque toute l'année.</p><p><strong>Noms savants et autres noms :</strong> S. Amlothluin ; Q. Aldaseron ; Da’Nella</p><h3>Habitat et recherche</h3><p>Dans les dernières forêts primaires d'Eriador, sur le dessus des branches latérales des arbres anciens les plus hauts, à plus de trente mètres du sol.</p><h3>Caractéristiques sensorielles</h3><p>La floraison bleue tranche sur l'écorce ; les fleurs sèches donnent une poudre fine.</p><h3>Propriétés et usages</h3><p>Dans le jeu, la préparation accroît les perceptions comme les effets Presence Awareness, Nature’s Ways/Nature’s Awareness et Essence Perceptions cités par ICE. Elle agit pendant <strong>10 à 20 rounds</strong>, puis vient un mal de tête donnant <strong>−30</strong> pendant <strong>1 à 8 heures</strong>.</p><p><strong>Précautions :</strong> Plus de deux utilisations mensuelles présentent un risque de dépendance. Le sevrage entraîne une semaine de nausées et de céphalées incapacitantes.</p><p><strong>Prix :</strong> 80 po/dose</p><p><strong>Difficulté de recherche :</strong> Folie pure</p><p><strong>Type :</strong> Altération physique</p><p><strong>Références d’origine :</strong> ToMe, Arnor</p><p><em>Référence botanique : Hands of the Healer, p. 91–92.</em></p>"
       }
     },
     "en": {
       "name": "Boskone (Da’Nella)",
       "system": {
-        "notes": "<p><strong>Boskone</strong>, also known as <em>Da’Nella</em>, grows in heaths and scrublands of cool temperate north-western Endor. Its flowers are especially associated with the <strong>Old Forest</strong> and <strong>Eryn Vorn</strong>. Their extreme rarity makes gathering them almost impossible.</p><p>The flowers are <strong>dried, ground into powder and inhaled</strong>. For <strong>10–20 rounds</strong>, the user senses nearby thinking beings and gains a general impression of what they are doing. A <strong>violent headache</strong> often follows. Repeated use carries a significant risk of dependence.</p>"
+        "notes": "<h3>Botanical description</h3><p>A small epiphytic orchid with thumb-broad leaves and brilliant blue flowers throughout most of the year.</p><p><strong>Learned and other names:</strong> S. Amlothluin ; Q. Aldaseron ; Da’Nella</p><h3>Habitat and gathering</h3><p>In surviving primal forests of Eriador, on the upper side of lateral branches of ancient trees at least one hundred feet above the ground.</p><h3>Sensory characteristics</h3><p>The blue blossom contrasts with the bark; dried flowers yield a fine powder.</p><h3>Properties and uses</h3><p>In game terms the preparation heightens perception as the ICE effects Presence Awareness, Nature’s Ways/Nature’s Awareness and Essence Perceptions. It lasts 10<strong>–20</strong> rounds, followed by a headache imposing <strong>−30</strong> for 1<strong>–8</strong> hours.</p><p><strong>Warnings:</strong> More than two uses per month risk addiction. Withdrawal causes a week of incapacitating nausea and headaches.</p><p><strong>Price:</strong> 80 gp/dose</p><p><strong>Finding difficulty:</strong> Sheer Folly</p><p><strong>Type:</strong> Physical Alteration/Enhancement</p><p><strong>Original references:</strong> ToMe, Arnor</p><p><em>Botanical reference: Hands of the Healer, p. 91–92.</em></p>"
       }
     }
   },

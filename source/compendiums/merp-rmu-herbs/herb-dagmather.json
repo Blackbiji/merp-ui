@@ -14,21 +14,43 @@
       "merp-ui": {
         "key": "herb-dagmather",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "s-S-5-U",
-        "sourceCost": "28gp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 97",
+        "sourceCode": "",
+        "sourceCost": "28 gp/dose",
         "sourceCategory": "Soins",
         "utilityGroups": [
           "Soins",
           "Muscles, nerfs & organes"
         ],
         "poisonType": null,
-        "climateCode": "s",
+        "climateCode": "",
         "localeCode": "S",
-        "regionCode": "U",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Dagmather"
+        "sourceName": "Dagmather",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "97",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "97",
+          "names": {
+            "fr": "S. Huaeg ; Q. Huaica ; Dagmis",
+            "en": "S. Huaeg ; Q. Huaica ; Dagmis"
+          },
+          "type": {
+            "fr": "Réparation musculaire, tendineuse et cartilagineuse",
+            "en": "Muscle/Cartilage/Tendon Repair"
+          },
+          "originalReferences": "MERP",
+          "cost": {
+            "fr": "28 po/dose",
+            "en": "28 gp/dose"
+          },
+          "findDifficulty": "Hard"
+        }
       }
     },
     "system": {
@@ -44,8 +66,8 @@
       "prep": "brew",
       "season": "",
       "cost": "28gp",
-      "notes": "<p>La récolte est attestée dans les prairies à végétation basse, en climat semi-aride. Cette ressource est connue dans plusieurs régions d’Endor.</p><p>Les épines de Dagmather entrent dans la préparation d&#x27;une décoction destinée aux atteintes du cartilage. Le traitement favorise la réparation de ces tissus, sans effet chiffré supplémentaire attesté dans notre source. Les prises répétées peuvent entraîner une accoutumance ; il convient donc de suivre le Facteur d&#x27;Accoutumance de la fiche.</p>",
-      "addictionFactor": 12,
+      "notes": "<h3>Description botanique</h3><p>Graminée d'à peine quelques centimètres, remarquable par son aiguillon central rigide d'environ quinze centimètres.</p><p><strong>Noms savants et autres noms :</strong> S. Huaeg ; Q. Huaica ; Dagmis</p><h3>Habitat et recherche</h3><p>Prés d'herbe courte et prairies semi-arides.</p><h3>Caractéristiques sensorielles</h3><p>Aiguillon dur et acéré ; végétation rase peu odorante.</p><h3>Propriétés et usages</h3><p>Une décoction concentrée appelée Seckis répare tous les dommages cartilagineux. Plus d'un boisseau d'aiguillons est nécessaire pour une dose dont la réduction demande deux jours de surveillance.</p><p><strong>Précautions :</strong> Marcher directement sur un aiguillon inflige 1 à 2 points de vie ; une chute dans un peuplement peut cumuler de nombreux dégâts.</p><p><strong>Prix :</strong> 28 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Réparation musculaire, tendineuse et cartilagineuse</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 97.</em></p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -55,13 +77,13 @@
     "fr": {
       "name": "Dagmather",
       "system": {
-        "notes": "<p>La récolte est attestée dans les prairies à végétation basse, en climat semi-aride. Cette ressource est connue dans plusieurs régions d’Endor.</p><p>Les épines de Dagmather entrent dans la préparation d&#x27;une décoction destinée aux atteintes du cartilage. Le traitement favorise la réparation de ces tissus, sans effet chiffré supplémentaire attesté dans notre source. Les prises répétées peuvent entraîner une accoutumance ; il convient donc de suivre le Facteur d&#x27;Accoutumance de la fiche.</p>"
+        "notes": "<h3>Description botanique</h3><p>Graminée d'à peine quelques centimètres, remarquable par son aiguillon central rigide d'environ quinze centimètres.</p><p><strong>Noms savants et autres noms :</strong> S. Huaeg ; Q. Huaica ; Dagmis</p><h3>Habitat et recherche</h3><p>Prés d'herbe courte et prairies semi-arides.</p><h3>Caractéristiques sensorielles</h3><p>Aiguillon dur et acéré ; végétation rase peu odorante.</p><h3>Propriétés et usages</h3><p>Une décoction concentrée appelée Seckis répare tous les dommages cartilagineux. Plus d'un boisseau d'aiguillons est nécessaire pour une dose dont la réduction demande deux jours de surveillance.</p><p><strong>Précautions :</strong> Marcher directement sur un aiguillon inflige 1 à 2 points de vie ; une chute dans un peuplement peut cumuler de nombreux dégâts.</p><p><strong>Prix :</strong> 28 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Réparation musculaire, tendineuse et cartilagineuse</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 97.</em></p>"
       }
     },
     "en": {
       "name": "Dagmather",
       "system": {
-        "notes": "<p>This spine is found chiefly in semi-arid climates, especially in short-grass plains, and is best known throughout Endor. Even in suitable terrain, it remains hard to find.</p><p>Dagmather thorns are used to prepare a decoction for damaged cartilage. The treatment promotes repair of this tissue, with no additional numerical effect established in our source. Repeated doses can cause habituation; the Addiction Factor recorded on the item should therefore be retained.</p>"
+        "notes": "<h3>Botanical description</h3><p>A grass rarely more than an inch high, unmistakable by its rigid central six-inch spine.</p><p><strong>Learned and other names:</strong> S. Huaeg ; Q. Huaica ; Dagmis</p><h3>Habitat and gathering</h3><p>Semi-arid short grasslands and meadows.</p><h3>Sensory characteristics</h3><p>A hard sharp spine; the low foliage has little scent.</p><h3>Properties and uses</h3><p>A concentrated brew called Seckis repairs all cartilage damage. More than a bushel of spines is needed for one dose, reduced under close supervision for two days.</p><p><strong>Warnings:</strong> Stepping directly on a spine inflicts 1–2 hits; falling into a patch can cause substantial cumulative damage.</p><p><strong>Price:</strong> 28 gp/dose</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Muscle/Cartilage/Tendon Repair</p><p><strong>Original references:</strong> MERP</p><p><em>Botanical reference: Hands of the Healer, p. 97.</em></p>"
       }
     }
   },

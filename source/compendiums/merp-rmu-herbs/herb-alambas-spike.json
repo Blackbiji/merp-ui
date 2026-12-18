@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "soins",
   "document": {
-    "name": "Alambas (Spike)",
+    "name": "Alambas (Herbe-Lance / Spike)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,21 +14,43 @@
       "merp-ui": {
         "key": "herb-alambas-spike",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "m-S-3-SW",
-        "sourceCost": "10gp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 84–85",
+        "sourceCode": "",
+        "sourceCost": "10 gp/large leaf; up to 100 gp/salve application",
         "sourceCategory": "Soins",
         "utilityGroups": [
           "Soins",
           "Brûlures & exposition"
         ],
         "poisonType": null,
-        "climateCode": "m",
+        "climateCode": "",
         "localeCode": "S",
-        "regionCode": "SW",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Alambas (Spike)"
+        "sourceName": "Alambas",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "84–85",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "84–85",
+          "names": {
+            "fr": "S. Thargeber ; Q. Narnassé ; Spike",
+            "en": "S. Thargeber ; Q. Narnassé ; Spike"
+          },
+          "type": {
+            "fr": "Brûlures et exposition",
+            "en": "Burn/Exposure Relief"
+          },
+          "originalReferences": "ToMe, Shadow in the South",
+          "cost": {
+            "fr": "10 po/grande feuille ; jusqu'à 100 po/application de baume",
+            "en": "10 gp/large leaf; up to 100 gp/salve application"
+          },
+          "findDifficulty": "Light"
+        }
       }
     },
     "system": {
@@ -40,12 +62,12 @@
       "equipped": "carried",
       "biome": "S",
       "findDifficulty": "Light",
-      "form": "Grass",
+      "form": "Leaf",
       "prep": "apply",
       "season": "",
       "cost": "10gp",
-      "notes": "<p>Cette plante est signalée dans les prairies à végétation basse, dans les zones à climat tempéré doux. Les traditions de récolte la situent notamment dans le sud-ouest d’Endor.</p><p>L&#x27;Alambas est posé directement sur les tissus brûlés, aussitôt après la récolte. Une dose soigneusement répartie permet de traiter environ quatre pieds carrés de brûlures. Son emploi dépend donc autant de la surface touchée que de la quantité disponible : un guérisseur doit évaluer l&#x27;étendue des lésions avant de choisir le nombre de doses nécessaires.</p>",
-      "addictionFactor": 4,
+      "notes": "<h3>Description botanique</h3><p>Graminée en touffes aux feuilles rigides et pointues, généralement inférieures à trente centimètres durant l'été. À la fin de la saison, jusqu'à six feuilles s'allongent jusqu'à environ 1,35 m ; une minuscule fleur orange se niche au centre.</p><p><strong>Noms savants et autres noms :</strong> S. Thargeber ; Q. Narnassé ; Spike</p><h3>Habitat et recherche</h3><p>Dans les prairies ouvertes et en plein soleil des plaines de Zimrathani, au Sud-Ouest des Terres du Milieu.</p><h3>Caractéristiques sensorielles</h3><p>Les feuilles mûres sont souples comme le caoutchouc et donnent un suc épais.</p><h3>Propriétés et usages</h3><p>Le suc des feuilles mûres soigne les brûlures. Une feuille d'environ 90 cm suffit pour une surface de brûlure du troisième degré de 60 × 60 cm. Les jeunes feuilles ne possèdent qu'un dixième de cette puissance. Un baume obtenu en réduisant doucement le suc de plusieurs plantes pendant plus d'une semaine conserve ses vertus indéfiniment, tant qu'il ne bout pas et ne sèche pas.</p><p><strong>Précautions :</strong> La dessiccation rend le baume inutilisable.</p><p><strong>Prix :</strong> 10 po/grande feuille ; jusqu'à 100 po/application de baume</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Brûlures et exposition</p><p><strong>Références d’origine :</strong> ToMe, Shadow in the South</p><p><em>Référence botanique : Hands of the Healer, p. 84–85.</em></p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -53,15 +75,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Alambas (Spike)",
+      "name": "Alambas (Herbe-Lance / Spike)",
       "system": {
-        "notes": "<p>Cette plante est signalée dans les prairies à végétation basse, dans les zones à climat tempéré doux. Les traditions de récolte la situent notamment dans le sud-ouest d’Endor.</p><p>L&#x27;Alambas est posé directement sur les tissus brûlés, aussitôt après la récolte. Une dose soigneusement répartie permet de traiter environ quatre pieds carrés de brûlures. Son emploi dépend donc autant de la surface touchée que de la quantité disponible : un guérisseur doit évaluer l&#x27;étendue des lésions avant de choisir le nombre de doses nécessaires.</p>"
+        "notes": "<h3>Description botanique</h3><p>Graminée en touffes aux feuilles rigides et pointues, généralement inférieures à trente centimètres durant l'été. À la fin de la saison, jusqu'à six feuilles s'allongent jusqu'à environ 1,35 m ; une minuscule fleur orange se niche au centre.</p><p><strong>Noms savants et autres noms :</strong> S. Thargeber ; Q. Narnassé ; Spike</p><h3>Habitat et recherche</h3><p>Dans les prairies ouvertes et en plein soleil des plaines de Zimrathani, au Sud-Ouest des Terres du Milieu.</p><h3>Caractéristiques sensorielles</h3><p>Les feuilles mûres sont souples comme le caoutchouc et donnent un suc épais.</p><h3>Propriétés et usages</h3><p>Le suc des feuilles mûres soigne les brûlures. Une feuille d'environ 90 cm suffit pour une surface de brûlure du troisième degré de 60 × 60 cm. Les jeunes feuilles ne possèdent qu'un dixième de cette puissance. Un baume obtenu en réduisant doucement le suc de plusieurs plantes pendant plus d'une semaine conserve ses vertus indéfiniment, tant qu'il ne bout pas et ne sèche pas.</p><p><strong>Précautions :</strong> La dessiccation rend le baume inutilisable.</p><p><strong>Prix :</strong> 10 po/grande feuille ; jusqu'à 100 po/application de baume</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Brûlures et exposition</p><p><strong>Références d’origine :</strong> ToMe, Shadow in the South</p><p><em>Référence botanique : Hands of the Healer, p. 84–85.</em></p>"
       }
     },
     "en": {
       "name": "Alambas (Spike)",
       "system": {
-        "notes": "<p>This grass is found chiefly in mild temperate climates, especially in short-grass plains, and is best known in south-western Endor. Even in suitable terrain, it remains fairly easy to find.</p><p>Freshly gathered Alambas is laid directly against burned tissue. One dose, carefully spread, can treat approximately four square feet of burns. The healer must therefore judge both the area injured and the quantity available before determining how many doses to use.</p>"
+        "notes": "<h3>Botanical description</h3><p>A tufted grass with stiff pointed leaves, usually under a foot tall during summer. In the final month up to six leaves extend to about four and a half feet, surrounding a tiny orange flower.</p><p><strong>Learned and other names:</strong> S. Thargeber ; Q. Narnassé ; Spike</p><h3>Habitat and gathering</h3><p>Open sunlit meadows across the Zimrathani plains of southwestern Middle-earth.</p><h3>Sensory characteristics</h3><p>Ripe leaves feel rubbery and yield thick sap.</p><h3>Properties and uses</h3><p>Sap from ripe leaves treats burns. One three-foot leaf treats two feet by two feet of third-degree burns. Immature leaves have only a tenth of their normal potency. A salve gently reduced from several plants over more than a week keeps indefinitely provided the preparation never boils and remains moist.</p><p><strong>Warnings:</strong> Drying renders the salve useless.</p><p><strong>Price:</strong> 10 gp/large leaf; up to 100 gp/salve application</p><p><strong>Finding difficulty:</strong> Light</p><p><strong>Type:</strong> Burn/Exposure Relief</p><p><strong>Original references:</strong> ToMe, Shadow in the South</p><p><em>Botanical reference: Hands of the Healer, p. 84–85.</em></p>"
       }
     }
   },

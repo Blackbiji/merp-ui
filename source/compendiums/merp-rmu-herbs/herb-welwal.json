@@ -14,21 +14,42 @@
       "merp-ui": {
         "key": "herb-welwal",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "h-J-7-SW",
-        "sourceCost": "12gp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 144",
+        "sourceCode": "",
+        "sourceCost": "16 gp/leaf",
         "sourceCategory": "Soins",
         "utilityGroups": [
-          "Soins",
-          "Étourdissement"
+          "Soins"
         ],
         "poisonType": null,
-        "climateCode": "h",
-        "localeCode": "J",
-        "regionCode": "SW",
+        "climateCode": "",
+        "localeCode": "Z",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Welwal"
+        "sourceName": "Welwal",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "144",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "144",
+          "names": {
+            "fr": "S. Corollas ; Q. Corollassé",
+            "en": "S. Corollas ; Q. Corollassé"
+          },
+          "type": {
+            "fr": "Récupération d’étourdissement",
+            "en": "Stun Relief"
+          },
+          "originalReferences": "Arnor",
+          "cost": {
+            "fr": "16 po/feuille",
+            "en": "16 gp/leaf"
+          },
+          "findDifficulty": "Hard"
+        }
       }
     },
     "system": {
@@ -38,18 +59,18 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "J",
-      "findDifficulty": "Extremely Hard",
+      "biome": "Z",
+      "findDifficulty": "Hard",
       "form": "Leaf",
       "prep": "ingest",
       "season": "",
-      "cost": "12gp",
-      "notes": "<p>Cette plante est signalée dans les jungles et les forêts pluviales, dans les zones à climat chaud et humide. Les traditions de récolte la situent notamment dans le sud-ouest d’Endor.</p><p>La feuille de Welwal, consommée sans préparation supplémentaire, dissipe trois rounds d&#x27;étourdissement. Elle est cependant extrêmement difficile à trouver dans les jungles chaudes où elle pousse. Cette efficacité immédiate la distingue des décoctions nécessitant une préparation préalable.</p>",
-      "addictionFactor": 3,
+      "cost": "16gp",
+      "notes": "<h3>Description botanique</h3><p>Petit buisson du désert haut de soixante centimètres, dont les feuilles presque sphériques emmagasinent l'eau. Fleurs rouges au printemps.</p><p><strong>Noms savants et autres noms :</strong> S. Corollas ; Q. Corollassé</p><h3>Habitat et recherche</h3><p>Déserts et terres arides, entre les pierres et dans les replis du terrain.</p><h3>Caractéristiques sensorielles</h3><p>Feuilles charnues et rondes, fleurs écarlates.</p><h3>Propriétés et usages</h3><p>Une feuille placée en bouche permet d'annuler deux rounds d'étourdissement. Elle reste efficace cinquante-trois jours après cueillette. Ce Welwal désertique est distingué des feuilles de Lainimit également appelées Welwal.</p><p><strong>Autres usages :</strong> Les combattants professionnels et lutteurs sont contrôlés avant les rencontres pour détecter ces feuilles et les remèdes similaires.</p><p><strong>Prix :</strong> 16 po/feuille</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Récupération d’étourdissement</p>",
+      "addictionFactor": 0,
       "effects": [
         {
           "effect": "reduce-stun",
-          "value": 3
+          "value": 2
         }
       ],
       "table": "",
@@ -60,13 +81,13 @@
     "fr": {
       "name": "Welwal",
       "system": {
-        "notes": "<p>Cette plante est signalée dans les jungles et les forêts pluviales, dans les zones à climat chaud et humide. Les traditions de récolte la situent notamment dans le sud-ouest d’Endor.</p><p>La feuille de Welwal, consommée sans préparation supplémentaire, dissipe trois rounds d&#x27;étourdissement. Elle est cependant extrêmement difficile à trouver dans les jungles chaudes où elle pousse. Cette efficacité immédiate la distingue des décoctions nécessitant une préparation préalable.</p>"
+        "notes": "<h3>Description botanique</h3><p>Petit buisson du désert haut de soixante centimètres, dont les feuilles presque sphériques emmagasinent l'eau. Fleurs rouges au printemps.</p><p><strong>Noms savants et autres noms :</strong> S. Corollas ; Q. Corollassé</p><h3>Habitat et recherche</h3><p>Déserts et terres arides, entre les pierres et dans les replis du terrain.</p><h3>Caractéristiques sensorielles</h3><p>Feuilles charnues et rondes, fleurs écarlates.</p><h3>Propriétés et usages</h3><p>Une feuille placée en bouche permet d'annuler deux rounds d'étourdissement. Elle reste efficace cinquante-trois jours après cueillette. Ce Welwal désertique est distingué des feuilles de Lainimit également appelées Welwal.</p><p><strong>Autres usages :</strong> Les combattants professionnels et lutteurs sont contrôlés avant les rencontres pour détecter ces feuilles et les remèdes similaires.</p><p><strong>Prix :</strong> 16 po/feuille</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Récupération d’étourdissement</p>"
       }
     },
     "en": {
       "name": "Welwal",
       "system": {
-        "notes": "<p>This leaf is found chiefly in hot and humid climates, especially in jungles and rainforests, and is best known in south-western Endor. Even in suitable terrain, it remains extremely hard to find.</p><p>A Welwal leaf eaten without further preparation removes three rounds of stun. It is exceptionally difficult to find in the hot jungles where it grows. This immediate action distinguishes it from decoctions requiring advance preparation.</p>"
+        "notes": "<h3>Botanical description</h3><p>A two-foot desert shrub with almost spherical water-storing leaves. Red flowers appear in spring.</p><p><strong>Learned and other names:</strong> S. Corollas ; Q. Corollassé</p><h3>Habitat and gathering</h3><p>Deserts and arid ground, amongst stones and sheltered folds.</p><h3>Sensory characteristics</h3><p>Rounded succulent leaves and scarlet flowers.</p><h3>Properties and uses</h3><p>One leaf placed in the mouth cancels two rounds of stun. It retains potency for fifty-three days after picking. This desert welwal is distinct from lainimit leaves also called welwal.</p><p><strong>Other uses:</strong> Professional fighters and wrestlers are checked for these leaves and similar herbs before matches.</p><p><strong>Price:</strong> 16 gp/leaf</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Stun Relief</p>"
       }
     }
   },

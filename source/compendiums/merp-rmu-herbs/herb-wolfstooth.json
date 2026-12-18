@@ -1,0 +1,103 @@
+{
+  "key": "herb-wolfstooth",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "poison-circulatoires",
+  "document": {
+    "name": "Dent-de-Loup",
+    "type": "herb",
+    "img": "icons/consumables/nuts/chestnut-roasted-brown-white.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-wolfstooth",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 1,
+        "utilityGroups": [
+          "Circulatoires"
+        ],
+        "sourceVariants": [],
+        "source": "Hands of the Healer, p. 146",
+        "sourceCode": "",
+        "sourceCost": "5 gp/dose",
+        "sourceCategory": "Circulatoires",
+        "poisonType": "Circulatoire",
+        "climateCode": "",
+        "localeCode": "D",
+        "regionCode": "",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "146",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "146",
+          "names": {
+            "fr": "S. Draugarch ; Q. Rácarca ; Wolf-fang",
+            "en": "S. Draugarch ; Q. Rácarca ; Wolf-fang"
+          },
+          "type": {
+            "fr": "Poison",
+            "en": "Poison"
+          },
+          "originalReferences": "ToMe",
+          "cost": {
+            "fr": "5 po/dose",
+            "en": "5 gp/dose"
+          },
+          "findDifficulty": "Hard"
+        },
+        "sourceName": "Wolfstooth"
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "season": "",
+      "effects": [],
+      "table": "",
+      "level": 0,
+      "cost": "5gp",
+      "findDifficulty": "Hard",
+      "form": "Root",
+      "prep": "paste",
+      "biome": "D",
+      "addictionFactor": 0,
+      "notes": "<h3>Description botanique</h3><p>Arbuste bas d'apparence peu engageante, aux fleurs molles blanc verdâtre, aux épines et aux grandes feuilles plissées en forme de dents. De grosses racines profondes très résistantes ancrent le pied.</p><p><strong>Noms savants et autres noms :</strong> S. Draugarch ; Q. Rácarca ; Wolf-fang</p><h3>Habitat et recherche</h3><p>Forêts de feuillus, là où le sol profond laisse se développer les racines.</p><h3>Caractéristiques sensorielles</h3><p>Feuilles bosselées et fleurs flasques ; racines fibreuses.</p><h3>Propriétés et usages</h3><p>Le poison fictif provoque une arythmie incapacitante pendant <strong>10 à 20 rounds</strong>. Un échec au JR de 26 à 50 entraîne une lésion cardiaque et une perte temporaire de 15 à 20 points de Constitution ; un échec de 51 ou plus entraîne la mort par défaillance cardiaque. Aucun niveau d'attaque n'est chiffré dans la fiche source.</p><p><strong>Prix :</strong> 5 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Poison</p>"
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Dent-de-Loup",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Arbuste bas d'apparence peu engageante, aux fleurs molles blanc verdâtre, aux épines et aux grandes feuilles plissées en forme de dents. De grosses racines profondes très résistantes ancrent le pied.</p><p><strong>Noms savants et autres noms :</strong> S. Draugarch ; Q. Rácarca ; Wolf-fang</p><h3>Habitat et recherche</h3><p>Forêts de feuillus, là où le sol profond laisse se développer les racines.</p><h3>Caractéristiques sensorielles</h3><p>Feuilles bosselées et fleurs flasques ; racines fibreuses.</p><h3>Propriétés et usages</h3><p>Le poison fictif provoque une arythmie incapacitante pendant <strong>10 à 20 rounds</strong>. Un échec au JR de 26 à 50 entraîne une lésion cardiaque et une perte temporaire de 15 à 20 points de Constitution ; un échec de 51 ou plus entraîne la mort par défaillance cardiaque. Aucun niveau d'attaque n'est chiffré dans la fiche source.</p><p><strong>Prix :</strong> 5 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Poison</p>"
+      }
+    },
+    "en": {
+      "name": "Wolfstooth (Wolf-fang)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>An ominous-looking low shrub with drooping greenish-white flowers, thorns and large crinkled tooth-shaped leaves. Thick tough roots anchor it deep in the ground.</p><p><strong>Learned and other names:</strong> S. Draugarch ; Q. Rácarca ; Wolf-fang</p><h3>Habitat and gathering</h3><p>Deciduous forests, where deep soil allows the roots to develop.</p><h3>Sensory characteristics</h3><p>Crinkled leaves, limp flowers and fibrous roots.</p><h3>Properties and uses</h3><p>The fictional poison causes incapacitating arrhythmia for 10<strong>–20</strong> rounds. RR failure by 26<strong>–50</strong> damages the heart and reduces temporary Constitution by 15<strong>–20</strong> points; failure by 51 or more causes death by heart failure. No attack level is specified in the source record.</p><p><strong>Price:</strong> 5 gp/dose</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Poison</p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Poisons",
+      "Circulatoires"
+    ],
+    "en": [
+      "Poisons",
+      "Circulatory"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "poisons",
+    "poison-circulatoires"
+  ]
+}

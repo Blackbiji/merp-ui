@@ -14,7 +14,7 @@
       "merp-ui": {
         "key": "herb-pipeweed",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
+        "contentVersion": 2,
         "utilityGroups": [
           "Intoxicants"
         ],
@@ -49,7 +49,17 @@
           },
           "findDifficulty": "Light"
         },
-        "sourceName": "Pipeweed"
+        "sourceName": "Pipeweed",
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : ToMe",
+            "Référence botanique : Hands of the Healer, p. 129."
+          ],
+          "en": [
+            "Original references: ToMe",
+            "Botanical reference: Hands of the Healer, p. 129."
+          ]
+        }
       }
     },
     "system": {
@@ -69,20 +79,20 @@
       "prep": "inhale",
       "biome": "G",
       "addictionFactor": 0,
-      "notes": "<h3>Description botanique</h3><p>Herbe au port buissonnant et aux grandes feuilles serrées, haute de quatre-vingt-dix à cent vingt centimètres. Les variétés Vieil Toby, Feuille de Longoulet et Étoile du Sud sont parentes mais distinctes ; Bree cultive notamment la variété Southlinch.</p><p><strong>Noms savants et autres noms :</strong> S. Galenas ; Q. Lissuin (Neinatanion) ; Sweet Galenas ; Westmansweed ; Leaf</p><h3>Habitat et recherche</h3><p>Originaire d'Eressëa, introduite par les Númenóréens ; abondante au Gondor. À la fin du Troisième Âge, les jardins attentivement entretenus de Bree et de la Comté deviennent des centres de production commerciale après l'apparition de l'usage de la pipe vers 2670 T.A.</p><h3>Caractéristiques sensorielles</h3><p>Parfum doux et aromatique du feuillage, plus marqué après séchage.</p><h3>Propriétés et usages</h3><p>Aucun effet curatif chiffré. L'ancêtre númenóréen de l'herbe, le Lissuin, était associé à l'apaisement de l'esprit grâce à son parfum ; cette réputation explique en partie son adoption tardive.</p><p><strong>Précautions :</strong> Le supplément évoque le risque de dépendance et d'atteintes respiratoires.</p><p><strong>Prix :</strong> 4 pa/dose</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Divers</p><p><strong>Références d’origine :</strong> ToMe</p><p><em>Référence botanique : Hands of the Healer, p. 129.</em></p>"
+      "notes": "<h3>Description botanique</h3><p>Herbe au port buissonnant et aux grandes feuilles serrées, haute de quatre-vingt-dix à cent vingt centimètres. Les variétés Vieil Toby, Feuille de Longoulet et Étoile du Sud sont parentes mais distinctes ; Bree cultive notamment la variété Southlinch.</p><p><strong>Noms savants et autres noms :</strong> S. Galenas ; Q. Lissuin (Neinatanion) ; Sweet Galenas ; Westmansweed ; Leaf</p><h3>Habitat et recherche</h3><p>Originaire d'Eressëa, introduite par les Númenóréens ; abondante au Gondor. À la fin du Troisième Âge, les jardins attentivement entretenus de Bree et de la Comté deviennent des centres de production commerciale après l'apparition de l'usage de la pipe vers 2670 T.A.</p><h3>Caractéristiques sensorielles</h3><p>Parfum doux et aromatique du feuillage, plus marqué après séchage.</p><h3>Propriétés et usages</h3><p>Aucun effet curatif chiffré. L'ancêtre númenóréen de l'herbe, le Lissuin, était associé à l'apaisement de l'esprit grâce à son parfum ; cette réputation explique en partie son adoption tardive.</p><p><strong>Précautions :</strong> Le supplément évoque le risque de dépendance et d'atteintes respiratoires.</p><p><strong>Prix :</strong> 4 pa/dose</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Divers</p>"
     }
   },
   "localizations": {
     "fr": {
       "name": "Herbe à Pipe (Galenas)",
       "system": {
-        "notes": "<h3>Description botanique</h3><p>Herbe au port buissonnant et aux grandes feuilles serrées, haute de quatre-vingt-dix à cent vingt centimètres. Les variétés Vieil Toby, Feuille de Longoulet et Étoile du Sud sont parentes mais distinctes ; Bree cultive notamment la variété Southlinch.</p><p><strong>Noms savants et autres noms :</strong> S. Galenas ; Q. Lissuin (Neinatanion) ; Sweet Galenas ; Westmansweed ; Leaf</p><h3>Habitat et recherche</h3><p>Originaire d'Eressëa, introduite par les Númenóréens ; abondante au Gondor. À la fin du Troisième Âge, les jardins attentivement entretenus de Bree et de la Comté deviennent des centres de production commerciale après l'apparition de l'usage de la pipe vers 2670 T.A.</p><h3>Caractéristiques sensorielles</h3><p>Parfum doux et aromatique du feuillage, plus marqué après séchage.</p><h3>Propriétés et usages</h3><p>Aucun effet curatif chiffré. L'ancêtre númenóréen de l'herbe, le Lissuin, était associé à l'apaisement de l'esprit grâce à son parfum ; cette réputation explique en partie son adoption tardive.</p><p><strong>Précautions :</strong> Le supplément évoque le risque de dépendance et d'atteintes respiratoires.</p><p><strong>Prix :</strong> 4 pa/dose</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Divers</p><p><strong>Références d’origine :</strong> ToMe</p><p><em>Référence botanique : Hands of the Healer, p. 129.</em></p>"
+        "notes": "<h3>Description botanique</h3><p>Herbe au port buissonnant et aux grandes feuilles serrées, haute de quatre-vingt-dix à cent vingt centimètres. Les variétés Vieil Toby, Feuille de Longoulet et Étoile du Sud sont parentes mais distinctes ; Bree cultive notamment la variété Southlinch.</p><p><strong>Noms savants et autres noms :</strong> S. Galenas ; Q. Lissuin (Neinatanion) ; Sweet Galenas ; Westmansweed ; Leaf</p><h3>Habitat et recherche</h3><p>Originaire d'Eressëa, introduite par les Númenóréens ; abondante au Gondor. À la fin du Troisième Âge, les jardins attentivement entretenus de Bree et de la Comté deviennent des centres de production commerciale après l'apparition de l'usage de la pipe vers 2670 T.A.</p><h3>Caractéristiques sensorielles</h3><p>Parfum doux et aromatique du feuillage, plus marqué après séchage.</p><h3>Propriétés et usages</h3><p>Aucun effet curatif chiffré. L'ancêtre númenóréen de l'herbe, le Lissuin, était associé à l'apaisement de l'esprit grâce à son parfum ; cette réputation explique en partie son adoption tardive.</p><p><strong>Précautions :</strong> Le supplément évoque le risque de dépendance et d'atteintes respiratoires.</p><p><strong>Prix :</strong> 4 pa/dose</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Divers</p>"
       }
     },
     "en": {
       "name": "Pipeweed (Galenas)",
       "system": {
-        "notes": "<h3>Botanical description</h3><p>A bushy herb with abundant large leaves, three to four feet high. Old Toby, Longbottom Leaf and Southern Star are related but distinct varieties; Bree notably grows Southlinch.</p><p><strong>Learned and other names:</strong> S. Galenas ; Q. Lissuin (Neinatanion) ; Sweet Galenas ; Westmansweed ; Leaf</p><h3>Habitat and gathering</h3><p>Originating in Eressëa and introduced by the Númenóreans; abundant in Gondor. In the late Third Age, carefully tended gardens in Bree and the Shire become centres of commercial production after pipe-smoking arises around T.A. 2670.</p><h3>Sensory characteristics</h3><p>Sweet aromatic foliage, its scent more pronounced after drying.</p><h3>Properties and uses</h3><p>No quantified medicinal effect. Its Númenórean ancestor lissuin was associated with peace of mind through its fragrance, a reputation partly explaining its later popularity.</p><p><strong>Warnings:</strong> The supplement notes the risk of addiction and harm to the respiratory system.</p><p><strong>Price:</strong> 4 sp/dose</p><p><strong>Finding difficulty:</strong> Light</p><p><strong>Type:</strong> Miscellaneous</p><p><strong>Original references:</strong> ToMe</p><p><em>Botanical reference: Hands of the Healer, p. 129.</em></p>"
+        "notes": "<h3>Botanical description</h3><p>A bushy herb with abundant large leaves, three to four feet high. Old Toby, Longbottom Leaf and Southern Star are related but distinct varieties; Bree notably grows Southlinch.</p><p><strong>Learned and other names:</strong> S. Galenas ; Q. Lissuin (Neinatanion) ; Sweet Galenas ; Westmansweed ; Leaf</p><h3>Habitat and gathering</h3><p>Originating in Eressëa and introduced by the Númenóreans; abundant in Gondor. In the late Third Age, carefully tended gardens in Bree and the Shire become centres of commercial production after pipe-smoking arises around T.A. 2670.</p><h3>Sensory characteristics</h3><p>Sweet aromatic foliage, its scent more pronounced after drying.</p><h3>Properties and uses</h3><p>No quantified medicinal effect. Its Númenórean ancestor lissuin was associated with peace of mind through its fragrance, a reputation partly explaining its later popularity.</p><p><strong>Warnings:</strong> The supplement notes the risk of addiction and harm to the respiratory system.</p><p><strong>Price:</strong> 4 sp/dose</p><p><strong>Finding difficulty:</strong> Light</p><p><strong>Type:</strong> Miscellaneous</p>"
       }
     }
   },

@@ -14,7 +14,7 @@
       "merp-ui": {
         "key": "herb-ironbine",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 2,
+        "contentVersion": 3,
         "source": "Hands of the Healer, p. 111",
         "sourceCode": "",
         "sourceCost": "3 gp/dose",
@@ -59,6 +59,16 @@
             "en": "3 gp/dose"
           },
           "findDifficulty": "Light"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Hands of the Healer (inédit)",
+            "Référence botanique : Hands of the Healer, p. 111."
+          ],
+          "en": [
+            "Original references: Hands of the Healer (previously unreported)",
+            "Botanical reference: Hands of the Healer, p. 111."
+          ]
         }
       }
     },
@@ -75,7 +85,7 @@
       "prep": "powder",
       "season": "",
       "cost": "3gp",
-      "notes": "<h3>Description botanique</h3><p>Petite plante de la famille de l'oignon, haute d'une trentaine de centimètres, dont plusieurs feuilles partent de la base et dont les petites fleurs sont jaunes.</p><p><strong>Noms savants et autres noms :</strong> S. Corholch ; Q. Cornasulca ; Deathsaver ; Lifeblossom</p><h3>Habitat et recherche</h3><p>Sur les côtes tempérées, généralement dans les dunes. Les communautés littorales la cultivent pour stabiliser les sables.</p><h3>Caractéristiques sensorielles</h3><p>Le bulbe dégage une légère odeur alliacée ; les fleurs jaunes sont modestes.</p><h3>Propriétés et usages</h3><p>La plante consommée restaure immédiatement <strong>2 à 10 points de vie</strong>. Le bulbe réduit en poudre neutralise le poison Acana. La fleur se conserve une semaine et la poudre séchée garde sa puissance pendant des années.</p><p><strong>Autres usages :</strong> La plantation consolide les dunes et assure aux habitants du littoral une réserve de remède.</p><p><strong>Prix :</strong> 3 po/dose</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Récupération des points de vie</p><p><strong>Références d’origine :</strong> Hands of the Healer (inédit)</p><p><em>Référence botanique : Hands of the Healer, p. 111.</em></p>",
+      "notes": "<h3>Description botanique</h3><p>Petite plante de la famille de l'oignon, haute d'une trentaine de centimètres, dont plusieurs feuilles partent de la base et dont les petites fleurs sont jaunes.</p><p><strong>Noms savants et autres noms :</strong> S. Corholch ; Q. Cornasulca ; Deathsaver ; Lifeblossom</p><h3>Habitat et recherche</h3><p>Sur les côtes tempérées, généralement dans les dunes. Les communautés littorales la cultivent pour stabiliser les sables.</p><h3>Caractéristiques sensorielles</h3><p>Le bulbe dégage une légère odeur alliacée ; les fleurs jaunes sont modestes.</p><h3>Propriétés et usages</h3><p>La plante consommée restaure immédiatement <strong>2 à 10 points de vie</strong>. Le bulbe réduit en poudre neutralise le poison Acana. La fleur se conserve une semaine et la poudre séchée garde sa puissance pendant des années.</p><p><strong>Autres usages :</strong> La plantation consolide les dunes et assure aux habitants du littoral une réserve de remède.</p><p><strong>Prix :</strong> 3 po/dose</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Récupération des points de vie</p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -86,13 +96,13 @@
     "fr": {
       "name": "Ironbine (Sauve-Vie / Lifeblossom)",
       "system": {
-        "notes": "<h3>Description botanique</h3><p>Petite plante de la famille de l'oignon, haute d'une trentaine de centimètres, dont plusieurs feuilles partent de la base et dont les petites fleurs sont jaunes.</p><p><strong>Noms savants et autres noms :</strong> S. Corholch ; Q. Cornasulca ; Deathsaver ; Lifeblossom</p><h3>Habitat et recherche</h3><p>Sur les côtes tempérées, généralement dans les dunes. Les communautés littorales la cultivent pour stabiliser les sables.</p><h3>Caractéristiques sensorielles</h3><p>Le bulbe dégage une légère odeur alliacée ; les fleurs jaunes sont modestes.</p><h3>Propriétés et usages</h3><p>La plante consommée restaure immédiatement <strong>2 à 10 points de vie</strong>. Le bulbe réduit en poudre neutralise le poison Acana. La fleur se conserve une semaine et la poudre séchée garde sa puissance pendant des années.</p><p><strong>Autres usages :</strong> La plantation consolide les dunes et assure aux habitants du littoral une réserve de remède.</p><p><strong>Prix :</strong> 3 po/dose</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Récupération des points de vie</p><p><strong>Références d’origine :</strong> Hands of the Healer (inédit)</p><p><em>Référence botanique : Hands of the Healer, p. 111.</em></p>"
+        "notes": "<h3>Description botanique</h3><p>Petite plante de la famille de l'oignon, haute d'une trentaine de centimètres, dont plusieurs feuilles partent de la base et dont les petites fleurs sont jaunes.</p><p><strong>Noms savants et autres noms :</strong> S. Corholch ; Q. Cornasulca ; Deathsaver ; Lifeblossom</p><h3>Habitat et recherche</h3><p>Sur les côtes tempérées, généralement dans les dunes. Les communautés littorales la cultivent pour stabiliser les sables.</p><h3>Caractéristiques sensorielles</h3><p>Le bulbe dégage une légère odeur alliacée ; les fleurs jaunes sont modestes.</p><h3>Propriétés et usages</h3><p>La plante consommée restaure immédiatement <strong>2 à 10 points de vie</strong>. Le bulbe réduit en poudre neutralise le poison Acana. La fleur se conserve une semaine et la poudre séchée garde sa puissance pendant des années.</p><p><strong>Autres usages :</strong> La plantation consolide les dunes et assure aux habitants du littoral une réserve de remède.</p><p><strong>Prix :</strong> 3 po/dose</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Récupération des points de vie</p>"
       }
     },
     "en": {
       "name": "Ironbine (Deathsaver, Lifeblossom)",
       "system": {
-        "notes": "<h3>Botanical description</h3><p>A small member of the onion family growing about a foot high, with several basal leaves and small yellow flowers.</p><p><strong>Learned and other names:</strong> S. Corholch ; Q. Cornasulca ; Deathsaver ; Lifeblossom</p><h3>Habitat and gathering</h3><p>Temperate seashores, generally among dunes. Coastal communities cultivate it to bind sand.</p><h3>Sensory characteristics</h3><p>The bulb has a faint onion-like scent; the yellow flowers are modest.</p><h3>Properties and uses</h3><p>Eating the herb instantly restores 2<strong>–10</strong> hits. Powdered bulb reverses the effects of acana poison. The flower keeps one week and dried powder retains potency for years.</p><p><strong>Other uses:</strong> Planting stabilises dunes and ensures coastal inhabitants have a supply of medicine.</p><p><strong>Price:</strong> 3 gp/dose</p><p><strong>Finding difficulty:</strong> Light</p><p><strong>Type:</strong> Concussion Relief</p><p><strong>Original references:</strong> Hands of the Healer (previously unreported)</p><p><em>Botanical reference: Hands of the Healer, p. 111.</em></p>"
+        "notes": "<h3>Botanical description</h3><p>A small member of the onion family growing about a foot high, with several basal leaves and small yellow flowers.</p><p><strong>Learned and other names:</strong> S. Corholch ; Q. Cornasulca ; Deathsaver ; Lifeblossom</p><h3>Habitat and gathering</h3><p>Temperate seashores, generally among dunes. Coastal communities cultivate it to bind sand.</p><h3>Sensory characteristics</h3><p>The bulb has a faint onion-like scent; the yellow flowers are modest.</p><h3>Properties and uses</h3><p>Eating the herb instantly restores 2<strong>–10</strong> hits. Powdered bulb reverses the effects of acana poison. The flower keeps one week and dried powder retains potency for years.</p><p><strong>Other uses:</strong> Planting stabilises dunes and ensures coastal inhabitants have a supply of medicine.</p><p><strong>Price:</strong> 3 gp/dose</p><p><strong>Finding difficulty:</strong> Light</p><p><strong>Type:</strong> Concussion Relief</p>"
       }
     }
   },

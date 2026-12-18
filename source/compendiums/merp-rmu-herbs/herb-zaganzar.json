@@ -14,21 +14,42 @@
       "merp-ui": {
         "key": "herb-zaganzar",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "t-M-6",
-        "sourceCost": "139gp",
-        "sourceCategory": "Poisons",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 147–148",
+        "sourceCode": "",
+        "sourceCost": "139 gp/dose",
+        "sourceCategory": "Réduction",
         "utilityGroups": [
-          "Poisons",
           "Réduction"
         ],
         "poisonType": "Réduction",
-        "climateCode": "t",
+        "climateCode": "",
         "localeCode": "M",
-        "regionCode": null,
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Zaganzar"
+        "sourceName": "Zaganzar",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "147–148",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "147–148",
+          "names": {
+            "fr": "S. Henbaew ; Q. Hendesangwa ; Zagana",
+            "en": "S. Henbaew ; Q. Hendesangwa ; Zagana"
+          },
+          "type": {
+            "fr": "Poison",
+            "en": "Poison"
+          },
+          "originalReferences": "MERP",
+          "cost": {
+            "fr": "139 po/dose",
+            "en": "139 gp/dose"
+          },
+          "findDifficulty": "Very Hard"
+        }
       }
     },
     "system": {
@@ -38,30 +59,30 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "A",
+      "biome": "M",
       "findDifficulty": "Very Hard",
       "form": "Root",
       "prep": "liquid",
       "season": "",
       "cost": "139gp",
-      "notes": "<p>Le Zaganzar est une racine des <strong>régions montagneuses</strong>, que l'on recherche particulièrement dans les milieux alpins. Sa présence est limitée à des terrains appropriés et sa récolte demeure difficile, même pour un herboriste expérimenté.</p>\n<p>La racine permet d'obtenir un <strong>extrait bleuté</strong>. Ce poison inflige <strong>1 à 10 points de dégâts</strong> et peut agir de manière destructrice sur le nerf optique. Dans les cas les plus graves prévus par sa fiche RMU, il provoque la <strong>cécité par altération profonde du nerf optique</strong>. Les autres conséquences générales des poisons de réduction restent limitées au degré <strong>grave</strong> pour cette substance.</p>",
+      "notes": "<h3>Description botanique</h3><p>Liane ligneuse aux grandes feuilles triangulaires vertes mouchetées de blanc. Sa grosse racine pivotante est blanche et de la taille d'un pied humain.</p><p><strong>Noms savants et autres noms :</strong> S. Henbaew ; Q. Hendesangwa ; Zagana</p><h3>Habitat et recherche</h3><p>Montagnes tempérées et contreforts près des ruisseaux ; la liane s'appuie souvent sur les arbres et les faces rocheuses.</p><h3>Caractéristiques sensorielles</h3><p>Feuilles ponctuées de blanc ; racine blanche et suc huileux.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 2 : <strong>1 à 10 points de vie</strong> perdus par dose et cécité. Aldaka ou Pied-de-Nuit (Nightfoot) peuvent rétablir la vue dans les sept jours suivant l'empoisonnement ; combinés, ils le peuvent, selon la tradition, jusqu'à trente jours.</p><p><strong>Prix :</strong> 139 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Poison</p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
-      "level": 5
+      "level": 2
     }
   },
   "localizations": {
     "fr": {
       "name": "Zaganzar",
       "system": {
-        "notes": "<p>Le Zaganzar est une racine des <strong>régions montagneuses</strong>, que l'on recherche particulièrement dans les milieux alpins. Sa présence est limitée à des terrains appropriés et sa récolte demeure difficile, même pour un herboriste expérimenté.</p>\n<p>La racine permet d'obtenir un <strong>extrait bleuté</strong>. Ce poison inflige <strong>1 à 10 points de dégâts</strong> et peut agir de manière destructrice sur le nerf optique. Dans les cas les plus graves prévus par sa fiche RMU, il provoque la <strong>cécité par altération profonde du nerf optique</strong>. Les autres conséquences générales des poisons de réduction restent limitées au degré <strong>grave</strong> pour cette substance.</p>"
+        "notes": "<h3>Description botanique</h3><p>Liane ligneuse aux grandes feuilles triangulaires vertes mouchetées de blanc. Sa grosse racine pivotante est blanche et de la taille d'un pied humain.</p><p><strong>Noms savants et autres noms :</strong> S. Henbaew ; Q. Hendesangwa ; Zagana</p><h3>Habitat et recherche</h3><p>Montagnes tempérées et contreforts près des ruisseaux ; la liane s'appuie souvent sur les arbres et les faces rocheuses.</p><h3>Caractéristiques sensorielles</h3><p>Feuilles ponctuées de blanc ; racine blanche et suc huileux.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 2 : <strong>1 à 10 points de vie</strong> perdus par dose et cécité. Aldaka ou Pied-de-Nuit (Nightfoot) peuvent rétablir la vue dans les sept jours suivant l'empoisonnement ; combinés, ils le peuvent, selon la tradition, jusqu'à trente jours.</p><p><strong>Prix :</strong> 139 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Poison</p>"
       }
     },
     "en": {
       "name": "Zaganzar",
       "system": {
-        "notes": "<p>Zaganzar is a root of <strong>mountain regions</strong>, particularly alpine habitats. It is confined to suitable terrain and remains difficult to gather even for an experienced herbalist.</p>\n<p>The root produces a <strong>bluish extract</strong>. The poison inflicts <strong>1–10 concussion hits</strong> and can damage the optic nerve. In the worst case allowed by its RMU entry, it causes <strong>blindness through serious damage to the optic nerve</strong>. Its remaining general reduction-poison effects cannot exceed <strong>Severe</strong> for this substance.</p>"
+        "notes": "<h3>Botanical description</h3><p>A woody vine with large green triangular white-speckled leaves. Its large white taproot is about the size of a human foot.</p><p><strong>Learned and other names:</strong> S. Henbaew ; Q. Hendesangwa ; Zagana</p><h3>Habitat and gathering</h3><p>Temperate mountains and foothills near streams; vines commonly climb trees and rock faces.</p><h3>Sensory characteristics</h3><p>White-speckled leaves, white root and oily sap.</p><h3>Properties and uses</h3><p>Fictional level 2 poison: 1<strong>–10</strong> hits per dose and blindness. Aldaka or nightfoot can restore sight within seven days of poisoning; combined, they are said to do so up to thirty days afterwards.</p><p><strong>Price:</strong> 139 gp/dose</p><p><strong>Finding difficulty:</strong> Very Hard</p><p><strong>Type:</strong> Poison</p>"
       }
     }
   },

@@ -14,7 +14,7 @@
       "merp-ui": {
         "key": "herb-mur",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 2,
+        "contentVersion": 3,
         "source": "Hands of the Healer, p. 124",
         "sourceCode": "",
         "sourceCost": "80 gp/dose",
@@ -49,6 +49,16 @@
             "en": "80 gp/dose"
           },
           "findDifficulty": "Extremely Hard"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Greater Harad",
+            "Référence botanique : Hands of the Healer, p. 124."
+          ],
+          "en": [
+            "Original references: Greater Harad",
+            "Botanical reference: Hands of the Healer, p. 124."
+          ]
         }
       }
     },
@@ -65,7 +75,7 @@
       "prep": "brew",
       "season": "",
       "cost": "80gp",
-      "notes": "<h3>Description botanique</h3><p>Arbuste bas d'environ soixante centimètres, parent des arbres à résine odorante. L'écorce gris-brun est parcourue de rayures verticales blanches ; les fruits rouges apparaissent au printemps.</p><p><strong>Noms savants et autres noms :</strong> S. Nestadrif ; Q. Nestalerima</p><h3>Habitat et recherche</h3><p>Dans les savanes herbeuses du Sîrayn, au milieu des broussailles dispersées.</p><h3>Caractéristiques sensorielles</h3><p>Résine aromatique rappelant la myrrhe, écorce rayée très reconnaissable.</p><h3>Propriétés et usages</h3><p>Un procédé connu de rares guérisseurs permet de tirer de la résine une infusion de Préservation de la vie (Lifekeeping). Elle ne garde sa puissance que quelques heures après sa préparation.</p><p><strong>Prix :</strong> 80 po/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Préservation de la vie</p><p><strong>Références d’origine :</strong> Greater Harad</p><p><em>Référence botanique : Hands of the Healer, p. 124.</em></p>",
+      "notes": "<h3>Description botanique</h3><p>Arbuste bas d'environ soixante centimètres, parent des arbres à résine odorante. L'écorce gris-brun est parcourue de rayures verticales blanches ; les fruits rouges apparaissent au printemps.</p><p><strong>Noms savants et autres noms :</strong> S. Nestadrif ; Q. Nestalerima</p><h3>Habitat et recherche</h3><p>Dans les savanes herbeuses du Sîrayn, au milieu des broussailles dispersées.</p><h3>Caractéristiques sensorielles</h3><p>Résine aromatique rappelant la myrrhe, écorce rayée très reconnaissable.</p><h3>Propriétés et usages</h3><p>Un procédé connu de rares guérisseurs permet de tirer de la résine une infusion de Préservation de la vie (Lifekeeping). Elle ne garde sa puissance que quelques heures après sa préparation.</p><p><strong>Prix :</strong> 80 po/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Préservation de la vie</p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -76,13 +86,13 @@
     "fr": {
       "name": "Mur",
       "system": {
-        "notes": "<h3>Description botanique</h3><p>Arbuste bas d'environ soixante centimètres, parent des arbres à résine odorante. L'écorce gris-brun est parcourue de rayures verticales blanches ; les fruits rouges apparaissent au printemps.</p><p><strong>Noms savants et autres noms :</strong> S. Nestadrif ; Q. Nestalerima</p><h3>Habitat et recherche</h3><p>Dans les savanes herbeuses du Sîrayn, au milieu des broussailles dispersées.</p><h3>Caractéristiques sensorielles</h3><p>Résine aromatique rappelant la myrrhe, écorce rayée très reconnaissable.</p><h3>Propriétés et usages</h3><p>Un procédé connu de rares guérisseurs permet de tirer de la résine une infusion de Préservation de la vie (Lifekeeping). Elle ne garde sa puissance que quelques heures après sa préparation.</p><p><strong>Prix :</strong> 80 po/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Préservation de la vie</p><p><strong>Références d’origine :</strong> Greater Harad</p><p><em>Référence botanique : Hands of the Healer, p. 124.</em></p>"
+        "notes": "<h3>Description botanique</h3><p>Arbuste bas d'environ soixante centimètres, parent des arbres à résine odorante. L'écorce gris-brun est parcourue de rayures verticales blanches ; les fruits rouges apparaissent au printemps.</p><p><strong>Noms savants et autres noms :</strong> S. Nestadrif ; Q. Nestalerima</p><h3>Habitat et recherche</h3><p>Dans les savanes herbeuses du Sîrayn, au milieu des broussailles dispersées.</p><h3>Caractéristiques sensorielles</h3><p>Résine aromatique rappelant la myrrhe, écorce rayée très reconnaissable.</p><h3>Propriétés et usages</h3><p>Un procédé connu de rares guérisseurs permet de tirer de la résine une infusion de Préservation de la vie (Lifekeeping). Elle ne garde sa puissance que quelques heures après sa préparation.</p><p><strong>Prix :</strong> 80 po/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Préservation de la vie</p>"
       }
     },
     "en": {
       "name": "Mur",
       "system": {
-        "notes": "<h3>Botanical description</h3><p>A low shrub about two feet high, akin to aromatic resin trees. Its grey-brown bark is marked with vertical white stripes; red berries appear in spring.</p><p><strong>Learned and other names:</strong> S. Nestadrif ; Q. Nestalerima</p><h3>Habitat and gathering</h3><p>The grasslands of Sîrayn, amongst scattered scrub.</p><h3>Sensory characteristics</h3><p>Aromatic resin reminiscent of myrrh, with distinctive striped bark.</p><h3>Properties and uses</h3><p>A process known to few healers yields a Lifekeeping infusion from the resin. It retains its potency for only a few hours after preparation.</p><p><strong>Price:</strong> 80 gp/dose</p><p><strong>Finding difficulty:</strong> Extremely Hard</p><p><strong>Type:</strong> Life Preservation</p><p><strong>Original references:</strong> Greater Harad</p><p><em>Botanical reference: Hands of the Healer, p. 124.</em></p>"
+        "notes": "<h3>Botanical description</h3><p>A low shrub about two feet high, akin to aromatic resin trees. Its grey-brown bark is marked with vertical white stripes; red berries appear in spring.</p><p><strong>Learned and other names:</strong> S. Nestadrif ; Q. Nestalerima</p><h3>Habitat and gathering</h3><p>The grasslands of Sîrayn, amongst scattered scrub.</p><h3>Sensory characteristics</h3><p>Aromatic resin reminiscent of myrrh, with distinctive striped bark.</p><h3>Properties and uses</h3><p>A process known to few healers yields a Lifekeeping infusion from the resin. It retains its potency for only a few hours after preparation.</p><p><strong>Price:</strong> 80 gp/dose</p><p><strong>Finding difficulty:</strong> Extremely Hard</p><p><strong>Type:</strong> Life Preservation</p>"
       }
     }
   },

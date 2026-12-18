@@ -14,7 +14,7 @@
       "merp-ui": {
         "key": "herb-hopperfoot",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 2,
+        "contentVersion": 3,
         "source": "Hands of the Healer, p. 110",
         "sourceCode": "",
         "sourceCost": "45 gp/dose",
@@ -49,6 +49,16 @@
             "en": "45 gp/dose"
           },
           "findDifficulty": "Hard"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Hands of the Healer (inédit)",
+            "Référence botanique : Hands of the Healer, p. 110."
+          ],
+          "en": [
+            "Original references: Hands of the Healer (previously unreported)",
+            "Botanical reference: Hands of the Healer, p. 110."
+          ]
         }
       }
     },
@@ -65,7 +75,7 @@
       "prep": "ingest",
       "season": "",
       "cost": "45gp",
-      "notes": "<h3>Description botanique</h3><p>Petit champignon gris semblable aux Champignons Sauteurs, mais dont le chapeau est parsemé de points noirs. Une inspection attentive permet de le distinguer.</p><p><strong>Noms savants et autres noms :</strong> S. Mithin ; Q. Sindibendi ; False Hoppers</p><h3>Habitat et recherche</h3><p>Sur l'écorce de différentes espèces d'arbres en forêt tropicale.</p><h3>Caractéristiques sensorielles</h3><p>Aspect gris et discret, ponctué de noir ; texture tendre.</p><h3>Propriétés et usages</h3><p>La consommation restaure <strong>2d10</strong> points de vie, mais plonge le patient dans un sommeil profond de huit heures.</p><p><strong>Précautions :</strong> Pendant ce sommeil, le patient souffre de flatulences incontrôlables.</p><p><strong>Prix :</strong> 45 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Récupération des points de vie</p><p><strong>Références d’origine :</strong> Hands of the Healer (inédit)</p><p><em>Référence botanique : Hands of the Healer, p. 110.</em></p>",
+      "notes": "<h3>Description botanique</h3><p>Petit champignon gris semblable aux Champignons Sauteurs, mais dont le chapeau est parsemé de points noirs. Une inspection attentive permet de le distinguer.</p><p><strong>Noms savants et autres noms :</strong> S. Mithin ; Q. Sindibendi ; False Hoppers</p><h3>Habitat et recherche</h3><p>Sur l'écorce de différentes espèces d'arbres en forêt tropicale.</p><h3>Caractéristiques sensorielles</h3><p>Aspect gris et discret, ponctué de noir ; texture tendre.</p><h3>Propriétés et usages</h3><p>La consommation restaure <strong>2d10</strong> points de vie, mais plonge le patient dans un sommeil profond de huit heures.</p><p><strong>Précautions :</strong> Pendant ce sommeil, le patient souffre de flatulences incontrôlables.</p><p><strong>Prix :</strong> 45 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Récupération des points de vie</p>",
       "addictionFactor": 0,
       "effects": [
         {
@@ -81,13 +91,13 @@
     "fr": {
       "name": "Pied-Sauteur (Hopperfoot)",
       "system": {
-        "notes": "<h3>Description botanique</h3><p>Petit champignon gris semblable aux Champignons Sauteurs, mais dont le chapeau est parsemé de points noirs. Une inspection attentive permet de le distinguer.</p><p><strong>Noms savants et autres noms :</strong> S. Mithin ; Q. Sindibendi ; False Hoppers</p><h3>Habitat et recherche</h3><p>Sur l'écorce de différentes espèces d'arbres en forêt tropicale.</p><h3>Caractéristiques sensorielles</h3><p>Aspect gris et discret, ponctué de noir ; texture tendre.</p><h3>Propriétés et usages</h3><p>La consommation restaure <strong>2d10</strong> points de vie, mais plonge le patient dans un sommeil profond de huit heures.</p><p><strong>Précautions :</strong> Pendant ce sommeil, le patient souffre de flatulences incontrôlables.</p><p><strong>Prix :</strong> 45 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Récupération des points de vie</p><p><strong>Références d’origine :</strong> Hands of the Healer (inédit)</p><p><em>Référence botanique : Hands of the Healer, p. 110.</em></p>"
+        "notes": "<h3>Description botanique</h3><p>Petit champignon gris semblable aux Champignons Sauteurs, mais dont le chapeau est parsemé de points noirs. Une inspection attentive permet de le distinguer.</p><p><strong>Noms savants et autres noms :</strong> S. Mithin ; Q. Sindibendi ; False Hoppers</p><h3>Habitat et recherche</h3><p>Sur l'écorce de différentes espèces d'arbres en forêt tropicale.</p><h3>Caractéristiques sensorielles</h3><p>Aspect gris et discret, ponctué de noir ; texture tendre.</p><h3>Propriétés et usages</h3><p>La consommation restaure <strong>2d10</strong> points de vie, mais plonge le patient dans un sommeil profond de huit heures.</p><p><strong>Précautions :</strong> Pendant ce sommeil, le patient souffre de flatulences incontrôlables.</p><p><strong>Prix :</strong> 45 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Récupération des points de vie</p>"
       }
     },
     "en": {
       "name": "Hopperfoot (False Hoppers)",
       "system": {
-        "notes": "<h3>Botanical description</h3><p>A small grey fungus resembling Hopper Mushrooms, but with black spots upon its cap. Careful inspection distinguishes it.</p><p><strong>Learned and other names:</strong> S. Mithin ; Q. Sindibendi ; False Hoppers</p><h3>Habitat and gathering</h3><p>On the bark of various tree species in tropical forests.</p><h3>Sensory characteristics</h3><p>An inconspicuous grey appearance speckled with black; tender texture.</p><h3>Properties and uses</h3><p>Consumption restores <strong>2d10</strong> hits but plunges the patient into deep sleep for eight hours.</p><p><strong>Warnings:</strong> During that sleep the patient suffers uncontrollable flatulence.</p><p><strong>Price:</strong> 45 gp/dose</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Concussion Relief</p><p><strong>Original references:</strong> Hands of the Healer (previously unreported)</p><p><em>Botanical reference: Hands of the Healer, p. 110.</em></p>"
+        "notes": "<h3>Botanical description</h3><p>A small grey fungus resembling Hopper Mushrooms, but with black spots upon its cap. Careful inspection distinguishes it.</p><p><strong>Learned and other names:</strong> S. Mithin ; Q. Sindibendi ; False Hoppers</p><h3>Habitat and gathering</h3><p>On the bark of various tree species in tropical forests.</p><h3>Sensory characteristics</h3><p>An inconspicuous grey appearance speckled with black; tender texture.</p><h3>Properties and uses</h3><p>Consumption restores <strong>2d10</strong> hits but plunges the patient into deep sleep for eight hours.</p><p><strong>Warnings:</strong> During that sleep the patient suffers uncontrollable flatulence.</p><p><strong>Price:</strong> 45 gp/dose</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Concussion Relief</p>"
       }
     }
   },

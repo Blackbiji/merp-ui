@@ -1,0 +1,108 @@
+{
+  "key": "herb-vrel",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "poisons",
+  "document": {
+    "name": "Vrel (Herbe-Courante)",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-vrel",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 1,
+        "utilityGroups": [
+          "Poisons"
+        ],
+        "sourceVariants": [],
+        "source": "Hands of the Healer, p. 143",
+        "sourceCode": "",
+        "sourceCost": "20 gp/dose",
+        "sourceCategory": "Poisons",
+        "poisonType": null,
+        "climateCode": "",
+        "localeCode": "G",
+        "regionCode": "",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "143",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "143",
+          "names": {
+            "fr": "S. Norethar ; Q. Nuriesalqué ; Runningweed",
+            "en": "S. Norethar ; Q. Nuriesalqué ; Runningweed"
+          },
+          "type": {
+            "fr": "Poison",
+            "en": "Poison"
+          },
+          "originalReferences": "Hands of the Healer (inédit / previously unreported)",
+          "cost": {
+            "fr": "20 po/dose",
+            "en": "20 gp/dose"
+          },
+          "findDifficulty": "Medium"
+        },
+        "sourceName": "Vrel",
+        "removedVisibleReferences": {
+          "fr": [
+            "(MERP, 2e éd., p. 257)"
+          ],
+          "en": [
+            "(MERP, 2nd ed., p. 257)"
+          ]
+        }
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "season": "",
+      "effects": [],
+      "table": "",
+      "level": 3,
+      "cost": "20gp",
+      "findDifficulty": "Medium",
+      "form": "Leaf",
+      "prep": "apply",
+      "biome": "G",
+      "addictionFactor": 0,
+      "notes": "<h3>Description botanique</h3><p>Petite plante à hampes ramifiées de soixante à quatre-vingt-dix centimètres, portant des feuilles triangulaires courtes et luisantes à intervalles réguliers. De nombreuses petites fleurs bleu clair apparaissent le long des tiges à la fin du printemps.</p><p><strong>Noms savants et autres noms :</strong> S. Norethar ; Q. Nuriesalqué ; Runningweed</p><h3>Habitat et recherche</h3><p>Herbages et prairies tempérées.</p><h3>Caractéristiques sensorielles</h3><p>Feuilles huileuses luisantes ; fleurs bleu clair.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 3. Le contact avec les feuilles provoque la maladie Grelnixar.</p><p><strong>Prix :</strong> 20 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Poison</p>"
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Vrel (Herbe-Courante)",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Petite plante à hampes ramifiées de soixante à quatre-vingt-dix centimètres, portant des feuilles triangulaires courtes et luisantes à intervalles réguliers. De nombreuses petites fleurs bleu clair apparaissent le long des tiges à la fin du printemps.</p><p><strong>Noms savants et autres noms :</strong> S. Norethar ; Q. Nuriesalqué ; Runningweed</p><h3>Habitat et recherche</h3><p>Herbages et prairies tempérées.</p><h3>Caractéristiques sensorielles</h3><p>Feuilles huileuses luisantes ; fleurs bleu clair.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 3. Le contact avec les feuilles provoque la maladie Grelnixar.</p><p><strong>Prix :</strong> 20 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Poison</p>"
+      }
+    },
+    "en": {
+      "name": "Vrel (Runningweed)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A small plant with branching two-to-three-foot stems and short shiny triangular leaves at regular intervals. Numerous pale-blue flowers appear along the stems in late spring.</p><p><strong>Learned and other names:</strong> S. Norethar ; Q. Nuriesalqué ; Runningweed</p><h3>Habitat and gathering</h3><p>Temperate grasslands and meadows.</p><h3>Sensory characteristics</h3><p>Shiny oily leaves and pale-blue flowers.</p><h3>Properties and uses</h3><p>Fictional level 3 poison. Contact with leaves causes grelnixar disease.</p><p><strong>Price:</strong> 20 gp/dose</p><p><strong>Finding difficulty:</strong> Medium</p><p><strong>Type:</strong> Poison</p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Poisons"
+    ],
+    "en": [
+      "Poisons"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "poisons"
+  ]
+}

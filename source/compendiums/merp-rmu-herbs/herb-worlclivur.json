@@ -14,21 +14,46 @@
       "merp-ui": {
         "key": "herb-worlclivur",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "c-O-8-NW",
-        "sourceCost": "133gp",
-        "sourceCategory": "Poisons",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 146",
+        "sourceCode": "",
+        "sourceCost": "60 gp/dose",
+        "sourceCategory": "Musculaires",
         "utilityGroups": [
-          "Poisons",
-          "Musculaire"
+          "Musculaires"
         ],
         "poisonType": "Musculaire",
-        "climateCode": "c",
+        "climateCode": "",
         "localeCode": "O",
-        "regionCode": "NW",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Worlclivur"
+        "sourceName": "Worlclivur",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "146",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "146",
+          "names": {
+            "fr": "S. Falastir ; Q. Falastir",
+            "en": "S. Falastir ; Q. Falastir"
+          },
+          "type": {
+            "fr": "Poison",
+            "en": "Poison"
+          },
+          "originalReferences": "Arnor",
+          "cost": {
+            "fr": "60 po/dose",
+            "en": "60 gp/dose"
+          },
+          "findDifficulty": "Hard",
+          "attackLevels": [
+            2,
+            1
+          ]
+        }
       }
     },
     "system": {
@@ -39,12 +64,12 @@
       "weightUnit": "oz",
       "equipped": "carried",
       "biome": "O",
-      "findDifficulty": "Sheer Folly",
+      "findDifficulty": "Hard",
       "form": "Lichen",
       "prep": "paste",
       "season": "",
-      "cost": "133gp",
-      "notes": "<p>Le Worlclivur est un lichen rarissime des <strong>côtes froides et rivages battus par l'eau salée</strong>, surtout connu dans le nord-ouest d'Endor. Sa recherche exige de parcourir un milieu précis et de reconnaître une espèce que peu d'herboristes auront l'occasion d'observer.</p>\n<p>La préparation sous forme de pâte agit principalement sur <strong>la vue</strong>. Selon la gravité de l'échec au Jet de Résistance, elle peut provoquer la <strong>cécité d'un œil</strong>, des <strong>spasmes incontrôlables des paupières</strong> ou la <strong>cécité des deux yeux</strong>. Le corpus décrit aussi une substance brute apparentée, de <strong>niveau 1</strong>, moins élaborée que la préparation principale. Les effets de cette variante ne doivent pas être confondus avec ceux de la pâte de niveau 2.</p>",
+      "cost": "60gp",
+      "notes": "<h3>Description botanique</h3><p>Lichen fleuri rare, brun rougeâtre, dont les délicates fleurs rose pâle se détachent sur le thalle sombre.</p><p><strong>Noms savants et autres noms :</strong> S. Falastir ; Q. Falastir</p><h3>Habitat et recherche</h3><p>Sur le littoral d'Eriador, parmi les affleurements rocheux proches de la mer.</p><h3>Caractéristiques sensorielles</h3><p>Thalle brun rouille, fleurs roses, texture de lichen.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 2 : échec JR de 1 à 30, un œil aveugle (<strong>−50</strong>) pendant 1 à 100 minutes ; 31 à 60, spasmes oculaires durant <strong>1 à 100 jours</strong> (01<strong>–25</strong> sur un d100 : battements des yeux pendant <strong>1 à 10 rounds</strong>, <strong>−75</strong>) ; 61+, cécité totale (<strong>−100</strong>) pendant 1 à 100 semaines.</p><p><strong>Précautions :</strong> Le suc brut n'est que de niveau 1 : les durées sont divisées par deux et les malus réduits de 25 %.</p><p><strong>Prix :</strong> 60 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Poison</p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -55,13 +80,13 @@
     "fr": {
       "name": "Worlclivur",
       "system": {
-        "notes": "<p>Le Worlclivur est un lichen rarissime des <strong>côtes froides et rivages battus par l'eau salée</strong>, surtout connu dans le nord-ouest d'Endor. Sa recherche exige de parcourir un milieu précis et de reconnaître une espèce que peu d'herboristes auront l'occasion d'observer.</p>\n<p>La préparation sous forme de pâte agit principalement sur <strong>la vue</strong>. Selon la gravité de l'échec au Jet de Résistance, elle peut provoquer la <strong>cécité d'un œil</strong>, des <strong>spasmes incontrôlables des paupières</strong> ou la <strong>cécité des deux yeux</strong>. Le corpus décrit aussi une substance brute apparentée, de <strong>niveau 1</strong>, moins élaborée que la préparation principale. Les effets de cette variante ne doivent pas être confondus avec ceux de la pâte de niveau 2.</p>"
+        "notes": "<h3>Description botanique</h3><p>Lichen fleuri rare, brun rougeâtre, dont les délicates fleurs rose pâle se détachent sur le thalle sombre.</p><p><strong>Noms savants et autres noms :</strong> S. Falastir ; Q. Falastir</p><h3>Habitat et recherche</h3><p>Sur le littoral d'Eriador, parmi les affleurements rocheux proches de la mer.</p><h3>Caractéristiques sensorielles</h3><p>Thalle brun rouille, fleurs roses, texture de lichen.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 2 : échec JR de 1 à 30, un œil aveugle (<strong>−50</strong>) pendant 1 à 100 minutes ; 31 à 60, spasmes oculaires durant <strong>1 à 100 jours</strong> (01<strong>–25</strong> sur un d100 : battements des yeux pendant <strong>1 à 10 rounds</strong>, <strong>−75</strong>) ; 61+, cécité totale (<strong>−100</strong>) pendant 1 à 100 semaines.</p><p><strong>Précautions :</strong> Le suc brut n'est que de niveau 1 : les durées sont divisées par deux et les malus réduits de 25 %.</p><p><strong>Prix :</strong> 60 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Poison</p>"
       }
     },
     "en": {
       "name": "Worlclivur",
       "system": {
-        "notes": "<p>Worlclivur is an exceedingly rare lichen found on <strong>cold coasts and shores exposed to salt water</strong>, chiefly known in northwestern Endor. Searching for it requires visiting a particular habitat and recognizing a species that few herbalists will ever have encountered.</p>\n<p>Its paste chiefly affects <strong>sight</strong>. Depending on the severity of the failed Resistance Roll, it may cause <strong>blindness in one eye</strong>, <strong>uncontrollable eyelid spasms</strong>, or <strong>blindness in both eyes</strong>. The corpus also mentions a related, less refined <strong>level 1 raw substance</strong>; the effects of that variant should not be confused with those of the main level 2 paste.</p>"
+        "notes": "<h3>Botanical description</h3><p>A rare flowering reddish-brown lichen whose delicate pale-pink flowers stand out against its dark thallus.</p><p><strong>Learned and other names:</strong> S. Falastir ; Q. Falastir</p><h3>Habitat and gathering</h3><p>On Eriador's coast amongst rock outcrops near the sea.</p><h3>Sensory characteristics</h3><p>Rust-brown thallus, pink flowers and lichen texture.</p><h3>Properties and uses</h3><p>Fictional level 2 poison: RR failure by 1<strong>–30</strong> blinds one eye (<strong>−50</strong>) for 1<strong>–100</strong> minutes; 31<strong>–60</strong> causes eye spasms for 1<strong>–100</strong> days (01<strong>–25</strong> on d100: fluttering eyes for 1<strong>–10</strong> rounds, <strong>−75</strong>); 61+ blinds both eyes (<strong>−100</strong>) for 1<strong>–100</strong> weeks.</p><p><strong>Warnings:</strong> Raw sap is only level 1: durations are halved and penalties are 25% less severe.</p><p><strong>Price:</strong> 60 gp/dose</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Poison</p>"
       }
     }
   },

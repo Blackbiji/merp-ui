@@ -14,7 +14,7 @@
       "merp-ui": {
         "key": "herb-arunya-red-sleep-orrain",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 2,
+        "contentVersion": 3,
         "source": "Hands of the Healer, p. 86",
         "sourceCode": "",
         "sourceCost": "2 bp/drink",
@@ -50,6 +50,16 @@
           },
           "findDifficulty": "Hard",
           "alternateRecordKey": "herb-arunya"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : ToMe, Arnor, Shire",
+            "Référence botanique : Hands of the Healer, p. 86."
+          ],
+          "en": [
+            "Original references: ToMe, Arnor, Shire",
+            "Botanical reference: Hands of the Healer, p. 86."
+          ]
         }
       }
     },
@@ -66,7 +76,7 @@
       "prep": "liquid",
       "season": "",
       "cost": "2bp",
-      "notes": "<h3>Description botanique</h3><p>Petite herbe assez discrète avant floraison. À la fin de l'été surgissent des fleurs écarlates très visibles qui persistent plus d'un mois.</p><p><strong>Noms savants et autres noms :</strong> S. Orroen ; Q. « Sunlight’s Trace » ; Red Sleep ; Orrain</p><h3>Habitat et recherche</h3><p>Sur les versants ensoleillés et chauds des collines tempérées.</p><h3>Caractéristiques sensorielles</h3><p>La racine libère un suc huileux ; les fleurs ont une couleur remarquable.</p><h3>Propriétés et usages</h3><p>Le suc préparé par un guérisseur provoque une heure de sommeil profond, équivalant à quatre heures de repos normal. Il sert également à endormir un patient pendant une opération. Sa purification exige des connaissances d'apothicaire et des champignons spécialisés ; une fois préparé, il se conserve plusieurs mois.</p><p><strong>Autres usages :</strong> La fleur portée en parure est traditionnellement un signe de séduction.</p><p><strong>Précautions :</strong> Utilisée plus de deux jours consécutifs, la préparation rend dépendant. Les doses ne prolongent pas le repos : elles risquent d'entraîner un coma, voire la mort en jeu.</p><p><strong>Prix :</strong> 2 pb/boisson</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Altération physique</p><p><strong>Références d’origine :</strong> ToMe, Arnor, Shire</p><p><em>Référence botanique : Hands of the Healer, p. 86.</em></p>",
+      "notes": "<h3>Description botanique</h3><p>Petite herbe assez discrète avant floraison. À la fin de l'été surgissent des fleurs écarlates très visibles qui persistent plus d'un mois.</p><p><strong>Noms savants et autres noms :</strong> S. Orroen ; Q. « Sunlight’s Trace » ; Red Sleep ; Orrain</p><h3>Habitat et recherche</h3><p>Sur les versants ensoleillés et chauds des collines tempérées.</p><h3>Caractéristiques sensorielles</h3><p>La racine libère un suc huileux ; les fleurs ont une couleur remarquable.</p><h3>Propriétés et usages</h3><p>Le suc préparé par un guérisseur provoque une heure de sommeil profond, équivalant à quatre heures de repos normal. Il sert également à endormir un patient pendant une opération. Sa purification exige des connaissances d'apothicaire et des champignons spécialisés ; une fois préparé, il se conserve plusieurs mois.</p><p><strong>Autres usages :</strong> La fleur portée en parure est traditionnellement un signe de séduction.</p><p><strong>Précautions :</strong> Utilisée plus de deux jours consécutifs, la préparation rend dépendant. Les doses ne prolongent pas le repos : elles risquent d'entraîner un coma, voire la mort en jeu.</p><p><strong>Prix :</strong> 2 pb/boisson</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Altération physique</p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -77,13 +87,13 @@
     "fr": {
       "name": "Árunya (Sommeil Rouge / Red Sleep, Orrain)",
       "system": {
-        "notes": "<h3>Description botanique</h3><p>Petite herbe assez discrète avant floraison. À la fin de l'été surgissent des fleurs écarlates très visibles qui persistent plus d'un mois.</p><p><strong>Noms savants et autres noms :</strong> S. Orroen ; Q. « Sunlight’s Trace » ; Red Sleep ; Orrain</p><h3>Habitat et recherche</h3><p>Sur les versants ensoleillés et chauds des collines tempérées.</p><h3>Caractéristiques sensorielles</h3><p>La racine libère un suc huileux ; les fleurs ont une couleur remarquable.</p><h3>Propriétés et usages</h3><p>Le suc préparé par un guérisseur provoque une heure de sommeil profond, équivalant à quatre heures de repos normal. Il sert également à endormir un patient pendant une opération. Sa purification exige des connaissances d'apothicaire et des champignons spécialisés ; une fois préparé, il se conserve plusieurs mois.</p><p><strong>Autres usages :</strong> La fleur portée en parure est traditionnellement un signe de séduction.</p><p><strong>Précautions :</strong> Utilisée plus de deux jours consécutifs, la préparation rend dépendant. Les doses ne prolongent pas le repos : elles risquent d'entraîner un coma, voire la mort en jeu.</p><p><strong>Prix :</strong> 2 pb/boisson</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Altération physique</p><p><strong>Références d’origine :</strong> ToMe, Arnor, Shire</p><p><em>Référence botanique : Hands of the Healer, p. 86.</em></p>"
+        "notes": "<h3>Description botanique</h3><p>Petite herbe assez discrète avant floraison. À la fin de l'été surgissent des fleurs écarlates très visibles qui persistent plus d'un mois.</p><p><strong>Noms savants et autres noms :</strong> S. Orroen ; Q. « Sunlight’s Trace » ; Red Sleep ; Orrain</p><h3>Habitat et recherche</h3><p>Sur les versants ensoleillés et chauds des collines tempérées.</p><h3>Caractéristiques sensorielles</h3><p>La racine libère un suc huileux ; les fleurs ont une couleur remarquable.</p><h3>Propriétés et usages</h3><p>Le suc préparé par un guérisseur provoque une heure de sommeil profond, équivalant à quatre heures de repos normal. Il sert également à endormir un patient pendant une opération. Sa purification exige des connaissances d'apothicaire et des champignons spécialisés ; une fois préparé, il se conserve plusieurs mois.</p><p><strong>Autres usages :</strong> La fleur portée en parure est traditionnellement un signe de séduction.</p><p><strong>Précautions :</strong> Utilisée plus de deux jours consécutifs, la préparation rend dépendant. Les doses ne prolongent pas le repos : elles risquent d'entraîner un coma, voire la mort en jeu.</p><p><strong>Prix :</strong> 2 pb/boisson</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Altération physique</p>"
       }
     },
     "en": {
       "name": "Árunya (Red Sleep, Orrain)",
       "system": {
-        "notes": "<h3>Botanical description</h3><p>A small, unremarkable herb before flowering. At the end of summer, conspicuous scarlet flowers appear and last for over a month.</p><p><strong>Learned and other names:</strong> S. Orroen ; Q. « Sunlight’s Trace » ; Red Sleep ; Orrain</p><h3>Habitat and gathering</h3><p>On warm, sunny hillsides in temperate lands.</p><h3>Sensory characteristics</h3><p>The root yields an oily juice; the flowers are strikingly coloured.</p><h3>Properties and uses</h3><p>Juice prepared by a healer induces one hour of deep sleep equivalent to four hours of normal rest. It is also used to sedate patients during surgery. Purification requires an apothecary’s skill and specialised fungi; prepared juice keeps for several months.</p><p><strong>Other uses:</strong> Worn as an adornment, the flower traditionally signifies courtship.</p><p><strong>Warnings:</strong> Use on more than two consecutive days causes addiction. Multiple doses do not extend rest; they risk coma and possibly in-game death.</p><p><strong>Price:</strong> 2 bp/drink</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Physical Alteration/Enhancement</p><p><strong>Original references:</strong> ToMe, Arnor, Shire</p><p><em>Botanical reference: Hands of the Healer, p. 86.</em></p>"
+        "notes": "<h3>Botanical description</h3><p>A small, unremarkable herb before flowering. At the end of summer, conspicuous scarlet flowers appear and last for over a month.</p><p><strong>Learned and other names:</strong> S. Orroen ; Q. « Sunlight’s Trace » ; Red Sleep ; Orrain</p><h3>Habitat and gathering</h3><p>On warm, sunny hillsides in temperate lands.</p><h3>Sensory characteristics</h3><p>The root yields an oily juice; the flowers are strikingly coloured.</p><h3>Properties and uses</h3><p>Juice prepared by a healer induces one hour of deep sleep equivalent to four hours of normal rest. It is also used to sedate patients during surgery. Purification requires an apothecary’s skill and specialised fungi; prepared juice keeps for several months.</p><p><strong>Other uses:</strong> Worn as an adornment, the flower traditionally signifies courtship.</p><p><strong>Warnings:</strong> Use on more than two consecutive days causes addiction. Multiple doses do not extend rest; they risk coma and possibly in-game death.</p><p><strong>Price:</strong> 2 bp/drink</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Physical Alteration/Enhancement</p>"
       }
     }
   },

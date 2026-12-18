@@ -14,7 +14,7 @@
       "merp-ui": {
         "key": "herb-mothernel",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
+        "contentVersion": 2,
         "utilityGroups": [
           "Remèdes & Antidotes"
         ],
@@ -49,7 +49,17 @@
           },
           "findDifficulty": "Extremely Hard"
         },
-        "sourceName": "Mothernel"
+        "sourceName": "Mothernel",
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Hands of the Healer (inédit)",
+            "Référence botanique : Hands of the Healer, p. 123."
+          ],
+          "en": [
+            "Original references: Hands of the Healer (previously unreported)",
+            "Botanical reference: Hands of the Healer, p. 123."
+          ]
+        }
       }
     },
     "system": {
@@ -69,20 +79,20 @@
       "prep": "liquid",
       "biome": "C",
       "addictionFactor": 0,
-      "notes": "<h3>Description botanique</h3><p>Petite plante parasite rappelant le gui, qui s'implante dans les troncs des conifères et tire une partie de sa nourriture de leur sève.</p><p><strong>Noms savants et autres noms :</strong> S. Saegoth ; Q. Sangwangotto ; Deathward ; Protector</p><h3>Habitat et recherche</h3><p>Dans les forêts de conifères, surtout à la cime des arbres persistants.</p><h3>Caractéristiques sensorielles</h3><p>Feuilles discrètes au milieu des rameaux persistants.</p><h3>Propriétés et usages</h3><p>La préparation des feuilles protège de tous les poisons pendant une heure en jeu. Après un empoisonnement déjà survenu, elle ne neutralise que le Jegga.</p><p><strong>Précautions :</strong> L'urine prend une couleur rouge sang pendant vingt-quatre heures, effet sans danger dans le jeu qui peut inquiéter le personnage.</p><p><strong>Prix :</strong> 35 po/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Altération physique</p><p><strong>Références d’origine :</strong> Hands of the Healer (inédit)</p><p><em>Référence botanique : Hands of the Healer, p. 123.</em></p>"
+      "notes": "<h3>Description botanique</h3><p>Petite plante parasite rappelant le gui, qui s'implante dans les troncs des conifères et tire une partie de sa nourriture de leur sève.</p><p><strong>Noms savants et autres noms :</strong> S. Saegoth ; Q. Sangwangotto ; Deathward ; Protector</p><h3>Habitat et recherche</h3><p>Dans les forêts de conifères, surtout à la cime des arbres persistants.</p><h3>Caractéristiques sensorielles</h3><p>Feuilles discrètes au milieu des rameaux persistants.</p><h3>Propriétés et usages</h3><p>La préparation des feuilles protège de tous les poisons pendant une heure en jeu. Après un empoisonnement déjà survenu, elle ne neutralise que le Jegga.</p><p><strong>Précautions :</strong> L'urine prend une couleur rouge sang pendant vingt-quatre heures, effet sans danger dans le jeu qui peut inquiéter le personnage.</p><p><strong>Prix :</strong> 35 po/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Altération physique</p>"
     }
   },
   "localizations": {
     "fr": {
       "name": "Mothernel (Garde-Mort)",
       "system": {
-        "notes": "<h3>Description botanique</h3><p>Petite plante parasite rappelant le gui, qui s'implante dans les troncs des conifères et tire une partie de sa nourriture de leur sève.</p><p><strong>Noms savants et autres noms :</strong> S. Saegoth ; Q. Sangwangotto ; Deathward ; Protector</p><h3>Habitat et recherche</h3><p>Dans les forêts de conifères, surtout à la cime des arbres persistants.</p><h3>Caractéristiques sensorielles</h3><p>Feuilles discrètes au milieu des rameaux persistants.</p><h3>Propriétés et usages</h3><p>La préparation des feuilles protège de tous les poisons pendant une heure en jeu. Après un empoisonnement déjà survenu, elle ne neutralise que le Jegga.</p><p><strong>Précautions :</strong> L'urine prend une couleur rouge sang pendant vingt-quatre heures, effet sans danger dans le jeu qui peut inquiéter le personnage.</p><p><strong>Prix :</strong> 35 po/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Altération physique</p><p><strong>Références d’origine :</strong> Hands of the Healer (inédit)</p><p><em>Référence botanique : Hands of the Healer, p. 123.</em></p>"
+        "notes": "<h3>Description botanique</h3><p>Petite plante parasite rappelant le gui, qui s'implante dans les troncs des conifères et tire une partie de sa nourriture de leur sève.</p><p><strong>Noms savants et autres noms :</strong> S. Saegoth ; Q. Sangwangotto ; Deathward ; Protector</p><h3>Habitat et recherche</h3><p>Dans les forêts de conifères, surtout à la cime des arbres persistants.</p><h3>Caractéristiques sensorielles</h3><p>Feuilles discrètes au milieu des rameaux persistants.</p><h3>Propriétés et usages</h3><p>La préparation des feuilles protège de tous les poisons pendant une heure en jeu. Après un empoisonnement déjà survenu, elle ne neutralise que le Jegga.</p><p><strong>Précautions :</strong> L'urine prend une couleur rouge sang pendant vingt-quatre heures, effet sans danger dans le jeu qui peut inquiéter le personnage.</p><p><strong>Prix :</strong> 35 po/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Altération physique</p>"
       }
     },
     "en": {
       "name": "Mothernel (Deathward)",
       "system": {
-        "notes": "<h3>Botanical description</h3><p>A small mistletoe-like parasite penetrating evergreen trunks and supplementing its nutrition with their sap.</p><p><strong>Learned and other names:</strong> S. Saegoth ; Q. Sangwangotto ; Deathward ; Protector</p><h3>Habitat and gathering</h3><p>Coniferous forests, especially the tops of evergreens.</p><h3>Sensory characteristics</h3><p>Inconspicuous leaves among evergreen branches.</p><h3>Properties and uses</h3><p>The leaf preparation protects against all poisons for one hour in game. After poisoning has occurred it counteracts only jegga.</p><p><strong>Warnings:</strong> Urine turns blood-red for twenty-four hours, a harmless in-game effect that may alarm the character.</p><p><strong>Price:</strong> 35 gp/dose</p><p><strong>Finding difficulty:</strong> Extremely Hard</p><p><strong>Type:</strong> Physical Alteration/Enhancement</p><p><strong>Original references:</strong> Hands of the Healer (previously unreported)</p><p><em>Botanical reference: Hands of the Healer, p. 123.</em></p>"
+        "notes": "<h3>Botanical description</h3><p>A small mistletoe-like parasite penetrating evergreen trunks and supplementing its nutrition with their sap.</p><p><strong>Learned and other names:</strong> S. Saegoth ; Q. Sangwangotto ; Deathward ; Protector</p><h3>Habitat and gathering</h3><p>Coniferous forests, especially the tops of evergreens.</p><h3>Sensory characteristics</h3><p>Inconspicuous leaves among evergreen branches.</p><h3>Properties and uses</h3><p>The leaf preparation protects against all poisons for one hour in game. After poisoning has occurred it counteracts only jegga.</p><p><strong>Warnings:</strong> Urine turns blood-red for twenty-four hours, a harmless in-game effect that may alarm the character.</p><p><strong>Price:</strong> 35 gp/dose</p><p><strong>Finding difficulty:</strong> Extremely Hard</p><p><strong>Type:</strong> Physical Alteration/Enhancement</p>"
       }
     }
   },

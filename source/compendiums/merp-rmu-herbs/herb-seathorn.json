@@ -14,7 +14,7 @@
       "merp-ui": {
         "key": "herb-seathorn",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 2,
+        "contentVersion": 3,
         "source": "Hands of the Healer, p. 133–134",
         "sourceCode": "",
         "sourceCost": "35 gp/dose",
@@ -49,6 +49,16 @@
             "en": "35 gp/dose"
           },
           "findDifficulty": "Very Hard"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : LOR",
+            "Référence botanique : Hands of the Healer, p. 133–134."
+          ],
+          "en": [
+            "Original references: LOR",
+            "Botanical reference: Hands of the Healer, p. 133–134."
+          ]
         }
       }
     },
@@ -65,7 +75,7 @@
       "prep": "ingest",
       "season": "",
       "cost": "35gp",
-      "notes": "<h3>Description botanique</h3><p>Plante marine flottante brune qui forme un écheveau d'épines aiguës pouvant atteindre deux centimètres et demi. De petites feuilles brunes se perdent dans l'enchevêtrement ; des nodules blancs ponctués d'un orifice brun contiennent les fruits.</p><p><strong>Noms savants et autres noms :</strong> S. Aeraeg ; Q. Earaica ; Rat’s Nest of the Ocean</p><h3>Habitat et recherche</h3><p>Mers tempérées et épaves de végétation rejetées sur les plages par les marées.</p><h3>Caractéristiques sensorielles</h3><p>Toucher piquant et enchevêtrement brun ; nodules blancs à coque résistante.</p><h3>Propriétés et usages</h3><p>La chair d'un nodule ouvert rend <strong>1 à 6 points de vie</strong> lorsqu'elle est consommée dans le jeu. Protégé par sa coque, le nodule se conserve plusieurs mois avant de se dessécher.</p><p><strong>Précautions :</strong> Avaler le nodule entier est inefficace. Saisir l'enchevêtrement à mains nues cause 1 point de vie perdu ; les marchands avertis utilisent un bâton fourchu.</p><p><strong>Prix :</strong> 35 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Soins des contusions</p><p><strong>Références d’origine :</strong> LOR</p><p><em>Référence botanique : Hands of the Healer, p. 133–134.</em></p>",
+      "notes": "<h3>Description botanique</h3><p>Plante marine flottante brune qui forme un écheveau d'épines aiguës pouvant atteindre deux centimètres et demi. De petites feuilles brunes se perdent dans l'enchevêtrement ; des nodules blancs ponctués d'un orifice brun contiennent les fruits.</p><p><strong>Noms savants et autres noms :</strong> S. Aeraeg ; Q. Earaica ; Rat’s Nest of the Ocean</p><h3>Habitat et recherche</h3><p>Mers tempérées et épaves de végétation rejetées sur les plages par les marées.</p><h3>Caractéristiques sensorielles</h3><p>Toucher piquant et enchevêtrement brun ; nodules blancs à coque résistante.</p><h3>Propriétés et usages</h3><p>La chair d'un nodule ouvert rend <strong>1 à 6 points de vie</strong> lorsqu'elle est consommée dans le jeu. Protégé par sa coque, le nodule se conserve plusieurs mois avant de se dessécher.</p><p><strong>Précautions :</strong> Avaler le nodule entier est inefficace. Saisir l'enchevêtrement à mains nues cause 1 point de vie perdu ; les marchands avertis utilisent un bâton fourchu.</p><p><strong>Prix :</strong> 35 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Soins des contusions</p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -76,13 +86,13 @@
     "fr": {
       "name": "Épine-de-Mer",
       "system": {
-        "notes": "<h3>Description botanique</h3><p>Plante marine flottante brune qui forme un écheveau d'épines aiguës pouvant atteindre deux centimètres et demi. De petites feuilles brunes se perdent dans l'enchevêtrement ; des nodules blancs ponctués d'un orifice brun contiennent les fruits.</p><p><strong>Noms savants et autres noms :</strong> S. Aeraeg ; Q. Earaica ; Rat’s Nest of the Ocean</p><h3>Habitat et recherche</h3><p>Mers tempérées et épaves de végétation rejetées sur les plages par les marées.</p><h3>Caractéristiques sensorielles</h3><p>Toucher piquant et enchevêtrement brun ; nodules blancs à coque résistante.</p><h3>Propriétés et usages</h3><p>La chair d'un nodule ouvert rend <strong>1 à 6 points de vie</strong> lorsqu'elle est consommée dans le jeu. Protégé par sa coque, le nodule se conserve plusieurs mois avant de se dessécher.</p><p><strong>Précautions :</strong> Avaler le nodule entier est inefficace. Saisir l'enchevêtrement à mains nues cause 1 point de vie perdu ; les marchands avertis utilisent un bâton fourchu.</p><p><strong>Prix :</strong> 35 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Soins des contusions</p><p><strong>Références d’origine :</strong> LOR</p><p><em>Référence botanique : Hands of the Healer, p. 133–134.</em></p>"
+        "notes": "<h3>Description botanique</h3><p>Plante marine flottante brune qui forme un écheveau d'épines aiguës pouvant atteindre deux centimètres et demi. De petites feuilles brunes se perdent dans l'enchevêtrement ; des nodules blancs ponctués d'un orifice brun contiennent les fruits.</p><p><strong>Noms savants et autres noms :</strong> S. Aeraeg ; Q. Earaica ; Rat’s Nest of the Ocean</p><h3>Habitat et recherche</h3><p>Mers tempérées et épaves de végétation rejetées sur les plages par les marées.</p><h3>Caractéristiques sensorielles</h3><p>Toucher piquant et enchevêtrement brun ; nodules blancs à coque résistante.</p><h3>Propriétés et usages</h3><p>La chair d'un nodule ouvert rend <strong>1 à 6 points de vie</strong> lorsqu'elle est consommée dans le jeu. Protégé par sa coque, le nodule se conserve plusieurs mois avant de se dessécher.</p><p><strong>Précautions :</strong> Avaler le nodule entier est inefficace. Saisir l'enchevêtrement à mains nues cause 1 point de vie perdu ; les marchands avertis utilisent un bâton fourchu.</p><p><strong>Prix :</strong> 35 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Soins des contusions</p>"
       }
     },
     "en": {
       "name": "Seathorn (Rat’s Nest of the Ocean)",
       "system": {
-        "notes": "<h3>Botanical description</h3><p>A brown floating marine plant forming a tangle of sharp spines up to an inch long. Tiny brown leaves merge with the stems; white nodules with a small brown opening contain the fruit.</p><p><strong>Learned and other names:</strong> S. Aeraeg ; Q. Earaica ; Rat’s Nest of the Ocean</p><h3>Habitat and gathering</h3><p>Temperate seas and drifting vegetation washed ashore by the tides.</p><h3>Sensory characteristics</h3><p>Prickly tangled brown mass; white nodules with tough shells.</p><h3>Properties and uses</h3><p>The flesh of an opened nodule restores 1<strong>–6</strong> hits when eaten in game. Protected by its shell, a nodule lasts several months before drying up.</p><p><strong>Warnings:</strong> Swallowing the nodule whole has no effect. Grasping the tangle bare-handed causes 1 hit; knowledgeable merchants use a forked stick.</p><p><strong>Price:</strong> 35 gp/dose</p><p><strong>Finding difficulty:</strong> Very Hard</p><p><strong>Type:</strong> Concussion Relief</p><p><strong>Original references:</strong> LOR</p><p><em>Botanical reference: Hands of the Healer, p. 133–134.</em></p>"
+        "notes": "<h3>Botanical description</h3><p>A brown floating marine plant forming a tangle of sharp spines up to an inch long. Tiny brown leaves merge with the stems; white nodules with a small brown opening contain the fruit.</p><p><strong>Learned and other names:</strong> S. Aeraeg ; Q. Earaica ; Rat’s Nest of the Ocean</p><h3>Habitat and gathering</h3><p>Temperate seas and drifting vegetation washed ashore by the tides.</p><h3>Sensory characteristics</h3><p>Prickly tangled brown mass; white nodules with tough shells.</p><h3>Properties and uses</h3><p>The flesh of an opened nodule restores 1<strong>–6</strong> hits when eaten in game. Protected by its shell, a nodule lasts several months before drying up.</p><p><strong>Warnings:</strong> Swallowing the nodule whole has no effect. Grasping the tangle bare-handed causes 1 hit; knowledgeable merchants use a forked stick.</p><p><strong>Price:</strong> 35 gp/dose</p><p><strong>Finding difficulty:</strong> Very Hard</p><p><strong>Type:</strong> Concussion Relief</p>"
       }
     }
   },

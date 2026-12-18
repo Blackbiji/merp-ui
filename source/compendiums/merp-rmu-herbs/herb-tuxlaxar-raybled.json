@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "soins",
   "document": {
-    "name": "Tuxlaxar (Sang-Rayé / Raybled)",
+    "name": "Tulaxar (Sang-Rayé / Raybled)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,7 +14,7 @@
       "merp-ui": {
         "key": "herb-tuxlaxar-raybled",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 3,
+        "contentVersion": 4,
         "source": "Hands of the Healer, p. 141",
         "sourceCode": "",
         "sourceCost": "75 gp/dose",
@@ -28,7 +28,7 @@
         "localeCode": "S",
         "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Tuxlaxar (Raybled)",
+        "sourceName": "Tulaxar",
         "botanicalReference": {
           "work": "Hands of the Healer",
           "printedPages": "141",
@@ -50,6 +50,16 @@
             "en": "75 gp/dose"
           },
           "findDifficulty": "Medium"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : ToMe, Arnor, Shire",
+            "Référence botanique : Hands of the Healer, p. 141."
+          ],
+          "en": [
+            "Original references : ToMe, Arnor, Shire",
+            "Botanical reference: Hands of the Healer, p. 141."
+          ]
         }
       }
     },
@@ -66,7 +76,7 @@
       "prep": "brew",
       "season": "",
       "cost": "75gp",
-      "notes": "<h3>Description botanique</h3><p>Une seule tige frêle, non ramifiée, longue d’une quinzaine de centimètres, porte de petites feuilles pointues couvertes de poils fins. Ceux-ci disparaissent rapidement après la cueillette.</p><p><strong>Noms savants et autres noms :</strong> S. Finhereg ; Q. Sercefin ; Tulaxar, Raybled</p><h3>Habitat et recherche</h3><p>Dans les prairies rases à l’ombre des haies et les jardins tempérés, sur une terre meuble et fraîche.</p><h3>Caractéristiques sensorielles</h3><p>Les feuilles sont veloutées ; la préparation a un caractère herbacé et astringent.</p><h3>Propriétés et usages</h3><p>La boisson préparée avec les feuilles fraîchement cueillies empêche le saignement en provoquant une contraction des vaisseaux sanguins durant <strong>1 à 10 rounds</strong>.</p><p><strong>Précautions :</strong> Après plus de trente minutes de dessèchement, les petits poils tombent et les feuilles sont inutilisables.</p><p><strong>Prix :</strong> 75 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Soins circulatoires</p><p><strong>Références d’origine :</strong> ToMe, Arnor, Shire</p><p><em>Référence botanique : Hands of the Healer, p. 141.</em></p>",
+      "notes": "<h3>Description botanique</h3><p>Une seule tige frêle, non ramifiée, longue d’une quinzaine de centimètres, porte de petites feuilles pointues couvertes de poils fins. Ceux-ci disparaissent rapidement après la cueillette.</p><p><strong>Noms savants et autres noms :</strong> S. Finhereg ; Q. Sercefin ; Tulaxar, Raybled</p><h3>Habitat et recherche</h3><p>Dans les prairies rases à l’ombre des haies et les jardins tempérés, sur une terre meuble et fraîche.</p><h3>Caractéristiques sensorielles</h3><p>Les feuilles sont veloutées ; la préparation a un caractère herbacé et astringent.</p><h3>Propriétés et usages</h3><p>La boisson préparée avec les feuilles fraîchement cueillies empêche le saignement en provoquant une contraction des vaisseaux sanguins durant <strong>1 à 10 rounds</strong>.</p><p><strong>Précautions :</strong> Après plus de trente minutes de dessèchement, les petits poils tombent et les feuilles sont inutilisables.</p><p><strong>Prix :</strong> 75 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Soins circulatoires</p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -75,15 +85,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Tuxlaxar (Sang-Rayé / Raybled)",
+      "name": "Tulaxar (Sang-Rayé / Raybled)",
       "system": {
-        "notes": "<h3>Description botanique</h3><p>Une seule tige frêle, non ramifiée, longue d’une quinzaine de centimètres, porte de petites feuilles pointues couvertes de poils fins. Ceux-ci disparaissent rapidement après la cueillette.</p><p><strong>Noms savants et autres noms :</strong> S. Finhereg ; Q. Sercefin ; Tulaxar, Raybled</p><h3>Habitat et recherche</h3><p>Dans les prairies rases à l’ombre des haies et les jardins tempérés, sur une terre meuble et fraîche.</p><h3>Caractéristiques sensorielles</h3><p>Les feuilles sont veloutées ; la préparation a un caractère herbacé et astringent.</p><h3>Propriétés et usages</h3><p>La boisson préparée avec les feuilles fraîchement cueillies empêche le saignement en provoquant une contraction des vaisseaux sanguins durant <strong>1 à 10 rounds</strong>.</p><p><strong>Précautions :</strong> Après plus de trente minutes de dessèchement, les petits poils tombent et les feuilles sont inutilisables.</p><p><strong>Prix :</strong> 75 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Soins circulatoires</p><p><strong>Références d’origine :</strong> ToMe, Arnor, Shire</p><p><em>Référence botanique : Hands of the Healer, p. 141.</em></p>"
+        "notes": "<h3>Description botanique</h3><p>Une seule tige frêle, non ramifiée, longue d’une quinzaine de centimètres, porte de petites feuilles pointues couvertes de poils fins. Ceux-ci disparaissent rapidement après la cueillette.</p><p><strong>Noms savants et autres noms :</strong> S. Finhereg ; Q. Sercefin ; Tulaxar, Raybled</p><h3>Habitat et recherche</h3><p>Dans les prairies rases à l’ombre des haies et les jardins tempérés, sur une terre meuble et fraîche.</p><h3>Caractéristiques sensorielles</h3><p>Les feuilles sont veloutées ; la préparation a un caractère herbacé et astringent.</p><h3>Propriétés et usages</h3><p>La boisson préparée avec les feuilles fraîchement cueillies empêche le saignement en provoquant une contraction des vaisseaux sanguins durant <strong>1 à 10 rounds</strong>.</p><p><strong>Précautions :</strong> Après plus de trente minutes de dessèchement, les petits poils tombent et les feuilles sont inutilisables.</p><p><strong>Prix :</strong> 75 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Soins circulatoires</p>"
       }
     },
     "en": {
-      "name": "Tuxlaxar (Raybled)",
+      "name": "Tulaxar (Raybled)",
       "system": {
-        "notes": "<h3>Botanical description</h3><p>A single frail, unbranched stem about fifteen centimetres long bears tiny pointed leaves coated in fine hairs. These quickly disappear after gathering.</p><p><strong>Learned and other names :</strong> S. Finhereg; Q. Sercefin; Tulaxar, Raybled</p><h3>Habitat and gathering</h3><p>Seek short grass shaded by hedges and temperate gardens, on loose, cool soil.</p><h3>Sensory characteristics</h3><p>The leaves feel velvety; the preparation is herbal and astringent.</p><h3>Properties and uses</h3><p>A drink prepared from freshly gathered leaves prevents bleeding by contracting blood vessels for 1<strong>–10</strong> rounds.</p><p><strong>Warnings :</strong> After more than thirty minutes of drying, the fine hairs fall off and the leaves become useless.</p><p><strong>Price :</strong> 75 gp/dose</p><p><strong>Finding difficulty :</strong> Medium</p><p><strong>Type :</strong> Circulatory relief</p><p><strong>Original references :</strong> ToMe, Arnor, Shire</p><p><em>Botanical reference: Hands of the Healer, p. 141.</em></p>"
+        "notes": "<h3>Botanical description</h3><p>A single frail, unbranched stem about fifteen centimetres long bears tiny pointed leaves coated in fine hairs. These quickly disappear after gathering.</p><p><strong>Learned and other names :</strong> S. Finhereg; Q. Sercefin; Tulaxar, Raybled</p><h3>Habitat and gathering</h3><p>Seek short grass shaded by hedges and temperate gardens, on loose, cool soil.</p><h3>Sensory characteristics</h3><p>The leaves feel velvety; the preparation is herbal and astringent.</p><h3>Properties and uses</h3><p>A drink prepared from freshly gathered leaves prevents bleeding by contracting blood vessels for 1<strong>–10</strong> rounds.</p><p><strong>Warnings :</strong> After more than thirty minutes of drying, the fine hairs fall off and the leaves become useless.</p><p><strong>Price :</strong> 75 gp/dose</p><p><strong>Finding difficulty :</strong> Medium</p><p><strong>Type :</strong> Circulatory relief</p>"
       }
     }
   },

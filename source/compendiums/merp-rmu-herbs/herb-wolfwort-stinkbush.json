@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "soins",
   "document": {
-    "name": "Herbe-au-Loup (Wolfwort / Buisson-Puant / Stinkbush)",
+    "name": "Herbe-du-Loup (Buisson-Puant)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,21 +14,42 @@
       "merp-ui": {
         "key": "herb-wolfwort-stinkbush",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "m-D-3-U",
-        "sourceCost": "4sp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 146",
+        "sourceCode": "",
+        "sourceCost": "4 sp/dose",
         "sourceCategory": "Soins",
         "utilityGroups": [
-          "Soins",
-          "Récupération"
+          "Soins"
         ],
         "poisonType": null,
-        "climateCode": "m",
+        "climateCode": "",
         "localeCode": "D",
-        "regionCode": "U",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Wolfwort (Stinkbush)"
+        "sourceName": "Wolfwort",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "146",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "146",
+          "names": {
+            "fr": "S. Hitthaur ; Q. Sauribuo ; Stinkbush",
+            "en": "S. Hitthaur ; Q. Sauribuo ; Stinkbush"
+          },
+          "type": {
+            "fr": "Soins des contusions",
+            "en": "Concussion Relief"
+          },
+          "originalReferences": "LOR",
+          "cost": {
+            "fr": "4 pa/dose",
+            "en": "4 sp/dose"
+          },
+          "findDifficulty": "Light"
+        }
       }
     },
     "system": {
@@ -44,7 +65,7 @@
       "prep": "ingest",
       "season": "",
       "cost": "4sp",
-      "notes": "<p>La récolte est attestée dans les forêts de feuillus et les boisements mixtes, en climat tempéré doux. Cette ressource est connue dans plusieurs régions d’Endor.</p><p>Chaque feuille d&#x27;Herbe-au-Loup rend un point de vie lorsqu&#x27;elle est consommée. Toutefois, il ne faut pas dépasser une quinzaine de feuilles par jour : nausées, vomissements et incapacité peuvent alors survenir. Quelques feuilles suffisent déjà à imprégner le corps d&#x27;une odeur animale très forte, peu propice à la discrétion.</p>",
+      "notes": "<h3>Description botanique</h3><p>Buisson bas aux petites feuilles piriformes aux bords festonnés et au revers vert argent plus pâle. Des grappes de petites fleurs blanches apparaissent au début de l'été.</p><p><strong>Noms savants et autres noms :</strong> S. Hitthaur ; Q. Sauribuo ; Stinkbush</p><h3>Habitat et recherche</h3><p>Forêts de feuillus et fourrés du sous-bois.</p><h3>Caractéristiques sensorielles</h3><p>Odeur tenace évoquant l'urine canine, également présente dans le goût des feuilles.</p><h3>Propriétés et usages</h3><p>Une feuille rend 1 point de vie ; au plus quinze feuilles peuvent être consommées dans une journée avant que le goût devienne insupportable. Les feuilles gardent leurs propriétés un mois.</p><p><strong>Précautions :</strong> Au-delà de quinze feuilles, nausées et vomissements incapacitants pendant une journée. Plus de trois feuilles dans la journée entraînent le lendemain une odeur d'urine canine émanant de la peau.</p><p><strong>Prix :</strong> 4 pa/dose</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Soins des contusions</p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -53,15 +74,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Herbe-au-Loup (Wolfwort / Buisson-Puant / Stinkbush)",
+      "name": "Herbe-du-Loup (Buisson-Puant)",
       "system": {
-        "notes": "<p>La récolte est attestée dans les forêts de feuillus et les boisements mixtes, en climat tempéré doux. Cette ressource est connue dans plusieurs régions d’Endor.</p><p>Chaque feuille d&#x27;Herbe-au-Loup rend un point de vie lorsqu&#x27;elle est consommée. Toutefois, il ne faut pas dépasser une quinzaine de feuilles par jour : nausées, vomissements et incapacité peuvent alors survenir. Quelques feuilles suffisent déjà à imprégner le corps d&#x27;une odeur animale très forte, peu propice à la discrétion.</p>"
+        "notes": "<h3>Description botanique</h3><p>Buisson bas aux petites feuilles piriformes aux bords festonnés et au revers vert argent plus pâle. Des grappes de petites fleurs blanches apparaissent au début de l'été.</p><p><strong>Noms savants et autres noms :</strong> S. Hitthaur ; Q. Sauribuo ; Stinkbush</p><h3>Habitat et recherche</h3><p>Forêts de feuillus et fourrés du sous-bois.</p><h3>Caractéristiques sensorielles</h3><p>Odeur tenace évoquant l'urine canine, également présente dans le goût des feuilles.</p><h3>Propriétés et usages</h3><p>Une feuille rend 1 point de vie ; au plus quinze feuilles peuvent être consommées dans une journée avant que le goût devienne insupportable. Les feuilles gardent leurs propriétés un mois.</p><p><strong>Précautions :</strong> Au-delà de quinze feuilles, nausées et vomissements incapacitants pendant une journée. Plus de trois feuilles dans la journée entraînent le lendemain une odeur d'urine canine émanant de la peau.</p><p><strong>Prix :</strong> 4 pa/dose</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Soins des contusions</p>"
       }
     },
     "en": {
       "name": "Wolfwort (Stinkbush)",
       "system": {
-        "notes": "<p>This leaf is found chiefly in mild temperate climates, especially in deciduous or mixed forests, and is best known throughout Endor. Even in suitable terrain, it remains fairly easy to find.</p><p>Each Wolfwort leaf restores one concussion hit when eaten. No more than about fifteen leaves should be consumed in a day: nausea, vomiting and incapacity may otherwise follow. Just a few leaves are enough to leave the body with an overpowering animal odour, making stealth difficult.</p>"
+        "notes": "<h3>Botanical description</h3><p>A low shrub with small pear-shaped leaves with scalloped edges and paler silver-green undersides. Clusters of small white flowers bloom in early summer.</p><p><strong>Learned and other names:</strong> S. Hitthaur ; Q. Sauribuo ; Stinkbush</p><h3>Habitat and gathering</h3><p>Deciduous forests and woodland thickets.</p><h3>Sensory characteristics</h3><p>Persistent smell reminiscent of canine urine, also present in the leaves' taste.</p><h3>Properties and uses</h3><p>One leaf restores 1 hit; at most fifteen leaves may be consumed in a day before the taste becomes intolerable. Leaves retain their potency for one month.</p><p><strong>Warnings:</strong> Beyond fifteen leaves, incapacitating nausea and vomiting for one day. More than three leaves in a day cause the skin to smell of canine urine the following day.</p><p><strong>Price:</strong> 4 sp/dose</p><p><strong>Finding difficulty:</strong> Light</p><p><strong>Type:</strong> Concussion Relief</p>"
       }
     }
   },

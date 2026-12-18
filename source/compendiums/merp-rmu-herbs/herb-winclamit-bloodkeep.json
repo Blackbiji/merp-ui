@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "soins",
   "document": {
-    "name": "Winclamit (Garde-Sang / Bloodkeep)",
+    "name": "Winclamit (Garde-Sang)",
     "type": "herb",
     "img": "icons/consumables/fruit/berry-leaf-pink.webp",
     "effects": [],
@@ -14,21 +14,42 @@
       "merp-ui": {
         "key": "herb-winclamit-bloodkeep",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "c-C-9-N",
-        "sourceCost": "100gp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 145",
+        "sourceCode": "",
+        "sourceCost": "100 gp/dose",
         "sourceCategory": "Soins",
         "utilityGroups": [
-          "Soins",
-          "Récupération"
+          "Soins"
         ],
         "poisonType": null,
-        "climateCode": "c",
+        "climateCode": "",
         "localeCode": "C",
-        "regionCode": "N",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Winclamit (Bloodkeep)"
+        "sourceName": "Winclamit",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "145",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "145",
+          "names": {
+            "fr": "S. Calengil ; Q. Laicelen ; Bloodkeep",
+            "en": "S. Calengil ; Q. Laicelen ; Bloodkeep"
+          },
+          "type": {
+            "fr": "Remède général",
+            "en": "General Purpose"
+          },
+          "originalReferences": "MERP, ToMe",
+          "cost": {
+            "fr": "100 po/dose",
+            "en": "100 gp/dose"
+          },
+          "findDifficulty": "Absurd"
+        }
       }
     },
     "system": {
@@ -41,11 +62,11 @@
       "biome": "C",
       "findDifficulty": "Absurd",
       "form": "Fruit",
-      "prep": "ingest",
+      "prep": "brew",
       "season": "",
       "cost": "100gp",
-      "notes": "<p>Les herboristes recherchent cette ressource dans les forêts de conifères, principalement en climat froid. Sa présence est documentée dans le nord d’Endor.</p><p>Le fruit de Winclamit, ou Garde-Sang, restaure 3 à 300 points de vie. Cette fourchette extraordinaire correspond à un remède presque légendaire : sa recherche est d&#x27;une difficulté extrême, même dans le milieu approprié. Des utilisations répétées peuvent en outre provoquer une accoutumance. Son pouvoir considérable doit rester associé à cette rareté.</p>",
-      "addictionFactor": 12,
+      "notes": "<h3>Description botanique</h3><p>Liane s'enroulant autour des branches les plus hautes des épicéas adultes. Déroulée, elle atteint quatre mètres cinquante de longueur mais ne porte jamais plus de cinq fruits en étoile de couleur vert clair, de la taille d'un œil humain.</p><p><strong>Noms savants et autres noms :</strong> S. Calengil ; Q. Laicelen ; Bloodkeep</p><h3>Habitat et recherche</h3><p>Forêts de conifères d'altitude, sous la limite supérieure des arbres, dans les hautes branches des épicéas.</p><h3>Caractéristiques sensorielles</h3><p>Fruits vert clair étoilés et fermes, liane souple.</p><h3>Propriétés et usages</h3><p>Le fruit préparé guérit en jeu même les blessures traumatiques et restaure <strong>3 à 300 points de vie</strong>.</p><p><strong>Précautions :</strong> Les chutes lors de la cueillette dans les hauts conifères sont un risque particulièrement important.</p><p><strong>Prix :</strong> 100 po/dose</p><p><strong>Difficulté de recherche :</strong> Absurde</p><p><strong>Type :</strong> Remède général</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -53,15 +74,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Winclamit (Garde-Sang / Bloodkeep)",
+      "name": "Winclamit (Garde-Sang)",
       "system": {
-        "notes": "<p>Les herboristes recherchent cette ressource dans les forêts de conifères, principalement en climat froid. Sa présence est documentée dans le nord d’Endor.</p><p>Le fruit de Winclamit, ou Garde-Sang, restaure 3 à 300 points de vie. Cette fourchette extraordinaire correspond à un remède presque légendaire : sa recherche est d&#x27;une difficulté extrême, même dans le milieu approprié. Des utilisations répétées peuvent en outre provoquer une accoutumance. Son pouvoir considérable doit rester associé à cette rareté.</p>"
+        "notes": "<h3>Description botanique</h3><p>Liane s'enroulant autour des branches les plus hautes des épicéas adultes. Déroulée, elle atteint quatre mètres cinquante de longueur mais ne porte jamais plus de cinq fruits en étoile de couleur vert clair, de la taille d'un œil humain.</p><p><strong>Noms savants et autres noms :</strong> S. Calengil ; Q. Laicelen ; Bloodkeep</p><h3>Habitat et recherche</h3><p>Forêts de conifères d'altitude, sous la limite supérieure des arbres, dans les hautes branches des épicéas.</p><h3>Caractéristiques sensorielles</h3><p>Fruits vert clair étoilés et fermes, liane souple.</p><h3>Propriétés et usages</h3><p>Le fruit préparé guérit en jeu même les blessures traumatiques et restaure <strong>3 à 300 points de vie</strong>.</p><p><strong>Précautions :</strong> Les chutes lors de la cueillette dans les hauts conifères sont un risque particulièrement important.</p><p><strong>Prix :</strong> 100 po/dose</p><p><strong>Difficulté de recherche :</strong> Absurde</p><p><strong>Type :</strong> Remède général</p>"
       }
     },
     "en": {
       "name": "Winclamit (Bloodkeep)",
       "system": {
-        "notes": "<p>This fruit is found chiefly in cold climates, especially in coniferous forests, and is best known in northern Endor. Even in suitable terrain, it remains of legendary rarity.</p><p>Winclamit fruit, also known as Bloodkeep, restores 3–300 concussion hits. Such an extraordinary range marks an almost legendary remedy: it is exceptionally difficult to find even in suitable terrain. Repeated administration can also lead to habituation. Its remarkable power must always be weighed against its rarity.</p>"
+        "notes": "<h3>Botanical description</h3><p>A vine twining round the higher branches of mature spruce trees. Uncoiled it reaches fifteen feet but never bears more than five light-green star-shaped fruits the size of an eyeball.</p><p><strong>Learned and other names:</strong> S. Calengil ; Q. Laicelen ; Bloodkeep</p><h3>Habitat and gathering</h3><p>High-elevation conifer forests below the treeline, in the upper branches of spruce trees.</p><h3>Sensory characteristics</h3><p>Firm light-green star-shaped fruits and supple vine.</p><h3>Properties and uses</h3><p>The prepared fruit heals even traumatic wounds in game, restoring 3<strong>–300</strong> hits.</p><p><strong>Warnings:</strong> Falls while gathering from tall conifers are a considerable hazard.</p><p><strong>Price:</strong> 100 gp/dose</p><p><strong>Finding difficulty:</strong> Absurd</p><p><strong>Type:</strong> General Purpose</p>"
       }
     }
   },

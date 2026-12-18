@@ -1,0 +1,103 @@
+{
+  "key": "herb-witchs-pie",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "poison-musculaires",
+  "document": {
+    "name": "Tourte-de-Sorcière",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-witchs-pie",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 1,
+        "utilityGroups": [
+          "Musculaires"
+        ],
+        "sourceVariants": [],
+        "source": "Hands of the Healer, p. 145",
+        "sourceCode": "",
+        "sourceCost": "3 gp/dose",
+        "sourceCategory": "Musculaires",
+        "poisonType": "Musculaire",
+        "climateCode": "",
+        "localeCode": "U",
+        "regionCode": "",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "145",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "145",
+          "names": {
+            "fr": "S. Orchtharas ; Q. Orcohamna",
+            "en": "S. Orchtharas ; Q. Orcohamna"
+          },
+          "type": {
+            "fr": "Poison",
+            "en": "Poison"
+          },
+          "originalReferences": "Mount Gundabad",
+          "cost": {
+            "fr": "3 po/dose",
+            "en": "3 gp/dose"
+          },
+          "findDifficulty": "Hard"
+        },
+        "sourceName": "Witch’s Pie"
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "season": "",
+      "effects": [],
+      "table": "",
+      "level": 4,
+      "cost": "3gp",
+      "findDifficulty": "Hard",
+      "form": "Mushroom",
+      "prep": "ingest",
+      "biome": "U",
+      "addictionFactor": 0,
+      "notes": "<h3>Description botanique</h3><p>Grand champignon brunâtre généralement solitaire, au chapeau de quarante-cinq centimètres de diamètre et au pied court de quinze. Ses lamelles blanches ont un aspect duveteux.</p><p><strong>Noms savants et autres noms :</strong> S. Orchtharas ; Q. Orcohamna</p><h3>Habitat et recherche</h3><p>Cavités et salles souterraines.</p><h3>Caractéristiques sensorielles</h3><p>Chair de goût agréable selon le supplément ; lamelles blanches et duveteuses.</p><h3>Propriétés et usages</h3><p>Poison paralysant fictif de niveau 4 prenant effet une heure après consommation. Il disparaît au bout de douze heures.</p><p><strong>Précautions :</strong> Aucun antidote connu.</p><p><strong>Prix :</strong> 3 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Poison</p>"
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Tourte-de-Sorcière",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Grand champignon brunâtre généralement solitaire, au chapeau de quarante-cinq centimètres de diamètre et au pied court de quinze. Ses lamelles blanches ont un aspect duveteux.</p><p><strong>Noms savants et autres noms :</strong> S. Orchtharas ; Q. Orcohamna</p><h3>Habitat et recherche</h3><p>Cavités et salles souterraines.</p><h3>Caractéristiques sensorielles</h3><p>Chair de goût agréable selon le supplément ; lamelles blanches et duveteuses.</p><h3>Propriétés et usages</h3><p>Poison paralysant fictif de niveau 4 prenant effet une heure après consommation. Il disparaît au bout de douze heures.</p><p><strong>Précautions :</strong> Aucun antidote connu.</p><p><strong>Prix :</strong> 3 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Poison</p>"
+      }
+    },
+    "en": {
+      "name": "Witch’s Pie",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A large usually solitary brownish mushroom with an eighteen-inch cap and a short six-inch stalk. Its white gills have a feathery appearance.</p><p><strong>Learned and other names:</strong> S. Orchtharas ; Q. Orcohamna</p><h3>Habitat and gathering</h3><p>Underground cavities and chambers.</p><h3>Sensory characteristics</h3><p>Pleasant-tasting flesh according to the supplement; white feathery gills.</p><h3>Properties and uses</h3><p>Fictional level 4 paralytic poison taking effect one hour after ingestion. It wears off in twelve hours.</p><p><strong>Warnings:</strong> No known antidote.</p><p><strong>Price:</strong> 3 gp/dose</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Poison</p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Poisons",
+      "Musculaires"
+    ],
+    "en": [
+      "Poisons",
+      "Muscle"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "poisons",
+    "poison-musculaires"
+  ]
+}

@@ -1,5 +1,13 @@
 # MERP-ui — Changelog
 
+## 2.2.4 — Bilingual Herbs & Substances
+
+- Complete the bilingual botanical catalogue with 334 entries, including 295 documented against *Hands of the Healer* and 39 retained from the existing catalogue.
+- Standardise botanical descriptions, habitat and search guidance, sensory characteristics, and game properties in English and French.
+- Remove visible bibliographic notes from all herb entries while retaining provenance in source metadata.
+- Preserve existing stable Item identities; rebuild the compendium from canonical JSON sources and validate the native Foundry pack in CI.
+- See the [complete bilingual release notes](https://github.com/Blackbiji/merp-ui/releases/tag/v2.2.4).
+
 ## 2.2.3 — Bilingual coin compendium and Foundry V14 startup maintenance
 
 - Localize the six MERP coin Items, including their descriptions, on startup and content-language changes. Preserve canonical IDs, stack types, exchange rates, weights, quantities, images and custom edits.

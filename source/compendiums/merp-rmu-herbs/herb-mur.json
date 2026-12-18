@@ -14,20 +14,52 @@
       "merp-ui": {
         "key": "herb-mur",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "s-S-7-S",
-        "sourceCost": "80gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 124",
+        "sourceCode": "",
+        "sourceCost": "80 gp/dose",
         "sourceCategory": "Préservation & Survie",
         "utilityGroups": [
           "Préservation & Survie"
         ],
         "poisonType": null,
-        "climateCode": "s",
-        "localeCode": "S",
-        "regionCode": "S",
+        "climateCode": "",
+        "localeCode": "X",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Mur"
+        "sourceName": "Mur",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "124",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "124",
+          "names": {
+            "fr": "S. Nestadrif ; Q. Nestalerima",
+            "en": "S. Nestadrif ; Q. Nestalerima"
+          },
+          "type": {
+            "fr": "Préservation de la vie",
+            "en": "Life Preservation"
+          },
+          "originalReferences": "Greater Harad",
+          "cost": {
+            "fr": "80 po/dose",
+            "en": "80 gp/dose"
+          },
+          "findDifficulty": "Extremely Hard"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Greater Harad",
+            "Référence botanique : Hands of the Healer, p. 124."
+          ],
+          "en": [
+            "Original references: Greater Harad",
+            "Botanical reference: Hands of the Healer, p. 124."
+          ]
+        }
       }
     },
     "system": {
@@ -37,13 +69,13 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "S",
+      "biome": "X",
       "findDifficulty": "Extremely Hard",
       "form": "Resin",
-      "prep": "apply",
+      "prep": "brew",
       "season": "",
       "cost": "80gp",
-      "notes": "<p>Le <strong>Mur</strong> est une résine provenant des prairies rases des régions semi-arides du sud d’Endor. On ne la trouve qu’avec une extrême difficulté, même dans les étendues herbeuses qui constituent son habitat.</p><p>La résine est <strong>appliquée directement sur le corps d’une personne mourante</strong>, par friction. Cette application peut <strong>empêcher la mort pendant plusieurs heures</strong>, offrant un délai pour apporter des soins. Aucun facteur d’accoutumance n’est indiqué pour le Mur.</p>",
+      "notes": "<h3>Description botanique</h3><p>Arbuste bas d'environ soixante centimètres, parent des arbres à résine odorante. L'écorce gris-brun est parcourue de rayures verticales blanches ; les fruits rouges apparaissent au printemps.</p><p><strong>Noms savants et autres noms :</strong> S. Nestadrif ; Q. Nestalerima</p><h3>Habitat et recherche</h3><p>Dans les savanes herbeuses du Sîrayn, au milieu des broussailles dispersées.</p><h3>Caractéristiques sensorielles</h3><p>Résine aromatique rappelant la myrrhe, écorce rayée très reconnaissable.</p><h3>Propriétés et usages</h3><p>Un procédé connu de rares guérisseurs permet de tirer de la résine une infusion de Préservation de la vie (Lifekeeping). Elle ne garde sa puissance que quelques heures après sa préparation.</p><p><strong>Prix :</strong> 80 po/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Préservation de la vie</p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -54,13 +86,13 @@
     "fr": {
       "name": "Mur",
       "system": {
-        "notes": "<p>Le <strong>Mur</strong> est une résine provenant des prairies rases des régions semi-arides du sud d’Endor. On ne la trouve qu’avec une extrême difficulté, même dans les étendues herbeuses qui constituent son habitat.</p><p>La résine est <strong>appliquée directement sur le corps d’une personne mourante</strong>, par friction. Cette application peut <strong>empêcher la mort pendant plusieurs heures</strong>, offrant un délai pour apporter des soins. Aucun facteur d’accoutumance n’est indiqué pour le Mur.</p>"
+        "notes": "<h3>Description botanique</h3><p>Arbuste bas d'environ soixante centimètres, parent des arbres à résine odorante. L'écorce gris-brun est parcourue de rayures verticales blanches ; les fruits rouges apparaissent au printemps.</p><p><strong>Noms savants et autres noms :</strong> S. Nestadrif ; Q. Nestalerima</p><h3>Habitat et recherche</h3><p>Dans les savanes herbeuses du Sîrayn, au milieu des broussailles dispersées.</p><h3>Caractéristiques sensorielles</h3><p>Résine aromatique rappelant la myrrhe, écorce rayée très reconnaissable.</p><h3>Propriétés et usages</h3><p>Un procédé connu de rares guérisseurs permet de tirer de la résine une infusion de Préservation de la vie (Lifekeeping). Elle ne garde sa puissance que quelques heures après sa préparation.</p><p><strong>Prix :</strong> 80 po/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Préservation de la vie</p>"
       }
     },
     "en": {
       "name": "Mur",
       "system": {
-        "notes": "<p><strong>Mur</strong> is a resin found in the short-grass plains of semi-arid southern Endor. It is extremely difficult to locate, even in the open grasslands where it occurs.</p><p>The resin is <strong>rubbed directly onto the body of a dying person</strong>. This application can <strong>prevent death for several hours</strong>, allowing time for treatment. No addiction factor is recorded for Mur.</p>"
+        "notes": "<h3>Botanical description</h3><p>A low shrub about two feet high, akin to aromatic resin trees. Its grey-brown bark is marked with vertical white stripes; red berries appear in spring.</p><p><strong>Learned and other names:</strong> S. Nestadrif ; Q. Nestalerima</p><h3>Habitat and gathering</h3><p>The grasslands of Sîrayn, amongst scattered scrub.</p><h3>Sensory characteristics</h3><p>Aromatic resin reminiscent of myrrh, with distinctive striped bark.</p><h3>Properties and uses</h3><p>A process known to few healers yields a Lifekeeping infusion from the resin. It retains its potency for only a few hours after preparation.</p><p><strong>Price:</strong> 80 gp/dose</p><p><strong>Finding difficulty:</strong> Extremely Hard</p><p><strong>Type:</strong> Life Preservation</p>"
       }
     }
   },

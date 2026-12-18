@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "remedes-antidotes",
   "document": {
-    "name": "Argsbargies (Cashdir)",
+    "name": "Cashdir (Argsbargies)",
     "type": "herb",
     "img": "icons/commodities/flowers/flower-green.webp",
     "effects": [],
@@ -14,20 +14,52 @@
       "merp-ui": {
         "key": "herb-argsbargies-cashdir",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "a-Z-5-U",
-        "sourceCost": "38gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 94",
+        "sourceCode": "",
+        "sourceCost": "54 gp/dose",
         "sourceCategory": "Remèdes & Antidotes",
         "utilityGroups": [
           "Remèdes & Antidotes"
         ],
         "poisonType": null,
-        "climateCode": "a",
+        "climateCode": "",
         "localeCode": "Z",
-        "regionCode": "U",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Argsbargies (Cashdir)"
+        "sourceName": "Cashdir",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "94",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "94",
+          "names": {
+            "fr": "S. Malben ; Q. Hendemalin ; Argsbargies",
+            "en": "S. Malben ; Q. Hendemalin ; Argsbargies"
+          },
+          "type": {
+            "fr": "Drogue et antidote",
+            "en": "Drug"
+          },
+          "originalReferences": "Greater Harad",
+          "cost": {
+            "fr": "54 po/dose",
+            "en": "54 gp/dose"
+          },
+          "findDifficulty": "Hard"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Greater Harad",
+            "Référence botanique : Hands of the Healer, p. 94."
+          ],
+          "en": [
+            "Original references: Greater Harad",
+            "Botanical reference: Hands of the Healer, p. 94."
+          ]
+        }
       }
     },
     "system": {
@@ -42,9 +74,9 @@
       "form": "Flower",
       "prep": "ingest",
       "season": "",
-      "cost": "38gp",
-      "notes": "<p>L’Argsbargies, également appelée Cashdir, est une fleur des régions arides et des déserts d’Endor. Sa présence est signalée dans plusieurs parties du continent, mais sa récolte demeure difficile, même sur les terrains qui lui conviennent.</p><p>La fleur se consomme directement. Elle constitue un <strong>antidote de niveau 4 contre les poisons musculaires</strong>. Ses propriétés concernent cette famille de toxines ; aucune action contre les autres catégories de poison n’est indiquée. Des utilisations répétées présentent un risque d’accoutumance.</p>",
-      "addictionFactor": 7,
+      "cost": "54gp",
+      "notes": "<h3>Description botanique</h3><p>Petite fleur blanche du désert, aux feuilles pointues recourbées vers la corolle. Elle ne s'ouvre que de nuit après une forte pluie à la fin du printemps.</p><p><strong>Noms savants et autres noms :</strong> S. Malben ; Q. Hendemalin ; Argsbargies</p><h3>Habitat et recherche</h3><p>Dans le Kirmlesra, sur les sols désertiques après les pluies de fin de printemps.</p><h3>Caractéristiques sensorielles</h3><p>La consommation entraîne de légers picotements et une douce euphorie.</p><h3>Propriétés et usages</h3><p>La fleur crue neutralise les poisons musculaires de niveau 4 ou inférieur. Cueillie en pleine floraison nocturne, elle conserve ses vertus pendant vingt-quatre heures si elle reste dans l'obscurité.</p><p><strong>Précautions :</strong> Plus de quatre utilisations en une semaine ou dix par mois entraînent habituellement une dépendance, avec léthargie et jaunissement des yeux. Le sevrage provoque tremblements des mains et soif constante durant une semaine.</p><p><strong>Prix :</strong> 54 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Drogue et antidote</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -52,15 +84,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Argsbargies (Cashdir)",
+      "name": "Cashdir (Argsbargies)",
       "system": {
-        "notes": "<p>L’Argsbargies, également appelée Cashdir, est une fleur des régions arides et des déserts d’Endor. Sa présence est signalée dans plusieurs parties du continent, mais sa récolte demeure difficile, même sur les terrains qui lui conviennent.</p><p>La fleur se consomme directement. Elle constitue un <strong>antidote de niveau 4 contre les poisons musculaires</strong>. Ses propriétés concernent cette famille de toxines ; aucune action contre les autres catégories de poison n’est indiquée. Des utilisations répétées présentent un risque d’accoutumance.</p>"
+        "notes": "<h3>Description botanique</h3><p>Petite fleur blanche du désert, aux feuilles pointues recourbées vers la corolle. Elle ne s'ouvre que de nuit après une forte pluie à la fin du printemps.</p><p><strong>Noms savants et autres noms :</strong> S. Malben ; Q. Hendemalin ; Argsbargies</p><h3>Habitat et recherche</h3><p>Dans le Kirmlesra, sur les sols désertiques après les pluies de fin de printemps.</p><h3>Caractéristiques sensorielles</h3><p>La consommation entraîne de légers picotements et une douce euphorie.</p><h3>Propriétés et usages</h3><p>La fleur crue neutralise les poisons musculaires de niveau 4 ou inférieur. Cueillie en pleine floraison nocturne, elle conserve ses vertus pendant vingt-quatre heures si elle reste dans l'obscurité.</p><p><strong>Précautions :</strong> Plus de quatre utilisations en une semaine ou dix par mois entraînent habituellement une dépendance, avec léthargie et jaunissement des yeux. Le sevrage provoque tremblements des mains et soif constante durant une semaine.</p><p><strong>Prix :</strong> 54 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Drogue et antidote</p>"
       }
     },
     "en": {
-      "name": "Argsbargies (Cashdir)",
+      "name": "Cashdir (Argsbargies)",
       "system": {
-        "notes": "<p>Argsbargies, also called Cashdir, is a flower of Endor’s arid lands and deserts. It is reported across the continent, but remains hard to gather even in terrain suited to its growth.</p><p>The flower is swallowed directly. It serves as a <strong>level 4 antidote to muscle poisons</strong>. Its stated action is limited to this class of toxins; no effect against other poison types is recorded. Repeated use carries a risk of habituation.</p>"
+        "notes": "<h3>Botanical description</h3><p>A small white desert flower with pointed leaves curving towards the bloom. It opens only at night after heavy late-spring rain.</p><p><strong>Learned and other names:</strong> S. Malben ; Q. Hendemalin ; Argsbargies</p><h3>Habitat and gathering</h3><p>In Kirmlesra, on desert soil after late-spring rain.</p><h3>Sensory characteristics</h3><p>Consumption produces slight tingling and mild euphoria.</p><h3>Properties and uses</h3><p>The raw flower counteracts muscle poisons of level 4 or lower. Gathered in bloom at night, it keeps its potency for twenty-four hours in darkness.</p><p><strong>Warnings:</strong> More than four uses in a week or ten in a month generally cause addiction, with lethargy and yellowed eye whites. Withdrawal causes shaking hands and constant thirst for one week.</p><p><strong>Price:</strong> 54 gp/dose</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Drug</p>"
       }
     }
   },

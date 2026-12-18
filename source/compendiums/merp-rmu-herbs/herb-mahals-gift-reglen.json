@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "soins",
   "document": {
-    "name": "Don-de-Mahal (Mahal’s Gift / Reglen)",
+    "name": "Don-de-Mahal (Mahal’s Gift)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,21 +14,53 @@
       "merp-ui": {
         "key": "herb-mahals-gift-reglen",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "t-M-3-U",
-        "sourceCost": "75gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 120",
+        "sourceCode": "",
+        "sourceCost": "75 gp/dose",
         "sourceCategory": "Soins",
         "utilityGroups": [
           "Soins",
           "Récupération"
         ],
         "poisonType": null,
-        "climateCode": "t",
+        "climateCode": "",
         "localeCode": "M",
-        "regionCode": "U",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Mahal’s Gift (Reglen)"
+        "sourceName": "Mahal’s Gift",
+        "handsOfTheHealer": {
+          "pages": "120",
+          "names": {
+            "fr": "S. Aulan ; Q. Auléanna",
+            "en": "S. Aulan; Q. Auléanna"
+          },
+          "type": {
+            "fr": "Récupération des points de vie",
+            "en": "Concussion relief"
+          },
+          "originalReferences": "Moria",
+          "cost": {
+            "fr": "75 po/dose",
+            "en": "75 gp/dose"
+          },
+          "findDifficulty": "Medium"
+        },
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "120",
+          "editorialEnrichment": true
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Moria",
+            "Référence botanique : Hands of the Healer, p. 120."
+          ],
+          "en": [
+            "Original references : Moria",
+            "Botanical reference: Hands of the Healer, p. 120."
+          ]
+        }
       }
     },
     "system": {
@@ -39,13 +71,13 @@
       "weightUnit": "oz",
       "equipped": "carried",
       "biome": "M",
-      "findDifficulty": "Light",
+      "findDifficulty": "Medium",
       "form": "Moss",
       "prep": "brew",
       "season": "",
       "cost": "75gp",
-      "notes": "<p>La récolte est attestée dans les montagnes, en climat tempéré frais. Cette ressource est connue dans plusieurs régions d’Endor.</p><p>La mousse connue sous le nom de Don-de-Mahal est employée en décoction. Une dose du remède restaure environ 50 points de vie, valeur remarquable pour un soin administré sous forme de boisson. Malgré une recherche relativement accessible dans les montagnes convenables, le remède reste précieux, et des administrations répétées peuvent entraîner une accoutumance.</p>",
-      "addictionFactor": 7,
+      "notes": "<h3>Description botanique</h3><p>Petite mousse bleu argenté formant des touffes souples.</p><p><strong>Noms savants et autres noms :</strong> S. Aulan ; Q. Auléanna</p><h3>Habitat et recherche</h3><p>Dans les montagnes, sur les pierres fraîches et au pied des rochers ombragés.</p><h3>Caractéristiques sensorielles</h3><p>Une senteur discrète de terre fraîche et de roche humide.</p><h3>Propriétés et usages</h3><p>Cette mousse bleu argenté préparée en tisane restaure <strong>50 points de vie</strong>.</p><p><strong>Prix :</strong> 75 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Récupération des points de vie</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -53,15 +85,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Don-de-Mahal (Mahal’s Gift / Reglen)",
+      "name": "Don-de-Mahal (Mahal’s Gift)",
       "system": {
-        "notes": "<p>La récolte est attestée dans les montagnes, en climat tempéré frais. Cette ressource est connue dans plusieurs régions d’Endor.</p><p>La mousse connue sous le nom de Don-de-Mahal est employée en décoction. Une dose du remède restaure environ 50 points de vie, valeur remarquable pour un soin administré sous forme de boisson. Malgré une recherche relativement accessible dans les montagnes convenables, le remède reste précieux, et des administrations répétées peuvent entraîner une accoutumance.</p>"
+        "notes": "<h3>Description botanique</h3><p>Petite mousse bleu argenté formant des touffes souples.</p><p><strong>Noms savants et autres noms :</strong> S. Aulan ; Q. Auléanna</p><h3>Habitat et recherche</h3><p>Dans les montagnes, sur les pierres fraîches et au pied des rochers ombragés.</p><h3>Caractéristiques sensorielles</h3><p>Une senteur discrète de terre fraîche et de roche humide.</p><h3>Propriétés et usages</h3><p>Cette mousse bleu argenté préparée en tisane restaure <strong>50 points de vie</strong>.</p><p><strong>Prix :</strong> 75 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Récupération des points de vie</p>"
       }
     },
     "en": {
-      "name": "Mahal’s Gift (Reglen)",
+      "name": "Mahal’s Gift",
       "system": {
-        "notes": "<p>This moss is found chiefly in cool temperate climates, especially in mountains, and is best known throughout Endor. Even in suitable terrain, it remains fairly easy to find.</p><p>The moss called Mahal&#x27;s Gift is brewed into a decoction. One dose restores about 50 concussion hits, a remarkable amount for a medicinal drink. Even though the moss may be fairly accessible in suitable mountains, the prepared remedy remains valuable, and repeated administration can lead to habituation.</p>"
+        "notes": "<h3>Botanical description</h3><p>A small silvery-blue moss forming soft tufts.</p><p><strong>Learned and other names :</strong> S. Aulan; Q. Auléanna</p><h3>Habitat and gathering</h3><p>In the mountains, on cool stone and at the foot of shaded rocks.</p><h3>Sensory characteristics</h3><p>A faint scent of fresh earth and damp stone.</p><h3>Properties and uses</h3><p>This silvery-blue moss brewed into tea restores <strong>50 hits</strong>.</p><p><strong>Price :</strong> 75 gp/dose</p><p><strong>Finding difficulty :</strong> Medium</p><p><strong>Type :</strong> Concussion relief</p>"
       }
     }
   },

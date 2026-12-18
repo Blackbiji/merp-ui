@@ -1,0 +1,113 @@
+{
+  "key": "herb-camadarch",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "poison-conversion",
+  "document": {
+    "name": "Camadarch",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-camadarch",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 2,
+        "utilityGroups": [
+          "Conversion"
+        ],
+        "sourceVariants": [],
+        "source": "Hands of the Healer, p. 93",
+        "sourceCode": "",
+        "sourceCost": "33 gp/dose",
+        "sourceCategory": "Conversion",
+        "poisonType": "Conversion",
+        "climateCode": "",
+        "localeCode": "U",
+        "regionCode": "",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "93",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "93",
+          "names": {
+            "fr": "S. Fladluin ; Q. Faltaluin",
+            "en": "S. Fladluin ; Q. Faltaluin"
+          },
+          "type": {
+            "fr": "Poison",
+            "en": "Poison"
+          },
+          "originalReferences": "Arnor",
+          "cost": {
+            "fr": "33 po/dose",
+            "en": "33 gp/dose"
+          },
+          "findDifficulty": "Hard"
+        },
+        "sourceName": "Camadarch",
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Arnor",
+            "Référence botanique : Hands of the Healer, p. 93."
+          ],
+          "en": [
+            "Original references: Arnor",
+            "Botanical reference: Hands of the Healer, p. 93."
+          ]
+        }
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "season": "",
+      "effects": [],
+      "table": "",
+      "level": 6,
+      "cost": "33gp",
+      "findDifficulty": "Hard",
+      "form": "Mushroom",
+      "prep": "liquid",
+      "biome": "U",
+      "addictionFactor": 0,
+      "notes": "<h3>Description botanique</h3><p>Petit champignon d'environ 2,5 cm de haut au chapeau étroit, marqué d'un motif noir en étoile.</p><p><strong>Noms savants et autres noms :</strong> S. Fladluin ; Q. Faltaluin</p><h3>Habitat et recherche</h3><p>Dans les grottes des reliefs de l'Eriador oriental et les Profondeurs souterraines.</p><h3>Caractéristiques sensorielles</h3><p>Le dessin noir constitue son principal caractère distinctif.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 6. Il colore progressivement la peau en bleu pendant 24 heures ; ensuite, un JR distinct est requis pour chaque partie externe, qui se détache en <strong>1 à 10 heures</strong> en cas d'échec. Une autre forme du même poison inflige 1 à 2 critiques de chaleur E au premier round, C au troisième et A au cinquième.</p><p><strong>Précautions :</strong> La préparation est dangereuse même pour l'empoisonneur.</p><p><strong>Prix :</strong> 33 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Poison</p>"
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Camadarch",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Petit champignon d'environ 2,5 cm de haut au chapeau étroit, marqué d'un motif noir en étoile.</p><p><strong>Noms savants et autres noms :</strong> S. Fladluin ; Q. Faltaluin</p><h3>Habitat et recherche</h3><p>Dans les grottes des reliefs de l'Eriador oriental et les Profondeurs souterraines.</p><h3>Caractéristiques sensorielles</h3><p>Le dessin noir constitue son principal caractère distinctif.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 6. Il colore progressivement la peau en bleu pendant 24 heures ; ensuite, un JR distinct est requis pour chaque partie externe, qui se détache en <strong>1 à 10 heures</strong> en cas d'échec. Une autre forme du même poison inflige 1 à 2 critiques de chaleur E au premier round, C au troisième et A au cinquième.</p><p><strong>Précautions :</strong> La préparation est dangereuse même pour l'empoisonneur.</p><p><strong>Prix :</strong> 33 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Poison</p>"
+      }
+    },
+    "en": {
+      "name": "Camadarch",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A tiny mushroom about an inch tall, with a narrow cap carrying a black star-shaped pigment pattern.</p><p><strong>Learned and other names:</strong> S. Fladluin ; Q. Faltaluin</p><h3>Habitat and gathering</h3><p>Caves in the fells of eastern Eriador and the Underdeeps.</p><h3>Sensory characteristics</h3><p>The black star pattern is its main identifying feature.</p><h3>Properties and uses</h3><p>Fictional level 6 poison. It turns skin blue over 24 hours; thereafter each external feature requires a separate RR or rots off over 1<strong>–10</strong> hours. Another form inflicts 1<strong>–2</strong> E heat criticals on round one, C on round three and A on round five.</p><p><strong>Warnings:</strong> Preparation is dangerous even for the poisoner.</p><p><strong>Price:</strong> 33 gp/dose</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Poison</p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Poisons",
+      "Conversion"
+    ],
+    "en": [
+      "Poisons",
+      "Conversion"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "poisons",
+    "poison-conversion"
+  ]
+}

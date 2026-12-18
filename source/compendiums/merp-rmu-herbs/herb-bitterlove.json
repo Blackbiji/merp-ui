@@ -1,0 +1,110 @@
+{
+  "key": "herb-bitterlove",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "renforts-alterations",
+  "document": {
+    "name": "Amour-Amer (Bitterlove / Elfblind)",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-bitterlove",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 89",
+        "sourceCode": "",
+        "sourceCost": "9 sp/dose",
+        "sourceCategory": "Renforts & Altérations",
+        "utilityGroups": [
+          "Renforts & Altérations"
+        ],
+        "poisonType": null,
+        "climateCode": "",
+        "localeCode": "S",
+        "regionCode": "",
+        "sourceVariants": [],
+        "sourceName": "Bitterlove (Elfblind)",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "89",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "89",
+          "names": {
+            "fr": "S. Dolgened ; Q. Nullacenié ; Elfblind",
+            "en": "S. Dolgened ; Q. Nullacenié ; Elfblind"
+          },
+          "type": {
+            "fr": "Altération sensorielle",
+            "en": "Sensory enhancement"
+          },
+          "originalReferences": "Hands of the Healer",
+          "cost": {
+            "fr": "9 pa/dose",
+            "en": "9 sp/dose"
+          },
+          "findDifficulty": "Light"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Hands of the Healer",
+            "Référence botanique : Hands of the Healer, p. 89."
+          ],
+          "en": [
+            "Original references : Hands of the Healer",
+            "Botanical reference: Hands of the Healer, p. 89."
+          ]
+        }
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "biome": "S",
+      "findDifficulty": "Light",
+      "form": "Leaf",
+      "prep": "inhale",
+      "season": "",
+      "cost": "9sp",
+      "notes": "<h3>Description botanique</h3><p>Trèfle rampant toujours pourvu de quatre folioles, formant de touffus tapis de petites fleurs roses.</p><p><strong>Noms savants et autres noms :</strong> S. Dolgened ; Q. Nullacenié ; Elfblind</p><h3>Habitat et recherche</h3><p>Dans les prairies tempérées et les prés ouverts, au sein des tapis d’herbes basses.</p><h3>Caractéristiques sensorielles</h3><p>Les vapeurs laissent en bouche une amertume extrême. La végétation forme un coussin souple.</p><h3>Propriétés et usages</h3><p>Les vapeurs des feuilles fraîches confèrent aux Hommes et aux Elfes une vision dans l’obscurité comparable à celle des Nains pendant une journée entière. La moindre inhalation suffit.</p><p><strong>Autres usages :</strong> Les tapis de cette herbe constituent une couche confortable pour la nuit.</p><p><strong>Précautions :</strong> Sur les Nains, l’effet est inverse : leur vue se dégrade.</p><p><strong>Prix :</strong> 9 pa/dose</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Altération sensorielle</p>",
+      "addictionFactor": 0,
+      "effects": [],
+      "table": "",
+      "level": 0
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Amour-Amer (Bitterlove / Elfblind)",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Trèfle rampant toujours pourvu de quatre folioles, formant de touffus tapis de petites fleurs roses.</p><p><strong>Noms savants et autres noms :</strong> S. Dolgened ; Q. Nullacenié ; Elfblind</p><h3>Habitat et recherche</h3><p>Dans les prairies tempérées et les prés ouverts, au sein des tapis d’herbes basses.</p><h3>Caractéristiques sensorielles</h3><p>Les vapeurs laissent en bouche une amertume extrême. La végétation forme un coussin souple.</p><h3>Propriétés et usages</h3><p>Les vapeurs des feuilles fraîches confèrent aux Hommes et aux Elfes une vision dans l’obscurité comparable à celle des Nains pendant une journée entière. La moindre inhalation suffit.</p><p><strong>Autres usages :</strong> Les tapis de cette herbe constituent une couche confortable pour la nuit.</p><p><strong>Précautions :</strong> Sur les Nains, l’effet est inverse : leur vue se dégrade.</p><p><strong>Prix :</strong> 9 pa/dose</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Altération sensorielle</p>"
+      }
+    },
+    "en": {
+      "name": "Bitterlove (Elfblind)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A creeping clover always bearing four leaflets, with dense clusters of small pink flowers.</p><p><strong>Learned and other names :</strong> S. Dolgened ; Q. Nullacenié ; Elfblind</p><h3>Habitat and gathering</h3><p>In temperate meadows and open pasture, amid low-growing mats of vegetation.</p><h3>Sensory characteristics</h3><p>The vapour leaves an extremely bitter taste; the vegetation forms a soft cushion.</p><h3>Properties and uses</h3><p>Vapour from fresh leaves allows Men and Elves to see in darkness as well as Dwarves for a full day. Even a slight inhalation suffices.</p><p><strong>Other uses :</strong> Mats of the herb make a comfortable bed for the night.</p><p><strong>Warnings :</strong> In Dwarves, the effect is reversed: their vision deteriorates.</p><p><strong>Price :</strong> 9 sp/dose</p><p><strong>Finding difficulty :</strong> Light</p><p><strong>Type :</strong> Sensory enhancement</p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Renforts & Altérations"
+    ],
+    "en": [
+      "Enhancements & Alterations"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "renforts-alterations"
+  ]
+}

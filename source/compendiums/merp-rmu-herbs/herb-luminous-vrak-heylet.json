@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "soins",
   "document": {
-    "name": "Vrak Lumineux (Luminous Vrak / Heylet)",
+    "name": "Vrak Lumineux (Helyt)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,21 +14,52 @@
       "merp-ui": {
         "key": "herb-luminous-vrak-heylet",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "t-U-4-U",
-        "sourceCost": "21gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 119",
+        "sourceCode": "",
+        "sourceCost": "21 gp/dose",
         "sourceCategory": "Soins",
         "utilityGroups": [
-          "Soins",
-          "Hémorragies & circulation"
+          "Soins"
         ],
         "poisonType": null,
-        "climateCode": "t",
+        "climateCode": "",
         "localeCode": "U",
-        "regionCode": "U",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Luminous Vrak (Heylet)"
+        "sourceName": "Luminous Vrak",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "119",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "119",
+          "names": {
+            "fr": "S. Culual ; Q. Culuinacalé ; Helyt",
+            "en": "S. Culual ; Q. Culuinacalé ; Helyt"
+          },
+          "type": {
+            "fr": "Soins circulatoires",
+            "en": "Circulatory Relief"
+          },
+          "originalReferences": "Mount Gundabad",
+          "cost": {
+            "fr": "21 po/dose",
+            "en": "21 gp/dose"
+          },
+          "findDifficulty": "Medium"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Mount Gundabad",
+            "Référence botanique : Hands of the Healer, p. 119."
+          ],
+          "en": [
+            "Original references: Mount Gundabad",
+            "Botanical reference: Hands of the Healer, p. 119."
+          ]
+        }
       }
     },
     "system": {
@@ -44,8 +75,8 @@
       "prep": "apply",
       "season": "",
       "cost": "21gp",
-      "notes": "<p>Les herboristes recherchent cette ressource dans les milieux souterrains, principalement en climat tempéré frais. Sa présence est documentée dans plusieurs régions d’Endor.</p><p>La matière active du Vrak Lumineux est prélevée sous les lamelles du champignon. Posée sur une plaie, elle réduit progressivement l&#x27;hémorragie jusqu&#x27;à l&#x27;arrêter en quelques minutes. Son action demande donc un peu de temps : elle ne dispense pas le guérisseur de surveiller une blessure qui continue de saigner pendant les premiers instants.</p>",
-      "addictionFactor": 3,
+      "notes": "<h3>Description botanique</h3><p>Champignon brunâtre à chapeau de dix à quinze centimètres et pied deux fois moins haut. Ses lamelles brunes émettent une lumière orange dans l'obscurité totale.</p><p><strong>Noms savants et autres noms :</strong> S. Culual ; Q. Culuinacalé ; Helyt</p><h3>Habitat et recherche</h3><p>Sous terre, dans les cavités obscures du Mont Gundabad et des régions similaires.</p><h3>Caractéristiques sensorielles</h3><p>Lamelles luminescentes d'un orange chaleureux dans le noir.</p><h3>Propriétés et usages</h3><p>Les lamelles préparées en onguent et appliquées sur une plaie arrêtent le saignement en cinq rounds. La lumière solaire détruit leurs propriétés avant transformation ; l'onguent se conserve ensuite plusieurs mois.</p><p><strong>Autres usages :</strong> Les Orques l'emploient fréquemment dans leurs baumes curatifs.</p><p><strong>Prix :</strong> 21 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Soins circulatoires</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -53,15 +84,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Vrak Lumineux (Luminous Vrak / Heylet)",
+      "name": "Vrak Lumineux (Helyt)",
       "system": {
-        "notes": "<p>Les herboristes recherchent cette ressource dans les milieux souterrains, principalement en climat tempéré frais. Sa présence est documentée dans plusieurs régions d’Endor.</p><p>La matière active du Vrak Lumineux est prélevée sous les lamelles du champignon. Posée sur une plaie, elle réduit progressivement l&#x27;hémorragie jusqu&#x27;à l&#x27;arrêter en quelques minutes. Son action demande donc un peu de temps : elle ne dispense pas le guérisseur de surveiller une blessure qui continue de saigner pendant les premiers instants.</p>"
+        "notes": "<h3>Description botanique</h3><p>Champignon brunâtre à chapeau de dix à quinze centimètres et pied deux fois moins haut. Ses lamelles brunes émettent une lumière orange dans l'obscurité totale.</p><p><strong>Noms savants et autres noms :</strong> S. Culual ; Q. Culuinacalé ; Helyt</p><h3>Habitat et recherche</h3><p>Sous terre, dans les cavités obscures du Mont Gundabad et des régions similaires.</p><h3>Caractéristiques sensorielles</h3><p>Lamelles luminescentes d'un orange chaleureux dans le noir.</p><h3>Propriétés et usages</h3><p>Les lamelles préparées en onguent et appliquées sur une plaie arrêtent le saignement en cinq rounds. La lumière solaire détruit leurs propriétés avant transformation ; l'onguent se conserve ensuite plusieurs mois.</p><p><strong>Autres usages :</strong> Les Orques l'emploient fréquemment dans leurs baumes curatifs.</p><p><strong>Prix :</strong> 21 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Soins circulatoires</p>"
       }
     },
     "en": {
-      "name": "Luminous Vrak (Heylet)",
+      "name": "Luminous Vrak (Helyt)",
       "system": {
-        "notes": "<p>This mushroom is found chiefly in cool temperate climates, especially in underground environments, and is best known throughout Endor. Even in suitable terrain, it remains of medium difficulty to find.</p><p>The active substance of Luminous Vrak is taken from beneath the fungus&#x27;s gills. When applied to a wound it gradually reduces bleeding until it stops, over several minutes. The effect is not immediate, so a healer must continue watching a wound that is still bleeding during the first moments of treatment.</p>"
+        "notes": "<h3>Botanical description</h3><p>A brownish mushroom with a four-to-six-inch cap and a stalk half as long. Its brown gills emit orange light in total darkness.</p><p><strong>Learned and other names:</strong> S. Culual ; Q. Culuinacalé ; Helyt</p><h3>Habitat and gathering</h3><p>Underground in dark cavities of Mount Gundabad and similar regions.</p><h3>Sensory characteristics</h3><p>Warm orange luminescent gills in darkness.</p><h3>Properties and uses</h3><p>Gills prepared as a salve and applied to a wound halt bleeding within five rounds. Sunlight destroys their potency before processing; prepared salve keeps several months.</p><p><strong>Other uses:</strong> Orcs frequently use it in healing salves.</p><p><strong>Price:</strong> 21 gp/dose</p><p><strong>Finding difficulty:</strong> Medium</p><p><strong>Type:</strong> Circulatory Relief</p>"
       }
     }
   },

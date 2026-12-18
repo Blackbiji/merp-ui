@@ -29,6 +29,7 @@ const audit=readJSON('dist/leveldb-compaction-report.json');assert.equal(audit.v
 assert.equal(audit.packs.length,12);assert.ok(audit.packs.every(p=>p.logical?.entries>0&&/^[a-f0-9]{64}$/.test(p.logical.sha256??'')&&p.physicalAfter?.ldb>=1&&p.physicalAfter?.manifests===1));
 assert.ok(audit.savedBytes>8000000,'Compendium rebuild saved less than 8 MB; investigate before publication');
 assert.equal(audit.packs.find(p=>p.pack==='merp-rmu-coins')?.logical?.types?.['!items'],6);
+assert.equal(audit.packs.find(p=>p.pack==='merp-rmu-herbs')?.logical?.types?.['!items'], manifest.packs.find(p=>p.name==='merp-rmu-herbs').sources.length);
 const lore=audit.packs.find(p=>p.pack==='merp-ui-lore')?.logical?.types;const creatures=audit.packs.find(p=>p.pack==='merp-ui-creatures')?.logical?.types;
 assert.equal(lore?.['!tables.results'],1055);assert.equal(lore?.['!tables'],2);assert.equal(creatures?.['!folders'],26);assert.equal(creatures?.['!actors'],2);assert.equal(creatures?.['!actors.items'],55);
-console.log(`MERP-ui ${mod.version}: 476 sources, 12 packs (including 6 coin Items) and creature records verified.`);
+console.log(`MERP-ui ${mod.version}: 623 sources, 12 packs (including 6 coin Items) and creature records verified.`);

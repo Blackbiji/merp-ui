@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "remedes-antidotes",
   "document": {
-    "name": "Liane de Fer (Ironbine)",
+    "name": "Ironbine (Sauve-Vie / Lifeblossom)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,20 +14,18 @@
       "merp-ui": {
         "key": "herb-ironbine",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "m-O-3-S",
-        "sourceCost": "3gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 111",
+        "sourceCode": "",
+        "sourceCost": "3 gp/dose",
         "sourceCategory": "Remèdes & Antidotes",
         "utilityGroups": [
-          "Remèdes & Antidotes",
-          "Soins",
-          "Récupération"
+          "Remèdes & Antidotes"
         ],
         "poisonType": null,
-        "climateCode": "m",
+        "climateCode": "",
         "localeCode": "O",
-        "regionCode": "S",
+        "regionCode": "",
         "sourceVariants": [
           {
             "group": "Soins",
@@ -39,7 +37,39 @@
             "effect": "La fleur rend immédiatement 2 à 10 points de vie et se conserve environ une semaine après la cueillette."
           }
         ],
-        "sourceName": "Ironbine"
+        "sourceName": "Ironbine",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "111",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "111",
+          "names": {
+            "fr": "S. Corholch ; Q. Cornasulca ; Deathsaver ; Lifeblossom",
+            "en": "S. Corholch ; Q. Cornasulca ; Deathsaver ; Lifeblossom"
+          },
+          "type": {
+            "fr": "Récupération des points de vie",
+            "en": "Concussion Relief"
+          },
+          "originalReferences": "Hands of the Healer (inédit / previously unreported)",
+          "cost": {
+            "fr": "3 po/dose",
+            "en": "3 gp/dose"
+          },
+          "findDifficulty": "Light"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Hands of the Healer (inédit)",
+            "Référence botanique : Hands of the Healer, p. 111."
+          ],
+          "en": [
+            "Original references: Hands of the Healer (previously unreported)",
+            "Botanical reference: Hands of the Healer, p. 111."
+          ]
+        }
       }
     },
     "system": {
@@ -55,24 +85,24 @@
       "prep": "powder",
       "season": "",
       "cost": "3gp",
-      "notes": "<p>La Liane de Fer, ou Ironbine, se rencontre sur les côtes et les rivages salés du sud d’Endor, dans les régions tempérées douces. Ses bulbes sont relativement faciles à trouver. On connaît également cette plante sous les noms de <em>Deathsaver</em> et de <em>Lifeblossom</em>.</p><p>Le <strong>bulbe réduit en poudre</strong> fournit un <strong>antidote de niveau 12 contre l’Acána</strong> ; cette poudre conserve ses propriétés pendant des années. La <strong>fleur</strong> possède un usage différent : consommée fraîche, elle restaure immédiatement <strong>2 à 10 points de vie</strong>, mais ne se conserve qu’environ une semaine après la cueillette. Les deux préparations doivent être distinguées. Un usage répété peut entraîner une accoutumance.</p>",
-      "addictionFactor": 5,
+      "notes": "<h3>Description botanique</h3><p>Petite plante de la famille de l'oignon, haute d'une trentaine de centimètres, dont plusieurs feuilles partent de la base et dont les petites fleurs sont jaunes.</p><p><strong>Noms savants et autres noms :</strong> S. Corholch ; Q. Cornasulca ; Deathsaver ; Lifeblossom</p><h3>Habitat et recherche</h3><p>Sur les côtes tempérées, généralement dans les dunes. Les communautés littorales la cultivent pour stabiliser les sables.</p><h3>Caractéristiques sensorielles</h3><p>Le bulbe dégage une légère odeur alliacée ; les fleurs jaunes sont modestes.</p><h3>Propriétés et usages</h3><p>La plante consommée restaure immédiatement <strong>2 à 10 points de vie</strong>. Le bulbe réduit en poudre neutralise le poison Acana. La fleur se conserve une semaine et la poudre séchée garde sa puissance pendant des années.</p><p><strong>Autres usages :</strong> La plantation consolide les dunes et assure aux habitants du littoral une réserve de remède.</p><p><strong>Prix :</strong> 3 po/dose</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Récupération des points de vie</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
-      "level": 12
+      "level": 0
     }
   },
   "localizations": {
     "fr": {
-      "name": "Liane de Fer (Ironbine)",
+      "name": "Ironbine (Sauve-Vie / Lifeblossom)",
       "system": {
-        "notes": "<p>La Liane de Fer, ou Ironbine, se rencontre sur les côtes et les rivages salés du sud d’Endor, dans les régions tempérées douces. Ses bulbes sont relativement faciles à trouver. On connaît également cette plante sous les noms de <em>Deathsaver</em> et de <em>Lifeblossom</em>.</p><p>Le <strong>bulbe réduit en poudre</strong> fournit un <strong>antidote de niveau 12 contre l’Acána</strong> ; cette poudre conserve ses propriétés pendant des années. La <strong>fleur</strong> possède un usage différent : consommée fraîche, elle restaure immédiatement <strong>2 à 10 points de vie</strong>, mais ne se conserve qu’environ une semaine après la cueillette. Les deux préparations doivent être distinguées. Un usage répété peut entraîner une accoutumance.</p>"
+        "notes": "<h3>Description botanique</h3><p>Petite plante de la famille de l'oignon, haute d'une trentaine de centimètres, dont plusieurs feuilles partent de la base et dont les petites fleurs sont jaunes.</p><p><strong>Noms savants et autres noms :</strong> S. Corholch ; Q. Cornasulca ; Deathsaver ; Lifeblossom</p><h3>Habitat et recherche</h3><p>Sur les côtes tempérées, généralement dans les dunes. Les communautés littorales la cultivent pour stabiliser les sables.</p><h3>Caractéristiques sensorielles</h3><p>Le bulbe dégage une légère odeur alliacée ; les fleurs jaunes sont modestes.</p><h3>Propriétés et usages</h3><p>La plante consommée restaure immédiatement <strong>2 à 10 points de vie</strong>. Le bulbe réduit en poudre neutralise le poison Acana. La fleur se conserve une semaine et la poudre séchée garde sa puissance pendant des années.</p><p><strong>Autres usages :</strong> La plantation consolide les dunes et assure aux habitants du littoral une réserve de remède.</p><p><strong>Prix :</strong> 3 po/dose</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Récupération des points de vie</p>"
       }
     },
     "en": {
-      "name": "Ironbine",
+      "name": "Ironbine (Deathsaver, Lifeblossom)",
       "system": {
-        "notes": "<p>Ironbine grows along the coasts and saltwater shores of southern Endor in mild temperate regions. Its bulbs are relatively easy to find. The plant is also known as <em>Deathsaver</em> and <em>Lifeblossom</em>.</p><p>The <strong>bulb, ground into powder</strong>, provides a <strong>level 12 antidote to Acána</strong>; the powder remains effective for years. The <strong>flower</strong> has a separate use: taken fresh, it immediately restores <strong>2–10 concussion hits</strong>, but keeps for only about a week after picking. These two preparations should not be confused. Repeated use may cause habituation.</p>"
+        "notes": "<h3>Botanical description</h3><p>A small member of the onion family growing about a foot high, with several basal leaves and small yellow flowers.</p><p><strong>Learned and other names:</strong> S. Corholch ; Q. Cornasulca ; Deathsaver ; Lifeblossom</p><h3>Habitat and gathering</h3><p>Temperate seashores, generally among dunes. Coastal communities cultivate it to bind sand.</p><h3>Sensory characteristics</h3><p>The bulb has a faint onion-like scent; the yellow flowers are modest.</p><h3>Properties and uses</h3><p>Eating the herb instantly restores 2<strong>–10</strong> hits. Powdered bulb reverses the effects of acana poison. The flower keeps one week and dried powder retains potency for years.</p><p><strong>Other uses:</strong> Planting stabilises dunes and ensures coastal inhabitants have a supply of medicine.</p><p><strong>Price:</strong> 3 gp/dose</p><p><strong>Finding difficulty:</strong> Light</p><p><strong>Type:</strong> Concussion Relief</p>"
       }
     }
   },

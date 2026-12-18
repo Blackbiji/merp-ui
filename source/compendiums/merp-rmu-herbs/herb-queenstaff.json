@@ -1,0 +1,110 @@
+{
+  "key": "herb-queenstaff",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "soins",
+  "document": {
+    "name": "Bâton-de-Reine",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-queenstaff",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 2,
+        "utilityGroups": [
+          "Soins"
+        ],
+        "sourceVariants": [],
+        "source": "Hands of the Healer, p. 130",
+        "sourceCode": "",
+        "sourceCost": "450 gp/dose",
+        "sourceCategory": "Soins",
+        "poisonType": null,
+        "climateCode": "",
+        "localeCode": "F",
+        "regionCode": "",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "130",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "130",
+          "names": {
+            "fr": "S. Rianolf ; Q. Riannolva ; Straightrun ; Headwrop",
+            "en": "S. Rianolf ; Q. Riannolva ; Straightrun ; Headwrop"
+          },
+          "type": {
+            "fr": "Réparation nerveuse",
+            "en": "Nerve Repair"
+          },
+          "originalReferences": "Hands of the Healer (inédit / previously unreported)",
+          "cost": {
+            "fr": "450 po/dose",
+            "en": "450 gp/dose"
+          },
+          "findDifficulty": "Extremely Hard"
+        },
+        "sourceName": "Queenstaff",
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Hands of the Healer (inédit)",
+            "Référence botanique : Hands of the Healer, p. 130."
+          ],
+          "en": [
+            "Original references: Hands of the Healer (previously unreported)",
+            "Botanical reference: Hands of the Healer, p. 130."
+          ]
+        }
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "season": "",
+      "effects": [],
+      "table": "",
+      "level": 0,
+      "cost": "450gp",
+      "findDifficulty": "Extremely Hard",
+      "form": "Bark",
+      "prep": "brew",
+      "biome": "F",
+      "addictionFactor": 0,
+      "notes": "<h3>Description botanique</h3><p>Petit arbre robuste d'un mètre cinquante à peine dont le feuillage se concentre vers les branches les plus hautes. Son écorce lisse est gris verdâtre. À la fin de l'été mûrissent des fruits pourpres de la taille d'un œuf. L'arbre met des siècles à atteindre sa maturité.</p><p><strong>Noms savants et autres noms :</strong> S. Rianolf ; Q. Riannolva ; Straightrun ; Headwrop</p><h3>Habitat et recherche</h3><p>Dans les terrains humides et les marais, sur des îlots et replats anciens qui n'ont pas été perturbés.</p><h3>Caractéristiques sensorielles</h3><p>Écorce lisse et fraîche, fruit comestible au goût acidulé.</p><h3>Propriétés et usages</h3><p>Une décoction d'une surface d'écorce d'environ un pied carré guérit en jeu toute lésion cérébrale au cours des douze heures suivantes.</p><p><strong>Autres usages :</strong> Le tronc, dépouillé de ses branches et de son écorce, sert parfois de bâton de marche ; les guérisseurs découragent cet usage à cause de sa rareté.</p><p><strong>Prix :</strong> 450 po/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Réparation nerveuse</p>"
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Bâton-de-Reine",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Petit arbre robuste d'un mètre cinquante à peine dont le feuillage se concentre vers les branches les plus hautes. Son écorce lisse est gris verdâtre. À la fin de l'été mûrissent des fruits pourpres de la taille d'un œuf. L'arbre met des siècles à atteindre sa maturité.</p><p><strong>Noms savants et autres noms :</strong> S. Rianolf ; Q. Riannolva ; Straightrun ; Headwrop</p><h3>Habitat et recherche</h3><p>Dans les terrains humides et les marais, sur des îlots et replats anciens qui n'ont pas été perturbés.</p><h3>Caractéristiques sensorielles</h3><p>Écorce lisse et fraîche, fruit comestible au goût acidulé.</p><h3>Propriétés et usages</h3><p>Une décoction d'une surface d'écorce d'environ un pied carré guérit en jeu toute lésion cérébrale au cours des douze heures suivantes.</p><p><strong>Autres usages :</strong> Le tronc, dépouillé de ses branches et de son écorce, sert parfois de bâton de marche ; les guérisseurs découragent cet usage à cause de sa rareté.</p><p><strong>Prix :</strong> 450 po/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Réparation nerveuse</p>"
+      }
+    },
+    "en": {
+      "name": "Queenstaff (Straightrun / Headwrop)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A sturdy little tree barely five feet high, with leaves concentrated on its highest branches. Its smooth bark is green-grey. Purple egg-sized fruit ripens in late summer. The tree takes centuries to mature.</p><p><strong>Learned and other names:</strong> S. Rianolf ; Q. Riannolva ; Straightrun ; Headwrop</p><h3>Habitat and gathering</h3><p>Wetlands and marshes, on ancient undisturbed islets and raised ground.</p><h3>Sensory characteristics</h3><p>Smooth cool bark and edible tart fruit.</p><h3>Properties and uses</h3><p>A decoction of about one square foot of bark heals any brain damage in game over the following twelve hours.</p><p><strong>Other uses:</strong> The trunk, stripped of branches and bark, is occasionally used as a walking stick; healers discourage this use owing to its rarity.</p><p><strong>Price:</strong> 450 gp/dose</p><p><strong>Finding difficulty:</strong> Extremely Hard</p><p><strong>Type:</strong> Nerve Repair</p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Soins"
+    ],
+    "en": [
+      "Healing"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "soins"
+  ]
+}

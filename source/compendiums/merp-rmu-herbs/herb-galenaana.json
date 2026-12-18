@@ -1,9 +1,9 @@
 {
   "key": "herb-galenaana",
   "sourceFile": "data/merp-rmu/herbs-v1.json",
-  "folderKey": "poison-respiratoires",
+  "folderKey": "poison-reduction",
   "document": {
-    "name": "Galenaana",
+    "name": "Galenaana (Saewedhil)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,21 +14,44 @@
       "merp-ui": {
         "key": "herb-galenaana",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "c-A-6",
-        "sourceCost": "179gp",
-        "sourceCategory": "Poisons",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 132–133",
+        "sourceCode": "",
+        "sourceCost": "180 gp/dose",
+        "sourceCategory": "Réduction",
         "utilityGroups": [
-          "Poisons",
-          "Respiratoire"
+          "Réduction"
         ],
-        "poisonType": "Respiratoire",
-        "climateCode": "c",
-        "localeCode": "A",
-        "regionCode": null,
+        "poisonType": "Réduction",
+        "climateCode": "",
+        "localeCode": "M",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Galenaana"
+        "sourceName": "Galenaana",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "132–133",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "132–133",
+          "names": {
+            "fr": "S. Poison d'Elfe / Elf-poison ; Q. Eldasangwa ; Elfbane ; Equalizer ; Galenana",
+            "en": "S. Poison d'Elfe / Elf-poison ; Q. Eldasangwa ; Elfbane ; Equalizer ; Galenana"
+          },
+          "type": {
+            "fr": "Poison",
+            "en": "Poison"
+          },
+          "originalReferences": "MERP",
+          "cost": {
+            "fr": "180 po/dose",
+            "en": "180 gp/dose"
+          },
+          "findDifficulty": "Very Hard",
+          "alternateRecordKey": "herb-saewedhil"
+        },
+        "legacyAliasOf": "herb-saewedhil"
       }
     },
     "system": {
@@ -38,13 +61,13 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "T/A",
+      "biome": "M",
       "findDifficulty": "Very Hard",
       "form": "Leaf",
       "prep": "powder",
       "season": "",
-      "cost": "179gp",
-      "notes": "<p>Le Galenaana est une plante des <strong>toundras et régions alpines froides</strong>. Elle peut pousser dans des conditions rigoureuses où les périodes favorables à la végétation sont courtes. Les feuilles doivent être identifiées avec soin, car l'espèce reste très difficile à trouver.</p>\n<p>Elles fournissent une <strong>poudre verte</strong> qui provoque les manifestations des <strong>poisons respiratoires</strong>. Les effets généraux sont normalement limités à une <strong>gravité sévère</strong>, mais la table RMU comporte une exception importante : <strong>les Elfes peuvent également subir les effets extrêmes</strong> de cette substance. Le Meneur applique donc le Jet de Résistance de niveau 9 en tenant compte de cette particularité.</p>",
+      "cost": "180gp",
+      "notes": "<h3>Description botanique</h3><p>Arbuste résistant à la sécheresse dont les tiges étonnamment droites rayonnent d'un pied central. De petites feuilles rondes et des épines courtes et épaisses parsèment les rameaux. Après une première saison verte et luxuriante, le pied prend un aspect desséché mais refleurit blanc tous les deux ans.</p><p><strong>Noms savants et autres noms :</strong> S. Poison d'Elfe / Elf-poison ; Q. Eldasangwa ; Elfbane ; Equalizer ; Galenana</p><h3>Habitat et recherche</h3><p>Dans les régions alpines froides, surtout à la limite supérieure des forêts.</p><h3>Caractéristiques sensorielles</h3><p>Aspect sec trompeur ; le poison fictif dégage une odeur de champignons grillés, indice pour les personnages.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 9, foudroyant pour les Elfes ; les autres peuples sombrent dans un coma de deux à six semaines. La tisane de Mèche-de-Dame (Ladylock) est réputée neutraliser le poison en jeu.</p><p><strong>Précautions :</strong> La tisane de Ladylock prise préventivement ne protège pas. Elle peut toutefois révéler la présence de traces du poison et sa progression dans le corps. La poudre perd rapidement son efficacité en présence d'un liquide, après environ une minute.</p><p><strong>Prix :</strong> 180 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Poison</p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -53,30 +76,30 @@
   },
   "localizations": {
     "fr": {
-      "name": "Galenaana",
+      "name": "Galenaana (Saewedhil)",
       "system": {
-        "notes": "<p>Le Galenaana est une plante des <strong>toundras et régions alpines froides</strong>. Elle peut pousser dans des conditions rigoureuses où les périodes favorables à la végétation sont courtes. Les feuilles doivent être identifiées avec soin, car l'espèce reste très difficile à trouver.</p>\n<p>Elles fournissent une <strong>poudre verte</strong> qui provoque les manifestations des <strong>poisons respiratoires</strong>. Les effets généraux sont normalement limités à une <strong>gravité sévère</strong>, mais la table RMU comporte une exception importante : <strong>les Elfes peuvent également subir les effets extrêmes</strong> de cette substance. Le Meneur applique donc le Jet de Résistance de niveau 9 en tenant compte de cette particularité.</p>"
+        "notes": "<h3>Description botanique</h3><p>Arbuste résistant à la sécheresse dont les tiges étonnamment droites rayonnent d'un pied central. De petites feuilles rondes et des épines courtes et épaisses parsèment les rameaux. Après une première saison verte et luxuriante, le pied prend un aspect desséché mais refleurit blanc tous les deux ans.</p><p><strong>Noms savants et autres noms :</strong> S. Poison d'Elfe / Elf-poison ; Q. Eldasangwa ; Elfbane ; Equalizer ; Galenana</p><h3>Habitat et recherche</h3><p>Dans les régions alpines froides, surtout à la limite supérieure des forêts.</p><h3>Caractéristiques sensorielles</h3><p>Aspect sec trompeur ; le poison fictif dégage une odeur de champignons grillés, indice pour les personnages.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 9, foudroyant pour les Elfes ; les autres peuples sombrent dans un coma de deux à six semaines. La tisane de Mèche-de-Dame (Ladylock) est réputée neutraliser le poison en jeu.</p><p><strong>Précautions :</strong> La tisane de Ladylock prise préventivement ne protège pas. Elle peut toutefois révéler la présence de traces du poison et sa progression dans le corps. La poudre perd rapidement son efficacité en présence d'un liquide, après environ une minute.</p><p><strong>Prix :</strong> 180 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Poison</p>"
       }
     },
     "en": {
-      "name": "Galenaana",
+      "name": "Galenaana (Saewedhil)",
       "system": {
-        "notes": "<p>Galenaana grows in <strong>cold tundra and alpine regions</strong>, where conditions are harsh and growing seasons short. Its leaves must be identified carefully, as finding the species is very difficult.</p>\n<p>They yield a <strong>green powder</strong> producing the effects of <strong>respiratory poisons</strong>. Its general effects are normally limited to <strong>Severe</strong>, but the RMU table contains an important exception: <strong>Elves may also suffer the Extreme effects</strong> of this substance. Apply the level 9 Resistance Roll with this distinction in mind.</p>"
+        "notes": "<h3>Botanical description</h3><p>A drought-resistant shrub whose remarkably straight stems radiate from a central cluster. Small rounded leaves and thick short thorns dot its branches. After a first lush green season it looks desiccated but flowers white every other year.</p><p><strong>Learned and other names:</strong> S. Poison d'Elfe / Elf-poison ; Q. Eldasangwa ; Elfbane ; Equalizer ; Galenana</p><h3>Habitat and gathering</h3><p>Cold alpine regions, especially at the upper forest edge.</p><h3>Sensory characteristics</h3><p>Deceptively dry appearance; the fictional poison smells of roasted mushrooms, a clue for characters.</p><h3>Properties and uses</h3><p>Fictional level 9 poison, instantly fatal to Elves; other peoples fall into a coma lasting two to six weeks. Ladylock tea is reputed to neutralise the poison in game.</p><p><strong>Warnings:</strong> Ladylock tea taken preventively offers no protection. It may, however, reveal traces of the poison and track its progress through the body. The powder rapidly loses potency in liquid, after about a minute.</p><p><strong>Price:</strong> 180 gp/dose</p><p><strong>Finding difficulty:</strong> Very Hard</p><p><strong>Type:</strong> Poison</p>"
       }
     }
   },
   "compendiumFolderPath": {
     "fr": [
       "Poisons",
-      "Respiratoires"
+      "Réduction"
     ],
     "en": [
       "Poisons",
-      "Respiratory"
+      "Reduction"
     ]
   },
   "compendiumFolderKeyPath": [
     "poisons",
-    "poison-respiratoires"
+    "poison-reduction"
   ]
 }

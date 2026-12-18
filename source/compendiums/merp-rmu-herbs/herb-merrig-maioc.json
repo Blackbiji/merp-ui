@@ -14,20 +14,52 @@
       "merp-ui": {
         "key": "herb-merrig-maioc",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "s-S-5-M",
-        "sourceCost": "2gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 121",
+        "sourceCode": "",
+        "sourceCost": "2 gp/dose",
         "sourceCategory": "Renforts & Altérations",
         "utilityGroups": [
           "Renforts & Altérations"
         ],
         "poisonType": null,
-        "climateCode": "s",
+        "climateCode": "",
         "localeCode": "S",
-        "regionCode": "M",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Merrig (Maioc)"
+        "sourceName": "Merrig",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "121",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "121",
+          "names": {
+            "fr": "S. Tosnorn ; Q. Querninké ; Maioc",
+            "en": "S. Tosnorn ; Q. Querninké ; Maioc"
+          },
+          "type": {
+            "fr": "Altération physique",
+            "en": "Physical Alteration/Enhancement"
+          },
+          "originalReferences": "MERP, Arnor",
+          "cost": {
+            "fr": "2 po/dose",
+            "en": "2 gp/dose"
+          },
+          "findDifficulty": "Hard"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : MERP, Arnor",
+            "Référence botanique : Hands of the Healer, p. 121."
+          ],
+          "en": [
+            "Original references: MERP, Arnor",
+            "Botanical reference: Hands of the Healer, p. 121."
+          ]
+        }
       }
     },
     "system": {
@@ -43,8 +75,8 @@
       "prep": "brew",
       "season": "",
       "cost": "2gp",
-      "notes": "<p>Le <strong>Merrig</strong>, également appelé <em>Maioc</em>, fournit une épine provenant des prairies rases des régions semi-arides du centre d’Endor. La plante reste difficile à trouver dans son habitat.</p><p>L’épine est <strong>préparée en infusion ou décoction</strong>. Une <strong>prise quotidienne pendant dix jours</strong> augmente l’<strong>Apparence et la Présence de 5 points chacune</strong>. L’usage devient fréquemment addictif au bout de <strong>deux semaines</strong> ; le <strong>sevrage</strong> entraîne une baisse de <strong>Constitution</strong> ainsi qu’une perte d’<strong>Apparence et de Présence</strong>. Le catalogue signale un risque notable de dépendance.</p>",
-      "addictionFactor": 20,
+      "notes": "<h3>Description botanique</h3><p>Petit buisson ligneux à la croissance en spirale serrée. Ses feuilles en forme de poire sont vert foncé dessus et vert clair dessous ; les tiges portent de petites épines.</p><p><strong>Noms savants et autres noms :</strong> S. Tosnorn ; Q. Querninké ; Maioc</p><h3>Habitat et recherche</h3><p>Dans les herbes courtes des prairies semi-arides du Harad Proche et d'Umbar.</p><h3>Caractéristiques sensorielles</h3><p>Épines fines et feuilles bicolores ; la préparation est un liquide épais.</p><h3>Propriétés et usages</h3><p>Le supplément décrit un stimulant fantastique donnant <strong>+5</strong> en Présence et en Apparence après dix jours d'utilisation quotidienne.</p><p><strong>Précautions :</strong> Une dépendance survient après deux semaines. L'arrêt entraîne −10 en Constitution, −5 en Intelligence selon MERP, −5 en Présence et −5 en Apparence.</p><p><strong>Prix :</strong> 2 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Altération physique</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -54,13 +86,13 @@
     "fr": {
       "name": "Merrig (Maioc)",
       "system": {
-        "notes": "<p>Le <strong>Merrig</strong>, également appelé <em>Maioc</em>, fournit une épine provenant des prairies rases des régions semi-arides du centre d’Endor. La plante reste difficile à trouver dans son habitat.</p><p>L’épine est <strong>préparée en infusion ou décoction</strong>. Une <strong>prise quotidienne pendant dix jours</strong> augmente l’<strong>Apparence et la Présence de 5 points chacune</strong>. L’usage devient fréquemment addictif au bout de <strong>deux semaines</strong> ; le <strong>sevrage</strong> entraîne une baisse de <strong>Constitution</strong> ainsi qu’une perte d’<strong>Apparence et de Présence</strong>. Le catalogue signale un risque notable de dépendance.</p>"
+        "notes": "<h3>Description botanique</h3><p>Petit buisson ligneux à la croissance en spirale serrée. Ses feuilles en forme de poire sont vert foncé dessus et vert clair dessous ; les tiges portent de petites épines.</p><p><strong>Noms savants et autres noms :</strong> S. Tosnorn ; Q. Querninké ; Maioc</p><h3>Habitat et recherche</h3><p>Dans les herbes courtes des prairies semi-arides du Harad Proche et d'Umbar.</p><h3>Caractéristiques sensorielles</h3><p>Épines fines et feuilles bicolores ; la préparation est un liquide épais.</p><h3>Propriétés et usages</h3><p>Le supplément décrit un stimulant fantastique donnant <strong>+5</strong> en Présence et en Apparence après dix jours d'utilisation quotidienne.</p><p><strong>Précautions :</strong> Une dépendance survient après deux semaines. L'arrêt entraîne −10 en Constitution, −5 en Intelligence selon MERP, −5 en Présence et −5 en Apparence.</p><p><strong>Prix :</strong> 2 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Altération physique</p>"
       }
     },
     "en": {
       "name": "Merrig (Maioc)",
       "system": {
-        "notes": "<p><strong>Merrig</strong>, also known as <em>Maioc</em>, provides a thorn collected from the short-grass plains of semi-arid central Endor. The plant remains difficult to find in its habitat.</p><p>The thorn is <strong>prepared as an infusion or decoction</strong>. <strong>One dose each day for ten days</strong> raises <strong>Appearance and Presence by 5 points each</strong>. Use often becomes addictive after <strong>two weeks</strong>; <strong>withdrawal</strong> causes a loss of <strong>Constitution</strong> as well as reductions in <strong>Appearance and Presence</strong>. The catalogue records a significant risk of dependence.</p>"
+        "notes": "<h3>Botanical description</h3><p>A low woody shrub with a tightly spiralled growth pattern. Pear-shaped leaves are dark above and pale beneath; the stems carry small thorns.</p><p><strong>Learned and other names:</strong> S. Tosnorn ; Q. Querninké ; Maioc</p><h3>Habitat and gathering</h3><p>Short semi-arid grassland of Near Harad and Umbar.</p><h3>Sensory characteristics</h3><p>Fine thorns and two-toned leaves; the preparation is a thick liquid.</p><h3>Properties and uses</h3><p>The supplement describes a fictional stimulant giving <strong>+5</strong> to Presence and Appearance after ten days of daily use.</p><p><strong>Warnings:</strong> Addiction develops after two weeks. Withdrawal causes −10 Constitution, −5 Intelligence in MERP, −5 Presence and −5 Appearance.</p><p><strong>Price:</strong> 2 gp/dose</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Physical Alteration/Enhancement</p>"
       }
     }
   },

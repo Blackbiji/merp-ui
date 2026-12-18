@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "soins",
   "document": {
-    "name": "Aloe (Guérit-Brûlure / Heat-heal)",
+    "name": "Aloe (Baume Brûlant / Heat-heal)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,21 +14,53 @@
       "merp-ui": {
         "key": "herb-aloe-heat-heal",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "t-H-4-U",
-        "sourceCost": "5bp",
+        "contentVersion": 4,
+        "source": "Hands of the Healer, p. 84",
+        "sourceCode": "",
+        "sourceCost": "5 bp/application of leaf or salve",
         "sourceCategory": "Soins",
         "utilityGroups": [
           "Soins",
           "Brûlures & exposition"
         ],
         "poisonType": null,
-        "climateCode": "t",
+        "climateCode": "",
         "localeCode": "H",
-        "regionCode": "U",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Aloe (Heat-heal)"
+        "sourceName": "Aloe (Heat-heal)",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "84",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "84",
+          "names": {
+            "fr": "S. Sauthoel ; Q. Urenubtar ; Heat-heal",
+            "en": "S. Sauthoel; Q. Urenubtar; Heat-heal"
+          },
+          "type": {
+            "fr": "Soins des brûlures",
+            "en": "Burn/exposure relief"
+          },
+          "originalReferences": "MERP, ToMe, Arnor, Shire",
+          "cost": {
+            "fr": "5 pb/application de feuille ou d’onguent",
+            "en": "5 bp/application of leaf or salve"
+          },
+          "findDifficulty": "Medium"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : MERP, ToMe, Arnor, Shire",
+            "Référence botanique : Hands of the Healer, p. 84."
+          ],
+          "en": [
+            "Original references : MERP, ToMe, Arnor, Shire",
+            "Botanical reference: Hands of the Healer, p. 84."
+          ]
+        }
       }
     },
     "system": {
@@ -44,7 +76,7 @@
       "prep": "apply",
       "season": "",
       "cost": "5bp",
-      "notes": "<p>Les herboristes recherchent cette ressource dans les landes et les broussailles, principalement en climat tempéré frais. Sa présence est documentée dans plusieurs régions d’Endor.</p><p>La pulpe extraite des feuilles est étalée sur les brûlures ou sur de petites coupures. Elle double la vitesse naturelle de guérison de ces lésions et, lorsqu&#x27;il s&#x27;agit de brûlures, restaure également environ cinq points de vie. Sa simplicité d&#x27;application explique l&#x27;intérêt de cette préparation pour les voyageurs qui ne disposent pas de soins spécialisés.</p>",
+      "notes": "<h3>Description botanique</h3><p>Rosette de longues feuilles charnues, larges et pointues, vertes parfois tachées de blanc, caoutchouteuses au toucher. Des fleurs jaunes apparaissent une fois l’an à leur extrémité. Une feuille coupée peut reprendre dans du sable humide.</p><p><strong>Noms savants et autres noms :</strong> S. Sauthoel ; Q. Urenubtar ; Heat-heal</p><h3>Habitat et recherche</h3><p>Dans les broussailles sèches et les pentes pierreuses ensoleillées des régions méridionales ; plus au nord, dans les jardins abrités où elle est cultivée.</p><h3>Caractéristiques sensorielles</h3><p>La pulpe fraîche a une faible odeur végétale ; elle est épaisse et glissante au toucher.</p><h3>Propriétés et usages</h3><p>Le suc des feuilles écrasées apaise les brûlures et les lésions légères (<strong>1 à 4 points de vie</strong> ; 5 points par dose). Il double la vitesse de guérison des brûlures. Son pouvoir anesthésiant reste modeste : sur les lésions majeures, il n’a que <strong>20 %</strong> de son efficacité habituelle. Les guérisseurs savent en confectionner un onguent dont la recette se transmet oralement.</p><p><strong>Précautions :</strong> L’ingestion provoque des crampes et des nausées.</p><p><strong>Prix :</strong> 5 pb/application de feuille ou d’onguent</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Soins des brûlures</p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -53,15 +85,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Aloe (Guérit-Brûlure / Heat-heal)",
+      "name": "Aloe (Baume Brûlant / Heat-heal)",
       "system": {
-        "notes": "<p>Les herboristes recherchent cette ressource dans les landes et les broussailles, principalement en climat tempéré frais. Sa présence est documentée dans plusieurs régions d’Endor.</p><p>La pulpe extraite des feuilles est étalée sur les brûlures ou sur de petites coupures. Elle double la vitesse naturelle de guérison de ces lésions et, lorsqu&#x27;il s&#x27;agit de brûlures, restaure également environ cinq points de vie. Sa simplicité d&#x27;application explique l&#x27;intérêt de cette préparation pour les voyageurs qui ne disposent pas de soins spécialisés.</p>"
+        "notes": "<h3>Description botanique</h3><p>Rosette de longues feuilles charnues, larges et pointues, vertes parfois tachées de blanc, caoutchouteuses au toucher. Des fleurs jaunes apparaissent une fois l’an à leur extrémité. Une feuille coupée peut reprendre dans du sable humide.</p><p><strong>Noms savants et autres noms :</strong> S. Sauthoel ; Q. Urenubtar ; Heat-heal</p><h3>Habitat et recherche</h3><p>Dans les broussailles sèches et les pentes pierreuses ensoleillées des régions méridionales ; plus au nord, dans les jardins abrités où elle est cultivée.</p><h3>Caractéristiques sensorielles</h3><p>La pulpe fraîche a une faible odeur végétale ; elle est épaisse et glissante au toucher.</p><h3>Propriétés et usages</h3><p>Le suc des feuilles écrasées apaise les brûlures et les lésions légères (<strong>1 à 4 points de vie</strong> ; 5 points par dose). Il double la vitesse de guérison des brûlures. Son pouvoir anesthésiant reste modeste : sur les lésions majeures, il n’a que <strong>20 %</strong> de son efficacité habituelle. Les guérisseurs savent en confectionner un onguent dont la recette se transmet oralement.</p><p><strong>Précautions :</strong> L’ingestion provoque des crampes et des nausées.</p><p><strong>Prix :</strong> 5 pb/application de feuille ou d’onguent</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Soins des brûlures</p>"
       }
     },
     "en": {
       "name": "Aloe (Heat-heal)",
       "system": {
-        "notes": "<p>This leaf is found chiefly in cool temperate climates, especially in heaths, scrublands, and moors, and is best known throughout Endor. Even in suitable terrain, it remains of medium difficulty to find.</p><p>The pulp extracted from the leaves is spread over burns or minor cuts. It doubles the natural healing rate of these injuries and additionally restores about five concussion hits when used on burns. Its straightforward application makes it useful to travellers with no access to specialised care.</p>"
+        "notes": "<h3>Botanical description</h3><p>A rosette of long, broad pointed fleshy leaves, green and sometimes white-spotted, rubbery to the touch. Yellow flowers appear at their tips once a year. A cut leaf may regenerate in damp sand.</p><p><strong>Learned and other names :</strong> S. Sauthoel; Q. Urenubtar; Heat-heal</p><h3>Habitat and gathering</h3><p>Seek dry scrub and sunny stony slopes in southern lands; farther north, look in sheltered gardens where it is cultivated.</p><h3>Sensory characteristics</h3><p>Fresh pulp has a faint green scent and a thick, slippery texture.</p><h3>Properties and uses</h3><p>The juice of crushed leaves soothes burns and minor injury (1<strong>–4</strong> hits; <strong>5 hits</strong> per dose). Burn recovery is twice as fast. Its mild anaesthetic action is only 20% as effective on major injuries. Healers make a salve using a recipe handed down orally.</p><p><strong>Warnings :</strong> Ingestion causes cramps and nausea.</p><p><strong>Price :</strong> 5 bp/application of leaf or salve</p><p><strong>Finding difficulty :</strong> Medium</p><p><strong>Type :</strong> Burn/exposure relief</p>"
       }
     }
   },

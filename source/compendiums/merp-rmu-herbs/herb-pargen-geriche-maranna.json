@@ -14,20 +14,52 @@
       "merp-ui": {
         "key": "herb-pargen-geriche-maranna",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "h-J-8-S",
-        "sourceCost": "800gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 128",
+        "sourceCode": "",
+        "sourceCost": "800 gp/dose",
         "sourceCategory": "Préservation & Survie",
         "utilityGroups": [
           "Préservation & Survie"
         ],
         "poisonType": null,
-        "climateCode": "h",
+        "climateCode": "",
         "localeCode": "J",
-        "regionCode": "S",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Pargen (Geriche, Maranna)"
+        "sourceName": "Pargen",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "128",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "128",
+          "names": {
+            "fr": "S. Adechui ; Q. Encuivé ; Gerichie ; Maranna",
+            "en": "S. Adechui ; Q. Encuivé ; Gerichie ; Maranna"
+          },
+          "type": {
+            "fr": "Préservation de la vie",
+            "en": "Life Preservation"
+          },
+          "originalReferences": "MERP",
+          "cost": {
+            "fr": "800 po/dose",
+            "en": "800 gp/dose"
+          },
+          "findDifficulty": "Sheer Folly"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : MERP",
+            "Référence botanique : Hands of the Healer, p. 128."
+          ],
+          "en": [
+            "Original references: MERP",
+            "Botanical reference: Hands of the Healer, p. 128."
+          ]
+        }
       }
     },
     "system": {
@@ -43,8 +75,8 @@
       "prep": "ingest",
       "season": "",
       "cost": "800gp",
-      "notes": "<p>Le <strong>Pargen</strong>, également connu sous les noms de <em>Geriche</em> et <em>Maranna</em>, porte des baies dans les jungles et les forêts pluviales du sud d’Endor. Il affectionne les régions chaudes et humides et reste presque introuvable, y compris dans son habitat naturel.</p><p>Une baie <strong>consommée directement</strong> <strong>empêche la détérioration de l’état d’un blessé pendant quatre jours</strong> et permet aux soins d’atteindre leur <strong>pleine efficacité</strong>. Les baies peuvent <strong>se conserver plusieurs mois</strong>, propriété précieuse lors des voyages. L’utilisation répétée comporte un risque notable de dépendance.</p>",
-      "addictionFactor": 25,
+      "notes": "<h3>Description botanique</h3><p>Buisson luxuriant à tige brune segmentée et longues feuilles pointues disposées en éventails, très semblable aux jeunes palmiers. La grappe de baies rouge sombre se cache sous l'éventail supérieur.</p><p><strong>Noms savants et autres noms :</strong> S. Adechui ; Q. Encuivé ; Gerichie ; Maranna</p><h3>Habitat et recherche</h3><p>Dans les forêts pluviales. Inspecter le dessous des couronnes des petits palmiers et arbustes semblables, sans se fier à leur silhouette.</p><h3>Caractéristiques sensorielles</h3><p>Feuillage lustré et baies lie-de-vin, assez discrètes lorsqu'elles restent sous les feuilles.</p><h3>Propriétés et usages</h3><p>Une poignée de baies consommée par un blessé ou malade empêche toute dégradation de son état pendant quatre jours. Tous les remèdes et magies curatives exercent leur puissance maximale au cours de cette période. Les baies conservent leurs vertus pendant plusieurs mois.</p><p><strong>Prix :</strong> 800 po/dose</p><p><strong>Difficulté de recherche :</strong> Folie pure</p><p><strong>Type :</strong> Préservation de la vie</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -54,13 +86,13 @@
     "fr": {
       "name": "Pargen (Geriche, Maranna)",
       "system": {
-        "notes": "<p>Le <strong>Pargen</strong>, également connu sous les noms de <em>Geriche</em> et <em>Maranna</em>, porte des baies dans les jungles et les forêts pluviales du sud d’Endor. Il affectionne les régions chaudes et humides et reste presque introuvable, y compris dans son habitat naturel.</p><p>Une baie <strong>consommée directement</strong> <strong>empêche la détérioration de l’état d’un blessé pendant quatre jours</strong> et permet aux soins d’atteindre leur <strong>pleine efficacité</strong>. Les baies peuvent <strong>se conserver plusieurs mois</strong>, propriété précieuse lors des voyages. L’utilisation répétée comporte un risque notable de dépendance.</p>"
+        "notes": "<h3>Description botanique</h3><p>Buisson luxuriant à tige brune segmentée et longues feuilles pointues disposées en éventails, très semblable aux jeunes palmiers. La grappe de baies rouge sombre se cache sous l'éventail supérieur.</p><p><strong>Noms savants et autres noms :</strong> S. Adechui ; Q. Encuivé ; Gerichie ; Maranna</p><h3>Habitat et recherche</h3><p>Dans les forêts pluviales. Inspecter le dessous des couronnes des petits palmiers et arbustes semblables, sans se fier à leur silhouette.</p><h3>Caractéristiques sensorielles</h3><p>Feuillage lustré et baies lie-de-vin, assez discrètes lorsqu'elles restent sous les feuilles.</p><h3>Propriétés et usages</h3><p>Une poignée de baies consommée par un blessé ou malade empêche toute dégradation de son état pendant quatre jours. Tous les remèdes et magies curatives exercent leur puissance maximale au cours de cette période. Les baies conservent leurs vertus pendant plusieurs mois.</p><p><strong>Prix :</strong> 800 po/dose</p><p><strong>Difficulté de recherche :</strong> Folie pure</p><p><strong>Type :</strong> Préservation de la vie</p>"
       }
     },
     "en": {
       "name": "Pargen (Geriche, Maranna)",
       "system": {
-        "notes": "<p><strong>Pargen</strong>, also known as <em>Geriche</em> or <em>Maranna</em>, bears berries in the jungles and rainforests of southern Endor. It favours hot, humid regions and is almost impossible to find, even in its natural habitat.</p><p>A berry <strong>taken directly</strong> <strong>prevents an injured person’s condition from deteriorating for four days</strong> and allows treatment to reach its <strong>full effectiveness</strong>. The berries can <strong>be stored for several months</strong>, making them useful on extended journeys. Repeated use carries a significant risk of dependence.</p>"
+        "notes": "<h3>Botanical description</h3><p>A lush bush with a brown segmented stem and long pointed leaves arranged in fans, closely resembling young palms. Its cluster of dark red berries hangs beneath the uppermost fan.</p><p><strong>Learned and other names:</strong> S. Adechui ; Q. Encuivé ; Gerichie ; Maranna</p><h3>Habitat and gathering</h3><p>In rainforests. Inspect the undersides of crowns of small palm-like shrubs rather than relying on their outlines.</p><h3>Sensory characteristics</h3><p>Glossy foliage and wine-red berries, inconspicuous beneath the leaves.</p><h3>Properties and uses</h3><p>A handful of berries consumed by an injured or sick character prevents any deterioration for four days. All healing magic and herbs operate at maximum potency during this period. The berries retain their virtue for several months.</p><p><strong>Price:</strong> 800 gp/dose</p><p><strong>Finding difficulty:</strong> Sheer Folly</p><p><strong>Type:</strong> Life Preservation</p>"
       }
     }
   },

@@ -14,20 +14,52 @@
       "merp-ui": {
         "key": "herb-mook",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "m-D-3-S",
-        "sourceCost": "210gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 123",
+        "sourceCode": "",
+        "sourceCost": "210 gp/dose",
         "sourceCategory": "Remèdes & Antidotes",
         "utilityGroups": [
           "Remèdes & Antidotes"
         ],
         "poisonType": null,
-        "climateCode": "m",
-        "localeCode": "D",
-        "regionCode": "S",
+        "climateCode": "",
+        "localeCode": "J",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Mook"
+        "sourceName": "Mook",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "123",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "123",
+          "names": {
+            "fr": "S. Maethuio ; Q. Maisiya",
+            "en": "S. Maethuio ; Q. Maisiya"
+          },
+          "type": {
+            "fr": "Réparation et préservation des organes",
+            "en": "Organ Repair/Preservation"
+          },
+          "originalReferences": "Greater Harad",
+          "cost": {
+            "fr": "210 po/dose",
+            "en": "210 gp/dose"
+          },
+          "findDifficulty": "Medium"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Greater Harad",
+            "Référence botanique : Hands of the Healer, p. 123."
+          ],
+          "en": [
+            "Original references: Greater Harad",
+            "Botanical reference: Hands of the Healer, p. 123."
+          ]
+        }
       }
     },
     "system": {
@@ -37,14 +69,14 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "D",
-      "findDifficulty": "Light",
+      "biome": "J",
+      "findDifficulty": "Medium",
       "form": "Berry",
-      "prep": "ingest",
+      "prep": "brew",
       "season": "",
       "cost": "210gp",
-      "notes": "<p>Le Mook porte des baies dans les forêts de feuillus et les boisements mixtes du sud d’Endor. Il pousse dans les régions tempérées douces et se révèle relativement facile à trouver là où son habitat est présent.</p><p>Les baies, consommées directement, constituent un <strong>antidote de niveau 3 contre les poisons respiratoires</strong>. Une fois préparées pour la conservation, elles peuvent garder leurs propriétés pendant des années. L’usage répété du Mook comporte toutefois un risque d’accoutumance.</p>",
-      "addictionFactor": 5,
+      "notes": "<h3>Description botanique</h3><p>Conifère apparenté au genévrier, haut de neuf mètres mais ressemblant à un arbuste touffu. Ses feuilles vertes se subdivisent en dizaines de courtes vrilles. En fin d'été, des baies grises évoquant des dés à coudre couronnés apparaissent.</p><p><strong>Noms savants et autres noms :</strong> S. Maethuio ; Q. Maisiya</p><h3>Habitat et recherche</h3><p>Dans les forêts de l'Extrême Sud.</p><h3>Caractéristiques sensorielles</h3><p>La fermentation des baies produit un breuvage foncé.</p><h3>Propriétés et usages</h3><p>L'élixir fermenté et distillé des baies, découvert par les Danak, neutralise tous les poisons respiratoires dans le jeu. Il conserve son efficacité des années.</p><p><strong>Prix :</strong> 210 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Réparation et préservation des organes</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -54,13 +86,13 @@
     "fr": {
       "name": "Mook",
       "system": {
-        "notes": "<p>Le Mook porte des baies dans les forêts de feuillus et les boisements mixtes du sud d’Endor. Il pousse dans les régions tempérées douces et se révèle relativement facile à trouver là où son habitat est présent.</p><p>Les baies, consommées directement, constituent un <strong>antidote de niveau 3 contre les poisons respiratoires</strong>. Une fois préparées pour la conservation, elles peuvent garder leurs propriétés pendant des années. L’usage répété du Mook comporte toutefois un risque d’accoutumance.</p>"
+        "notes": "<h3>Description botanique</h3><p>Conifère apparenté au genévrier, haut de neuf mètres mais ressemblant à un arbuste touffu. Ses feuilles vertes se subdivisent en dizaines de courtes vrilles. En fin d'été, des baies grises évoquant des dés à coudre couronnés apparaissent.</p><p><strong>Noms savants et autres noms :</strong> S. Maethuio ; Q. Maisiya</p><h3>Habitat et recherche</h3><p>Dans les forêts de l'Extrême Sud.</p><h3>Caractéristiques sensorielles</h3><p>La fermentation des baies produit un breuvage foncé.</p><h3>Propriétés et usages</h3><p>L'élixir fermenté et distillé des baies, découvert par les Danak, neutralise tous les poisons respiratoires dans le jeu. Il conserve son efficacité des années.</p><p><strong>Prix :</strong> 210 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Réparation et préservation des organes</p>"
       }
     },
     "en": {
       "name": "Mook",
       "system": {
-        "notes": "<p>Mook berries grow in the deciduous and mixed forests of southern Endor. The plant favours mild temperate regions and is fairly easy to find wherever suitable woodland remains.</p><p>Taken directly, the berries provide a <strong>level 3 antidote to respiratory poisons</strong>. When prepared for storage, they can retain their properties for years. Repeated use of Mook nevertheless carries a risk of habituation.</p>"
+        "notes": "<h3>Botanical description</h3><p>A juniper relative about thirty feet tall yet resembling a dense shrub. Its green leaves divide into dozens of short tendrils. Grey crowned-thimble-shaped berries appear late in summer.</p><p><strong>Learned and other names:</strong> S. Maethuio ; Q. Maisiya</p><h3>Habitat and gathering</h3><p>Forests of the Far South.</p><h3>Sensory characteristics</h3><p>Fermented berries produce a dark brew.</p><h3>Properties and uses</h3><p>The fermented and distilled berry elixir, discovered by the Danak, counteracts all respiratory poisons in game. It retains potency for years.</p><p><strong>Price:</strong> 210 gp/dose</p><p><strong>Finding difficulty:</strong> Medium</p><p><strong>Type:</strong> Organ Repair/Preservation</p>"
       }
     }
   },

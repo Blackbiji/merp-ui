@@ -1,0 +1,110 @@
+{
+  "key": "herb-culan",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "remedes-antidotes",
+  "document": {
+    "name": "Culan (Karlan)",
+    "type": "herb",
+    "img": "icons/consumables/nuts/chestnut-roasted-brown-white.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-culan",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 96",
+        "sourceCode": "",
+        "sourceCost": "50 gp/dose",
+        "sourceCategory": "Remèdes & Antidotes",
+        "utilityGroups": [
+          "Remèdes & Antidotes"
+        ],
+        "poisonType": null,
+        "climateCode": "",
+        "localeCode": "F",
+        "regionCode": "",
+        "sourceVariants": [],
+        "sourceName": "Culan (Karlan)",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "96",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "96",
+          "names": {
+            "fr": "S. Urine ; Q. Urincé ; Karlan",
+            "en": "S. Urine ; Q. Urincé ; Karlan"
+          },
+          "type": {
+            "fr": "Remède polyvalent",
+            "en": "General purpose"
+          },
+          "originalReferences": "ToMe, Arnor",
+          "cost": {
+            "fr": "50 po/dose",
+            "en": "50 gp/dose"
+          },
+          "findDifficulty": "Extremely Hard"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : ToMe, Arnor",
+            "Référence botanique : Hands of the Healer, p. 96."
+          ],
+          "en": [
+            "Original references : ToMe, Arnor",
+            "Botanical reference: Hands of the Healer, p. 96."
+          ]
+        }
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "biome": "F",
+      "findDifficulty": "Extremely Hard",
+      "form": "Root",
+      "prep": "liquid",
+      "season": "",
+      "cost": "50gp",
+      "notes": "<h3>Description botanique</h3><p>Herbe rampante ressemblant à une liane vert clair, aux petites feuilles en forme de fer de flèche bordées de rouge. La racine coriace est grosse comme une paume.</p><p><strong>Noms savants et autres noms :</strong> S. Urine ; Q. Urincé ; Karlan</p><h3>Habitat et recherche</h3><p>Au bord des points d’eau des régions arides.</p><h3>Caractéristiques sensorielles</h3><p>La racine donne une boisson au goût exécrable.</p><h3>Propriétés et usages</h3><p>La racine sèche préparée dans l’eau est antispasmodique et atténue les effets de certains poisons.</p><p><strong>Prix :</strong> 50 po/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Remède polyvalent</p>",
+      "addictionFactor": 0,
+      "effects": [],
+      "table": "",
+      "level": 0
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Culan (Karlan)",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Herbe rampante ressemblant à une liane vert clair, aux petites feuilles en forme de fer de flèche bordées de rouge. La racine coriace est grosse comme une paume.</p><p><strong>Noms savants et autres noms :</strong> S. Urine ; Q. Urincé ; Karlan</p><h3>Habitat et recherche</h3><p>Au bord des points d’eau des régions arides.</p><h3>Caractéristiques sensorielles</h3><p>La racine donne une boisson au goût exécrable.</p><h3>Propriétés et usages</h3><p>La racine sèche préparée dans l’eau est antispasmodique et atténue les effets de certains poisons.</p><p><strong>Prix :</strong> 50 po/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Remède polyvalent</p>"
+      }
+    },
+    "en": {
+      "name": "Culan (Karlan)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A pale green vine-like plant with little red-edged arrowhead leaves. Its tough root is the size of a palm.</p><p><strong>Learned and other names :</strong> S. Urine ; Q. Urincé ; Karlan</p><h3>Habitat and gathering</h3><p>Around watering holes in arid regions.</p><h3>Sensory characteristics</h3><p>The root yields a foul-tasting drink.</p><h3>Properties and uses</h3><p>The dried root prepared with water is an antispasmodic and reduces the effects of certain poisons.</p><p><strong>Price :</strong> 50 gp/dose</p><p><strong>Finding difficulty :</strong> Extremely Hard</p><p><strong>Type :</strong> General purpose</p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Remèdes & Antidotes"
+    ],
+    "en": [
+      "Remedies & Antidotes"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "remedes-antidotes"
+  ]
+}

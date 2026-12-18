@@ -14,21 +14,53 @@
       "merp-ui": {
         "key": "herb-arpsusar",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "t-F-5-U",
-        "sourceCost": "30gp",
+        "contentVersion": 4,
+        "source": "Hands of the Healer, p. 86",
+        "sourceCode": "",
+        "sourceCost": "30 gp per foot of reed",
         "sourceCategory": "Soins",
         "utilityGroups": [
           "Soins",
           "Muscles, nerfs & organes"
         ],
         "poisonType": null,
-        "climateCode": "t",
+        "climateCode": "",
         "localeCode": "F",
-        "regionCode": "U",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Arpsusar"
+        "sourceName": "Arpsusar",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "86",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "86",
+          "names": {
+            "fr": "S. Tarlisg ; Q. Tallixé",
+            "en": "S. Tarlisg; Q. Tallixé"
+          },
+          "type": {
+            "fr": "Réparation musculaire, cartilagineuse et tendineuse",
+            "en": "Muscle, cartilage and tendon repair"
+          },
+          "originalReferences": "MERP",
+          "cost": {
+            "fr": "30 po par pied de roseau (environ 30 cm)",
+            "en": "30 gp per foot of reed"
+          },
+          "findDifficulty": "Hard"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : MERP",
+            "Référence botanique : Hands of the Healer, p. 86."
+          ],
+          "en": [
+            "Original references : MERP",
+            "Botanical reference: Hands of the Healer, p. 86."
+          ]
+        }
       }
     },
     "system": {
@@ -41,11 +73,11 @@
       "biome": "F",
       "findDifficulty": "Hard",
       "form": "Stalk",
-      "prep": "brew",
+      "prep": "apply",
       "season": "",
       "cost": "30gp",
-      "notes": "<p>Cette plante est signalée sur les berges des cours d’eau douce, dans les zones à climat tempéré frais. Les traditions de récolte la situent notamment dans plusieurs régions d’Endor.</p><p>La tige d&#x27;Arpsusar est utilisée en décoction afin de favoriser la réparation des muscles blessés. Son action concerne la convalescence musculaire et ne correspond pas, dans nos données, à un nombre fixe de points de vie restaurés. Les administrations répétées peuvent entraîner une dépendance notable.</p>",
-      "addictionFactor": 15,
+      "notes": "<h3>Description botanique</h3><p>Grand roseau à tige creuse brun sombre, haut de plus de trois mètres et parfois épais d’une dizaine de centimètres. Des aigrettes duveteuses apparaissent à la fin de l’été.</p><p><strong>Noms savants et autres noms :</strong> S. Tarlisg ; Q. Tallixé</p><h3>Habitat et recherche</h3><p>Dans les roselières d’eau douce, les bras morts et les rives calmes des rivières, là où le limon demeure détrempé.</p><h3>Caractéristiques sensorielles</h3><p>La tige fraîche sent le bois vert et la terre humide.</p><h3>Propriétés et usages</h3><p>Une section de roseau humide ouverte et placée en compresse chaude contre une région lésée permet de guérir les muscles sous-jacents. La compresse doit rester en place pendant une heure. Le roseau sert de protection contre la chaleur extérieure.</p><p><strong>Précautions :</strong> Une tige sèche est dépourvue de toute vertu.</p><p><strong>Prix :</strong> 30 po par pied de roseau (environ 30 cm)</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Réparation musculaire, cartilagineuse et tendineuse</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -55,13 +87,13 @@
     "fr": {
       "name": "Arpsusar",
       "system": {
-        "notes": "<p>Cette plante est signalée sur les berges des cours d’eau douce, dans les zones à climat tempéré frais. Les traditions de récolte la situent notamment dans plusieurs régions d’Endor.</p><p>La tige d&#x27;Arpsusar est utilisée en décoction afin de favoriser la réparation des muscles blessés. Son action concerne la convalescence musculaire et ne correspond pas, dans nos données, à un nombre fixe de points de vie restaurés. Les administrations répétées peuvent entraîner une dépendance notable.</p>"
+        "notes": "<h3>Description botanique</h3><p>Grand roseau à tige creuse brun sombre, haut de plus de trois mètres et parfois épais d’une dizaine de centimètres. Des aigrettes duveteuses apparaissent à la fin de l’été.</p><p><strong>Noms savants et autres noms :</strong> S. Tarlisg ; Q. Tallixé</p><h3>Habitat et recherche</h3><p>Dans les roselières d’eau douce, les bras morts et les rives calmes des rivières, là où le limon demeure détrempé.</p><h3>Caractéristiques sensorielles</h3><p>La tige fraîche sent le bois vert et la terre humide.</p><h3>Propriétés et usages</h3><p>Une section de roseau humide ouverte et placée en compresse chaude contre une région lésée permet de guérir les muscles sous-jacents. La compresse doit rester en place pendant une heure. Le roseau sert de protection contre la chaleur extérieure.</p><p><strong>Précautions :</strong> Une tige sèche est dépourvue de toute vertu.</p><p><strong>Prix :</strong> 30 po par pied de roseau (environ 30 cm)</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Réparation musculaire, cartilagineuse et tendineuse</p>"
       }
     },
     "en": {
       "name": "Arpsusar",
       "system": {
-        "notes": "<p>This stalk is found chiefly in cool temperate climates, especially in freshwater banks and shores, and is best known throughout Endor. Even in suitable terrain, it remains hard to find.</p><p>Arpsusar stalks are brewed into a decoction to help damaged muscles mend. The effect supports muscle recovery rather than restoring a specified number of concussion hits. Repeated doses can produce notable dependence.</p>"
+        "notes": "<h3>Botanical description</h3><p>A giant reed with a hollow dark-brown stalk, over three metres high and sometimes ten centimetres across. Fluffy seed heads appear in late summer.</p><p><strong>Learned and other names :</strong> S. Tarlisg; Q. Tallixé</p><h3>Habitat and gathering</h3><p>Seek freshwater reedbeds, oxbow pools and quiet river margins where the silt remains waterlogged.</p><h3>Sensory characteristics</h3><p>The fresh stalk smells of green wood and damp earth.</p><h3>Properties and uses</h3><p>A split section of the damp reed, used as a heated compress against an injured region, heals the underlying muscles. The compress must remain in place for one hour. The reed shields the patient from the external heat.</p><p><strong>Warnings :</strong> A dried reed has no healing virtue.</p><p><strong>Price :</strong> 30 gp per foot of reed</p><p><strong>Finding difficulty :</strong> Hard</p><p><strong>Type :</strong> Muscle, cartilage and tendon repair</p>"
       }
     }
   },

@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "soins",
   "document": {
-    "name": "Melem Loza (Liane-Baume / Balm Vine)",
+    "name": "Melem Loza (Liane-du-Baume)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,21 +14,52 @@
       "merp-ui": {
         "key": "herb-melem-loza-balm-vine",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "s-H-6-S",
-        "sourceCost": "60gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 121",
+        "sourceCode": "",
+        "sourceCost": "60 gp/dose of sap; 150 gp/dose of balm",
         "sourceCategory": "Soins",
         "utilityGroups": [
-          "Soins",
-          "Brûlures & exposition"
+          "Soins"
         ],
         "poisonType": null,
-        "climateCode": "s",
-        "localeCode": "H",
-        "regionCode": "S",
+        "climateCode": "",
+        "localeCode": "Z",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Melem Loza (Balm Vine)"
+        "sourceName": "Melem Loza",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "121",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "121",
+          "names": {
+            "fr": "S. Tigolf ; Q. Tiucolva ; Balm Vine",
+            "en": "S. Tigolf ; Q. Tiucolva ; Balm Vine"
+          },
+          "type": {
+            "fr": "Brûlures et exposition",
+            "en": "Burn/Exposure Relief"
+          },
+          "originalReferences": "ToMe, Far Harad",
+          "cost": {
+            "fr": "60 po/dose de sève ; 150 po/dose de baume",
+            "en": "60 gp/dose of sap; 150 gp/dose of balm"
+          },
+          "findDifficulty": "Very Hard"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : ToMe, Far Harad",
+            "Référence botanique : Hands of the Healer, p. 121."
+          ],
+          "en": [
+            "Original references: ToMe, Far Harad",
+            "Botanical reference: Hands of the Healer, p. 121."
+          ]
+        }
       }
     },
     "system": {
@@ -38,13 +69,13 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "H",
+      "biome": "Z",
       "findDifficulty": "Very Hard",
       "form": "Stem",
       "prep": "apply",
       "season": "",
       "cost": "60gp",
-      "notes": "<p>Cette plante est signalée dans les landes et les broussailles, dans les zones à climat semi-aride. Les traditions de récolte la situent notamment dans le sud d’Endor.</p><p>La sève de Melem Loza est extraite de cette liane et posée sur les brûlures du premier ou du deuxième degré. Elle réduit de moitié les effets de ces lésions, mais se dégrade rapidement après la récolte. Au bout de deux jours, elle n&#x27;est plus considérée comme efficace : un soin préparé à l&#x27;avance doit donc être utilisé sans tarder.</p>",
+      "notes": "<h3>Description botanique</h3><p>Liane à petites feuilles vert mat, à tige épaisse et minuscules fleurs orange s'épanouissant au printemps.</p><p><strong>Noms savants et autres noms :</strong> S. Tigolf ; Q. Tiucolva ; Balm Vine</p><h3>Habitat et recherche</h3><p>Dans le Gaj du Harad Lointain, parmi les végétaux qui lui ressemblent.</p><h3>Caractéristiques sensorielles</h3><p>Sève issue de la tige épaisse ; fleurs orange discrètes.</p><h3>Propriétés et usages</h3><p>La sève réduit de moitié les effets des brûlures du premier ou deuxième degré et reste active deux jours. Un baume produit selon un procédé secret des Kentriba Ladnoca de Tresti double l'effet de toute magie curative ; il se conserve presque indéfiniment.</p><p><strong>Prix :</strong> 60 po/dose de sève ; 150 po/dose de baume</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Brûlures et exposition</p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -53,15 +84,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Melem Loza (Liane-Baume / Balm Vine)",
+      "name": "Melem Loza (Liane-du-Baume)",
       "system": {
-        "notes": "<p>Cette plante est signalée dans les landes et les broussailles, dans les zones à climat semi-aride. Les traditions de récolte la situent notamment dans le sud d’Endor.</p><p>La sève de Melem Loza est extraite de cette liane et posée sur les brûlures du premier ou du deuxième degré. Elle réduit de moitié les effets de ces lésions, mais se dégrade rapidement après la récolte. Au bout de deux jours, elle n&#x27;est plus considérée comme efficace : un soin préparé à l&#x27;avance doit donc être utilisé sans tarder.</p>"
+        "notes": "<h3>Description botanique</h3><p>Liane à petites feuilles vert mat, à tige épaisse et minuscules fleurs orange s'épanouissant au printemps.</p><p><strong>Noms savants et autres noms :</strong> S. Tigolf ; Q. Tiucolva ; Balm Vine</p><h3>Habitat et recherche</h3><p>Dans le Gaj du Harad Lointain, parmi les végétaux qui lui ressemblent.</p><h3>Caractéristiques sensorielles</h3><p>Sève issue de la tige épaisse ; fleurs orange discrètes.</p><h3>Propriétés et usages</h3><p>La sève réduit de moitié les effets des brûlures du premier ou deuxième degré et reste active deux jours. Un baume produit selon un procédé secret des Kentriba Ladnoca de Tresti double l'effet de toute magie curative ; il se conserve presque indéfiniment.</p><p><strong>Prix :</strong> 60 po/dose de sève ; 150 po/dose de baume</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Brûlures et exposition</p>"
       }
     },
     "en": {
       "name": "Melem Loza (Balm Vine)",
       "system": {
-        "notes": "<p>This stem is found chiefly in semi-arid climates, especially in heaths, scrublands, and moors, and is best known in southern Endor. Even in suitable terrain, it remains very hard to find.</p><p>Sap drawn from the Melem Loza vine is applied to first- or second-degree burns. It halves their effects, but deteriorates rapidly after harvesting. After two days it is no longer considered effective, so any prepared remedy should be used promptly.</p>"
+        "notes": "<h3>Botanical description</h3><p>A vine with small dull-green leaves, thick stems and minute orange spring flowers.</p><p><strong>Learned and other names:</strong> S. Tigolf ; Q. Tiucolva ; Balm Vine</p><h3>Habitat and gathering</h3><p>The Gaj of Far Harad, among similar-looking vegetation.</p><h3>Sensory characteristics</h3><p>Sap from the thick stem and modest orange blossoms.</p><h3>Properties and uses</h3><p>The sap halves the effects of first- or second-degree burns and remains potent two days. A balm made by the secret technique of the Kentriba Ladnoca of Tresti doubles the effect of healing magic and keeps almost indefinitely.</p><p><strong>Price:</strong> 60 gp/dose of sap; 150 gp/dose of balm</p><p><strong>Finding difficulty:</strong> Very Hard</p><p><strong>Type:</strong> Burn/Exposure Relief</p>"
       }
     }
   },

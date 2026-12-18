@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "poison-musculaires",
   "document": {
-    "name": "Ciguë d’Eau (Water Hemlock Plant)",
+    "name": "Ciguë Aquatique",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,21 +14,47 @@
       "merp-ui": {
         "key": "herb-water-hemlock-plant",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "m-F-7",
-        "sourceCost": "18gp",
-        "sourceCategory": "Poisons",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 143–144",
+        "sourceCode": "",
+        "sourceCost": "66 gp/dose",
+        "sourceCategory": "Musculaires",
         "utilityGroups": [
-          "Poisons",
-          "Musculaire"
+          "Musculaires"
         ],
         "poisonType": "Musculaire",
-        "climateCode": "m",
+        "climateCode": "",
         "localeCode": "F",
-        "regionCode": null,
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Water Hemlock Plant"
+        "sourceName": "Water Hemlock",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "143–144",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "143–144",
+          "names": {
+            "fr": "S. Ulucthond ; Q. Ulcasunda",
+            "en": "S. Ulucthond ; Q. Ulcasunda"
+          },
+          "type": {
+            "fr": "Poison",
+            "en": "Poison"
+          },
+          "originalReferences": "Dagorlad",
+          "cost": {
+            "fr": "66 po/dose",
+            "en": "66 gp/dose"
+          },
+          "findDifficulty": "Hard",
+          "alternateRecordKey": "herb-blade-hemlock",
+          "attackLevels": [
+            3,
+            6
+          ]
+        }
       }
     },
     "system": {
@@ -39,12 +65,12 @@
       "weightUnit": "oz",
       "equipped": "carried",
       "biome": "F",
-      "findDifficulty": "Extremely Hard",
-      "form": "Liquid",
-      "prep": "ingest",
+      "findDifficulty": "Hard",
+      "form": "Root",
+      "prep": "liquid",
       "season": "",
-      "cost": "18gp",
-      "notes": "<p>La Ciguë d'Eau est associée aux <strong>berges et rivages d'eau douce des régions tempérées</strong>. Elle est difficile à reconnaître et à recueillir, malgré la présence éventuelle de végétation abondante sur les lieux où elle pousse.</p>\n<p>La préparation utilisable se présente sous la forme d'un <strong>liquide ambré clair</strong> destiné à être ingéré. Un échec modéré au Jet de Résistance peut plonger la victime dans une <strong>incapacité de 1 à 10 heures</strong>. Dans les cas les plus graves, ses fonctions musculaires et vitales se dégradent rapidement, jusqu'à provoquer la <strong>mort en 6 à 10 rounds</strong>. Le poison est traité selon les règles de la famille musculaire.</p>",
+      "cost": "66gp",
+      "notes": "<h3>Description botanique</h3><p>Petite plante évoquant un panais, avec un feuillage vert finement découpé, des fleurs blanches en été et un tubercule robuste rose blanchâtre.</p><p><strong>Noms savants et autres noms :</strong> S. Ulucthond ; Q. Ulcasunda</p><h3>Habitat et recherche</h3><p>Marais et autres terrains humides.</p><h3>Caractéristiques sensorielles</h3><p>Fleurs blanches, feuillage fin ; suc ambre pâle.</p><h3>Propriétés et usages</h3><p>Dans le jeu, le poison de niveau 3 entraîne, en cas d'échec au JR de 1 à 25, crampes abdominales, nausées et vomissements incapacitant pendant <strong>1 à 10 heures</strong> ; à partir de 26, convulsions et décès en <strong>6 à 10 rounds</strong>. Le Curuloth est son seul antidote cité. La Ciguë de Lame, de niveau 6, est une variante distincte dans le compendium. Les deux formes conservent indéfiniment leur puissance.</p><p><strong>Prix :</strong> 66 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Poison</p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -53,15 +79,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Ciguë d’Eau (Water Hemlock Plant)",
+      "name": "Ciguë Aquatique",
       "system": {
-        "notes": "<p>La Ciguë d'Eau est associée aux <strong>berges et rivages d'eau douce des régions tempérées</strong>. Elle est difficile à reconnaître et à recueillir, malgré la présence éventuelle de végétation abondante sur les lieux où elle pousse.</p>\n<p>La préparation utilisable se présente sous la forme d'un <strong>liquide ambré clair</strong> destiné à être ingéré. Un échec modéré au Jet de Résistance peut plonger la victime dans une <strong>incapacité de 1 à 10 heures</strong>. Dans les cas les plus graves, ses fonctions musculaires et vitales se dégradent rapidement, jusqu'à provoquer la <strong>mort en 6 à 10 rounds</strong>. Le poison est traité selon les règles de la famille musculaire.</p>"
+        "notes": "<h3>Description botanique</h3><p>Petite plante évoquant un panais, avec un feuillage vert finement découpé, des fleurs blanches en été et un tubercule robuste rose blanchâtre.</p><p><strong>Noms savants et autres noms :</strong> S. Ulucthond ; Q. Ulcasunda</p><h3>Habitat et recherche</h3><p>Marais et autres terrains humides.</p><h3>Caractéristiques sensorielles</h3><p>Fleurs blanches, feuillage fin ; suc ambre pâle.</p><h3>Propriétés et usages</h3><p>Dans le jeu, le poison de niveau 3 entraîne, en cas d'échec au JR de 1 à 25, crampes abdominales, nausées et vomissements incapacitant pendant <strong>1 à 10 heures</strong> ; à partir de 26, convulsions et décès en <strong>6 à 10 rounds</strong>. Le Curuloth est son seul antidote cité. La Ciguë de Lame, de niveau 6, est une variante distincte dans le compendium. Les deux formes conservent indéfiniment leur puissance.</p><p><strong>Prix :</strong> 66 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Poison</p>"
       }
     },
     "en": {
-      "name": "Water Hemlock Plant",
+      "name": "Water Hemlock",
       "system": {
-        "notes": "<p>Water Hemlock is associated with <strong>freshwater banks and shores in temperate regions</strong>. It can be difficult to identify and gather despite abundant vegetation in the places where it grows.</p>\n<p>The usable preparation is a <strong>pale amber liquid</strong> taken by ingestion. A moderate failure on the Resistance Roll may leave the victim <strong>incapacitated for 1–10 hours</strong>. In the worst cases, muscular and vital functions fail rapidly, resulting in <strong>death within 6–10 rounds</strong>. Apply the rules for muscle poisons.</p>"
+        "notes": "<h3>Botanical description</h3><p>A little parsnip-like plant with finely divided green foliage, icy white summer flowers and a stout pink-white tuber.</p><p><strong>Learned and other names:</strong> S. Ulucthond ; Q. Ulcasunda</p><h3>Habitat and gathering</h3><p>Marshes and other wetlands.</p><h3>Sensory characteristics</h3><p>White flowers, delicate foliage and pale amber sap.</p><h3>Properties and uses</h3><p>In game, the level 3 poison causes abdominal cramps, nausea and vomiting incapacitating for 1<strong>–10</strong> hours on an RR failure of 1<strong>–25</strong>; failure by 26 or more causes convulsions and death in 6<strong>–10</strong> rounds. Curuloth is its only named antidote. Blade Hemlock is a distinct level 6 variant in the compendium. Both forms retain potency indefinitely.</p><p><strong>Price:</strong> 66 gp/dose</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Poison</p>"
       }
     }
   },

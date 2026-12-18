@@ -9,8 +9,9 @@ const read = path => readFileSync(resolve(root, path));
 const json = path => JSON.parse(read(path));
 const canonical = json('source/compendiums/content-sync-manifest.json');
 assert.match(canonical.fingerprint, /^[a-f0-9]{64}$/);
+assert.equal(createHash('sha256').update(JSON.stringify(canonical.packs)).digest('hex'),canonical.fingerprint);
 assert.equal(canonical.packs.length, 9);
-const expectedPacks = new Map(Object.entries({'merp-rmu-races':12,'merp-rmu-cultures':72,'merp-rmu-professions':21,'merp-rmu-skills':8,'merp-rmu-spell-lists':37,'merp-rmu-talents-flaws':86,'merp-rmu-herbs':187,'merp-rmu-languages':40,'merp-rmu-rules':13}));
+const expectedPacks = new Map(Object.entries({'merp-rmu-races':12,'merp-rmu-cultures':72,'merp-rmu-professions':21,'merp-rmu-skills':8,'merp-rmu-spell-lists':37,'merp-rmu-talents-flaws':86,'merp-rmu-herbs':334,'merp-rmu-languages':40,'merp-rmu-rules':13}));
 const reads = new Map();
 globalThis.foundry = {utils:{deepClone:structuredClone}};
 globalThis.fetch = async path => {
@@ -42,10 +43,18 @@ for (const pack of manifest.packs) {
     assert.deepEqual(reconstructed,source,`Lossless reconstruction failed: ${row.file}`);
     if (pack.name==='merp-rmu-races') for(const lang of ['fr','en']) assert.ok(source.localizations?.[lang]?.system?.description?.length>100,`${row.key}: ${lang}`);
     if (pack.name==='merp-rmu-talents-flaws' && ['dunedain-western-endurance','dunedain-disease-resistance','dunedain-longevity'].includes(row.key)) for(const lang of ['fr','en']) {assert.ok(source.localizations?.[lang]?.name);assert.ok(source.localizations?.[lang]?.system?.description);}
+    if (pack.name==='merp-rmu-herbs' && source.document.flags?.['merp-ui']?.botanicalReference) {
+      for (const locale of ['fr','en']) {
+        const notes=source.localizations[locale].system.notes;
+        assert.ok(notes.includes(locale==='fr'?'Habitat et recherche':'Habitat and gathering'),row.key);
+        assert.ok(notes.includes(locale==='fr'?'Caractéristiques sensorielles':'Sensory characteristics'),row.key);
+      }
+      if (source.document.flags['merp-ui'].rmUConversionStatus==='pending') assert.deepEqual(source.document.system.effects,[],row.key);
+    }
     count++;
   }
 }
-assert.equal(count,476);
+assert.equal(count,623);
 assert.equal(seenPacks.size,expectedPacks.size);
 assert.ok([...reads.values()].every(n=>n===1),'Redundant runtime catalogue read');
 console.log(JSON.stringify({documents:count,packs:seenPacks.size,reads:Object.fromEntries(reads),identical:true},null,2));

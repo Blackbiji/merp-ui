@@ -14,20 +14,52 @@
       "merp-ui": {
         "key": "herb-kathkusa",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "f-W-3-N",
-        "sourceCost": "50gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 114",
+        "sourceCode": "",
+        "sourceCost": "50 gp/dose",
         "sourceCategory": "Renforts & Altérations",
         "utilityGroups": [
           "Renforts & Altérations"
         ],
         "poisonType": null,
-        "climateCode": "f",
+        "climateCode": "",
         "localeCode": "W",
-        "regionCode": "N",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Kathkusa"
+        "sourceName": "Kathkusa",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "114",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "114",
+          "names": {
+            "fr": "S. Beldié ; Q. Turcassé ; Giantmaker",
+            "en": "S. Beldié ; Q. Turcassé ; Giantmaker"
+          },
+          "type": {
+            "fr": "Altération physique",
+            "en": "Physical Alteration/Enhancement"
+          },
+          "originalReferences": "MERP",
+          "cost": {
+            "fr": "50 po/dose",
+            "en": "50 gp/dose"
+          },
+          "findDifficulty": "Light"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : MERP",
+            "Référence botanique : Hands of the Healer, p. 114."
+          ],
+          "en": [
+            "Original references: MERP",
+            "Botanical reference: Hands of the Healer, p. 114."
+          ]
+        }
       }
     },
     "system": {
@@ -43,8 +75,8 @@
       "prep": "ingest",
       "season": "",
       "cost": "50gp",
-      "notes": "<p>Le <strong>Kathkusa</strong> est une plante des terres désolées des régions glaciales du nord d’Endor. Ses feuilles restent assez faciles à trouver dans les territoires qui leur conviennent.</p><p>Une feuille <strong>consommée directement</strong> augmente brièvement la <strong>Force d’environ +10</strong> et <strong>double les dégâts de concussion infligés</strong> pendant <strong>1 à 10 rounds</strong>. Le catalogue lui attribue un <strong>facteur d’accoutumance très élevé</strong>, qui rend chaque emploi répété particulièrement risqué.</p>",
-      "addictionFactor": 35,
+      "notes": "<h3>Description botanique</h3><p>Plante minuscule de la taille d'un doigt, avec des feuilles en gouttes allongées et dentelées. Sa fleur à quatre pétales orange tendre s'épanouit tard dans le bref été boréal.</p><p><strong>Noms savants et autres noms :</strong> S. Beldié ; Q. Turcassé ; Giantmaker</p><h3>Habitat et recherche</h3><p>Dans la toundra et les landes froides et désolées.</p><h3>Caractéristiques sensorielles</h3><p>Pétales orange doux, feuillage délicat et dentelé.</p><h3>Propriétés et usages</h3><p>La feuille double temporairement la force du personnage pendant <strong>1 à 10 rounds</strong> ; <strong>+10</strong> au BO et dégâts normaux multipliés par deux.</p><p><strong>Précautions :</strong> Plus de deux doses en une semaine réduisent la force à la moitié de sa valeur pendant deux à quatre jours.</p><p><strong>Prix :</strong> 50 po/dose</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Altération physique</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -54,13 +86,13 @@
     "fr": {
       "name": "Kathkusa",
       "system": {
-        "notes": "<p>Le <strong>Kathkusa</strong> est une plante des terres désolées des régions glaciales du nord d’Endor. Ses feuilles restent assez faciles à trouver dans les territoires qui leur conviennent.</p><p>Une feuille <strong>consommée directement</strong> augmente brièvement la <strong>Force d’environ +10</strong> et <strong>double les dégâts de concussion infligés</strong> pendant <strong>1 à 10 rounds</strong>. Le catalogue lui attribue un <strong>facteur d’accoutumance très élevé</strong>, qui rend chaque emploi répété particulièrement risqué.</p>"
+        "notes": "<h3>Description botanique</h3><p>Plante minuscule de la taille d'un doigt, avec des feuilles en gouttes allongées et dentelées. Sa fleur à quatre pétales orange tendre s'épanouit tard dans le bref été boréal.</p><p><strong>Noms savants et autres noms :</strong> S. Beldié ; Q. Turcassé ; Giantmaker</p><h3>Habitat et recherche</h3><p>Dans la toundra et les landes froides et désolées.</p><h3>Caractéristiques sensorielles</h3><p>Pétales orange doux, feuillage délicat et dentelé.</p><h3>Propriétés et usages</h3><p>La feuille double temporairement la force du personnage pendant <strong>1 à 10 rounds</strong> ; <strong>+10</strong> au BO et dégâts normaux multipliés par deux.</p><p><strong>Précautions :</strong> Plus de deux doses en une semaine réduisent la force à la moitié de sa valeur pendant deux à quatre jours.</p><p><strong>Prix :</strong> 50 po/dose</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Altération physique</p>"
       }
     },
     "en": {
       "name": "Kathkusa",
       "system": {
-        "notes": "<p><strong>Kathkusa</strong> grows in the wastelands of frigid northern Endor. Its leaves are fairly easy to find in suitable territory.</p><p>A leaf <strong>eaten directly</strong> briefly raises <strong>Strength by about +10</strong> and <strong>doubles concussion damage inflicted</strong> for <strong>1–10 rounds</strong>. The catalogue assigns it a <strong>very high addiction factor</strong>, making repeated use especially hazardous.</p>"
+        "notes": "<h3>Botanical description</h3><p>A tiny finger-sized plant with elongated jagged teardrop leaves. Its four-petalled soft orange flower blooms late in the short northern summer.</p><p><strong>Learned and other names:</strong> S. Beldié ; Q. Turcassé ; Giantmaker</p><h3>Habitat and gathering</h3><p>Tundra and other cold wastelands.</p><h3>Sensory characteristics</h3><p>Soft orange petals and delicate serrated foliage.</p><h3>Properties and uses</h3><p>The leaf temporarily doubles the character’s strength for 1<strong>–10</strong> rounds, granting <strong>+10</strong> OB and twice normal damage.</p><p><strong>Warnings:</strong> More than two doses within a week reduce strength to half its normal value for two to four days.</p><p><strong>Price:</strong> 50 gp/dose</p><p><strong>Finding difficulty:</strong> Light</p><p><strong>Type:</strong> Physical Alteration/Enhancement</p>"
       }
     }
   },

@@ -14,21 +14,52 @@
       "merp-ui": {
         "key": "herb-jojojopo-frostheal",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "f-G-6-U",
-        "sourceCost": "27gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 105",
+        "sourceCode": "",
+        "sourceCost": "25–40 gp/dose",
         "sourceCategory": "Soins",
         "utilityGroups": [
-          "Soins",
-          "Brûlures & exposition"
+          "Soins"
         ],
         "poisonType": null,
-        "climateCode": "f",
+        "climateCode": "",
         "localeCode": "G",
-        "regionCode": "U",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Jojojopo (Frostheal)"
+        "sourceName": "Frostheal",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "105",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "105",
+          "names": {
+            "fr": "S. Nesthel ; Q. Helnestar ; Jojojopo ; Mustasormen Laake",
+            "en": "S. Nesthel ; Q. Helnestar ; Jojojopo ; Mustasormen Laake"
+          },
+          "type": {
+            "fr": "Altération physique",
+            "en": "Physical Alteration/Enhancement"
+          },
+          "originalReferences": "ToMe",
+          "cost": {
+            "fr": "25–40 po/dose",
+            "en": "25–40 gp/dose"
+          },
+          "findDifficulty": "Very Hard"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : ToMe",
+            "Référence botanique : Hands of the Healer, p. 105."
+          ],
+          "en": [
+            "Original references: ToMe",
+            "Botanical reference: Hands of the Healer, p. 105."
+          ]
+        }
       }
     },
     "system": {
@@ -40,11 +71,11 @@
       "equipped": "carried",
       "biome": "G",
       "findDifficulty": "Very Hard",
-      "form": "Leaf",
+      "form": "Herb",
       "prep": "apply",
       "season": "",
       "cost": "27gp",
-      "notes": "<p>Cette plante est signalée sur les glaciers et les champs de neige, dans les zones à climat glacial. Les traditions de récolte la situent notamment dans plusieurs régions d’Endor.</p><p>Les feuilles de Jojojopo sont appliquées sur les zones atteintes de gelures. Elles soignent les lésions causées par le froid et permettent de récupérer 2 à 20 points de vie perdus de cette manière. La plante provient de terrains de neige et de glace où sa recherche reste très difficile, même pour un voyageur habitué aux régions hivernales.</p>",
+      "notes": "<h3>Description botanique</h3><p>Petite plante haute de dix centimètres au plus, à fleurs bleues donnant une centaine de minuscules graines noires. Elle demeure verte sous la neige et exige un climat rude à saison végétative courte.</p><p><strong>Noms savants et autres noms :</strong> S. Nesthel ; Q. Helnestar ; Jojojopo ; Mustasormen Laake</p><h3>Habitat et recherche</h3><p>Dans les hautes montagnes, enfouie sous la neige en hiver. Les habitants du Calenardhon prisent cette herbe que la légende attribue aux Daen Coentis des Montagnes Blanches.</p><h3>Caractéristiques sensorielles</h3><p>Froissée, elle est souple et fraîche malgré le froid ; consommée, elle donne une sensation de chaleur.</p><h3>Propriétés et usages</h3><p>La plante fraîche réduite en pâte avec de l'eau soigne les engelures lorsqu'elle est appliquée sur les parties atteintes. Le séchage détruit ses propriétés curatives.</p><p><strong>Autres usages :</strong> Ingérée, elle procure une sensation de chaleur.</p><p><strong>Prix :</strong> 25–40 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Altération physique</p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -55,13 +86,13 @@
     "fr": {
       "name": "Jojojopo (Guérit-Gel / Frostheal)",
       "system": {
-        "notes": "<p>Cette plante est signalée sur les glaciers et les champs de neige, dans les zones à climat glacial. Les traditions de récolte la situent notamment dans plusieurs régions d’Endor.</p><p>Les feuilles de Jojojopo sont appliquées sur les zones atteintes de gelures. Elles soignent les lésions causées par le froid et permettent de récupérer 2 à 20 points de vie perdus de cette manière. La plante provient de terrains de neige et de glace où sa recherche reste très difficile, même pour un voyageur habitué aux régions hivernales.</p>"
+        "notes": "<h3>Description botanique</h3><p>Petite plante haute de dix centimètres au plus, à fleurs bleues donnant une centaine de minuscules graines noires. Elle demeure verte sous la neige et exige un climat rude à saison végétative courte.</p><p><strong>Noms savants et autres noms :</strong> S. Nesthel ; Q. Helnestar ; Jojojopo ; Mustasormen Laake</p><h3>Habitat et recherche</h3><p>Dans les hautes montagnes, enfouie sous la neige en hiver. Les habitants du Calenardhon prisent cette herbe que la légende attribue aux Daen Coentis des Montagnes Blanches.</p><h3>Caractéristiques sensorielles</h3><p>Froissée, elle est souple et fraîche malgré le froid ; consommée, elle donne une sensation de chaleur.</p><h3>Propriétés et usages</h3><p>La plante fraîche réduite en pâte avec de l'eau soigne les engelures lorsqu'elle est appliquée sur les parties atteintes. Le séchage détruit ses propriétés curatives.</p><p><strong>Autres usages :</strong> Ingérée, elle procure une sensation de chaleur.</p><p><strong>Prix :</strong> 25–40 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Altération physique</p>"
       }
     },
     "en": {
-      "name": "Jojojopo (Frostheal)",
+      "name": "Frostheal (Jojojopo)",
       "system": {
-        "notes": "<p>This leaf is found chiefly in frigid climates, especially in glaciers and snowfields, and is best known throughout Endor. Even in suitable terrain, it remains very hard to find.</p><p>Jojojopo leaves are applied to frostbitten areas. They treat cold-induced injuries and restore 2–20 concussion hits lost in this way. The plant grows among snow and ice, where it remains very hard to find even for travellers accustomed to winter conditions.</p>"
+        "notes": "<h3>Botanical description</h3><p>A tiny plant no more than four inches tall, with blue flowers yielding a hundred minute black seeds. It remains green beneath snow and requires a harsh climate with a short growing season.</p><p><strong>Learned and other names:</strong> S. Nesthel ; Q. Helnestar ; Jojojopo ; Mustasormen Laake</p><h3>Habitat and gathering</h3><p>At extreme mountain elevations, beneath snow in winter. The people of Calenardhon prize it; legend attributes it to the Daen Coentis of the White Mountains.</p><h3>Sensory characteristics</h3><p>Its bruised leaves remain supple and fresh despite the cold; ingestion produces a feeling of warmth.</p><h3>Properties and uses</h3><p>The fresh plant ground with water into a thick paste treats frostbite when applied to affected areas. Drying destroys its medicinal qualities.</p><p><strong>Other uses:</strong> Ingested, it produces a sensation of warmth.</p><p><strong>Price:</strong> 25–40 gp/dose</p><p><strong>Finding difficulty:</strong> Very Hard</p><p><strong>Type:</strong> Physical Alteration/Enhancement</p>"
       }
     }
   },

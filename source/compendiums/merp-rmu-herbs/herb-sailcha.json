@@ -1,9 +1,9 @@
 {
   "key": "herb-sailcha",
   "sourceFile": "data/merp-rmu/herbs-v1.json",
-  "folderKey": "remedes-antidotes",
+  "folderKey": "renforts-alterations",
   "document": {
-    "name": "Sailcha",
+    "name": "Sailchas (Porte-Bonheur)",
     "type": "herb",
     "img": "icons/commodities/flowers/flower-green.webp",
     "effects": [],
@@ -14,20 +14,52 @@
       "merp-ui": {
         "key": "herb-sailcha",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "t-S-8-NW",
-        "sourceCost": "50gp",
-        "sourceCategory": "Remèdes & Antidotes",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 133",
+        "sourceCode": "",
+        "sourceCost": "50 gp/blossom",
+        "sourceCategory": "Renforts & Altérations",
         "utilityGroups": [
-          "Remèdes & Antidotes"
+          "Renforts & Altérations"
         ],
         "poisonType": null,
-        "climateCode": "t",
-        "localeCode": "S",
-        "regionCode": "NW",
+        "climateCode": "",
+        "localeCode": "G",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Sailcha"
+        "sourceName": "Sailchas",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "133",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "133",
+          "names": {
+            "fr": "S. Galulos ; Q. Almalété ; Lucksai ; Sailcha",
+            "en": "S. Galulos ; Q. Almalété ; Lucksai ; Sailcha"
+          },
+          "type": {
+            "fr": "Altération physique",
+            "en": "Physical Alteration/Enhancement"
+          },
+          "originalReferences": "ToMe, Arnor",
+          "cost": {
+            "fr": "50 po/fleur",
+            "en": "50 gp/blossom"
+          },
+          "findDifficulty": "Sheer Folly"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : ToMe, Arnor",
+            "Référence botanique : Hands of the Healer, p. 133."
+          ],
+          "en": [
+            "Original references: ToMe, Arnor",
+            "Botanical reference: Hands of the Healer, p. 133."
+          ]
+        }
       }
     },
     "system": {
@@ -37,13 +69,13 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "S",
+      "biome": "G",
       "findDifficulty": "Sheer Folly",
       "form": "Flower",
       "prep": "wear",
       "season": "",
       "cost": "50gp",
-      "notes": "<p>La Sailcha est une fleur extrêmement rare des prairies rases du nord-ouest d’Endor, dans les régions tempérées fraîches. Sa découverte relève presque de l’impossible, même dans les lieux où sa présence est attestée.</p><p>Chez les <strong>Cardolani</strong>, porter une Sailcha fraîche est considéré comme un signe de bon augure. Tant que la fleur conserve sa fraîcheur, la tradition lui prête le pouvoir de <strong>raffermir le moral et de protéger son porteur</strong>. La source ne précise aucun bonus numérique : ces vertus relèvent donc de la réputation traditionnelle de la plante.</p>",
+      "notes": "<h3>Description botanique</h3><p>Petite orchidée de vingt centimètres de diamètre au plus. Ses fleurs violettes s'épanouissent tout au long du printemps ; le reste de l'année, la plante se fait discrète dans son feuillage brun verdâtre.</p><p><strong>Noms savants et autres noms :</strong> S. Galulos ; Q. Almalété ; Lucksai ; Sailcha</p><h3>Habitat et recherche</h3><p>Prairies et pâturages des basses terres d'Eriador, dans les herbes peu hautes.</p><h3>Caractéristiques sensorielles</h3><p>Fleur violette délicate, parfois légèrement parfumée.</p><h3>Propriétés et usages</h3><p>La tradition ériadorienne lui prête la capacité d'attirer la chance. Son porteur bénéficie de <strong>+10</strong> au moral, <strong>+10</strong> aux JR et <strong>+5</strong> au BD jusqu'au flétrissement de la fleur, soit trois à sept jours après la cueillette.</p><p><strong>Prix :</strong> 50 po/fleur</p><p><strong>Difficulté de recherche :</strong> Folie pure</p><p><strong>Type :</strong> Altération physique</p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -52,27 +84,27 @@
   },
   "localizations": {
     "fr": {
-      "name": "Sailcha",
+      "name": "Sailchas (Porte-Bonheur)",
       "system": {
-        "notes": "<p>La Sailcha est une fleur extrêmement rare des prairies rases du nord-ouest d’Endor, dans les régions tempérées fraîches. Sa découverte relève presque de l’impossible, même dans les lieux où sa présence est attestée.</p><p>Chez les <strong>Cardolani</strong>, porter une Sailcha fraîche est considéré comme un signe de bon augure. Tant que la fleur conserve sa fraîcheur, la tradition lui prête le pouvoir de <strong>raffermir le moral et de protéger son porteur</strong>. La source ne précise aucun bonus numérique : ces vertus relèvent donc de la réputation traditionnelle de la plante.</p>"
+        "notes": "<h3>Description botanique</h3><p>Petite orchidée de vingt centimètres de diamètre au plus. Ses fleurs violettes s'épanouissent tout au long du printemps ; le reste de l'année, la plante se fait discrète dans son feuillage brun verdâtre.</p><p><strong>Noms savants et autres noms :</strong> S. Galulos ; Q. Almalété ; Lucksai ; Sailcha</p><h3>Habitat et recherche</h3><p>Prairies et pâturages des basses terres d'Eriador, dans les herbes peu hautes.</p><h3>Caractéristiques sensorielles</h3><p>Fleur violette délicate, parfois légèrement parfumée.</p><h3>Propriétés et usages</h3><p>La tradition ériadorienne lui prête la capacité d'attirer la chance. Son porteur bénéficie de <strong>+10</strong> au moral, <strong>+10</strong> aux JR et <strong>+5</strong> au BD jusqu'au flétrissement de la fleur, soit trois à sept jours après la cueillette.</p><p><strong>Prix :</strong> 50 po/fleur</p><p><strong>Difficulté de recherche :</strong> Folie pure</p><p><strong>Type :</strong> Altération physique</p>"
       }
     },
     "en": {
-      "name": "Sailcha",
+      "name": "Sailchas (Lucksai / Sailcha)",
       "system": {
-        "notes": "<p>Sailcha is an exceptionally rare flower of the short-grass plains in north-western Endor, in cool temperate regions. Finding one is almost impossible, even where the species is known to occur.</p><p>Among the <strong>Cardolani</strong>, wearing a fresh Sailcha is regarded as a sign of good fortune. While the flower remains fresh, tradition holds that it can <strong>bolster morale and protect its wearer</strong>. The source specifies no numerical bonus, so these virtues remain part of the herb’s traditional reputation.</p>"
+        "notes": "<h3>Botanical description</h3><p>A small orchid seldom more than eight inches across. Violet blossoms open throughout spring; during the rest of the year the plant is inconspicuous with greenish-brown foliage.</p><p><strong>Learned and other names:</strong> S. Galulos ; Q. Almalété ; Lucksai ; Sailcha</p><h3>Habitat and gathering</h3><p>Lowland meadows and grasslands of Eriador amongst shorter grasses.</p><h3>Sensory characteristics</h3><p>Delicate violet bloom, sometimes faintly scented.</p><h3>Properties and uses</h3><p>Eriadorian tradition credits it with attracting good fortune. Its wearer gains <strong>+10</strong> morale, <strong>+10</strong> to RRs and <strong>+5</strong> DB until the bloom withers, three to seven days after picking.</p><p><strong>Price:</strong> 50 gp/blossom</p><p><strong>Finding difficulty:</strong> Sheer Folly</p><p><strong>Type:</strong> Physical Alteration/Enhancement</p>"
       }
     }
   },
   "compendiumFolderPath": {
     "fr": [
-      "Remèdes & Antidotes"
+      "Renforts & Altérations"
     ],
     "en": [
-      "Remedies & Antidotes"
+      "Enhancements & Alterations"
     ]
   },
   "compendiumFolderKeyPath": [
-    "remedes-antidotes"
+    "renforts-alterations"
   ]
 }

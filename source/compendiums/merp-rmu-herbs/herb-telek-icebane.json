@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "soins",
   "document": {
-    "name": "Telek (Fléau-de-Glace / Icebane)",
+    "name": "Telek (Fléau-du-Gel)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,21 +14,42 @@
       "merp-ui": {
         "key": "herb-telek-icebane",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "f-S-5-NW",
-        "sourceCost": "10gp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 140",
+        "sourceCode": "",
+        "sourceCost": "10 gp/dose",
         "sourceCategory": "Soins",
         "utilityGroups": [
-          "Soins",
-          "Brûlures & exposition"
+          "Soins"
         ],
         "poisonType": null,
-        "climateCode": "f",
-        "localeCode": "S",
-        "regionCode": "NW",
+        "climateCode": "",
+        "localeCode": "T",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Telek (Icebane)"
+        "sourceName": "Telek",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "140",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "140",
+          "names": {
+            "fr": "S. Nestachel ; Q. Nestabellé ; Icebane",
+            "en": "S. Nestachel ; Q. Nestabellé ; Icebane"
+          },
+          "type": {
+            "fr": "Soins des brûlures et du froid",
+            "en": "Burn/Exposure Relief"
+          },
+          "originalReferences": "Grey Mountains",
+          "cost": {
+            "fr": "10 po/dose",
+            "en": "10 gp/dose"
+          },
+          "findDifficulty": "Hard"
+        }
       }
     },
     "system": {
@@ -38,35 +59,30 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "S",
+      "biome": "T",
       "findDifficulty": "Hard",
-      "form": "Berries",
-      "prep": "apply/ingest",
+      "form": "Berry",
+      "prep": "ingest/apply",
       "season": "",
       "cost": "10gp",
-      "notes": "<p>Les herboristes recherchent cette ressource dans les prairies à végétation basse, principalement en climat glacial. Sa présence est documentée dans le nord-ouest d’Endor.</p><p>Les baies de Telek possèdent deux usages distincts. Avalées, elles restaurent 3 à 30 points de vie perdus à cause du froid. Écrasées puis frottées sur une gelure, elles peuvent la faire disparaître en une dizaine de rounds. Le jus obtenu à partir des fruits se conserve environ un mois, ce qui permet de préparer une petite réserve pour un voyage hivernal.</p>",
-      "addictionFactor": 1,
-      "effects": [
-        {
-          "effect": "heal-hits",
-          "formula": "3d10"
-        }
-      ],
+      "notes": "<h3>Description botanique</h3><p>Petite plante identique au fraisier à ceci près que le contour des feuilles est lisse. Au printemps, des grappes d'une douzaine de petites baies blanches apparaissent.</p><p><strong>Noms savants et autres noms :</strong> S. Nestachel ; Q. Nestabellé ; Icebane</p><h3>Habitat et recherche</h3><p>Toundra et terrains découverts du Nord après le dégel.</p><h3>Caractéristiques sensorielles</h3><p>Baies pâles, chair fraîche ; feuilles lisses.</p><h3>Propriétés et usages</h3><p>Une poignée de baies rend <strong>3 à 30 points de vie</strong> dus au froid ; une application sur des gelures soigne en jeu tous les dégâts en dix rounds. Le jus se conserve un mois.</p><p><strong>Précautions :</strong> La consommation provoque une forte soif.</p><p><strong>Prix :</strong> 10 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Soins des brûlures et du froid</p>",
+      "addictionFactor": 0,
+      "effects": [],
       "table": "",
       "level": 0
     }
   },
   "localizations": {
     "fr": {
-      "name": "Telek (Fléau-de-Glace / Icebane)",
+      "name": "Telek (Fléau-du-Gel)",
       "system": {
-        "notes": "<p>Les herboristes recherchent cette ressource dans les prairies à végétation basse, principalement en climat glacial. Sa présence est documentée dans le nord-ouest d’Endor.</p><p>Les baies de Telek possèdent deux usages distincts. Avalées, elles restaurent 3 à 30 points de vie perdus à cause du froid. Écrasées puis frottées sur une gelure, elles peuvent la faire disparaître en une dizaine de rounds. Le jus obtenu à partir des fruits se conserve environ un mois, ce qui permet de préparer une petite réserve pour un voyage hivernal.</p>"
+        "notes": "<h3>Description botanique</h3><p>Petite plante identique au fraisier à ceci près que le contour des feuilles est lisse. Au printemps, des grappes d'une douzaine de petites baies blanches apparaissent.</p><p><strong>Noms savants et autres noms :</strong> S. Nestachel ; Q. Nestabellé ; Icebane</p><h3>Habitat et recherche</h3><p>Toundra et terrains découverts du Nord après le dégel.</p><h3>Caractéristiques sensorielles</h3><p>Baies pâles, chair fraîche ; feuilles lisses.</p><h3>Propriétés et usages</h3><p>Une poignée de baies rend <strong>3 à 30 points de vie</strong> dus au froid ; une application sur des gelures soigne en jeu tous les dégâts en dix rounds. Le jus se conserve un mois.</p><p><strong>Précautions :</strong> La consommation provoque une forte soif.</p><p><strong>Prix :</strong> 10 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Soins des brûlures et du froid</p>"
       }
     },
     "en": {
       "name": "Telek (Icebane)",
       "system": {
-        "notes": "<p>This berries is found chiefly in frigid climates, especially in short-grass plains, and is best known in north-western Endor. Even in suitable terrain, it remains hard to find.</p><p>Telek berries have two distinct uses. Swallowed, they restore 3–30 concussion hits lost to cold. Crushed and rubbed onto frostbite, they can remove the injury in about ten rounds. Juice pressed from the berries keeps for approximately a month, allowing a small supply to be prepared for winter travel.</p>"
+        "notes": "<h3>Botanical description</h3><p>A small strawberry-like plant distinguished by smooth rather than serrated leaf margins. In spring, clusters of roughly a dozen small white berries appear.</p><p><strong>Learned and other names:</strong> S. Nestachel ; Q. Nestabellé ; Icebane</p><h3>Habitat and gathering</h3><p>Tundra and exposed northern ground after the thaw.</p><h3>Sensory characteristics</h3><p>Pale berries with fresh flesh; smooth leaves.</p><h3>Properties and uses</h3><p>A handful of berries restores 3<strong>–30</strong> hits caused by cold; application to frostbitten flesh heals all damage in ten rounds in game. Juice keeps for one month.</p><p><strong>Warnings:</strong> Consumption causes thirst.</p><p><strong>Price:</strong> 10 gp/dose</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Burn/Exposure Relief</p>"
       }
     }
   },

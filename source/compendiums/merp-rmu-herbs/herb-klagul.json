@@ -14,20 +14,52 @@
       "merp-ui": {
         "key": "herb-klagul",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "s-S-3-U",
-        "sourceCost": "27gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 115",
+        "sourceCode": "",
+        "sourceCost": "27 gp/dose",
         "sourceCategory": "Renforts & Altérations",
         "utilityGroups": [
           "Renforts & Altérations"
         ],
         "poisonType": null,
-        "climateCode": "s",
-        "localeCode": "S",
-        "regionCode": "U",
+        "climateCode": "",
+        "localeCode": "Z",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Klagul"
+        "sourceName": "Klagul",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "115",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "115",
+          "names": {
+            "fr": "S. Hennedhel ; Q. Eldabendé ; Elf-eye",
+            "en": "S. Hennedhel ; Q. Eldabendé ; Elf-eye"
+          },
+          "type": {
+            "fr": "Altération physique",
+            "en": "Physical Alteration/Enhancement"
+          },
+          "originalReferences": "MERP, Greater Harad",
+          "cost": {
+            "fr": "27 po/dose",
+            "en": "27 gp/dose"
+          },
+          "findDifficulty": "Light"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : MERP, Greater Harad",
+            "Référence botanique : Hands of the Healer, p. 115."
+          ],
+          "en": [
+            "Original references: MERP, Greater Harad",
+            "Botanical reference: Hands of the Healer, p. 115."
+          ]
+        }
       }
     },
     "system": {
@@ -37,14 +69,14 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "S",
+      "biome": "Z",
       "findDifficulty": "Light",
-      "form": "Bud",
-      "prep": "brew",
+      "form": "Flower",
+      "prep": "ingest",
       "season": "",
       "cost": "27gp",
-      "notes": "<p>Le <strong>Klagul</strong> produit des bourgeons dans les prairies rases des régions semi-arides d’Endor. On le rencontre sur l’ensemble du continent et il est relativement aisé à découvrir dans les milieux favorables.</p><p>Les bourgeons servent à préparer une <strong>infusion ou décoction</strong> qui procure une <strong>vision nocturne efficace jusqu’à une distance d’environ cent pieds pendant six heures</strong>. La fiche n’indique pas d’autres améliorations sensorielles. Des prises répétées peuvent créer une accoutumance.</p>",
-      "addictionFactor": 7,
+      "notes": "<h3>Description botanique</h3><p>Cactus en tonnelet vert pâle, aux épines jaunes, haut de 90 cm au plus. Une douzaine de petites fleurs blanches couronnent généralement son sommet au printemps.</p><p><strong>Noms savants et autres noms :</strong> S. Hennedhel ; Q. Eldabendé ; Elf-eye</p><h3>Habitat et recherche</h3><p>Dans les déserts et les terrains sableux secs.</p><h3>Caractéristiques sensorielles</h3><p>Fleurs blanches délicates sur un tronc épineux ; chair charnue.</p><h3>Propriétés et usages</h3><p>Une fleur consommée confère une vision de puissance elfique pendant six heures.</p><p><strong>Précautions :</strong> Plus d'une fleur en vingt-quatre heures provoque de violentes démangeaisons du cuir chevelu, qui distraient le personnage.</p><p><strong>Prix :</strong> 27 po/dose</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Altération physique</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -54,13 +86,13 @@
     "fr": {
       "name": "Klagul",
       "system": {
-        "notes": "<p>Le <strong>Klagul</strong> produit des bourgeons dans les prairies rases des régions semi-arides d’Endor. On le rencontre sur l’ensemble du continent et il est relativement aisé à découvrir dans les milieux favorables.</p><p>Les bourgeons servent à préparer une <strong>infusion ou décoction</strong> qui procure une <strong>vision nocturne efficace jusqu’à une distance d’environ cent pieds pendant six heures</strong>. La fiche n’indique pas d’autres améliorations sensorielles. Des prises répétées peuvent créer une accoutumance.</p>"
+        "notes": "<h3>Description botanique</h3><p>Cactus en tonnelet vert pâle, aux épines jaunes, haut de 90 cm au plus. Une douzaine de petites fleurs blanches couronnent généralement son sommet au printemps.</p><p><strong>Noms savants et autres noms :</strong> S. Hennedhel ; Q. Eldabendé ; Elf-eye</p><h3>Habitat et recherche</h3><p>Dans les déserts et les terrains sableux secs.</p><h3>Caractéristiques sensorielles</h3><p>Fleurs blanches délicates sur un tronc épineux ; chair charnue.</p><h3>Propriétés et usages</h3><p>Une fleur consommée confère une vision de puissance elfique pendant six heures.</p><p><strong>Précautions :</strong> Plus d'une fleur en vingt-quatre heures provoque de violentes démangeaisons du cuir chevelu, qui distraient le personnage.</p><p><strong>Prix :</strong> 27 po/dose</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Altération physique</p>"
       }
     },
     "en": {
       "name": "Klagul",
       "system": {
-        "notes": "<p><strong>Klagul</strong> produces buds in the short-grass plains of semi-arid Endor. Found across the continent, it is relatively easy to locate wherever conditions are suitable.</p><p>The buds are used to prepare an <strong>infusion or decoction</strong> granting <strong>effective night vision out to roughly one hundred feet for six hours</strong>. The entry records no other sensory enhancements. Repeated doses may lead to habituation.</p>"
+        "notes": "<h3>Botanical description</h3><p>A pale green barrel-shaped cactus with yellow spines, up to three feet high. A bouquet of about twelve small white flowers crowns it in spring.</p><p><strong>Learned and other names:</strong> S. Hennedhel ; Q. Eldabendé ; Elf-eye</p><h3>Habitat and gathering</h3><p>Desert and dry sandy terrain.</p><h3>Sensory characteristics</h3><p>Delicate white flowers above a spiny succulent body.</p><h3>Properties and uses</h3><p>Eating one flower grants eyesight of Elven potency for six hours.</p><p><strong>Warnings:</strong> More than one flower in twenty-four hours causes severe, distracting scalp itching.</p><p><strong>Price:</strong> 27 gp/dose</p><p><strong>Finding difficulty:</strong> Light</p><p><strong>Type:</strong> Physical Alteration/Enhancement</p>"
       }
     }
   },

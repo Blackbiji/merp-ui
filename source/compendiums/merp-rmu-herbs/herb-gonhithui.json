@@ -1,0 +1,110 @@
+{
+  "key": "herb-gonhithui",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "poisons",
+  "document": {
+    "name": "Gonhithui (Pierre-de-Brume)",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-gonhithui",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 2,
+        "utilityGroups": [
+          "Poisons"
+        ],
+        "sourceVariants": [],
+        "source": "Hands of the Healer, p. 107",
+        "sourceCode": "",
+        "sourceCost": "34 gp/dose",
+        "sourceCategory": "Poisons",
+        "poisonType": null,
+        "climateCode": "",
+        "localeCode": "F",
+        "regionCode": "",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "107",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "107",
+          "names": {
+            "fr": "S. « Pierre brumeuse » / « Misty Stone » ; Q. Hisimondo",
+            "en": "S. « Pierre brumeuse » / « Misty Stone » ; Q. Hisimondo"
+          },
+          "type": {
+            "fr": "Poison",
+            "en": "Poison"
+          },
+          "originalReferences": "Gorgoroth",
+          "cost": {
+            "fr": "34 po/dose",
+            "en": "34 gp/dose"
+          },
+          "findDifficulty": "Very Hard"
+        },
+        "sourceName": "Gonhithui",
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Gorgoroth",
+            "Référence botanique : Hands of the Healer, p. 107."
+          ],
+          "en": [
+            "Original references: Gorgoroth",
+            "Botanical reference: Hands of the Healer, p. 107."
+          ]
+        }
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "season": "",
+      "effects": [],
+      "table": "",
+      "level": 9,
+      "cost": "34gp",
+      "findDifficulty": "Very Hard",
+      "form": "Lichen",
+      "prep": "liquid",
+      "biome": "F",
+      "addictionFactor": 0,
+      "notes": "<h3>Description botanique</h3><p>Petit lichen bleu, formant des plaques de la taille d'une main sur les roches humides mais non détrempées.</p><p><strong>Noms savants et autres noms :</strong> S. « Pierre brumeuse » / « Misty Stone » ; Q. Hisimondo</p><h3>Habitat et recherche</h3><p>Le long des cours d'eau du Mordor, sur des roches fraîches à l'écart de l'eau stagnante.</p><h3>Caractéristiques sensorielles</h3><p>Une croûte bleutée contre la pierre ; aucun goût caractéristique n'est indiqué.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 9, entraînant une déshydratation au cours des vingt-quatre heures suivant l'ingestion. En cas d'échec au JR de 101 ou davantage, une dysenterie tue le personnage le lendemain. Aucun antidote n'est connu ; en jeu, la chaleur et l'hydratation constante peuvent contenir ses effets.</p><p><strong>Prix :</strong> 34 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Poison</p>"
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Gonhithui (Pierre-de-Brume)",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Petit lichen bleu, formant des plaques de la taille d'une main sur les roches humides mais non détrempées.</p><p><strong>Noms savants et autres noms :</strong> S. « Pierre brumeuse » / « Misty Stone » ; Q. Hisimondo</p><h3>Habitat et recherche</h3><p>Le long des cours d'eau du Mordor, sur des roches fraîches à l'écart de l'eau stagnante.</p><h3>Caractéristiques sensorielles</h3><p>Une croûte bleutée contre la pierre ; aucun goût caractéristique n'est indiqué.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 9, entraînant une déshydratation au cours des vingt-quatre heures suivant l'ingestion. En cas d'échec au JR de 101 ou davantage, une dysenterie tue le personnage le lendemain. Aucun antidote n'est connu ; en jeu, la chaleur et l'hydratation constante peuvent contenir ses effets.</p><p><strong>Prix :</strong> 34 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Poison</p>"
+      }
+    },
+    "en": {
+      "name": "Gonhithui (Misty Stone)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A small blue lichen growing in hand-sized patches on damp but not wet stone.</p><p><strong>Learned and other names:</strong> S. « Pierre brumeuse » / « Misty Stone » ; Q. Hisimondo</p><h3>Habitat and gathering</h3><p>Along watercourses in Mordor on damp stones away from standing water.</p><h3>Sensory characteristics</h3><p>A bluish crust against stone; no distinctive taste is reported.</p><h3>Properties and uses</h3><p>Fictional level 9 poison causing dehydration over twenty-four hours after ingestion. On an RR failure of 101 or more, dysentery kills the character on the following day. No antidote is known; in game, warmth and persistent hydration may stave off its effects.</p><p><strong>Price:</strong> 34 gp/dose</p><p><strong>Finding difficulty:</strong> Very Hard</p><p><strong>Type:</strong> Poison</p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Poisons"
+    ],
+    "en": [
+      "Poisons"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "poisons"
+  ]
+}

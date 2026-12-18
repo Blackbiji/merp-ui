@@ -1,0 +1,110 @@
+{
+  "key": "herb-nakokasvi",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "soins",
+  "document": {
+    "name": "Näkökasvi (Herbe-de-Vue)",
+    "type": "herb",
+    "img": "icons/consumables/nuts/chestnut-roasted-brown-white.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-nakokasvi",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 2,
+        "utilityGroups": [
+          "Soins"
+        ],
+        "sourceVariants": [],
+        "source": "Hands of the Healer, p. 124–125",
+        "sourceCode": "",
+        "sourceCost": "Barter",
+        "sourceCategory": "Soins",
+        "poisonType": null,
+        "climateCode": "",
+        "localeCode": "T",
+        "regionCode": "",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "124–125",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "124–125",
+          "names": {
+            "fr": "S. Hennan ; Q. Hendanna ; View Plant",
+            "en": "S. Hennan ; Q. Hendanna ; View Plant"
+          },
+          "type": {
+            "fr": "Altération physique",
+            "en": "Physical Alteration/Enhancement"
+          },
+          "originalReferences": "Northern Waste",
+          "cost": {
+            "fr": "Troc",
+            "en": "Barter"
+          },
+          "findDifficulty": "Hard"
+        },
+        "sourceName": "Näkökasvi",
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Northern Waste",
+            "Référence botanique : Hands of the Healer, p. 124–125."
+          ],
+          "en": [
+            "Original references: Northern Waste",
+            "Botanical reference: Hands of the Healer, p. 124–125."
+          ]
+        }
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "season": "",
+      "effects": [],
+      "table": "",
+      "level": 0,
+      "cost": "",
+      "findDifficulty": "Hard",
+      "form": "Root",
+      "prep": "brew",
+      "biome": "T",
+      "addictionFactor": 0,
+      "notes": "<h3>Description botanique</h3><p>Petite plante grisâtre évoquant un chardon rabougri, aux racines jaunes abritées sous le sol gelé.</p><p><strong>Noms savants et autres noms :</strong> S. Hennan ; Q. Hendanna ; View Plant</p><h3>Habitat et recherche</h3><p>Au-dessus de la limite des arbres, sur les terrains découverts du Forochel.</p><h3>Caractéristiques sensorielles</h3><p>Feuillage gris et rude, racines d'un jaune contrastant.</p><h3>Propriétés et usages</h3><p>Les préparations fictives de la racine agissent comme une Réparation majeure des yeux pour restaurer la vue, notamment contre la cécité des neiges. Une boisson rend la vue en <strong>12 à 24 heures</strong> ; un cataplasme humide en <strong>1 à 8 heures</strong>.</p><p><strong>Prix :</strong> Troc</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Altération physique</p>"
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Näkökasvi (Herbe-de-Vue)",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Petite plante grisâtre évoquant un chardon rabougri, aux racines jaunes abritées sous le sol gelé.</p><p><strong>Noms savants et autres noms :</strong> S. Hennan ; Q. Hendanna ; View Plant</p><h3>Habitat et recherche</h3><p>Au-dessus de la limite des arbres, sur les terrains découverts du Forochel.</p><h3>Caractéristiques sensorielles</h3><p>Feuillage gris et rude, racines d'un jaune contrastant.</p><h3>Propriétés et usages</h3><p>Les préparations fictives de la racine agissent comme une Réparation majeure des yeux pour restaurer la vue, notamment contre la cécité des neiges. Une boisson rend la vue en <strong>12 à 24 heures</strong> ; un cataplasme humide en <strong>1 à 8 heures</strong>.</p><p><strong>Prix :</strong> Troc</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Altération physique</p>"
+      }
+    },
+    "en": {
+      "name": "Näkökasvi (View Plant)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A small greyish thistle-like plant with yellow roots sheltered beneath the frozen ground.</p><p><strong>Learned and other names:</strong> S. Hennan ; Q. Hendanna ; View Plant</p><h3>Habitat and gathering</h3><p>Above the treeline on open terrain in Forochel.</p><h3>Sensory characteristics</h3><p>Rough grey foliage, contrasting yellow roots.</p><h3>Properties and uses</h3><p>The fictional root preparations act as Major Eye Repair to restore sight, especially in snow blindness. A drink restores sight in 12<strong>–24</strong> hours; a moist poultice in 1<strong>–8</strong> hours.</p><p><strong>Price:</strong> Barter</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Physical Alteration/Enhancement</p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Soins"
+    ],
+    "en": [
+      "Healing"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "soins"
+  ]
+}

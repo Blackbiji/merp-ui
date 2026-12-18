@@ -1,9 +1,9 @@
 {
   "key": "herb-siriena",
   "sourceFile": "data/merp-rmu/herbs-v1.json",
-  "folderKey": "soins",
+  "folderKey": "preservation-survie",
   "document": {
-    "name": "Siriena",
+    "name": "Siriena (Gardienne-des-Morts)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,21 +14,52 @@
       "merp-ui": {
         "key": "herb-siriena",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "s-S-5-U",
-        "sourceCost": "70gp",
-        "sourceCategory": "Soins",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 136",
+        "sourceCode": "",
+        "sourceCost": "70 gp/bushel",
+        "sourceCategory": "Préservation & Survie",
         "utilityGroups": [
-          "Soins",
-          "Muscles, nerfs & organes"
+          "Préservation & Survie"
         ],
         "poisonType": null,
-        "climateCode": "s",
-        "localeCode": "S",
-        "regionCode": "U",
+        "climateCode": "",
+        "localeCode": "G",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Siriena"
+        "sourceName": "Siriena",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "136",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "136",
+          "names": {
+            "fr": "S. Fernhebor ; Q. Loicotir ; Keeper of the Dead",
+            "en": "S. Fernhebor ; Q. Loicotir ; Keeper of the Dead"
+          },
+          "type": {
+            "fr": "Réparation et préservation des organes",
+            "en": "Organ Repair/Preservation"
+          },
+          "originalReferences": "MERP",
+          "cost": {
+            "fr": "70 po/boisseau",
+            "en": "70 gp/bushel"
+          },
+          "findDifficulty": "Hard"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : MERP",
+            "Référence botanique : Hands of the Healer, p. 136."
+          ],
+          "en": [
+            "Original references: MERP",
+            "Botanical reference: Hands of the Healer, p. 136."
+          ]
+        }
       }
     },
     "system": {
@@ -38,14 +69,14 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "S",
+      "biome": "G",
       "findDifficulty": "Hard",
       "form": "Grass",
-      "prep": "brew",
+      "prep": "apply",
       "season": "",
       "cost": "70gp",
-      "notes": "<p>La récolte est attestée dans les prairies à végétation basse, en climat semi-aride. Cette ressource est connue dans plusieurs régions d’Endor.</p><p>La décoction de Siriena préserve une matière organique allant jusqu&#x27;à la taille d&#x27;un corps pendant environ une heure. Cette propriété de conservation doit être distinguée des remèdes capables de réparer des tissus vivants. Malgré une durée d&#x27;action courte, des administrations répétées peuvent entraîner une accoutumance importante.</p>",
-      "addictionFactor": 27,
+      "notes": "<h3>Description botanique</h3><p>Herbe courte des sols sablonneux, ne dépassant guère trente centimètres et poussant en touffes. La plupart des brins sont jaune pâle à blancs, seuls quelques-uns restent verts, donnant une impression de dépérissement.</p><p><strong>Noms savants et autres noms :</strong> S. Fernhebor ; Q. Loicotir ; Keeper of the Dead</p><h3>Habitat et recherche</h3><p>Pâturages courts et semi-arides, sur les sols meubles sablonneux.</p><h3>Caractéristiques sensorielles</h3><p>Herbe blanchie et sèche ; touffes clairsemées.</p><h3>Propriétés et usages</h3><p>Dans le jeu, une préparation appliquée sur une surface organique la préserve de la décomposition jusqu'à deux semaines. Un boisseau permet de traiter une surface équivalente à celle d'un corps humain. Séchée, l'herbe conserve ses vertus.</p><p><strong>Précautions :</strong> La récolte d'une quantité suffisante exige beaucoup de travail et peut prendre plusieurs jours sans connaissance préalable de l'herbe.</p><p><strong>Prix :</strong> 70 po/boisseau</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Réparation et préservation des organes</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -53,27 +84,27 @@
   },
   "localizations": {
     "fr": {
-      "name": "Siriena",
+      "name": "Siriena (Gardienne-des-Morts)",
       "system": {
-        "notes": "<p>La récolte est attestée dans les prairies à végétation basse, en climat semi-aride. Cette ressource est connue dans plusieurs régions d’Endor.</p><p>La décoction de Siriena préserve une matière organique allant jusqu&#x27;à la taille d&#x27;un corps pendant environ une heure. Cette propriété de conservation doit être distinguée des remèdes capables de réparer des tissus vivants. Malgré une durée d&#x27;action courte, des administrations répétées peuvent entraîner une accoutumance importante.</p>"
+        "notes": "<h3>Description botanique</h3><p>Herbe courte des sols sablonneux, ne dépassant guère trente centimètres et poussant en touffes. La plupart des brins sont jaune pâle à blancs, seuls quelques-uns restent verts, donnant une impression de dépérissement.</p><p><strong>Noms savants et autres noms :</strong> S. Fernhebor ; Q. Loicotir ; Keeper of the Dead</p><h3>Habitat et recherche</h3><p>Pâturages courts et semi-arides, sur les sols meubles sablonneux.</p><h3>Caractéristiques sensorielles</h3><p>Herbe blanchie et sèche ; touffes clairsemées.</p><h3>Propriétés et usages</h3><p>Dans le jeu, une préparation appliquée sur une surface organique la préserve de la décomposition jusqu'à deux semaines. Un boisseau permet de traiter une surface équivalente à celle d'un corps humain. Séchée, l'herbe conserve ses vertus.</p><p><strong>Précautions :</strong> La récolte d'une quantité suffisante exige beaucoup de travail et peut prendre plusieurs jours sans connaissance préalable de l'herbe.</p><p><strong>Prix :</strong> 70 po/boisseau</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Réparation et préservation des organes</p>"
       }
     },
     "en": {
-      "name": "Siriena",
+      "name": "Siriena (Keeper of the Dead)",
       "system": {
-        "notes": "<p>This grass is found chiefly in semi-arid climates, especially in short-grass plains, and is best known throughout Endor. Even in suitable terrain, it remains hard to find.</p><p>A Siriena decoction preserves organic matter up to the size of a body for approximately one hour. This preservative effect must be distinguished from remedies that repair living tissue. Despite its short duration, repeated administrations may lead to substantial habituation.</p>"
+        "notes": "<h3>Botanical description</h3><p>A short grass growing in tufts on sandy soils, rarely more than a foot tall. Most blades are yellow-white, with only a few remaining green, giving the plant a wilted look.</p><p><strong>Learned and other names:</strong> S. Fernhebor ; Q. Loicotir ; Keeper of the Dead</p><h3>Habitat and gathering</h3><p>Short semi-arid pastures on loose sandy soils.</p><h3>Sensory characteristics</h3><p>Bleached dry-looking grass; sparse tufts.</p><h3>Properties and uses</h3><p>In game, a preparation applied to an organic surface prevents decay for up to two weeks. One bushel treats an area equivalent to a human body. The dried grass retains its virtue.</p><p><strong>Warnings:</strong> Gathering enough requires considerable effort and may take several days without prior knowledge of the grass.</p><p><strong>Price:</strong> 70 gp/bushel</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Organ Repair/Preservation</p>"
       }
     }
   },
   "compendiumFolderPath": {
     "fr": [
-      "Soins"
+      "Préservation & Survie"
     ],
     "en": [
-      "Healing"
+      "Preservation & Survival"
     ]
   },
   "compendiumFolderKeyPath": [
-    "soins"
+    "preservation-survie"
   ]
 }

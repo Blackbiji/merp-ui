@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "soins",
   "document": {
-    "name": "Ebur",
+    "name": "Ebur (Pied-Sûr / Wellstep)",
     "type": "herb",
     "img": "icons/commodities/flowers/flower-green.webp",
     "effects": [],
@@ -14,21 +14,52 @@
       "merp-ui": {
         "key": "herb-ebur",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "m-O-4-W",
-        "sourceCost": "22gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 101",
+        "sourceCode": "",
+        "sourceCost": "22 gp/flower",
         "sourceCategory": "Soins",
         "utilityGroups": [
-          "Soins",
-          "Muscles, nerfs & organes"
+          "Soins"
         ],
         "poisonType": null,
-        "climateCode": "m",
+        "climateCode": "",
         "localeCode": "O",
-        "regionCode": "W",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Ebur"
+        "sourceName": "Ebur",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "101",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "101",
+          "names": {
+            "fr": "S. Lithbador ; Q. Litsevantar ; Wellstep",
+            "en": "S. Lithbador ; Q. Litsevantar ; Wellstep"
+          },
+          "type": {
+            "fr": "Réparation musculaire, tendineuse et cartilagineuse",
+            "en": "Muscle/Cartilage/Tendon Repair"
+          },
+          "originalReferences": "MERP",
+          "cost": {
+            "fr": "22 po/fleur",
+            "en": "22 gp/flower"
+          },
+          "findDifficulty": "Medium"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : MERP",
+            "Référence botanique : Hands of the Healer, p. 101."
+          ],
+          "en": [
+            "Original references: MERP",
+            "Botanical reference: Hands of the Healer, p. 101."
+          ]
+        }
       }
     },
     "system": {
@@ -44,8 +75,8 @@
       "prep": "ingest",
       "season": "",
       "cost": "22gp",
-      "notes": "<p>Cette plante est signalée sur les côtes et les rivages salés, dans les zones à climat tempéré doux. Les traditions de récolte la situent notamment dans l’ouest d’Endor.</p><p>La fleur d&#x27;Ebur est consommée pour accélérer le rétablissement après une entorse. Ce soin vise les tissus qui soutiennent les articulations, et non la réparation d&#x27;une fracture. Il peut cependant entraîner une forte accoutumance lorsque les administrations deviennent répétées.</p>",
-      "addictionFactor": 18,
+      "notes": "<h3>Description botanique</h3><p>Liane rampante aux longues racines s'enfonçant dans le sable et fixant les dunes. Au printemps, de petites fleurs blanches et violettes se détachent de son feuillage.</p><p><strong>Noms savants et autres noms :</strong> S. Lithbador ; Q. Litsevantar ; Wellstep</p><h3>Habitat et recherche</h3><p>Sur les dunes littorales des régions douces, dans le sable retenu par la végétation.</p><h3>Caractéristiques sensorielles</h3><p>Les fleurs laissent une saveur désagréable persistante lorsqu'elles sont consommées en excès.</p><h3>Propriétés et usages</h3><p>Une fleur fraîche consommée par un patient immobilisé répare une entorse en vingt-quatre heures. Une seule entorse peut être traitée à la fois. Les fleurs supplémentaires restent sans effet.</p><p><strong>Précautions :</strong> Les consommations supplémentaires laissent un mauvais goût durant plusieurs heures.</p><p><strong>Prix :</strong> 22 po/fleur</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Réparation musculaire, tendineuse et cartilagineuse</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -53,15 +84,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Ebur",
+      "name": "Ebur (Pied-Sûr / Wellstep)",
       "system": {
-        "notes": "<p>Cette plante est signalée sur les côtes et les rivages salés, dans les zones à climat tempéré doux. Les traditions de récolte la situent notamment dans l’ouest d’Endor.</p><p>La fleur d&#x27;Ebur est consommée pour accélérer le rétablissement après une entorse. Ce soin vise les tissus qui soutiennent les articulations, et non la réparation d&#x27;une fracture. Il peut cependant entraîner une forte accoutumance lorsque les administrations deviennent répétées.</p>"
+        "notes": "<h3>Description botanique</h3><p>Liane rampante aux longues racines s'enfonçant dans le sable et fixant les dunes. Au printemps, de petites fleurs blanches et violettes se détachent de son feuillage.</p><p><strong>Noms savants et autres noms :</strong> S. Lithbador ; Q. Litsevantar ; Wellstep</p><h3>Habitat et recherche</h3><p>Sur les dunes littorales des régions douces, dans le sable retenu par la végétation.</p><h3>Caractéristiques sensorielles</h3><p>Les fleurs laissent une saveur désagréable persistante lorsqu'elles sont consommées en excès.</p><h3>Propriétés et usages</h3><p>Une fleur fraîche consommée par un patient immobilisé répare une entorse en vingt-quatre heures. Une seule entorse peut être traitée à la fois. Les fleurs supplémentaires restent sans effet.</p><p><strong>Précautions :</strong> Les consommations supplémentaires laissent un mauvais goût durant plusieurs heures.</p><p><strong>Prix :</strong> 22 po/fleur</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Réparation musculaire, tendineuse et cartilagineuse</p>"
       }
     },
     "en": {
-      "name": "Ebur",
+      "name": "Ebur (Wellstep)",
       "system": {
-        "notes": "<p>This flower is found chiefly in mild temperate climates, especially in sea coasts and saltwater shores, and is best known in western Endor. Even in suitable terrain, it remains of medium difficulty to find.</p><p>Ebur flowers are eaten to hasten recovery from a sprain. This remedy acts on the tissues that support joints rather than on fractures. It can nevertheless produce strong habituation if administered repeatedly.</p>"
+        "notes": "<h3>Botanical description</h3><p>A creeping vine whose deep sandy roots bind coastal dunes. Small white and purple flowers stand out against its foliage in spring.</p><p><strong>Learned and other names:</strong> S. Lithbador ; Q. Litsevantar ; Wellstep</p><h3>Habitat and gathering</h3><p>Coastal dunes in mild climates, in sand held by vegetation.</p><h3>Sensory characteristics</h3><p>The flowers leave a lingering unpleasant taste when eaten in excess.</p><h3>Properties and uses</h3><p>A fresh flower eaten by an immobilised patient repairs one sprain in twenty-four hours. Only one sprain may be treated at a time. Additional flowers have no effect.</p><p><strong>Warnings:</strong> Additional consumption leaves an unpleasant taste for several hours.</p><p><strong>Price:</strong> 22 gp/flower</p><p><strong>Finding difficulty:</strong> Medium</p><p><strong>Type:</strong> Muscle/Cartilage/Tendon Repair</p>"
       }
     }
   },

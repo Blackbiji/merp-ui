@@ -14,21 +14,53 @@
       "merp-ui": {
         "key": "herb-mirenna",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "c-M-3-U",
-        "sourceCost": "10gp",
+        "contentVersion": 4,
+        "source": "Hands of the Healer, p. 122",
+        "sourceCode": "",
+        "sourceCost": "10 gp/berry",
         "sourceCategory": "Soins",
         "utilityGroups": [
           "Soins",
           "Récupération"
         ],
         "poisonType": null,
-        "climateCode": "c",
+        "climateCode": "",
         "localeCode": "M",
-        "regionCode": "U",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Mirenna"
+        "sourceName": "Mirenna",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "122",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "122",
+          "names": {
+            "fr": "S. Mirgalen (« Gemme verte ») ; Q. Laicamir ; Mirena, Gemberry, Vatsakipuja",
+            "en": "S. Mirgalen (“Green Gem”); Q. Laicamir; Mirena, Gemberry, Vatsakipuja"
+          },
+          "type": {
+            "fr": "Remède polyvalent",
+            "en": "General purpose"
+          },
+          "originalReferences": "MERP, ToMe, Greater Harad, Northern Waste",
+          "cost": {
+            "fr": "10 po/baie",
+            "en": "10 gp/berry"
+          },
+          "findDifficulty": "Very Hard"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : MERP, ToMe, Greater Harad, Northern Waste",
+            "Référence botanique : Hands of the Healer, p. 122."
+          ],
+          "en": [
+            "Original references : MERP, ToMe, Greater Harad, Northern Waste",
+            "Botanical reference: Hands of the Healer, p. 122."
+          ]
+        }
       }
     },
     "system": {
@@ -39,13 +71,13 @@
       "weightUnit": "oz",
       "equipped": "carried",
       "biome": "M",
-      "findDifficulty": "Light",
+      "findDifficulty": "Very Hard",
       "form": "Berry",
       "prep": "ingest",
       "season": "",
       "cost": "10gp",
-      "notes": "<p>Cette plante est signalée dans les montagnes, dans les zones à climat froid. Les traditions de récolte la situent notamment dans plusieurs régions d’Endor.</p><p>La baie de Mirenna est consommée sans préparation élaborée et rend immédiatement 10 points de vie. Sa relative facilité de recherche dans les montagnes froides en fait une ressource que les voyageurs connaissant son existence peuvent chercher à réunir avant une longue marche.</p>",
-      "addictionFactor": 1,
+      "notes": "<h3>Description botanique</h3><p>Arbuste nain aux branches noires et tourmentées, aux feuilles rondes vert pâle disposées par trois. Il fleurit au début du printemps, alors que la neige recouvre encore le sol, puis donne des baies vertes au début de l’été.</p><p><strong>Noms savants et autres noms :</strong> S. Mirgalen (« Gemme verte ») ; Q. Laicamir ; Mirena, Gemberry, Vatsakipuja</p><h3>Habitat et recherche</h3><p>Sur les versants montagnards juste au-dessus de la limite des arbres, parmi les landes et les éboulis stables.</p><h3>Caractéristiques sensorielles</h3><p>Les baies sont juteuses et acidulées.</p><h3>Propriétés et usages</h3><p>Une baie rapidement mordue et avalée restaure immédiatement <strong>10 points de vie</strong>. Quelques guerriers en gardent une en bouche lors d’un combat pour y recourir en cas de blessure.</p><p><strong>Précautions :</strong> Les baies mûres doivent être récoltées dans la semaine qui suit leur maturation. Elles se gardent deux semaines avant de se dessécher et de perdre leur vertu.</p><p><strong>Prix :</strong> 10 po/baie</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Remède polyvalent</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -55,13 +87,13 @@
     "fr": {
       "name": "Mirenna",
       "system": {
-        "notes": "<p>Cette plante est signalée dans les montagnes, dans les zones à climat froid. Les traditions de récolte la situent notamment dans plusieurs régions d’Endor.</p><p>La baie de Mirenna est consommée sans préparation élaborée et rend immédiatement 10 points de vie. Sa relative facilité de recherche dans les montagnes froides en fait une ressource que les voyageurs connaissant son existence peuvent chercher à réunir avant une longue marche.</p>"
+        "notes": "<h3>Description botanique</h3><p>Arbuste nain aux branches noires et tourmentées, aux feuilles rondes vert pâle disposées par trois. Il fleurit au début du printemps, alors que la neige recouvre encore le sol, puis donne des baies vertes au début de l’été.</p><p><strong>Noms savants et autres noms :</strong> S. Mirgalen (« Gemme verte ») ; Q. Laicamir ; Mirena, Gemberry, Vatsakipuja</p><h3>Habitat et recherche</h3><p>Sur les versants montagnards juste au-dessus de la limite des arbres, parmi les landes et les éboulis stables.</p><h3>Caractéristiques sensorielles</h3><p>Les baies sont juteuses et acidulées.</p><h3>Propriétés et usages</h3><p>Une baie rapidement mordue et avalée restaure immédiatement <strong>10 points de vie</strong>. Quelques guerriers en gardent une en bouche lors d’un combat pour y recourir en cas de blessure.</p><p><strong>Précautions :</strong> Les baies mûres doivent être récoltées dans la semaine qui suit leur maturation. Elles se gardent deux semaines avant de se dessécher et de perdre leur vertu.</p><p><strong>Prix :</strong> 10 po/baie</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Remède polyvalent</p>"
       }
     },
     "en": {
       "name": "Mirenna",
       "system": {
-        "notes": "<p>This berry is found chiefly in cold climates, especially in mountains, and is best known throughout Endor. Even in suitable terrain, it remains fairly easy to find.</p><p>A Mirenna berry can be eaten without elaborate preparation and immediately restores 10 concussion hits. Its relative ease of discovery in cold mountains makes it a useful supply for travellers familiar with the plant before a long journey.</p>"
+        "notes": "<h3>Botanical description</h3><p>A dwarf shrub with twisted black branches and round pale-green leaves in groups of three. It flowers in early spring while snow still covers the ground, bearing green berries in early summer.</p><p><strong>Learned and other names :</strong> S. Mirgalen (“Green Gem”); Q. Laicamir; Mirena, Gemberry, Vatsakipuja</p><h3>Habitat and gathering</h3><p>On mountain slopes just above the treeline, amid heaths and settled screes.</p><h3>Sensory characteristics</h3><p>The berries are juicy and tart.</p><h3>Properties and uses</h3><p>A berry quickly bitten and swallowed immediately restores <strong>10 hits</strong>. Some warriors carry one in the cheek during battle for use if they suffer a wound.</p><p><strong>Warnings :</strong> Ripe berries must be gathered within a week of maturity. They keep for two weeks before drying out and losing their virtue.</p><p><strong>Price :</strong> 10 gp/berry</p><p><strong>Finding difficulty :</strong> Very Hard</p><p><strong>Type :</strong> General purpose</p>"
       }
     }
   },

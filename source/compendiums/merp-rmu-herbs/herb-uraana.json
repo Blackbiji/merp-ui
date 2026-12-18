@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "poison-respiratoires",
   "document": {
-    "name": "Uraana",
+    "name": "Urána (Ana)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,21 +14,42 @@
       "merp-ui": {
         "key": "herb-uraana",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "t-S-3",
-        "sourceCost": "12gp",
-        "sourceCategory": "Poisons",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 142",
+        "sourceCode": "",
+        "sourceCost": "12 gp/dose",
+        "sourceCategory": "Respiratoires",
         "utilityGroups": [
-          "Poisons",
-          "Respiratoire"
+          "Respiratoires"
         ],
         "poisonType": "Respiratoire",
-        "climateCode": "t",
-        "localeCode": "S",
-        "regionCode": null,
+        "climateCode": "",
+        "localeCode": "G",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Uraana"
+        "sourceName": "Urána",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "142",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "142",
+          "names": {
+            "fr": "S. Lasdol ; Q. Lassecar ; Ána ; Uraana",
+            "en": "S. Lasdol ; Q. Lassecar ; Ána ; Uraana"
+          },
+          "type": {
+            "fr": "Poison",
+            "en": "Poison"
+          },
+          "originalReferences": "MERP",
+          "cost": {
+            "fr": "12 po/dose",
+            "en": "12 gp/dose"
+          },
+          "findDifficulty": "Light"
+        }
       }
     },
     "system": {
@@ -38,14 +59,14 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "X",
+      "biome": "G",
       "findDifficulty": "Light",
       "form": "Leaf",
       "prep": "paste",
       "season": "",
       "cost": "12gp",
-      "notes": "<p>L'Uraana se rencontre dans les <strong>régions arides couvertes de broussailles et de végétation éparse</strong>. Dans un milieu favorable, ses feuilles sont relativement aisées à rechercher et à identifier par un personnage familiarisé avec ces paysages.</p>\n<p>La préparation donne une <strong>pâte crémeuse</strong> dont l'effet particulier consiste à infliger immédiatement <strong>3 à 30 points de dégâts</strong>. Les conséquences respiratoires générales restent limitées au <strong>degré léger</strong>, conformément à la table RMU. Les dégâts immédiats et les troubles respiratoires doivent donc être distingués lors de la résolution du Jet de Résistance. La victime peut donc subir des dégâts importants sans présenter les manifestations respiratoires les plus graves de cette famille de poisons.</p>",
-      "addictionFactor": 6,
+      "notes": "<h3>Description botanique</h3><p>Herbe vert clair dépassant soixante centimètres en hauteur et largeur, aux grandes feuilles circulaires imbriquées comme celles d'un chou. Une hampe centrale s'élève trente centimètres plus haut et porte après le début de l'été des dizaines de minuscules fleurs pourpres. Les trois feuilles centrales sont blanches teintées de violet.</p><p><strong>Noms savants et autres noms :</strong> S. Lasdol ; Q. Lassecar ; Ána ; Uraana</p><h3>Habitat et recherche</h3><p>Prairies tempérées à l'herbe courte.</p><h3>Caractéristiques sensorielles</h3><p>Feuilles charnues superposées, centre pâle teinté de pourpre.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 6 : <strong>3 à 30 points de vie</strong> perdus. Par ingestion, les dégâts se répartissent sur 1 à 10 minutes ; le Nashadt neutralise les dégâts restants en jeu. Aucun antidote n'est indiqué pour une blessure empoisonnée.</p><p><strong>Prix :</strong> 12 po/dose</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Poison</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 6
@@ -53,15 +74,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Uraana",
+      "name": "Urána (Ana)",
       "system": {
-        "notes": "<p>L'Uraana se rencontre dans les <strong>régions arides couvertes de broussailles et de végétation éparse</strong>. Dans un milieu favorable, ses feuilles sont relativement aisées à rechercher et à identifier par un personnage familiarisé avec ces paysages.</p>\n<p>La préparation donne une <strong>pâte crémeuse</strong> dont l'effet particulier consiste à infliger immédiatement <strong>3 à 30 points de dégâts</strong>. Les conséquences respiratoires générales restent limitées au <strong>degré léger</strong>, conformément à la table RMU. Les dégâts immédiats et les troubles respiratoires doivent donc être distingués lors de la résolution du Jet de Résistance. La victime peut donc subir des dégâts importants sans présenter les manifestations respiratoires les plus graves de cette famille de poisons.</p>"
+        "notes": "<h3>Description botanique</h3><p>Herbe vert clair dépassant soixante centimètres en hauteur et largeur, aux grandes feuilles circulaires imbriquées comme celles d'un chou. Une hampe centrale s'élève trente centimètres plus haut et porte après le début de l'été des dizaines de minuscules fleurs pourpres. Les trois feuilles centrales sont blanches teintées de violet.</p><p><strong>Noms savants et autres noms :</strong> S. Lasdol ; Q. Lassecar ; Ána ; Uraana</p><h3>Habitat et recherche</h3><p>Prairies tempérées à l'herbe courte.</p><h3>Caractéristiques sensorielles</h3><p>Feuilles charnues superposées, centre pâle teinté de pourpre.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 6 : <strong>3 à 30 points de vie</strong> perdus. Par ingestion, les dégâts se répartissent sur 1 à 10 minutes ; le Nashadt neutralise les dégâts restants en jeu. Aucun antidote n'est indiqué pour une blessure empoisonnée.</p><p><strong>Prix :</strong> 12 po/dose</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Poison</p>"
       }
     },
     "en": {
-      "name": "Uraana",
+      "name": "Urána (Ana / Uraana)",
       "system": {
-        "notes": "<p>Uraana occurs in <strong>arid regions with scrub and scattered vegetation</strong>. In a suitable habitat its leaves are relatively easy to find and recognize for someone familiar with the landscape.</p>\n<p>The leaves yield a <strong>creamy paste</strong> whose special effect is <strong>3–30 immediate concussion hits</strong>. General respiratory consequences are limited to <strong>Mild</strong>, according to the RMU reference table. Immediate injury and respiratory distress should therefore be handled separately when resolving the Resistance Roll. The victim may suffer considerable damage without developing the family's gravest respiratory effects.</p>"
+        "notes": "<h3>Botanical description</h3><p>A light-green herb over two feet tall and wide with large round overlapping cabbage-like leaves. Its central stem rises a foot higher and carries dozens of tiny purple flowers after early summer. The three inner leaves are white with a purple tinge.</p><p><strong>Learned and other names:</strong> S. Lasdol ; Q. Lassecar ; Ána ; Uraana</p><h3>Habitat and gathering</h3><p>Temperate short grasslands.</p><h3>Sensory characteristics</h3><p>Overlapping fleshy leaves with a pale purple-tinged centre.</p><h3>Properties and uses</h3><p>Fictional level 6 poison: 3<strong>–30</strong> hits. If ingested, the damage is inflicted over 1<strong>–10</strong> minutes; nashadt counteracts remaining damage in game. No antidote is specified for an envenomed wound.</p><p><strong>Price:</strong> 12 gp/dose</p><p><strong>Finding difficulty:</strong> Light</p><p><strong>Type:</strong> Poison</p>"
       }
     }
   },

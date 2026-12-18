@@ -1,0 +1,110 @@
+{
+  "key": "herb-metsastajan-kukka",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "poisons",
+  "document": {
+    "name": "Metsästäjän Kukka (Fleur-du-Chasseur)",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-metsastajan-kukka",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 2,
+        "utilityGroups": [
+          "Poisons"
+        ],
+        "sourceVariants": [],
+        "source": "Hands of the Healer, p. 121",
+        "sourceCode": "",
+        "sourceCost": "Barter with the Lossoth",
+        "sourceCategory": "Poisons",
+        "poisonType": null,
+        "climateCode": "",
+        "localeCode": "M",
+        "regionCode": "",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "121",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "121",
+          "names": {
+            "fr": "S. Lothfaron ; Q. Farasselété ; Hunter’s Blossom",
+            "en": "S. Lothfaron ; Q. Farasselété ; Hunter’s Blossom"
+          },
+          "type": {
+            "fr": "Poison",
+            "en": "Poison"
+          },
+          "originalReferences": "Northern Waste",
+          "cost": {
+            "fr": "Troc auprès des Lossoth",
+            "en": "Barter with the Lossoth"
+          },
+          "findDifficulty": "Hard"
+        },
+        "sourceName": "Metsästäjän Kukka",
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Northern Waste",
+            "Référence botanique : Hands of the Healer, p. 121."
+          ],
+          "en": [
+            "Original references: Northern Waste",
+            "Botanical reference: Hands of the Healer, p. 121."
+          ]
+        }
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "season": "",
+      "effects": [],
+      "table": "",
+      "level": 0,
+      "cost": "",
+      "findDifficulty": "Hard",
+      "form": "Flower",
+      "prep": "paste",
+      "biome": "M",
+      "addictionFactor": 0,
+      "notes": "<h3>Description botanique</h3><p>Belle fleur bleu clair formant des touffes serrées au ras du sol.</p><p><strong>Noms savants et autres noms :</strong> S. Lothfaron ; Q. Farasselété ; Hunter’s Blossom</p><h3>Habitat et recherche</h3><p>Dans les hautes vallées des montagnes du Forochel.</p><h3>Caractéristiques sensorielles</h3><p>Petites corolles d'un bleu doux, rassemblées en tapis.</p><h3>Propriétés et usages</h3><p>Poison fictif extrêmement virulent, mortel instantanément dans le jeu. Les chasseurs lossoth l'utilisent à la chasse aux animaux marins, afin de ne pas perdre de gibier blessé.</p><p><strong>Précautions :</strong> Les Lossoth le troquent contre des biens utiles plutôt que de l'argent ; aucun niveau chiffré n'est précisé.</p><p><strong>Prix :</strong> Troc auprès des Lossoth</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Poison</p>"
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Metsästäjän Kukka (Fleur-du-Chasseur)",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Belle fleur bleu clair formant des touffes serrées au ras du sol.</p><p><strong>Noms savants et autres noms :</strong> S. Lothfaron ; Q. Farasselété ; Hunter’s Blossom</p><h3>Habitat et recherche</h3><p>Dans les hautes vallées des montagnes du Forochel.</p><h3>Caractéristiques sensorielles</h3><p>Petites corolles d'un bleu doux, rassemblées en tapis.</p><h3>Propriétés et usages</h3><p>Poison fictif extrêmement virulent, mortel instantanément dans le jeu. Les chasseurs lossoth l'utilisent à la chasse aux animaux marins, afin de ne pas perdre de gibier blessé.</p><p><strong>Précautions :</strong> Les Lossoth le troquent contre des biens utiles plutôt que de l'argent ; aucun niveau chiffré n'est précisé.</p><p><strong>Prix :</strong> Troc auprès des Lossoth</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Poison</p>"
+      }
+    },
+    "en": {
+      "name": "Metsästäjän Kukka (Hunter’s Blossom)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A beautiful pale blue flower growing in dense clusters close to the ground.</p><p><strong>Learned and other names:</strong> S. Lothfaron ; Q. Farasselété ; Hunter’s Blossom</p><h3>Habitat and gathering</h3><p>High valleys of the mountains of Forochel.</p><h3>Sensory characteristics</h3><p>Small soft-blue blossoms massed in carpets.</p><h3>Properties and uses</h3><p>An exceptionally virulent fictional poison, instantly lethal in game. Lossoth hunters use it when hunting marine animals to avoid losing wounded quarry.</p><p><strong>Warnings:</strong> The Lossoth barter it for useful goods rather than currency; no numerical attack level is specified.</p><p><strong>Price:</strong> Barter with the Lossoth</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Poison</p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Poisons"
+    ],
+    "en": [
+      "Poisons"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "poisons"
+  ]
+}

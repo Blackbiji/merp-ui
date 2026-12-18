@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "poison-nerveux",
   "document": {
-    "name": "Carcalen",
+    "name": "Cargalen (Carcalen)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,21 +14,53 @@
       "merp-ui": {
         "key": "herb-carcalen",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "t-U-8-NW",
-        "sourceCost": "100gp",
-        "sourceCategory": "Poisons",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 93",
+        "sourceCode": "",
+        "sourceCost": "45 gp/dose",
+        "sourceCategory": "Nerveux",
         "utilityGroups": [
           "Poisons",
           "Nerveux"
         ],
         "poisonType": "Nerveux",
-        "climateCode": "t",
+        "climateCode": "",
         "localeCode": "U",
-        "regionCode": "NW",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Carcalen"
+        "sourceName": "Cargalen",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "93",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "93",
+          "names": {
+            "fr": "S. « Rouge-vert » / « Red-green » ; Q. Carnilaica",
+            "en": "S. « Rouge-vert » / « Red-green » ; Q. Carnilaica"
+          },
+          "type": {
+            "fr": "Poison",
+            "en": "Poison"
+          },
+          "originalReferences": "Arnor",
+          "cost": {
+            "fr": "45 po/dose",
+            "en": "45 gp/dose"
+          },
+          "findDifficulty": "Hard"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Arnor",
+            "Référence botanique : Hands of the Healer, p. 93."
+          ],
+          "en": [
+            "Original references: Arnor",
+            "Botanical reference: Hands of the Healer, p. 93."
+          ]
+        }
       }
     },
     "system": {
@@ -39,12 +71,12 @@
       "weightUnit": "oz",
       "equipped": "carried",
       "biome": "U",
-      "findDifficulty": "Sheer Folly",
+      "findDifficulty": "Hard",
       "form": "Moss",
       "prep": "liquid",
       "season": "",
-      "cost": "100gp",
-      "notes": "<p>Le Carcalen est une mousse exceptionnellement rare des <strong>cavités souterraines fraîches</strong>, surtout connue dans le nord-ouest d'Endor. Sa recherche exige d'explorer les zones favorables à une végétation souterraine discrète et de distinguer cette mousse d'autres espèces voisines.</p>\n<p>Le liquide qui en est tiré est apparenté au <strong>Gorfang</strong>, mais son niveau de toxicité est plus élevé. Il peut supprimer <strong>la sensibilité et l'usage des extrémités</strong> atteintes, puis détruire progressivement les nerfs. À un degré d'échec particulièrement grave, la détérioration du tissu nerveux peut devenir irréversible et entraîner la <strong>mort</strong>. Les conséquences précises dépendent du Jet de Résistance et de la gravité de l'atteinte.</p>",
+      "cost": "45gp",
+      "notes": "<h3>Description botanique</h3><p>Mousse rouge verdâtre aux reflets irisés sous une lanterne, en plaques dépassant rarement soixante centimètres.</p><p><strong>Noms savants et autres noms :</strong> S. « Rouge-vert » / « Red-green » ; Q. Carnilaica</p><h3>Habitat et recherche</h3><p>Dans les cavités souterraines de l'Eriador.</p><h3>Caractéristiques sensorielles</h3><p>Surface humide et brillante, aux reflets changeants.</p><h3>Propriétés et usages</h3><p>Poison nerveux de niveau 4 : échec au JR de 1 à 50, perte de sensation et d'usage de 1 à 2 mains ou pieds pendant <strong>1 à 100 jours</strong> ; de 51 à 100, destruction des nerfs concernés ; au-delà de 100, mort. Une herbe réparatrice des nerfs neutralise le poison. La mousse garde ses propriétés un mois.</p><p><strong>Précautions :</strong> Ne pas toucher à mains nues.</p><p><strong>Prix :</strong> 45 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Poison</p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -53,15 +85,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Carcalen",
+      "name": "Cargalen (Carcalen)",
       "system": {
-        "notes": "<p>Le Carcalen est une mousse exceptionnellement rare des <strong>cavités souterraines fraîches</strong>, surtout connue dans le nord-ouest d'Endor. Sa recherche exige d'explorer les zones favorables à une végétation souterraine discrète et de distinguer cette mousse d'autres espèces voisines.</p>\n<p>Le liquide qui en est tiré est apparenté au <strong>Gorfang</strong>, mais son niveau de toxicité est plus élevé. Il peut supprimer <strong>la sensibilité et l'usage des extrémités</strong> atteintes, puis détruire progressivement les nerfs. À un degré d'échec particulièrement grave, la détérioration du tissu nerveux peut devenir irréversible et entraîner la <strong>mort</strong>. Les conséquences précises dépendent du Jet de Résistance et de la gravité de l'atteinte.</p>"
+        "notes": "<h3>Description botanique</h3><p>Mousse rouge verdâtre aux reflets irisés sous une lanterne, en plaques dépassant rarement soixante centimètres.</p><p><strong>Noms savants et autres noms :</strong> S. « Rouge-vert » / « Red-green » ; Q. Carnilaica</p><h3>Habitat et recherche</h3><p>Dans les cavités souterraines de l'Eriador.</p><h3>Caractéristiques sensorielles</h3><p>Surface humide et brillante, aux reflets changeants.</p><h3>Propriétés et usages</h3><p>Poison nerveux de niveau 4 : échec au JR de 1 à 50, perte de sensation et d'usage de 1 à 2 mains ou pieds pendant <strong>1 à 100 jours</strong> ; de 51 à 100, destruction des nerfs concernés ; au-delà de 100, mort. Une herbe réparatrice des nerfs neutralise le poison. La mousse garde ses propriétés un mois.</p><p><strong>Précautions :</strong> Ne pas toucher à mains nues.</p><p><strong>Prix :</strong> 45 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Poison</p>"
       }
     },
     "en": {
-      "name": "Carcalen",
+      "name": "Cargalen (Carcalen)",
       "system": {
-        "notes": "<p>Carcalen is an exceptionally rare moss found in <strong>cool underground cavities</strong>, primarily known in northwestern Endor. Searching for it means exploring places where inconspicuous subterranean vegetation can thrive and distinguishing it from similar mosses.</p>\n<p>Its liquid extract is related to <strong>Gorfang</strong>, but is more toxic. It can remove <strong>sensation and use of the affected extremities</strong>, then progressively destroy nerve tissue. With a particularly severe failure, this destruction may become irreversible and lead to <strong>death</strong>. The exact effects follow the Resistance Roll and severity of the injury.</p>"
+        "notes": "<h3>Botanical description</h3><p>A reddish-green moss with iridescent reflections in lantern light, in patches rarely exceeding two feet across.</p><p><strong>Learned and other names:</strong> S. « Rouge-vert » / « Red-green » ; Q. Carnilaica</p><h3>Habitat and gathering</h3><p>Underground cavities in Eriador.</p><h3>Sensory characteristics</h3><p>A moist, shiny surface with shifting reflections.</p><h3>Properties and uses</h3><p>Level 4 nerve poison: RR failure of 1<strong>–50</strong> removes feeling and use of 1<strong>–2</strong> hands or feet for 1<strong>–100</strong> days; failure of 51<strong>–100</strong> destroys the affected nerves; over 100 is fatal. Nerve-repair herbs neutralise it. The moss retains its properties for one month.</p><p><strong>Warnings:</strong> Avoid bare-handed contact.</p><p><strong>Price:</strong> 45 gp/dose</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Poison</p>"
       }
     }
   },

@@ -14,21 +14,56 @@
       "merp-ui": {
         "key": "herb-kaktu",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "s-S-7-S",
-        "sourceCost": "27gp",
-        "sourceCategory": "Poisons",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 113",
+        "sourceCode": "",
+        "sourceCost": "22 gp/dose",
+        "sourceCategory": "Musculaires",
         "utilityGroups": [
-          "Poisons",
-          "Musculaire"
+          "Musculaires"
         ],
         "poisonType": "Musculaire",
-        "climateCode": "s",
+        "climateCode": "",
         "localeCode": "S",
-        "regionCode": "S",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Kaktu"
+        "sourceName": "Kaktu",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "113",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "113",
+          "names": {
+            "fr": "S. Lebedrinc ; Q. Lepserincé",
+            "en": "S. Lebedrinc ; Q. Lepserincé"
+          },
+          "type": {
+            "fr": "Poison",
+            "en": "Poison"
+          },
+          "originalReferences": "Greater Harad",
+          "cost": {
+            "fr": "22 po/dose",
+            "en": "22 gp/dose"
+          },
+          "findDifficulty": "Hard",
+          "attackLevels": [
+            4,
+            6
+          ]
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Greater Harad",
+            "Référence botanique : Hands of the Healer, p. 113."
+          ],
+          "en": [
+            "Original references: Greater Harad",
+            "Botanical reference: Hands of the Healer, p. 113."
+          ]
+        }
       }
     },
     "system": {
@@ -38,30 +73,30 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "P",
-      "findDifficulty": "Extremely Hard",
+      "biome": "S",
+      "findDifficulty": "Hard",
       "form": "Flower",
       "prep": "liquid",
       "season": "Milieu à fin du printemps",
-      "cost": "27gp",
-      "notes": "<p>Le Kaktu se rencontre dans les <strong>prairies et les steppes</strong>. Ses fleurs sont particulièrement recherchées <strong>du milieu à la fin du printemps</strong>, période pendant laquelle la plante peut être identifiée et récoltée. Même dans ces conditions, la trouver demeure extrêmement difficile.</p>\n<p>Le liquide obtenu à partir des fleurs agit sur la motricité d'<strong>un à quatre membres</strong>. Ses effets peuvent compromettre l'équilibre et la précision des gestes ; au degré le plus grave prévu pour ce poison, la victime subit une <strong>perte temporaire de 1 à 10 points d'Agilité</strong>. Les conséquences exactes sont déterminées par le Jet de Résistance et les règles générales des poisons musculaires, sans transformer cette diminution temporaire en perte permanente.</p>",
-      "addictionFactor": 3,
+      "cost": "22gp",
+      "notes": "<h3>Description botanique</h3><p>Petite fleur blanche haute d'une dizaine de centimètres, portant une seule corolle pendant presque toute sa saison de croissance. Ses deux feuilles courbes, semblables à de petites bananes, ont des marges dentelées bordées de jaune.</p><p><strong>Noms savants et autres noms :</strong> S. Lebedrinc ; Q. Lepserincé</p><h3>Habitat et recherche</h3><p>Dans les contrées de Sirayn, rechercher la fleur basse parmi la végétation rase.</p><h3>Caractéristiques sensorielles</h3><p>Le liseré jaune des feuilles constitue un signe distinctif.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 4 causant un engourdissement des extrémités. Sa forme concentrée, de niveau 6, entraîne une paralysie partielle gênant les mouvements et la dextérité, permanente tant que l'antidote n'est pas administré.</p><p><strong>Précautions :</strong> Le seul antidote connu est une tisane de Slimy Gorkin.</p><p><strong>Prix :</strong> 22 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Poison</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
-      "level": 1
+      "level": 4
     }
   },
   "localizations": {
     "fr": {
       "name": "Kaktu",
       "system": {
-        "notes": "<p>Le Kaktu se rencontre dans les <strong>prairies et les steppes</strong>. Ses fleurs sont particulièrement recherchées <strong>du milieu à la fin du printemps</strong>, période pendant laquelle la plante peut être identifiée et récoltée. Même dans ces conditions, la trouver demeure extrêmement difficile.</p>\n<p>Le liquide obtenu à partir des fleurs agit sur la motricité d'<strong>un à quatre membres</strong>. Ses effets peuvent compromettre l'équilibre et la précision des gestes ; au degré le plus grave prévu pour ce poison, la victime subit une <strong>perte temporaire de 1 à 10 points d'Agilité</strong>. Les conséquences exactes sont déterminées par le Jet de Résistance et les règles générales des poisons musculaires, sans transformer cette diminution temporaire en perte permanente.</p>"
+        "notes": "<h3>Description botanique</h3><p>Petite fleur blanche haute d'une dizaine de centimètres, portant une seule corolle pendant presque toute sa saison de croissance. Ses deux feuilles courbes, semblables à de petites bananes, ont des marges dentelées bordées de jaune.</p><p><strong>Noms savants et autres noms :</strong> S. Lebedrinc ; Q. Lepserincé</p><h3>Habitat et recherche</h3><p>Dans les contrées de Sirayn, rechercher la fleur basse parmi la végétation rase.</p><h3>Caractéristiques sensorielles</h3><p>Le liseré jaune des feuilles constitue un signe distinctif.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 4 causant un engourdissement des extrémités. Sa forme concentrée, de niveau 6, entraîne une paralysie partielle gênant les mouvements et la dextérité, permanente tant que l'antidote n'est pas administré.</p><p><strong>Précautions :</strong> Le seul antidote connu est une tisane de Slimy Gorkin.</p><p><strong>Prix :</strong> 22 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Poison</p>"
       }
     },
     "en": {
       "name": "Kaktu",
       "system": {
-        "notes": "<p>Kaktu occurs in <strong>grasslands and steppes</strong>. Its flowers are especially sought <strong>from mid- to late spring</strong>, when the plant can be recognized and harvested. Finding it remains extremely difficult even during that season.</p>\n<p>The liquid extracted from the flowers impairs the movement of <strong>one to four limbs</strong>, disrupting balance and precise action. At its most serious stated degree, the victim temporarily loses <strong>1–10 points of Agility</strong>. The Resistance Roll and the general muscle-poison rules determine the exact effects; this temporary loss must not be treated as permanent.</p>"
+        "notes": "<h3>Botanical description</h3><p>A small white flower about four inches high, bearing one blossom for most of its growing season. Its two curved banana-shaped leaves have jagged yellow-edged margins.</p><p><strong>Learned and other names:</strong> S. Lebedrinc ; Q. Lepserincé</p><h3>Habitat and gathering</h3><p>In Sirayn, seek the low flower amid short vegetation.</p><h3>Sensory characteristics</h3><p>The yellow leaf margins are a distinguishing feature.</p><h3>Properties and uses</h3><p>Fictional level 4 poison causing numbness in the extremities. Its concentrated level 6 form produces palsy impairing movement and dexterity, permanent until the antidote is administered.</p><p><strong>Warnings:</strong> The only known antidote is slimy gorkin tea.</p><p><strong>Price:</strong> 22 gp/dose</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Poison</p>"
       }
     }
   },

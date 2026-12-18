@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "poison-circulatoires",
   "document": {
-    "name": "Nen Calgalen",
+    "name": "Lothgalen (Nen Calgalen)",
     "type": "herb",
     "img": "icons/consumables/nuts/chestnut-roasted-brown-white.webp",
     "effects": [],
@@ -14,21 +14,52 @@
       "merp-ui": {
         "key": "herb-nen-calgalen",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "t-U-7-NW",
-        "sourceCost": "35gp",
-        "sourceCategory": "Poisons",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 119",
+        "sourceCode": "",
+        "sourceCost": "240 gp/dose of nen calgalen; 2 gp/foot of rope",
+        "sourceCategory": "Circulatoires",
         "utilityGroups": [
-          "Poisons",
-          "Circulatoire"
+          "Circulatoires"
         ],
         "poisonType": "Circulatoire",
-        "climateCode": "t",
+        "climateCode": "",
         "localeCode": "U",
-        "regionCode": "NW",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Nen Calgalen"
+        "sourceName": "Lothgalen",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "119",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "119",
+          "names": {
+            "fr": "S. « Fleur verte » / « Greenflower » ; Q. Laicalété ; Loth Nenond ; Nenondo ; Barag-bulm",
+            "en": "S. « Fleur verte » / « Greenflower » ; Q. Laicalété ; Loth Nenond ; Nenondo ; Barag-bulm"
+          },
+          "type": {
+            "fr": "Poison",
+            "en": "Poison"
+          },
+          "originalReferences": "ToMe, Moria",
+          "cost": {
+            "fr": "240 po/dose de Nen Calgalen ; 2 po/pied de corde",
+            "en": "240 gp/dose of nen calgalen; 2 gp/foot of rope"
+          },
+          "findDifficulty": "Light"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : ToMe, Moria",
+            "Référence botanique : Hands of the Healer, p. 119."
+          ],
+          "en": [
+            "Original references: ToMe, Moria",
+            "Botanical reference: Hands of the Healer, p. 119."
+          ]
+        }
       }
     },
     "system": {
@@ -39,29 +70,29 @@
       "weightUnit": "oz",
       "equipped": "carried",
       "biome": "U",
-      "findDifficulty": "Extremely Hard",
-      "form": "Root",
-      "prep": "paste",
+      "findDifficulty": "Light",
+      "form": "Sap",
+      "prep": "liquid",
       "season": "",
-      "cost": "35gp",
-      "notes": "<p>Le Nen Calgalen est une racine rare des <strong>milieux souterrains frais</strong>, principalement connue dans le nord-ouest d'Endor. Sa recherche requiert une connaissance approfondie des passages et des sols où cette plante peut se développer ; même dans un environnement adapté, la trouver constitue une entreprise difficile.</p>\n<p>La pâte extraite de la racine provoque une <strong>lueur verdâtre malsaine</strong> chez la victime. L'empoisonnement peut ralentir fortement ses mouvements et lui infliger de violentes douleurs. Les formes les plus graves altèrent temporairement la <strong>Constitution</strong> et les <strong>caractéristiques mentales</strong>, avec un risque mortel. Le corpus de notre adaptation signale également un <strong>risque d'accoutumance en cas d'usage répété</strong>, à traiter suivant les données de la substance.</p>",
-      "addictionFactor": 6,
+      "cost": "240gp",
+      "notes": "<h3>Description botanique</h3><p>Petite liane grise ne dépassant guère 90 cm, en groupes de un à cent pieds. Tous les quatre mois, des groupes de trois fleurs vert citron à trois pétales apparaissent. Leurs sécrétions réagissent avec le calcaire humide et émettent une lueur verte qui s'intensifie à la floraison.</p><p><strong>Noms savants et autres noms :</strong> S. « Fleur verte » / « Greenflower » ; Q. Laicalété ; Loth Nenond ; Nenondo ; Barag-bulm</p><h3>Habitat et recherche</h3><p>Dans les fissures du calcaire humide, notamment dans les profondeurs de la Moria.</p><h3>Caractéristiques sensorielles</h3><p>Lueur vert pâle, sécrétion épaisse rappelant un sirop.</p><h3>Propriétés et usages</h3><p>La substance fictive formée par la réaction avec le calcaire, appelée Nen Calgalen, provoque lorsqu'elle atteint le sang une douleur brûlante et incapacitante. La victime luit et peut succomber à cette douleur ; ICE n'indique ni niveau d'attaque ni durée précise.</p><p><strong>Autres usages :</strong> Les racines intactes servent à fabriquer des cordes deux fois plus résistantes que la normale.</p><p><strong>Précautions :</strong> Les Nains réprouvent l'emploi du Nen Calgalen comme arme et se méfient de ceux qui en discutent.</p><p><strong>Prix :</strong> 240 po/dose de Nen Calgalen ; 2 po/pied de corde</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Poison</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
-      "level": 2
+      "level": 0
     }
   },
   "localizations": {
     "fr": {
-      "name": "Nen Calgalen",
+      "name": "Lothgalen (Nen Calgalen)",
       "system": {
-        "notes": "<p>Le Nen Calgalen est une racine rare des <strong>milieux souterrains frais</strong>, principalement connue dans le nord-ouest d'Endor. Sa recherche requiert une connaissance approfondie des passages et des sols où cette plante peut se développer ; même dans un environnement adapté, la trouver constitue une entreprise difficile.</p>\n<p>La pâte extraite de la racine provoque une <strong>lueur verdâtre malsaine</strong> chez la victime. L'empoisonnement peut ralentir fortement ses mouvements et lui infliger de violentes douleurs. Les formes les plus graves altèrent temporairement la <strong>Constitution</strong> et les <strong>caractéristiques mentales</strong>, avec un risque mortel. Le corpus de notre adaptation signale également un <strong>risque d'accoutumance en cas d'usage répété</strong>, à traiter suivant les données de la substance.</p>"
+        "notes": "<h3>Description botanique</h3><p>Petite liane grise ne dépassant guère 90 cm, en groupes de un à cent pieds. Tous les quatre mois, des groupes de trois fleurs vert citron à trois pétales apparaissent. Leurs sécrétions réagissent avec le calcaire humide et émettent une lueur verte qui s'intensifie à la floraison.</p><p><strong>Noms savants et autres noms :</strong> S. « Fleur verte » / « Greenflower » ; Q. Laicalété ; Loth Nenond ; Nenondo ; Barag-bulm</p><h3>Habitat et recherche</h3><p>Dans les fissures du calcaire humide, notamment dans les profondeurs de la Moria.</p><h3>Caractéristiques sensorielles</h3><p>Lueur vert pâle, sécrétion épaisse rappelant un sirop.</p><h3>Propriétés et usages</h3><p>La substance fictive formée par la réaction avec le calcaire, appelée Nen Calgalen, provoque lorsqu'elle atteint le sang une douleur brûlante et incapacitante. La victime luit et peut succomber à cette douleur ; ICE n'indique ni niveau d'attaque ni durée précise.</p><p><strong>Autres usages :</strong> Les racines intactes servent à fabriquer des cordes deux fois plus résistantes que la normale.</p><p><strong>Précautions :</strong> Les Nains réprouvent l'emploi du Nen Calgalen comme arme et se méfient de ceux qui en discutent.</p><p><strong>Prix :</strong> 240 po/dose de Nen Calgalen ; 2 po/pied de corde</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Poison</p>"
       }
     },
     "en": {
-      "name": "Nen Calgalen",
+      "name": "Lothgalen (Nen Calgalen)",
       "system": {
-        "notes": "<p>Nen Calgalen is a rare root found in <strong>cool underground habitats</strong>, chiefly known in northwestern Endor. Searching for it requires intimate knowledge of the passages and soils in which it can grow. Even in a suitable environment, finding it is exceptionally difficult.</p>\n<p>Paste made from the root causes an <strong>unhealthy greenish glow</strong> to appear upon the victim. Poisoning may drastically slow movement and cause intense pain. Its most severe forms temporarily impair <strong>Constitution</strong> and <strong>mental stats</strong>, and may prove fatal. The adaptation also records a <strong>risk of addiction following repeated use</strong>, governed by the substance's recorded Addiction Factor.</p>"
+        "notes": "<h3>Botanical description</h3><p>A small grey vine rarely exceeding three feet, growing in groups of one to a hundred. Every four months, clusters of three three-petalled lime-green blossoms appear. Their secretions react with wet limestone to produce green luminescence that brightens during flowering.</p><p><strong>Learned and other names:</strong> S. « Fleur verte » / « Greenflower » ; Q. Laicalété ; Loth Nenond ; Nenondo ; Barag-bulm</p><h3>Habitat and gathering</h3><p>Wet limestone cracks, particularly in the depths of Moria.</p><h3>Sensory characteristics</h3><p>A faint green glow and thick syrupy secretion.</p><h3>Properties and uses</h3><p>The fictional substance arising from contact with limestone, called nen calgalen, causes burning incapacitating pain when it enters the bloodstream. The victim glows and may die from the pain; ICE specifies neither attack level nor precise duration.</p><p><strong>Other uses:</strong> Intact roots can be used to make ropes twice as strong as ordinary ones.</p><p><strong>Warnings:</strong> Dwarves scorn the use of nen calgalen as a weapon and distrust those discussing it.</p><p><strong>Price:</strong> 240 gp/dose of nen calgalen; 2 gp/foot of rope</p><p><strong>Finding difficulty:</strong> Light</p><p><strong>Type:</strong> Poison</p>"
       }
     }
   },

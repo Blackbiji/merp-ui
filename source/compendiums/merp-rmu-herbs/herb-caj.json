@@ -1,0 +1,110 @@
+{
+  "key": "herb-caj",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "renforts-alterations",
+  "document": {
+    "name": "Caj (Kagg)",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-caj",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 2,
+        "utilityGroups": [
+          "Renforts & Altérations"
+        ],
+        "sourceVariants": [],
+        "source": "Hands of the Healer, p. 92",
+        "sourceCode": "",
+        "sourceCost": "10 gp/resin nodule",
+        "sourceCategory": "Renforts & Altérations",
+        "poisonType": null,
+        "climateCode": "",
+        "localeCode": "Z",
+        "regionCode": "",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "92",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "92",
+          "names": {
+            "fr": "S. Gurthand ; Q. Andanuru ; Kagg",
+            "en": "S. Gurthand ; Q. Andanuru ; Kagg"
+          },
+          "type": {
+            "fr": "Altération physique",
+            "en": "Physical Alteration/Enhancement"
+          },
+          "originalReferences": "ToMe, Far Harad",
+          "cost": {
+            "fr": "10 po/nodule de résine",
+            "en": "10 gp/resin nodule"
+          },
+          "findDifficulty": "Hard"
+        },
+        "sourceName": "Caj",
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : ToMe, Far Harad",
+            "Référence botanique : Hands of the Healer, p. 92."
+          ],
+          "en": [
+            "Original references: ToMe, Far Harad",
+            "Botanical reference: Hands of the Healer, p. 92."
+          ]
+        }
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "season": "",
+      "effects": [],
+      "table": "",
+      "level": 0,
+      "cost": "10gp",
+      "findDifficulty": "Hard",
+      "form": "Resin",
+      "prep": "brew",
+      "biome": "Z",
+      "addictionFactor": 0,
+      "notes": "<h3>Description botanique</h3><p>Arbuste ligneux rampant, aux branches raides et épineuses, portant de petites feuilles rouges toute l'année. Des nodules de résine brune de la taille d'un pois entourent son tronc.</p><p><strong>Noms savants et autres noms :</strong> S. Gurthand ; Q. Andanuru ; Kagg</p><h3>Habitat et recherche</h3><p>Dans le Gaj du Harad Lointain, parmi les buissons des terrains arides.</p><h3>Caractéristiques sensorielles</h3><p>Sa résine donne une boisson réputée particulièrement savoureuse.</p><h3>Propriétés et usages</h3><p>Dans les règles du jeu, le Caj permet aux lanceurs de sorts d'Essence de récupérer leurs points de pouvoir en deux fois moins de temps. La préparation à cette fin demande deux jours d'Harmonisation.</p><p><strong>Précautions :</strong> Chaque consommation ajoute 5 % de probabilité cumulative de subir le « Long Chemin », une malédiction fictive mortelle qui fait disparaître l'appétit.</p><p><strong>Prix :</strong> 10 po/nodule de résine</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Altération physique</p>"
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Caj (Kagg)",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Arbuste ligneux rampant, aux branches raides et épineuses, portant de petites feuilles rouges toute l'année. Des nodules de résine brune de la taille d'un pois entourent son tronc.</p><p><strong>Noms savants et autres noms :</strong> S. Gurthand ; Q. Andanuru ; Kagg</p><h3>Habitat et recherche</h3><p>Dans le Gaj du Harad Lointain, parmi les buissons des terrains arides.</p><h3>Caractéristiques sensorielles</h3><p>Sa résine donne une boisson réputée particulièrement savoureuse.</p><h3>Propriétés et usages</h3><p>Dans les règles du jeu, le Caj permet aux lanceurs de sorts d'Essence de récupérer leurs points de pouvoir en deux fois moins de temps. La préparation à cette fin demande deux jours d'Harmonisation.</p><p><strong>Précautions :</strong> Chaque consommation ajoute 5 % de probabilité cumulative de subir le « Long Chemin », une malédiction fictive mortelle qui fait disparaître l'appétit.</p><p><strong>Prix :</strong> 10 po/nodule de résine</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Altération physique</p>"
+      }
+    },
+    "en": {
+      "name": "Caj (Kagg)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A low woody shrub with stiff thorny branches and small red leaves throughout the year. Pea-sized brown resin nodules cluster around its trunk.</p><p><strong>Learned and other names:</strong> S. Gurthand ; Q. Andanuru ; Kagg</p><h3>Habitat and gathering</h3><p>In the Gaj of Far Harad, among scrub on arid ground.</p><h3>Sensory characteristics</h3><p>Its resin produces a drink renowned for its remarkable flavour.</p><h3>Properties and uses</h3><p>In game terms Caj halves normal power point recovery time for Essence spell-users. Preparation for this purpose requires two days of Attunement.</p><p><strong>Warnings:</strong> Each use adds a cumulative 5% chance of the “Long Path”, a fatal fictional affliction that removes appetite.</p><p><strong>Price:</strong> 10 gp/resin nodule</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Physical Alteration/Enhancement</p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Renforts & Altérations"
+    ],
+    "en": [
+      "Enhancements & Alterations"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "renforts-alterations"
+  ]
+}

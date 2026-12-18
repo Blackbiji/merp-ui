@@ -14,21 +14,53 @@
       "merp-ui": {
         "key": "herb-akbutege",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "s-S-6-SW",
-        "sourceCost": "25gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 84",
+        "sourceCode": "",
+        "sourceCost": "25 gp",
         "sourceCategory": "Soins",
         "utilityGroups": [
           "Soins",
           "Récupération"
         ],
         "poisonType": null,
-        "climateCode": "s",
-        "localeCode": "S",
-        "regionCode": "SW",
+        "climateCode": "",
+        "localeCode": "F",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Akbutegé"
+        "sourceName": "Akbutegé",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "84",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "84",
+          "names": {
+            "fr": "S. Dordos ; Q. Nornatussa",
+            "en": "S. Dordos ; Q. Nornatussa"
+          },
+          "type": {
+            "fr": "Remède général",
+            "en": "General Purpose"
+          },
+          "originalReferences": "ToMe, Shadow in the South",
+          "cost": {
+            "fr": "25 po",
+            "en": "25 gp"
+          },
+          "findDifficulty": "Very Hard"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : ToMe, Shadow in the South",
+            "Référence botanique : Hands of the Healer, p. 84."
+          ],
+          "en": [
+            "Original references: ToMe, Shadow in the South",
+            "Botanical reference: Hands of the Healer, p. 84."
+          ]
+        }
       }
     },
     "system": {
@@ -38,14 +70,14 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "S",
+      "biome": "F",
       "findDifficulty": "Very Hard",
       "form": "Leaf",
       "prep": "ingest",
       "season": "",
       "cost": "25gp",
-      "notes": "<p>Cette plante est signalée dans les prairies à végétation basse, dans les zones à climat semi-aride. Les traditions de récolte la situent notamment dans le sud-ouest d’Endor.</p><p>Les feuilles d&#x27;Akbutegé sont consommées pour restaurer 1 à 10 points de vie. Leur utilisation est simple, mais trouver la plante dans les prairies semi-arides où elle pousse demeure très difficile. Aucun autre effet particulier n&#x27;est attesté dans nos données ; la fiche se limite donc à cette récupération de points de vie.</p>",
-      "addictionFactor": 1,
+      "notes": "<h3>Description botanique</h3><p>Arbuste apparenté aux lauriers, haut d'environ 1,20 m, au tronc noir et tortueux. Les feuilles vert sombre ont un revers gris-vert qui rosit durant les deux semaines suivant un grand froid. Des bouquets de fleurs blanches apparaissent au printemps ; les baies roses se dégradent et tombent un mois plus tard.</p><p><strong>Noms savants et autres noms :</strong> S. Dordos ; Q. Nornatussa</p><h3>Habitat et recherche</h3><p>Dans les zones humides de l'Elorna, au Sud-Ouest des Terres du Milieu, dans les prairies marécageuses ou les lisières proches d'une eau abondante.</p><h3>Caractéristiques sensorielles</h3><p>La feuille est d'une amertume extrême. La floraison blanche contraste avec la sombre végétation.</p><h3>Propriétés et usages</h3><p>Une feuille au revers rose restaure <strong>1d10</strong> points de vie lorsqu'elle est consommée. Elle ne possède ces vertus qu'en hiver ; la conservation entre linges humides permet de les maintenir le reste de l'année. Une feuille sèche et cassante est inutile.</p><p><strong>Autres usages :</strong> Les baies donnent un vin apprécié dans le Sud-Ouest.</p><p><strong>Précautions :</strong> Des gaz intestinaux gênants mais indolores peuvent suivre l'ingestion.</p><p><strong>Prix :</strong> 25 po</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Remède général</p>",
+      "addictionFactor": 0,
       "effects": [
         {
           "effect": "heal-hits",
@@ -60,13 +92,13 @@
     "fr": {
       "name": "Akbutegé",
       "system": {
-        "notes": "<p>Cette plante est signalée dans les prairies à végétation basse, dans les zones à climat semi-aride. Les traditions de récolte la situent notamment dans le sud-ouest d’Endor.</p><p>Les feuilles d&#x27;Akbutegé sont consommées pour restaurer 1 à 10 points de vie. Leur utilisation est simple, mais trouver la plante dans les prairies semi-arides où elle pousse demeure très difficile. Aucun autre effet particulier n&#x27;est attesté dans nos données ; la fiche se limite donc à cette récupération de points de vie.</p>"
+        "notes": "<h3>Description botanique</h3><p>Arbuste apparenté aux lauriers, haut d'environ 1,20 m, au tronc noir et tortueux. Les feuilles vert sombre ont un revers gris-vert qui rosit durant les deux semaines suivant un grand froid. Des bouquets de fleurs blanches apparaissent au printemps ; les baies roses se dégradent et tombent un mois plus tard.</p><p><strong>Noms savants et autres noms :</strong> S. Dordos ; Q. Nornatussa</p><h3>Habitat et recherche</h3><p>Dans les zones humides de l'Elorna, au Sud-Ouest des Terres du Milieu, dans les prairies marécageuses ou les lisières proches d'une eau abondante.</p><h3>Caractéristiques sensorielles</h3><p>La feuille est d'une amertume extrême. La floraison blanche contraste avec la sombre végétation.</p><h3>Propriétés et usages</h3><p>Une feuille au revers rose restaure <strong>1d10</strong> points de vie lorsqu'elle est consommée. Elle ne possède ces vertus qu'en hiver ; la conservation entre linges humides permet de les maintenir le reste de l'année. Une feuille sèche et cassante est inutile.</p><p><strong>Autres usages :</strong> Les baies donnent un vin apprécié dans le Sud-Ouest.</p><p><strong>Précautions :</strong> Des gaz intestinaux gênants mais indolores peuvent suivre l'ingestion.</p><p><strong>Prix :</strong> 25 po</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Remède général</p>"
       }
     },
     "en": {
       "name": "Akbutegé",
       "system": {
-        "notes": "<p>This leaf is found chiefly in semi-arid climates, especially in short-grass plains, and is best known in south-western Endor. Even in suitable terrain, it remains very hard to find.</p><p>Akbutegé leaves are swallowed to restore 1–10 concussion hits. Administration is simple, but finding the plant in the semi-arid grasslands where it grows remains very difficult. No additional special effect is established in our source, so the remedy is limited to this recovery.</p>"
+        "notes": "<h3>Botanical description</h3><p>A laurel-like shrub around four feet tall with a twisted black trunk. Dark green leaves have grey-green undersides that turn pink for two weeks following severe winter cold. White flower clusters appear in spring, followed a month later by decaying pink berries.</p><p><strong>Learned and other names:</strong> S. Dordos ; Q. Nornatussa</p><h3>Habitat and gathering</h3><p>The wetlands of Elorna in southwestern Middle-earth, in marshy meadows or woodland edges with abundant water nearby.</p><h3>Sensory characteristics</h3><p>The leaf is extremely bitter; white blossom contrasts with the dark foliage.</p><h3>Properties and uses</h3><p>Eating a pink-backed leaf restores <strong>1d10</strong> hits. Healing leaves occur only in winter; keeping them pressed between damp cloths preserves their powers for the rest of the year. A dry, brittle leaf is worthless.</p><p><strong>Other uses:</strong> The berries make a popular wine in the southwest.</p><p><strong>Warnings:</strong> It may cause embarrassing but painless flatulence.</p><p><strong>Price:</strong> 25 gp</p><p><strong>Finding difficulty:</strong> Very Hard</p><p><strong>Type:</strong> General Purpose</p>"
       }
     }
   },

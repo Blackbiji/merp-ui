@@ -1,0 +1,100 @@
+{
+  "key": "herb-witch-hazel",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "soins",
+  "document": {
+    "name": "Noisetier des Sorcières",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-witch-hazel",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 1,
+        "utilityGroups": [
+          "Soins"
+        ],
+        "sourceVariants": [],
+        "source": "Hands of the Healer, p. 145",
+        "sourceCode": "",
+        "sourceCost": "33 gp/dose",
+        "sourceCategory": "Soins",
+        "poisonType": null,
+        "climateCode": "",
+        "localeCode": "C",
+        "regionCode": "",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "145",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "145",
+          "names": {
+            "fr": "S. Nindorthor ; Q. Talmafarné",
+            "en": "S. Nindorthor ; Q. Talmafarné"
+          },
+          "type": {
+            "fr": "Remède général",
+            "en": "General Purpose"
+          },
+          "originalReferences": "Arnor",
+          "cost": {
+            "fr": "33 po/dose",
+            "en": "33 gp/dose"
+          },
+          "findDifficulty": "Easy"
+        },
+        "sourceName": "Witch Hazel"
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "season": "",
+      "effects": [],
+      "table": "",
+      "level": 0,
+      "cost": "33gp",
+      "findDifficulty": "Easy",
+      "form": "Leaf",
+      "prep": "liquid",
+      "biome": "C",
+      "addictionFactor": 0,
+      "notes": "<h3>Description botanique</h3><p>Petit arbre atteignant quatre mètres cinquante, à écorce écailleuse gris-brun. Ses feuilles elliptiques portent souvent des poils le long des nervures du revers.</p><p><strong>Noms savants et autres noms :</strong> S. Nindorthor ; Q. Talmafarné</p><h3>Habitat et recherche</h3><p>Forêts de conifères, principalement sur les sols humides ou marécageux.</p><h3>Caractéristiques sensorielles</h3><p>Feuilles légèrement rugueuses, lotion astringente.</p><h3>Propriétés et usages</h3><p>La lotion du jeu soulage la douleur des petites coupures (1 point de vie par round) et les douleurs musculaires (<strong>+10</strong> au JR).</p><p><strong>Prix :</strong> 33 po/dose</p><p><strong>Difficulté de recherche :</strong> Facile</p><p><strong>Type :</strong> Remède général</p>"
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Noisetier des Sorcières",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Petit arbre atteignant quatre mètres cinquante, à écorce écailleuse gris-brun. Ses feuilles elliptiques portent souvent des poils le long des nervures du revers.</p><p><strong>Noms savants et autres noms :</strong> S. Nindorthor ; Q. Talmafarné</p><h3>Habitat et recherche</h3><p>Forêts de conifères, principalement sur les sols humides ou marécageux.</p><h3>Caractéristiques sensorielles</h3><p>Feuilles légèrement rugueuses, lotion astringente.</p><h3>Propriétés et usages</h3><p>La lotion du jeu soulage la douleur des petites coupures (1 point de vie par round) et les douleurs musculaires (<strong>+10</strong> au JR).</p><p><strong>Prix :</strong> 33 po/dose</p><p><strong>Difficulté de recherche :</strong> Facile</p><p><strong>Type :</strong> Remède général</p>"
+      }
+    },
+    "en": {
+      "name": "Witch Hazel",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A small tree up to fifteen feet high, with grey-brown scaly bark. Its elliptical leaves often have hairs along the veins beneath.</p><p><strong>Learned and other names:</strong> S. Nindorthor ; Q. Talmafarné</p><h3>Habitat and gathering</h3><p>Coniferous forests, usually in marshy or damp ground.</p><h3>Sensory characteristics</h3><p>Slightly rough leaves, astringent lotion.</p><h3>Properties and uses</h3><p>The in-game lotion eases pain from small cuts (1 hit per round) and muscle aches (<strong>+10</strong> RR).</p><p><strong>Price:</strong> 33 gp/dose</p><p><strong>Finding difficulty:</strong> Easy</p><p><strong>Type:</strong> General Purpose</p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Soins"
+    ],
+    "en": [
+      "Healing"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "soins"
+  ]
+}

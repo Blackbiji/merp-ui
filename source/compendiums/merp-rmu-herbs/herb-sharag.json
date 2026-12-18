@@ -1,0 +1,113 @@
+{
+  "key": "herb-sharag",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "poison-musculaires",
+  "document": {
+    "name": "Sharag (Mort-Flasque)",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-sharag",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 2,
+        "utilityGroups": [
+          "Musculaires"
+        ],
+        "sourceVariants": [],
+        "source": "Hands of the Healer, p. 134",
+        "sourceCode": "",
+        "sourceCost": "45 gp/dose",
+        "sourceCategory": "Musculaires",
+        "poisonType": "Musculaire",
+        "climateCode": "",
+        "localeCode": "G",
+        "regionCode": "",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "134",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "134",
+          "names": {
+            "fr": "S. Udong ; Q. Utunga ; Lessan ; Floppydeath",
+            "en": "S. Udong ; Q. Utunga ; Lessan ; Floppydeath"
+          },
+          "type": {
+            "fr": "Poison et altération physique",
+            "en": "Poison and Physical Alteration/Enhancement"
+          },
+          "originalReferences": "Hands of the Healer (inédit / previously unreported)",
+          "cost": {
+            "fr": "45 po/dose",
+            "en": "45 gp/dose"
+          },
+          "findDifficulty": "Medium"
+        },
+        "sourceName": "Sharag",
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Hands of the Healer (inédit)",
+            "Référence botanique : Hands of the Healer, p. 134."
+          ],
+          "en": [
+            "Original references: Hands of the Healer (previously unreported)",
+            "Botanical reference: Hands of the Healer, p. 134."
+          ]
+        }
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "season": "",
+      "effects": [],
+      "table": "",
+      "level": 5,
+      "cost": "45gp",
+      "findDifficulty": "Medium",
+      "form": "Flower",
+      "prep": "ingest",
+      "biome": "G",
+      "addictionFactor": 0,
+      "notes": "<h3>Description botanique</h3><p>Minuscule herbe de quelques centimètres, à fleur rose solitaire et feuilles courtes en forme de poire, terminées en pointe.</p><p><strong>Noms savants et autres noms :</strong> S. Udong ; Q. Utunga ; Lessan ; Floppydeath</p><h3>Habitat et recherche</h3><p>Prairies et herbages sous des climats tropicaux.</p><h3>Caractéristiques sensorielles</h3><p>Petite corolle rose au-dessus de feuilles épaisses et effilées.</p><h3>Propriétés et usages</h3><p>Dans le jeu, une préparation de Sharag administrée par un guérisseur expérimenté contrecarre le Slird ; la victime retrouve sa santé après deux jours de repos. En tant que poison fictif de niveau 5, il entraîne une paralysie progressive qui commence dans la première minute puis mène à l'arrêt respiratoire et cardiaque durant la minute suivante. Le Slird peut aussi jouer le rôle d'antidote, à l'appréciation du Meneur.</p><p><strong>Précautions :</strong> Le traitement est délicat et l'excès peut être mortel. Le contact accidentel avec la substance présente un danger en jeu.</p><p><strong>Prix :</strong> 45 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Poison et altération physique</p>"
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Sharag (Mort-Flasque)",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Minuscule herbe de quelques centimètres, à fleur rose solitaire et feuilles courtes en forme de poire, terminées en pointe.</p><p><strong>Noms savants et autres noms :</strong> S. Udong ; Q. Utunga ; Lessan ; Floppydeath</p><h3>Habitat et recherche</h3><p>Prairies et herbages sous des climats tropicaux.</p><h3>Caractéristiques sensorielles</h3><p>Petite corolle rose au-dessus de feuilles épaisses et effilées.</p><h3>Propriétés et usages</h3><p>Dans le jeu, une préparation de Sharag administrée par un guérisseur expérimenté contrecarre le Slird ; la victime retrouve sa santé après deux jours de repos. En tant que poison fictif de niveau 5, il entraîne une paralysie progressive qui commence dans la première minute puis mène à l'arrêt respiratoire et cardiaque durant la minute suivante. Le Slird peut aussi jouer le rôle d'antidote, à l'appréciation du Meneur.</p><p><strong>Précautions :</strong> Le traitement est délicat et l'excès peut être mortel. Le contact accidentel avec la substance présente un danger en jeu.</p><p><strong>Prix :</strong> 45 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Poison et altération physique</p>"
+      }
+    },
+    "en": {
+      "name": "Sharag (Lessan / Floppydeath)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A tiny herb a few inches tall with a single pink blossom and short pear-shaped pointed leaves.</p><p><strong>Learned and other names:</strong> S. Udong ; Q. Utunga ; Lessan ; Floppydeath</p><h3>Habitat and gathering</h3><p>Grasslands and meadows in tropical climates.</p><h3>Sensory characteristics</h3><p>Little pink corolla above thick tapered leaves.</p><h3>Properties and uses</h3><p>In game a sharag preparation administered by a skilled healer counteracts slird; the victim recovers after two days of bed rest. As a fictional level 5 poison, it produces progressive paralysis and then respiratory and cardiac failure beginning within one minute and culminating over the following minute. Slird may also serve as its antidote, at the GM's discretion.</p><p><strong>Warnings:</strong> Treatment is delicate and excess can be fatal. Accidental contact with the substance presents an in-game danger.</p><p><strong>Price:</strong> 45 gp/dose</p><p><strong>Finding difficulty:</strong> Medium</p><p><strong>Type:</strong> Poison and Physical Alteration/Enhancement</p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Poisons",
+      "Musculaires"
+    ],
+    "en": [
+      "Poisons",
+      "Muscle"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "poisons",
+    "poison-musculaires"
+  ]
+}

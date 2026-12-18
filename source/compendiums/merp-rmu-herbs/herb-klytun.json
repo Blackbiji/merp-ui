@@ -14,21 +14,52 @@
       "merp-ui": {
         "key": "herb-klytun",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "s-B-4",
-        "sourceCost": "53gp",
-        "sourceCategory": "Poisons",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 115–116",
+        "sourceCode": "",
+        "sourceCost": "27–53 gp/dose",
+        "sourceCategory": "Circulatoires",
         "utilityGroups": [
-          "Poisons",
-          "Circulatoire"
+          "Circulatoires"
         ],
         "poisonType": "Circulatoire",
-        "climateCode": "s",
-        "localeCode": "B",
-        "regionCode": null,
+        "climateCode": "",
+        "localeCode": "X",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Klytun"
+        "sourceName": "Klytun",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "115–116",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "115–116",
+          "names": {
+            "fr": "S. Tharfern ; Q. Salqualin ; Noga",
+            "en": "S. Tharfern ; Q. Salqualin ; Noga"
+          },
+          "type": {
+            "fr": "Poison",
+            "en": "Poison"
+          },
+          "originalReferences": "ToMe, Far Harad",
+          "cost": {
+            "fr": "27–53 po/dose",
+            "en": "27–53 gp/dose"
+          },
+          "findDifficulty": "Medium"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : ToMe, Far Harad",
+            "Référence botanique : Hands of the Healer, p. 115–116."
+          ],
+          "en": [
+            "Original references: ToMe, Far Harad",
+            "Botanical reference: Hands of the Healer, p. 115–116."
+          ]
+        }
       }
     },
     "system": {
@@ -38,13 +69,13 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "P",
+      "biome": "X",
       "findDifficulty": "Medium",
       "form": "Root",
       "prep": "paste",
       "season": "",
       "cost": "53gp",
-      "notes": "<p>Le Klytun est une plante des <strong>prairies et des steppes</strong>, où ses racines peuvent être recherchées dans les sols ouverts. La récolte exige de reconnaître la plante avant d'extraire la partie utile ; dans un milieu favorable, sa difficulté de recherche reste moyenne.</p>\n<p>Sa racine permet d'obtenir une <strong>pâte dorée</strong> dont la principale propriété est de plonger la victime dans un <strong>coma de 1 à 10 jours</strong>. Cet état survient <strong>après le déclenchement des effets circulatoires généraux</strong> du poison : il ne les remplace pas. Le Jet de Résistance détermine si la substance agit et dans quelle mesure les autres conséquences de l'empoisonnement se développent.</p>",
+      "notes": "<h3>Description botanique</h3><p>Graminée aux brins pâles et délavés, semblant dépérir même en bonne santé. De gros tubercules lui permettent de supporter la sécheresse.</p><p><strong>Noms savants et autres noms :</strong> S. Tharfern ; Q. Salqualin ; Noga</p><h3>Habitat et recherche</h3><p>Sur les versants sous le vent des collines du Brij-mijesec au Harad Lointain. Elle se confond avec l'herbe desséchée.</p><h3>Caractéristiques sensorielles</h3><p>Feuillage délavé ; racines tubéreuses épaisses.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 5 entraînant un état catatonique durant <strong>1 à 10 jours</strong>. Une tisane de Pigmint du Klytun permet au personnage de se réveiller dans les <strong>1 à 8 heures</strong>.</p><p><strong>Prix :</strong> 27–53 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Poison</p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -55,13 +86,13 @@
     "fr": {
       "name": "Klytun",
       "system": {
-        "notes": "<p>Le Klytun est une plante des <strong>prairies et des steppes</strong>, où ses racines peuvent être recherchées dans les sols ouverts. La récolte exige de reconnaître la plante avant d'extraire la partie utile ; dans un milieu favorable, sa difficulté de recherche reste moyenne.</p>\n<p>Sa racine permet d'obtenir une <strong>pâte dorée</strong> dont la principale propriété est de plonger la victime dans un <strong>coma de 1 à 10 jours</strong>. Cet état survient <strong>après le déclenchement des effets circulatoires généraux</strong> du poison : il ne les remplace pas. Le Jet de Résistance détermine si la substance agit et dans quelle mesure les autres conséquences de l'empoisonnement se développent.</p>"
+        "notes": "<h3>Description botanique</h3><p>Graminée aux brins pâles et délavés, semblant dépérir même en bonne santé. De gros tubercules lui permettent de supporter la sécheresse.</p><p><strong>Noms savants et autres noms :</strong> S. Tharfern ; Q. Salqualin ; Noga</p><h3>Habitat et recherche</h3><p>Sur les versants sous le vent des collines du Brij-mijesec au Harad Lointain. Elle se confond avec l'herbe desséchée.</p><h3>Caractéristiques sensorielles</h3><p>Feuillage délavé ; racines tubéreuses épaisses.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 5 entraînant un état catatonique durant <strong>1 à 10 jours</strong>. Une tisane de Pigmint du Klytun permet au personnage de se réveiller dans les <strong>1 à 8 heures</strong>.</p><p><strong>Prix :</strong> 27–53 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Poison</p>"
       }
     },
     "en": {
       "name": "Klytun",
       "system": {
-        "notes": "<p>Klytun is a plant of <strong>grasslands and steppes</strong>, where its roots can be sought beneath open ground. Gathering it requires identifying the living plant before extracting the useful part. In a suitable habitat, its Find difficulty is Medium.</p>\n<p>The root produces a <strong>golden paste</strong> whose distinctive effect is to place the victim in a <strong>coma lasting 1–10 days</strong>. This occurs <strong>after the general circulatory effects</strong> of the poison have begun; the coma does not replace them. The Resistance Roll establishes whether the substance takes effect and how severely the other effects develop.</p>"
+        "notes": "<h3>Botanical description</h3><p>A grass with pale washed-out blades that appears to be dying even when healthy. Large tubers enable it to endure drought.</p><p><strong>Learned and other names:</strong> S. Tharfern ; Q. Salqualin ; Noga</p><h3>Habitat and gathering</h3><p>Leeward hill slopes in the Brij-mijesec of Far Harad, where it blends with dried grass.</p><h3>Sensory characteristics</h3><p>Faded foliage and thick tuberous roots.</p><h3>Properties and uses</h3><p>Fictional level 5 poison causing a catatonic state for 1<strong>–10</strong> days. Tea made from klytun pigmint allows the character to revive within 1<strong>–8</strong> hours.</p><p><strong>Price:</strong> 27–53 gp/dose</p><p><strong>Finding difficulty:</strong> Medium</p><p><strong>Type:</strong> Poison</p>"
       }
     }
   },

@@ -1,0 +1,113 @@
+{
+  "key": "herb-eeldrake",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "soins",
+  "document": {
+    "name": "Herbe-Anguille (Eeldrake / Snakeweed)",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-eeldrake",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 102",
+        "sourceCode": "",
+        "sourceCost": "5 gp/lb",
+        "sourceCategory": "Soins",
+        "utilityGroups": [
+          "Soins"
+        ],
+        "poisonType": null,
+        "climateCode": "",
+        "localeCode": "F",
+        "regionCode": "",
+        "sourceVariants": [],
+        "sourceName": "Eeldrake (Snakeweed)",
+        "sourceAliases": [
+          "Snakeweed"
+        ],
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "102",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "102",
+          "names": {
+            "fr": "S. Gassuil ; Q. Antuilé ; Snakeweed",
+            "en": "S. Gassuil; Q. Antuilé; Snakeweed"
+          },
+          "type": {
+            "fr": "Réparation musculaire",
+            "en": "Muscle/cartilage/tendon repair"
+          },
+          "originalReferences": "Hands of the Healer",
+          "cost": {
+            "fr": "5 po/livre",
+            "en": "5 gp/lb"
+          },
+          "findDifficulty": "Medium"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Hands of the Healer",
+            "Référence botanique : Hands of the Healer, p. 102."
+          ],
+          "en": [
+            "Original references : Hands of the Healer",
+            "Botanical reference: Hands of the Healer, p. 102."
+          ]
+        }
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 16,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "biome": "F",
+      "findDifficulty": "Medium",
+      "form": "Leaves",
+      "prep": "apply",
+      "season": "",
+      "cost": "5gp",
+      "notes": "<h3>Description botanique</h3><p>Plante aquatique aux longues feuilles en rubans ondulants, atteignant un mètre, dont les pointes échancrées évoquent une petite gueule. Elle est solidement enracinée.</p><p><strong>Noms savants et autres noms :</strong> S. Gassuil ; Q. Antuilé ; Snakeweed</p><h3>Habitat et recherche</h3><p>Dans les lacs froids d’altitude et les portions profondes des rivières où les racines peuvent s’ancrer.</p><h3>Caractéristiques sensorielles</h3><p>Les feuilles humides et glissantes peuvent être prises pour une anguille dans une faible lumière.</p><h3>Propriétés et usages</h3><p>Les vapeurs produites par la plante encore ruisselante guérissent toute lésion musculaire si la région atteinte y est exposée dix minutes. Une livre de plante produit dix minutes de vapeur. On la conserve dans des jarres d’eau fermées.</p><p><strong>Précautions :</strong> La plante sèche ne vaut rien ; inhaler la vapeur provoque étourdissement et désorientation. Un assistant doit empêcher le patient de tomber vers le feu.</p><p><strong>Prix :</strong> 5 po/livre</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Réparation musculaire</p>",
+      "addictionFactor": 0,
+      "effects": [],
+      "table": "",
+      "level": 0
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Herbe-Anguille (Eeldrake / Snakeweed)",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Plante aquatique aux longues feuilles en rubans ondulants, atteignant un mètre, dont les pointes échancrées évoquent une petite gueule. Elle est solidement enracinée.</p><p><strong>Noms savants et autres noms :</strong> S. Gassuil ; Q. Antuilé ; Snakeweed</p><h3>Habitat et recherche</h3><p>Dans les lacs froids d’altitude et les portions profondes des rivières où les racines peuvent s’ancrer.</p><h3>Caractéristiques sensorielles</h3><p>Les feuilles humides et glissantes peuvent être prises pour une anguille dans une faible lumière.</p><h3>Propriétés et usages</h3><p>Les vapeurs produites par la plante encore ruisselante guérissent toute lésion musculaire si la région atteinte y est exposée dix minutes. Une livre de plante produit dix minutes de vapeur. On la conserve dans des jarres d’eau fermées.</p><p><strong>Précautions :</strong> La plante sèche ne vaut rien ; inhaler la vapeur provoque étourdissement et désorientation. Un assistant doit empêcher le patient de tomber vers le feu.</p><p><strong>Prix :</strong> 5 po/livre</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Réparation musculaire</p>"
+      }
+    },
+    "en": {
+      "name": "Eeldrake (Snakeweed)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>An aquatic plant with waving ribbon-like leaves up to a metre long, their notched tips resembling little mouths. It is firmly rooted.</p><p><strong>Learned and other names :</strong> S. Gassuil; Q. Antuilé; Snakeweed</p><h3>Habitat and gathering</h3><p>Seek cold upland lakes and deeper river stretches where the roots can anchor.</p><h3>Sensory characteristics</h3><p>The wet, slippery leaves may be mistaken for an eel in poor light.</p><h3>Properties and uses</h3><p>Vapour from the still-dripping plant heals any muscular injury if the affected area is exposed for ten minutes. One pound produces ten minutes of vapour. Keep the herb submerged in covered jars.</p><p><strong>Warnings :</strong> Dried material is useless; inhaled vapour causes light-headedness and disorientation. An assistant should prevent the patient from stumbling towards the fire.</p><p><strong>Price :</strong> 5 gp/lb</p><p><strong>Finding difficulty :</strong> Medium</p><p><strong>Type :</strong> Muscle/cartilage/tendon repair</p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Soins"
+    ],
+    "en": [
+      "Healing"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "soins"
+  ]
+}

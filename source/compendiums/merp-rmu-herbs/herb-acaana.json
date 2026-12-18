@@ -14,21 +14,53 @@
       "merp-ui": {
         "key": "herb-acaana",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "f-M-7",
-        "sourceCost": "600gp",
-        "sourceCategory": "Poisons",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 83",
+        "sourceCode": "",
+        "sourceCost": "600 gp/dose",
+        "sourceCategory": "Nerveux",
         "utilityGroups": [
           "Poisons",
           "Nerveux"
         ],
         "poisonType": "Nerveux",
-        "climateCode": "f",
-        "localeCode": "M",
-        "regionCode": null,
+        "climateCode": "",
+        "localeCode": "IT/A",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Acaana"
+        "sourceName": "Acaana",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "83",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "83",
+          "names": {
+            "fr": "S. Gurthmallen ; Q. Malinuru",
+            "en": "S. Gurthmallen ; Q. Malinuru"
+          },
+          "type": {
+            "fr": "Poison",
+            "en": "Poison"
+          },
+          "originalReferences": "MERP, Greater Harad",
+          "cost": {
+            "fr": "600 po/dose",
+            "en": "600 gp/dose"
+          },
+          "findDifficulty": "Extremely Hard"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : MERP, Greater Harad",
+            "Référence botanique : Hands of the Healer, p. 83."
+          ],
+          "en": [
+            "Original references: MERP, Greater Harad",
+            "Botanical reference: Hands of the Healer, p. 83."
+          ]
+        }
       }
     },
     "system": {
@@ -42,9 +74,9 @@
       "findDifficulty": "Extremely Hard",
       "form": "Flower",
       "prep": "paste",
-      "season": "Printemps et début de l’été",
+      "season": "",
       "cost": "600gp",
-      "notes": "<p>L'Acaana pousse dans les <strong>régions polaires ou la toundra d'altitude</strong>, notamment à partir d'environ <strong>1 500 pieds d'altitude</strong> dans les secteurs qui lui conviennent. Ses fleurs apparaissent surtout <strong>au printemps et au début de l'été</strong>, ce qui limite la période durant laquelle elles peuvent être reconnues et récoltées.</p>\n<p>Elles servent à produire une <strong>pâte noire</strong> dont l'action porte directement sur le système nerveux. Les atteintes peuvent compromettre progressivement les sensations et les mouvements de la victime. À son degré extrême, l'Acaana <strong>détruit le système nerveux et tue instantanément</strong>. Ce résultat appartient aux effets les plus graves du poison ; son application dépend du Jet de Résistance de niveau 10.</p>",
+      "notes": "<h3>Description botanique</h3><p>Petite herbe à quatre feuilles triangulaires encadrant une courte hampe et une fleur jaune. Elle ne s’épanouit que quelques semaines au milieu de l’été, puis libère des dizaines de graines noires minuscules qui germent peu après la fonte des neiges.</p><p><strong>Noms savants et autres noms :</strong> S. Gurthmallen ; Q. Malinuru</p><h3>Habitat et recherche</h3><p>Dans les éboulis et les affleurements rocheux d'altitude, le plus souvent au-dessus de la limite des arbres et à l'ombre des grands blocs.</p><h3>Caractéristiques sensorielles</h3><p>La fleur peut libérer une senteur d'orange ou d'agrumes plus prononcée. Ne jamais la froisser.</p><h3>Propriétés et usages</h3><p>Poison de niveau 10. Dans les règles du jeu, une forme est immédiatement mortelle ; l'autre provoque un coma de <strong>2 à 12 jours</strong>. L’Ironbine est le seul antidote au coma. Même après un décès immédiat, cet antidote demeure indispensable avant toute tentative de préservation de la vie, faute de quoi le personnage meurt au réveil.</p><p><strong>Précautions :</strong> Le simple contact cutané est mortel dans le jeu.</p><p><strong>Prix :</strong> 600 po/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Poison</p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -55,13 +87,13 @@
     "fr": {
       "name": "Acaana",
       "system": {
-        "notes": "<p>L'Acaana pousse dans les <strong>régions polaires ou la toundra d'altitude</strong>, notamment à partir d'environ <strong>1 500 pieds d'altitude</strong> dans les secteurs qui lui conviennent. Ses fleurs apparaissent surtout <strong>au printemps et au début de l'été</strong>, ce qui limite la période durant laquelle elles peuvent être reconnues et récoltées.</p>\n<p>Elles servent à produire une <strong>pâte noire</strong> dont l'action porte directement sur le système nerveux. Les atteintes peuvent compromettre progressivement les sensations et les mouvements de la victime. À son degré extrême, l'Acaana <strong>détruit le système nerveux et tue instantanément</strong>. Ce résultat appartient aux effets les plus graves du poison ; son application dépend du Jet de Résistance de niveau 10.</p>"
+        "notes": "<h3>Description botanique</h3><p>Petite herbe à quatre feuilles triangulaires encadrant une courte hampe et une fleur jaune. Elle ne s’épanouit que quelques semaines au milieu de l’été, puis libère des dizaines de graines noires minuscules qui germent peu après la fonte des neiges.</p><p><strong>Noms savants et autres noms :</strong> S. Gurthmallen ; Q. Malinuru</p><h3>Habitat et recherche</h3><p>Dans les éboulis et les affleurements rocheux d'altitude, le plus souvent au-dessus de la limite des arbres et à l'ombre des grands blocs.</p><h3>Caractéristiques sensorielles</h3><p>La fleur peut libérer une senteur d'orange ou d'agrumes plus prononcée. Ne jamais la froisser.</p><h3>Propriétés et usages</h3><p>Poison de niveau 10. Dans les règles du jeu, une forme est immédiatement mortelle ; l'autre provoque un coma de <strong>2 à 12 jours</strong>. L’Ironbine est le seul antidote au coma. Même après un décès immédiat, cet antidote demeure indispensable avant toute tentative de préservation de la vie, faute de quoi le personnage meurt au réveil.</p><p><strong>Précautions :</strong> Le simple contact cutané est mortel dans le jeu.</p><p><strong>Prix :</strong> 600 po/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Poison</p>"
       }
     },
     "en": {
       "name": "Acaana",
       "system": {
-        "notes": "<p>Acaana grows in <strong>polar regions or high-altitude tundra</strong>, including suitable areas at elevations of around <strong>1,500 feet or higher</strong>. Its flowers appear mainly in <strong>spring and early summer</strong>, restricting the period in which it can be recognized and gathered.</p>\n<p>They produce a <strong>black paste</strong> that attacks the nervous system. Its effects may progressively impair the victim's senses and movement. At the most extreme level, Acaana <strong>destroys the nervous system and kills instantly</strong>. This is one of the poison's most serious possible outcomes and depends upon the level 10 Resistance Roll.</p>"
+        "notes": "<h3>Botanical description</h3><p>A tiny four-leaved herb with triangular foliage, a short stem and a yellow flower. It blooms for a few weeks in midsummer, then sheds dozens of minute black seeds that germinate soon after the snow melts.</p><p><strong>Learned and other names:</strong> S. Gurthmallen ; Q. Malinuru</p><h3>Habitat and gathering</h3><p>High mountain outcrops and screes, generally above the treeline in the shade of large boulders.</p><h3>Sensory characteristics</h3><p>The flower may release a faint orange scent or a stronger citrus fragrance. Never crush it.</p><h3>Properties and uses</h3><p>Level 10 poison. In game terms one form kills instantly; the other causes a coma lasting 2<strong>–12</strong> days. Ironbine is the sole antidote to the coma and remains essential before any lifekeeping attempt even after immediate death, or the revived character dies again.</p><p><strong>Warnings:</strong> Even skin contact is lethal in the game.</p><p><strong>Price:</strong> 600 gp/dose</p><p><strong>Finding difficulty:</strong> Extremely Hard</p><p><strong>Type:</strong> Poison</p>"
       }
     }
   },

@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "soins",
   "document": {
-    "name": "Tarnas",
+    "name": "Champignons Sauteurs (Tarnas)",
     "type": "herb",
     "img": "icons/consumables/nuts/chestnut-roasted-brown-white.webp",
     "effects": [],
@@ -14,21 +14,52 @@
       "merp-ui": {
         "key": "herb-tarnas",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "h-J-6-U",
-        "sourceCost": "220gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 110",
+        "sourceCode": "",
+        "sourceCost": "220–250 gp/dose",
         "sourceCategory": "Soins",
         "utilityGroups": [
-          "Soins",
-          "Muscles, nerfs & organes"
+          "Soins"
         ],
         "poisonType": null,
-        "climateCode": "h",
+        "climateCode": "",
         "localeCode": "J",
-        "regionCode": "U",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Tarnas"
+        "sourceName": "Hopper Mushrooms",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "110",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "110",
+          "names": {
+            "fr": "S. Mithgeryn ; Q. Sindibwandi ; Tarnas ; Hoppers ; Hop ’shrooms",
+            "en": "S. Mithgeryn ; Q. Sindibwandi ; Tarnas ; Hoppers ; Hop ’shrooms"
+          },
+          "type": {
+            "fr": "Réparation et préservation des organes",
+            "en": "Organ Repair/Preservation"
+          },
+          "originalReferences": "MERP, ToMe, Far Harad, Shadow in the South",
+          "cost": {
+            "fr": "220–250 po/dose",
+            "en": "220–250 gp/dose"
+          },
+          "findDifficulty": "Extremely Hard"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : MERP, ToMe, Far Harad, Shadow in the South",
+            "Référence botanique : Hands of the Healer, p. 110."
+          ],
+          "en": [
+            "Original references: MERP, ToMe, Far Harad, Shadow in the South",
+            "Botanical reference: Hands of the Healer, p. 110."
+          ]
+        }
       }
     },
     "system": {
@@ -39,13 +70,13 @@
       "weightUnit": "oz",
       "equipped": "carried",
       "biome": "J",
-      "findDifficulty": "Very Hard",
+      "findDifficulty": "Extremely Hard",
       "form": "Nodule",
       "prep": "brew",
       "season": "",
       "cost": "220gp",
-      "notes": "<p>Cette plante est signalée dans les jungles et les forêts pluviales, dans les zones à climat chaud et humide. Les traditions de récolte la situent notamment dans plusieurs régions d’Endor.</p><p>Le nodule de Tarnas entre dans une décoction destinée à réparer de graves lésions organiques. Ce traitement peut provoquer une nausée invalidante durant 1 à 10 heures. La valeur très élevée de son Facteur d&#x27;Accoutumance doit être conservée : la puissance du remède s&#x27;accompagne d&#x27;un risque particulièrement sérieux en cas de réutilisation.</p>",
-      "addictionFactor": 60,
+      "notes": "<h3>Description botanique</h3><p>Champignon parasite relativement rare qui forme de petits nodules gris de la taille d'un œil sur les parties exposées des troncs de Lainimit. Il ne faut pas le confondre avec les vrais Tarnas du supplément ni avec les faux Sauteurs ponctués de noir.</p><p><strong>Noms savants et autres noms :</strong> S. Mithgeryn ; Q. Sindibwandi ; Tarnas ; Hoppers ; Hop ’shrooms</p><h3>Habitat et recherche</h3><p>Dans les jungles tropicales, rechercher les troncs de Lainimit portant des plages d'écorce exposées.</p><h3>Caractéristiques sensorielles</h3><p>Les nodules gris sont fermes et leur infusion provoque de fortes nausées.</p><h3>Propriétés et usages</h3><p>Une tisane de nodules séchés et broyés répare tous les dommages aux organes, mais provoque des nausées durant <strong>1 à 10 heures</strong> avec <strong>−50</strong> aux actions.</p><p><strong>Prix :</strong> 220–250 po/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Réparation et préservation des organes</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -53,15 +84,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Tarnas",
+      "name": "Champignons Sauteurs (Tarnas)",
       "system": {
-        "notes": "<p>Cette plante est signalée dans les jungles et les forêts pluviales, dans les zones à climat chaud et humide. Les traditions de récolte la situent notamment dans plusieurs régions d’Endor.</p><p>Le nodule de Tarnas entre dans une décoction destinée à réparer de graves lésions organiques. Ce traitement peut provoquer une nausée invalidante durant 1 à 10 heures. La valeur très élevée de son Facteur d&#x27;Accoutumance doit être conservée : la puissance du remède s&#x27;accompagne d&#x27;un risque particulièrement sérieux en cas de réutilisation.</p>"
+        "notes": "<h3>Description botanique</h3><p>Champignon parasite relativement rare qui forme de petits nodules gris de la taille d'un œil sur les parties exposées des troncs de Lainimit. Il ne faut pas le confondre avec les vrais Tarnas du supplément ni avec les faux Sauteurs ponctués de noir.</p><p><strong>Noms savants et autres noms :</strong> S. Mithgeryn ; Q. Sindibwandi ; Tarnas ; Hoppers ; Hop ’shrooms</p><h3>Habitat et recherche</h3><p>Dans les jungles tropicales, rechercher les troncs de Lainimit portant des plages d'écorce exposées.</p><h3>Caractéristiques sensorielles</h3><p>Les nodules gris sont fermes et leur infusion provoque de fortes nausées.</p><h3>Propriétés et usages</h3><p>Une tisane de nodules séchés et broyés répare tous les dommages aux organes, mais provoque des nausées durant <strong>1 à 10 heures</strong> avec <strong>−50</strong> aux actions.</p><p><strong>Prix :</strong> 220–250 po/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Réparation et préservation des organes</p>"
       }
     },
     "en": {
-      "name": "Tarnas",
+      "name": "Hopper Mushrooms (Tarnas)",
       "system": {
-        "notes": "<p>This nodule is found chiefly in hot and humid climates, especially in jungles and rainforests, and is best known throughout Endor. Even in suitable terrain, it remains very hard to find.</p><p>A Tarnas nodule is brewed into a decoction intended to repair severe damage to internal organs. Treatment may cause disabling nausea lasting 1–10 hours. Its very high Addiction Factor must be preserved: the remedy&#x27;s great power comes with serious risks from repeated use.</p>"
+        "notes": "<h3>Botanical description</h3><p>A relatively rare parasitic fungus forming eye-sized grey nodules on exposed Lainimit trunks. It should not be confused with the true Tarnas of the supplement or with black-spotted False Hoppers.</p><p><strong>Learned and other names:</strong> S. Mithgeryn ; Q. Sindibwandi ; Tarnas ; Hoppers ; Hop ’shrooms</p><h3>Habitat and gathering</h3><p>Tropical jungles; seek exposed bark on Lainimit trunks.</p><h3>Sensory characteristics</h3><p>The grey nodules are firm and their infusion causes severe nausea.</p><h3>Properties and uses</h3><p>Tea from dried and crushed nodules repairs all organ damage but causes nausea for 1<strong>–10</strong> hours with a <strong>−50</strong> penalty to actions.</p><p><strong>Price:</strong> 220–250 gp/dose</p><p><strong>Finding difficulty:</strong> Extremely Hard</p><p><strong>Type:</strong> Organ Repair/Preservation</p>"
       }
     }
   },

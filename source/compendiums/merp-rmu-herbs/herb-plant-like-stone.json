@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "soins",
   "document": {
-    "name": "Pierre-Végétale (Plant-like Stone)",
+    "name": "Pierre-Végétale",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,21 +14,52 @@
       "merp-ui": {
         "key": "herb-plant-like-stone",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "m-U-6-U",
-        "sourceCost": "12gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 129",
+        "sourceCode": "",
+        "sourceCost": "12 gp/each",
         "sourceCategory": "Soins",
         "utilityGroups": [
-          "Soins",
-          "Hémorragies & circulation"
+          "Soins"
         ],
         "poisonType": null,
-        "climateCode": "m",
+        "climateCode": "",
         "localeCode": "U",
-        "regionCode": "U",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Plant-like Stone"
+        "sourceName": "Plant-like Stone",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "129",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "129",
+          "names": {
+            "fr": "S. Galassondren ; Q. Ondobwan",
+            "en": "S. Galassondren ; Q. Ondobwan"
+          },
+          "type": {
+            "fr": "Soins circulatoires",
+            "en": "Circulatory Relief"
+          },
+          "originalReferences": "Moria",
+          "cost": {
+            "fr": "12 po/pièce",
+            "en": "12 gp/each"
+          },
+          "findDifficulty": "Very Hard"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Moria",
+            "Référence botanique : Hands of the Healer, p. 129."
+          ],
+          "en": [
+            "Original references: Moria",
+            "Botanical reference: Hands of the Healer, p. 129."
+          ]
+        }
       }
     },
     "system": {
@@ -44,7 +75,7 @@
       "prep": "apply",
       "season": "",
       "cost": "12gp",
-      "notes": "<p>La récolte est attestée dans les milieux souterrains, en climat tempéré doux. Cette ressource est connue dans plusieurs régions d’Endor.</p><p>Ce champignon produit une substance blanchâtre et laiteuse qui durcit après avoir été appliquée sur une blessure. La couche ainsi formée stoppe l&#x27;hémorragie, referme matériellement l&#x27;ouverture de la plaie et contribue à la protéger contre l&#x27;infection. Son intérêt réside dans cette triple action, particulièrement utile lorsque des pansements ordinaires sont insuffisants.</p>",
+      "notes": "<h3>Description botanique</h3><p>Champignon très bas qui semble se confondre avec les petites pierres éparses du sol. Sous l'enveloppe grise, sa chair contient un suc laiteux.</p><p><strong>Noms savants et autres noms :</strong> S. Galassondren ; Q. Ondobwan</p><h3>Habitat et recherche</h3><p>Sols et éboulis des cavernes souterraines, notamment dans les lieux fréquentés par les Nains.</p><h3>Caractéristiques sensorielles</h3><p>Surface grisâtre d'aspect minéral ; suc blanc opaque.</p><h3>Propriétés et usages</h3><p>Le suc fictif arrête les saignements ; en séchant, il referme la plaie et empêche son infection. Son secret est jalousement gardé par les Nains.</p><p><strong>Précautions :</strong> Les plaisanteries sur le sang que l'on peut tirer d'une pierre risquent de vexer profondément les Nains.</p><p><strong>Prix :</strong> 12 po/pièce</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Soins circulatoires</p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -53,15 +84,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Pierre-Végétale (Plant-like Stone)",
+      "name": "Pierre-Végétale",
       "system": {
-        "notes": "<p>La récolte est attestée dans les milieux souterrains, en climat tempéré doux. Cette ressource est connue dans plusieurs régions d’Endor.</p><p>Ce champignon produit une substance blanchâtre et laiteuse qui durcit après avoir été appliquée sur une blessure. La couche ainsi formée stoppe l&#x27;hémorragie, referme matériellement l&#x27;ouverture de la plaie et contribue à la protéger contre l&#x27;infection. Son intérêt réside dans cette triple action, particulièrement utile lorsque des pansements ordinaires sont insuffisants.</p>"
+        "notes": "<h3>Description botanique</h3><p>Champignon très bas qui semble se confondre avec les petites pierres éparses du sol. Sous l'enveloppe grise, sa chair contient un suc laiteux.</p><p><strong>Noms savants et autres noms :</strong> S. Galassondren ; Q. Ondobwan</p><h3>Habitat et recherche</h3><p>Sols et éboulis des cavernes souterraines, notamment dans les lieux fréquentés par les Nains.</p><h3>Caractéristiques sensorielles</h3><p>Surface grisâtre d'aspect minéral ; suc blanc opaque.</p><h3>Propriétés et usages</h3><p>Le suc fictif arrête les saignements ; en séchant, il referme la plaie et empêche son infection. Son secret est jalousement gardé par les Nains.</p><p><strong>Précautions :</strong> Les plaisanteries sur le sang que l'on peut tirer d'une pierre risquent de vexer profondément les Nains.</p><p><strong>Prix :</strong> 12 po/pièce</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Soins circulatoires</p>"
       }
     },
     "en": {
       "name": "Plant-like Stone",
       "system": {
-        "notes": "<p>This fungus is found chiefly in mild temperate climates, especially in underground environments, and is best known throughout Endor. Even in suitable terrain, it remains very hard to find.</p><p>This fungus produces a milky white substance that hardens when applied to a wound. The resulting layer stops bleeding, physically seals the opening and helps protect it against infection. These three effects make it particularly useful where ordinary dressings would be inadequate.</p>"
+        "notes": "<h3>Botanical description</h3><p>A very low fungus resembling loose pebbles scattered over the ground. Beneath its grey exterior, the flesh contains a milky sap.</p><p><strong>Learned and other names:</strong> S. Galassondren ; Q. Ondobwan</p><h3>Habitat and gathering</h3><p>Cave floors and scree, particularly in places frequented by Dwarves.</p><h3>Sensory characteristics</h3><p>Grey mineral-like exterior and opaque white sap.</p><h3>Properties and uses</h3><p>The fictional sap halts bleeding; as it dries, it seals the wound and prevents infection. Its secret is jealously guarded by Dwarves.</p><p><strong>Warnings:</strong> Jokes about getting blood from a stone are likely to deeply offend Dwarves.</p><p><strong>Price:</strong> 12 gp/each</p><p><strong>Finding difficulty:</strong> Very Hard</p><p><strong>Type:</strong> Circulatory Relief</p>"
       }
     }
   },

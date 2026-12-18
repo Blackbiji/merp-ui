@@ -1,0 +1,110 @@
+{
+  "key": "herb-boxdeath",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "preservation-survie",
+  "document": {
+    "name": "Boîte-de-Mort (Boxdeath)",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-boxdeath",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 2,
+        "utilityGroups": [
+          "Préservation & Survie"
+        ],
+        "sourceVariants": [],
+        "source": "Hands of the Healer, p. 91",
+        "sourceCode": "",
+        "sourceCost": "600 gp/dose",
+        "sourceCategory": "Préservation & Survie",
+        "poisonType": null,
+        "climateCode": "",
+        "localeCode": "Z",
+        "regionCode": "",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "91",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "91",
+          "names": {
+            "fr": "S. Cennilloth ; Q. Cantillété ; Blackbox ; Blackwish",
+            "en": "S. Cennilloth ; Q. Cantillété ; Blackbox ; Blackwish"
+          },
+          "type": {
+            "fr": "Altération physique",
+            "en": "Physical Alteration/Enhancement"
+          },
+          "originalReferences": "Hands of the Healer (inédit / previously unreported)",
+          "cost": {
+            "fr": "600 po/dose",
+            "en": "600 gp/dose"
+          },
+          "findDifficulty": "Sheer Folly"
+        },
+        "sourceName": "Boxdeath",
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Hands of the Healer (inédit)",
+            "Référence botanique : Hands of the Healer, p. 91."
+          ],
+          "en": [
+            "Original references: Hands of the Healer (previously unreported)",
+            "Botanical reference: Hands of the Healer, p. 91."
+          ]
+        }
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "season": "",
+      "effects": [],
+      "table": "",
+      "level": 0,
+      "cost": "600gp",
+      "findDifficulty": "Sheer Folly",
+      "form": "Flower",
+      "prep": "ingest",
+      "biome": "Z",
+      "addictionFactor": 0,
+      "notes": "<h3>Description botanique</h3><p>Petit buisson annuel aux rameaux ligneux et épineux, couvert de feuilles vertes minuscules. Sa fleur noire forme un coffret de la taille d'une boucle de ceinture.</p><p><strong>Noms savants et autres noms :</strong> S. Cennilloth ; Q. Cantillété ; Blackbox ; Blackwish</p><h3>Habitat et recherche</h3><p>Dans les zones désertiques et arides, sur les sols secs.</p><h3>Caractéristiques sensorielles</h3><p>La fleur se distingue par sa forme anguleuse et son noir profond.</p><h3>Propriétés et usages</h3><p>Dans les règles du jeu, le traitement d'un blessé provoque un coma de trois jours, durant lequel aucune autre herbe ni magie curative n'agit. À son terme, <strong>50 %</strong> de chances de se réveiller intégralement guéri et <strong>50 %</strong> de mourir. Seule l'Athelas maniée par un roi peut exceptionnellement contrer le pouvoir de la plante.</p><p><strong>Précautions :</strong> Remède de dernier recours réservé aux blessures désespérées dans le jeu.</p><p><strong>Prix :</strong> 600 po/dose</p><p><strong>Difficulté de recherche :</strong> Folie pure</p><p><strong>Type :</strong> Altération physique</p>"
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Boîte-de-Mort (Boxdeath)",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Petit buisson annuel aux rameaux ligneux et épineux, couvert de feuilles vertes minuscules. Sa fleur noire forme un coffret de la taille d'une boucle de ceinture.</p><p><strong>Noms savants et autres noms :</strong> S. Cennilloth ; Q. Cantillété ; Blackbox ; Blackwish</p><h3>Habitat et recherche</h3><p>Dans les zones désertiques et arides, sur les sols secs.</p><h3>Caractéristiques sensorielles</h3><p>La fleur se distingue par sa forme anguleuse et son noir profond.</p><h3>Propriétés et usages</h3><p>Dans les règles du jeu, le traitement d'un blessé provoque un coma de trois jours, durant lequel aucune autre herbe ni magie curative n'agit. À son terme, <strong>50 %</strong> de chances de se réveiller intégralement guéri et <strong>50 %</strong> de mourir. Seule l'Athelas maniée par un roi peut exceptionnellement contrer le pouvoir de la plante.</p><p><strong>Précautions :</strong> Remède de dernier recours réservé aux blessures désespérées dans le jeu.</p><p><strong>Prix :</strong> 600 po/dose</p><p><strong>Difficulté de recherche :</strong> Folie pure</p><p><strong>Type :</strong> Altération physique</p>"
+      }
+    },
+    "en": {
+      "name": "Boxdeath",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A small annual woody bush with spiny branches, tiny green leaves and a black box-shaped flower the size of a belt buckle.</p><p><strong>Learned and other names:</strong> S. Cennilloth ; Q. Cantillété ; Blackbox ; Blackwish</p><h3>Habitat and gathering</h3><p>In arid desert areas on dry ground.</p><h3>Sensory characteristics</h3><p>The flower is distinguished by its angular form and deep black colour.</p><h3>Properties and uses</h3><p>In game terms treatment of an injured character causes a three-day coma during which no other healing herb or magic works. There is a <strong>50%</strong> chance of waking completely healed and a <strong>50%</strong> chance of death. Only athelas wielded by a king can exceptionally counter its power.</p><p><strong>Warnings:</strong> A fictional treatment of last resort for desperate injuries.</p><p><strong>Price:</strong> 600 gp/dose</p><p><strong>Finding difficulty:</strong> Sheer Folly</p><p><strong>Type:</strong> Physical Alteration/Enhancement</p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Préservation & Survie"
+    ],
+    "en": [
+      "Preservation & Survival"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "preservation-survie"
+  ]
+}

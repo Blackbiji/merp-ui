@@ -14,21 +14,53 @@
       "merp-ui": {
         "key": "herb-curfalaka",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "h-J-7-SW",
-        "sourceCost": "40gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 96",
+        "sourceCode": "",
+        "sourceCost": "1 gp/fruit",
         "sourceCategory": "Soins",
         "utilityGroups": [
           "Soins",
           "Muscles, nerfs & organes"
         ],
         "poisonType": null,
-        "climateCode": "h",
-        "localeCode": "J",
-        "regionCode": "SW",
+        "climateCode": "",
+        "localeCode": "F",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Curfalaka"
+        "sourceName": "Curfalaka",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "96",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "96",
+          "names": {
+            "fr": "S. Nimbeg ; Q. Ninguipica ; Pogalaka ; Meriasé",
+            "en": "S. Nimbeg ; Q. Ninguipica ; Pogalaka ; Meriasé"
+          },
+          "type": {
+            "fr": "Remède général",
+            "en": "General Purpose"
+          },
+          "originalReferences": "Shadow in the South",
+          "cost": {
+            "fr": "1 po/fruit",
+            "en": "1 gp/fruit"
+          },
+          "findDifficulty": "Hard"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Shadow in the South",
+            "Référence botanique : Hands of the Healer, p. 96."
+          ],
+          "en": [
+            "Original references: Shadow in the South",
+            "Botanical reference: Hands of the Healer, p. 96."
+          ]
+        }
       }
     },
     "system": {
@@ -38,14 +70,14 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "J",
-      "findDifficulty": "Extremely Hard",
+      "biome": "F",
+      "findDifficulty": "Hard",
       "form": "Fruit",
       "prep": "ingest",
       "season": "",
-      "cost": "40gp",
-      "notes": "<p>Les herboristes recherchent cette ressource dans les jungles et les forêts pluviales, principalement en climat chaud et humide. Sa présence est documentée dans le sud-ouest d’Endor.</p><p>Le fruit de Curfalaka est consommé pour accélérer la guérison des lésions musculaires. Sa provenance des jungles chaudes limite les possibilités de récolte hors de ces régions. Bien qu&#x27;il s&#x27;agisse d&#x27;un remède de réparation, l&#x27;usage répété expose à un risque d&#x27;accoutumance.</p>",
-      "addictionFactor": 6,
+      "cost": "1gp",
+      "notes": "<h3>Description botanique</h3><p>Petit arbuste ligneux à écorce brun clair ponctuée de blanc et d'épines émoussées. Feuilles pointues par cinq, fleurs blanches et lavande au début du printemps, fruits violets mous de la taille d'un œil, emplis de graines noires minuscules.</p><p><strong>Noms savants et autres noms :</strong> S. Nimbeg ; Q. Ninguipica ; Pogalaka ; Meriasé</p><h3>Habitat et recherche</h3><p>Dans les marais et zones humides à l'ombre d'autres végétaux ou au milieu de ruines ; rarement en plein soleil.</p><h3>Caractéristiques sensorielles</h3><p>Fruit doux-amer ; graines insipides. La tisane des feuilles est légèrement salée et citronnée.</p><h3>Propriétés et usages</h3><p>Chaque fruit répare une blessure musculaire, hors organes tels que le cœur, en quelques minutes avec sensation de chaleur. Plusieurs fruits peuvent guérir autant de blessures simultanément. Après trois jours le fruit se dégrade ; jaune doré, il est inactif. Les vapeurs des feuilles séchées infusées arrêtent un saignement de nez en moins d'une minute.</p><p><strong>Autres usages :</strong> Les feuilles donnent une tisane salée et citronnée.</p><p><strong>Précautions :</strong> Une personne indemne éprouve tachycardie, somnolence et parfois bourdonnements d'oreille. Un fruit supplémentaire provoque une heure d'inconscience avec rendormissement immédiat malgré les réveils.</p><p><strong>Prix :</strong> 1 po/fruit</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Remède général</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -55,13 +87,13 @@
     "fr": {
       "name": "Curfalaka",
       "system": {
-        "notes": "<p>Les herboristes recherchent cette ressource dans les jungles et les forêts pluviales, principalement en climat chaud et humide. Sa présence est documentée dans le sud-ouest d’Endor.</p><p>Le fruit de Curfalaka est consommé pour accélérer la guérison des lésions musculaires. Sa provenance des jungles chaudes limite les possibilités de récolte hors de ces régions. Bien qu&#x27;il s&#x27;agisse d&#x27;un remède de réparation, l&#x27;usage répété expose à un risque d&#x27;accoutumance.</p>"
+        "notes": "<h3>Description botanique</h3><p>Petit arbuste ligneux à écorce brun clair ponctuée de blanc et d'épines émoussées. Feuilles pointues par cinq, fleurs blanches et lavande au début du printemps, fruits violets mous de la taille d'un œil, emplis de graines noires minuscules.</p><p><strong>Noms savants et autres noms :</strong> S. Nimbeg ; Q. Ninguipica ; Pogalaka ; Meriasé</p><h3>Habitat et recherche</h3><p>Dans les marais et zones humides à l'ombre d'autres végétaux ou au milieu de ruines ; rarement en plein soleil.</p><h3>Caractéristiques sensorielles</h3><p>Fruit doux-amer ; graines insipides. La tisane des feuilles est légèrement salée et citronnée.</p><h3>Propriétés et usages</h3><p>Chaque fruit répare une blessure musculaire, hors organes tels que le cœur, en quelques minutes avec sensation de chaleur. Plusieurs fruits peuvent guérir autant de blessures simultanément. Après trois jours le fruit se dégrade ; jaune doré, il est inactif. Les vapeurs des feuilles séchées infusées arrêtent un saignement de nez en moins d'une minute.</p><p><strong>Autres usages :</strong> Les feuilles donnent une tisane salée et citronnée.</p><p><strong>Précautions :</strong> Une personne indemne éprouve tachycardie, somnolence et parfois bourdonnements d'oreille. Un fruit supplémentaire provoque une heure d'inconscience avec rendormissement immédiat malgré les réveils.</p><p><strong>Prix :</strong> 1 po/fruit</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Remède général</p>"
       }
     },
     "en": {
       "name": "Curfalaka",
       "system": {
-        "notes": "<p>This fruit is found chiefly in hot and humid climates, especially in jungles and rainforests, and is best known in south-western Endor. Even in suitable terrain, it remains extremely hard to find.</p><p>Curfalaka fruit is eaten to accelerate recovery from muscular injuries. Its hot jungle habitat limits gathering outside those regions. Although it is a restorative remedy, repeated use carries a risk of habituation.</p>"
+        "notes": "<h3>Botanical description</h3><p>A small woody bush with pale brown bark speckled white and blunt thorns. Pointed leaves cluster in fives; white and lavender flowers bloom in early spring, followed by soft purple eye-sized fruits containing minute black seeds.</p><p><strong>Learned and other names:</strong> S. Nimbeg ; Q. Ninguipica ; Pogalaka ; Meriasé</p><h3>Habitat and gathering</h3><p>Shaded wetlands and swamps beneath other plants or amid ruins; seldom in direct sunlight.</p><h3>Sensory characteristics</h3><p>Bittersweet fruit with tasteless seeds. Leaf tea tastes slightly salty with a citrus note.</p><h3>Properties and uses</h3><p>Each fruit heals one muscle injury, excluding organs such as the heart, within minutes with a spreading warmth. Multiple fruits can heal as many injuries simultaneously. Fruit spoils after three days and is ineffectual when golden yellow. Vapour from infused dried leaves halts a nosebleed in under a minute.</p><p><strong>Other uses:</strong> The leaves make a salty, citrus-flavoured tea.</p><p><strong>Warnings:</strong> An uninjured person experiences raised heart rate, drowsiness and sometimes ringing ears. An additional fruit induces one hour of unconsciousness; the patient falls back asleep immediately even if roused.</p><p><strong>Price:</strong> 1 gp/fruit</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> General Purpose</p>"
       }
     }
   },

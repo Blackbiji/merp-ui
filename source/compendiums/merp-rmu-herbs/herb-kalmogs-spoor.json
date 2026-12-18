@@ -1,0 +1,113 @@
+{
+  "key": "herb-kalmogs-spoor",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "poison-reduction",
+  "document": {
+    "name": "Trace-de-Kalmog (Crachat-d’Orque)",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-kalmogs-spoor",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 2,
+        "utilityGroups": [
+          "Réduction"
+        ],
+        "sourceVariants": [],
+        "source": "Hands of the Healer, p. 113",
+        "sourceCode": "",
+        "sourceCost": "3 gp/dose",
+        "sourceCategory": "Réduction",
+        "poisonType": "Réduction",
+        "climateCode": "",
+        "localeCode": "M",
+        "regionCode": "",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "113",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "113",
+          "names": {
+            "fr": "S. Orchbui ; Q. Orcopiuta ; Orc Spit",
+            "en": "S. Orchbui ; Q. Orcopiuta ; Orc Spit"
+          },
+          "type": {
+            "fr": "Poison",
+            "en": "Poison"
+          },
+          "originalReferences": "Grey Mountains",
+          "cost": {
+            "fr": "3 po/dose",
+            "en": "3 gp/dose"
+          },
+          "findDifficulty": "Hard"
+        },
+        "sourceName": "Kalmog’s Spoor",
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Grey Mountains",
+            "Référence botanique : Hands of the Healer, p. 113."
+          ],
+          "en": [
+            "Original references: Grey Mountains",
+            "Botanical reference: Hands of the Healer, p. 113."
+          ]
+        }
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "season": "",
+      "effects": [],
+      "table": "",
+      "level": 8,
+      "cost": "3gp",
+      "findDifficulty": "Hard",
+      "form": "Leaf",
+      "prep": "paste",
+      "biome": "M",
+      "addictionFactor": 0,
+      "notes": "<h3>Description botanique</h3><p>Arbuste délicat d'environ 90 cm, aux feuilles parfaitement rondes et aux épines argentées.</p><p><strong>Noms savants et autres noms :</strong> S. Orchbui ; Q. Orcopiuta ; Orc Spit</p><h3>Habitat et recherche</h3><p>Sur les versants septentrionaux des Montagnes Grises.</p><h3>Caractéristiques sensorielles</h3><p>Épines brillantes et feuilles lisses aux contours circulaires.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 8. Le contact avec le sang provoque une brûlure et <strong>2d10</strong> points de vie perdus en une heure, plus grave sur les yeux et le visage. Après vingt-quatre heures, les parties atteintes se couvrent de plaies purulentes qui imposent <strong>−10</strong> à <strong>−50</strong> aux mouvements selon leur emplacement. Elles persistent jusqu'au traitement par un antidote issu des épines de la même plante ; sa préparation délicate demande trois heures.</p><p><strong>Précautions :</strong> Les feuilles toxiques sont dangereuses pour l'empoisonneur lui-même.</p><p><strong>Prix :</strong> 3 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Poison</p>"
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Trace-de-Kalmog (Crachat-d’Orque)",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Arbuste délicat d'environ 90 cm, aux feuilles parfaitement rondes et aux épines argentées.</p><p><strong>Noms savants et autres noms :</strong> S. Orchbui ; Q. Orcopiuta ; Orc Spit</p><h3>Habitat et recherche</h3><p>Sur les versants septentrionaux des Montagnes Grises.</p><h3>Caractéristiques sensorielles</h3><p>Épines brillantes et feuilles lisses aux contours circulaires.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 8. Le contact avec le sang provoque une brûlure et <strong>2d10</strong> points de vie perdus en une heure, plus grave sur les yeux et le visage. Après vingt-quatre heures, les parties atteintes se couvrent de plaies purulentes qui imposent <strong>−10</strong> à <strong>−50</strong> aux mouvements selon leur emplacement. Elles persistent jusqu'au traitement par un antidote issu des épines de la même plante ; sa préparation délicate demande trois heures.</p><p><strong>Précautions :</strong> Les feuilles toxiques sont dangereuses pour l'empoisonneur lui-même.</p><p><strong>Prix :</strong> 3 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Poison</p>"
+      }
+    },
+    "en": {
+      "name": "Kalmog’s Spoor (Orc Spit)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A delicate shrub around three feet tall, with perfectly round leaves and silvery thorns.</p><p><strong>Learned and other names:</strong> S. Orchbui ; Q. Orcopiuta ; Orc Spit</p><h3>Habitat and gathering</h3><p>North-facing slopes of the Grey Mountains.</p><h3>Sensory characteristics</h3><p>Bright thorns and smooth circular leaves.</p><h3>Properties and uses</h3><p>Fictional level 8 poison. Contact with blood causes burning and <strong>2d10</strong> hits over one hour, more severe on eyes and face. After twenty-four hours festering sores develop at affected sites, imposing <strong>−10</strong> to <strong>−50</strong> on movement depending on their location. They persist until treated with an antidote made from the same plant’s thorns, whose delicate preparation takes three hours.</p><p><strong>Warnings:</strong> The poisonous leaves pose a danger to the poisoner as well.</p><p><strong>Price:</strong> 3 gp/dose</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Poison</p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Poisons",
+      "Réduction"
+    ],
+    "en": [
+      "Poisons",
+      "Reduction"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "poisons",
+    "poison-reduction"
+  ]
+}

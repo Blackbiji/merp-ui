@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "soins",
   "document": {
-    "name": "Cresson Doré (Golden Cress / Chute-d’Or / Gold Chute)",
+    "name": "Cresson Doré (Golden Cress)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,21 +14,52 @@
       "merp-ui": {
         "key": "herb-golden-cress-gold-chute",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "m-F-4-W",
-        "sourceCost": "9sp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 106–107",
+        "sourceCode": "",
+        "sourceCost": "8 sp/fresh plant; 1 gp/dried plant; 4 gp/ointment",
         "sourceCategory": "Soins",
         "utilityGroups": [
-          "Soins",
-          "Hémorragies & circulation"
+          "Soins"
         ],
         "poisonType": null,
-        "climateCode": "m",
+        "climateCode": "",
         "localeCode": "F",
-        "regionCode": "W",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Golden Cress (Gold Chute)"
+        "sourceName": "Golden Cress",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "106–107",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "106–107",
+          "names": {
+            "fr": "S. Melbis ; Q. Malquessi ; Gold Chute",
+            "en": "S. Melbis ; Q. Malquessi ; Gold Chute"
+          },
+          "type": {
+            "fr": "Soins circulatoires",
+            "en": "Circulatory Relief"
+          },
+          "originalReferences": "ToMe",
+          "cost": {
+            "fr": "8 pa/plante fraîche ; 1 po/plante séchée ; 4 po/onguent",
+            "en": "8 sp/fresh plant; 1 gp/dried plant; 4 gp/ointment"
+          },
+          "findDifficulty": "Medium"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : ToMe",
+            "Référence botanique : Hands of the Healer, p. 106–107."
+          ],
+          "en": [
+            "Original references: ToMe",
+            "Botanical reference: Hands of the Healer, p. 106–107."
+          ]
+        }
       }
     },
     "system": {
@@ -43,8 +74,8 @@
       "form": "Herb",
       "prep": "apply",
       "season": "",
-      "cost": "9sp",
-      "notes": "<p>La récolte est attestée sur les berges des cours d’eau douce, en climat tempéré doux. Cette ressource est connue dans l’ouest d’Endor.</p><p>Le Cresson Doré est d&#x27;abord séché puis réduit en poudre. Mélangé à du suif, il forme un onguent que l&#x27;on étend sur une plaie ouverte. La préparation referme les chairs qui saignent et restaure 1 à 5 points de vie en quelques rounds. Les étapes de fabrication sont essentielles : les propriétés décrites concernent l&#x27;onguent, et non une simple tige fraîche.</p>",
+      "cost": "4gp",
+      "notes": "<h3>Description botanique</h3><p>Plante évoquant une fougère, aux feuilles vert sombre sur le dessus et vert clair au revers. Le séchage lui donne une teinte rouge et or éclatante.</p><p><strong>Noms savants et autres noms :</strong> S. Melbis ; Q. Malquessi ; Gold Chute</p><h3>Habitat et recherche</h3><p>Sur les berges des cours d'eau du Gondor méridional.</p><h3>Caractéristiques sensorielles</h3><p>Feuillage souple à reflets verts ; séché, il prend la couleur de l'or rougi.</p><h3>Propriétés et usages</h3><p>Un onguent de plante séchée broyée et suif purifié ferme les plaies saignantes et restaure <strong>1 à 5 points de vie</strong> en <strong>1 à 5 rounds</strong>. Les blessures ainsi traitées ne se rouvrent pas.</p><p><strong>Prix :</strong> 8 pa/plante fraîche ; 1 po/plante séchée ; 4 po/onguent</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Soins circulatoires</p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -53,15 +84,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Cresson Doré (Golden Cress / Chute-d’Or / Gold Chute)",
+      "name": "Cresson Doré (Golden Cress)",
       "system": {
-        "notes": "<p>La récolte est attestée sur les berges des cours d’eau douce, en climat tempéré doux. Cette ressource est connue dans l’ouest d’Endor.</p><p>Le Cresson Doré est d&#x27;abord séché puis réduit en poudre. Mélangé à du suif, il forme un onguent que l&#x27;on étend sur une plaie ouverte. La préparation referme les chairs qui saignent et restaure 1 à 5 points de vie en quelques rounds. Les étapes de fabrication sont essentielles : les propriétés décrites concernent l&#x27;onguent, et non une simple tige fraîche.</p>"
+        "notes": "<h3>Description botanique</h3><p>Plante évoquant une fougère, aux feuilles vert sombre sur le dessus et vert clair au revers. Le séchage lui donne une teinte rouge et or éclatante.</p><p><strong>Noms savants et autres noms :</strong> S. Melbis ; Q. Malquessi ; Gold Chute</p><h3>Habitat et recherche</h3><p>Sur les berges des cours d'eau du Gondor méridional.</p><h3>Caractéristiques sensorielles</h3><p>Feuillage souple à reflets verts ; séché, il prend la couleur de l'or rougi.</p><h3>Propriétés et usages</h3><p>Un onguent de plante séchée broyée et suif purifié ferme les plaies saignantes et restaure <strong>1 à 5 points de vie</strong> en <strong>1 à 5 rounds</strong>. Les blessures ainsi traitées ne se rouvrent pas.</p><p><strong>Prix :</strong> 8 pa/plante fraîche ; 1 po/plante séchée ; 4 po/onguent</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Soins circulatoires</p>"
       }
     },
     "en": {
       "name": "Golden Cress (Gold Chute)",
       "system": {
-        "notes": "<p>This herb is found chiefly in mild temperate climates, especially in freshwater banks and shores, and is best known in western Endor. Even in suitable terrain, it remains of medium difficulty to find.</p><p>Golden Cress is dried and ground into powder, then mixed with tallow to produce an ointment for open wounds. This preparation closes bleeding flesh and restores 1–5 concussion hits over a few rounds. The method matters: these effects belong to the finished ointment, not to a fresh stalk applied on its own.</p>"
+        "notes": "<h3>Botanical description</h3><p>A fern-like plant with dark green upper leaf surfaces and pale green undersides. Drying turns it a brilliant reddish gold.</p><p><strong>Learned and other names:</strong> S. Melbis ; Q. Malquessi ; Gold Chute</p><h3>Habitat and gathering</h3><p>Banks of watercourses in southern Gondor.</p><h3>Sensory characteristics</h3><p>Supple green foliage which turns red-gold when dried.</p><h3>Properties and uses</h3><p>An ointment of ground dried plant and purified tallow closes bleeding flesh wounds and restores 1<strong>–5</strong> hits in 1<strong>–5</strong> rounds. Wounds healed in this manner do not reopen.</p><p><strong>Price:</strong> 8 sp/fresh plant; 1 gp/dried plant; 4 gp/ointment</p><p><strong>Finding difficulty:</strong> Medium</p><p><strong>Type:</strong> Circulatory Relief</p>"
       }
     }
   },

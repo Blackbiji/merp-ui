@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "soins",
   "document": {
-    "name": "Couronne de Míretári (Míretári’ Crown)",
+    "name": "Couronne de Míretári",
     "type": "herb",
     "img": "icons/commodities/flowers/flower-green.webp",
     "effects": [],
@@ -14,21 +14,52 @@
       "merp-ui": {
         "key": "herb-miretari-crown",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "t-A-8-U",
-        "sourceCost": "24gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 122",
+        "sourceCode": "",
+        "sourceCost": "24 gp/flower",
         "sourceCategory": "Soins",
         "utilityGroups": [
-          "Soins",
-          "Hémorragies & circulation"
+          "Soins"
         ],
         "poisonType": null,
-        "climateCode": "t",
+        "climateCode": "",
         "localeCode": "A",
-        "regionCode": "U",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Míretári’ Crown"
+        "sourceName": "Míretári’s Crown",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "122",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "122",
+          "names": {
+            "fr": "S. Rî Mirríain ; Q. Ríë Míretarío ; Bloodsuckers",
+            "en": "S. Rî Mirríain ; Q. Ríë Míretarío ; Bloodsuckers"
+          },
+          "type": {
+            "fr": "Soins circulatoires",
+            "en": "Circulatory Relief"
+          },
+          "originalReferences": "ToMe, Arnor",
+          "cost": {
+            "fr": "24 po/fleur",
+            "en": "24 gp/flower"
+          },
+          "findDifficulty": "Sheer Folly"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : ToMe, Arnor",
+            "Référence botanique : Hands of the Healer, p. 122."
+          ],
+          "en": [
+            "Original references: ToMe, Arnor",
+            "Botanical reference: Hands of the Healer, p. 122."
+          ]
+        }
       }
     },
     "system": {
@@ -44,7 +75,7 @@
       "prep": "apply",
       "season": "",
       "cost": "24gp",
-      "notes": "<p>Cette plante est signalée dans les hauteurs alpines, dans les zones à climat tempéré frais. Les traditions de récolte la situent notamment dans plusieurs régions d’Endor.</p><p>La fleur entière est posée en travers d&#x27;une blessure pendant dix minutes. Elle arrête le saignement, mais ne referme pas les chairs : la plaie demeure à traiter par d&#x27;autres soins. Cette distinction explique le surnom de Bloodsuckers parfois donné à la Couronne de Míretári. Sa rareté extrême rend chaque emploi exceptionnel.</p>",
+      "notes": "<h3>Description botanique</h3><p>Petite fleur ressemblant à un lis, épanouie durant presque toute la courte saison de croissance des hautes montagnes. Cueillie et gardée dans l'eau, elle reste fraîche une semaine.</p><p><strong>Noms savants et autres noms :</strong> S. Rî Mirríain ; Q. Ríë Míretarío ; Bloodsuckers</p><h3>Habitat et recherche</h3><p>Dans les prairies et pâturages d'altitude extrême.</p><h3>Caractéristiques sensorielles</h3><p>Ses pétales soyeux au toucher n'ont presque aucun parfum.</p><h3>Propriétés et usages</h3><p>Une fleur posée sur une plaie ouverte arrête le saignement, adhère aux chairs et devient rouge sang. Elle doit demeurer en place dix minutes, sinon le saignement reprend. Elle ne referme pas la plaie.</p><p><strong>Autres usages :</strong> Les montagnards en gardent un vase dans leur demeure pour la beauté des fleurs et les premiers secours.</p><p><strong>Prix :</strong> 24 po/fleur</p><p><strong>Difficulté de recherche :</strong> Folie pure</p><p><strong>Type :</strong> Soins circulatoires</p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -53,15 +84,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Couronne de Míretári (Míretári’ Crown)",
+      "name": "Couronne de Míretári",
       "system": {
-        "notes": "<p>Cette plante est signalée dans les hauteurs alpines, dans les zones à climat tempéré frais. Les traditions de récolte la situent notamment dans plusieurs régions d’Endor.</p><p>La fleur entière est posée en travers d&#x27;une blessure pendant dix minutes. Elle arrête le saignement, mais ne referme pas les chairs : la plaie demeure à traiter par d&#x27;autres soins. Cette distinction explique le surnom de Bloodsuckers parfois donné à la Couronne de Míretári. Sa rareté extrême rend chaque emploi exceptionnel.</p>"
+        "notes": "<h3>Description botanique</h3><p>Petite fleur ressemblant à un lis, épanouie durant presque toute la courte saison de croissance des hautes montagnes. Cueillie et gardée dans l'eau, elle reste fraîche une semaine.</p><p><strong>Noms savants et autres noms :</strong> S. Rî Mirríain ; Q. Ríë Míretarío ; Bloodsuckers</p><h3>Habitat et recherche</h3><p>Dans les prairies et pâturages d'altitude extrême.</p><h3>Caractéristiques sensorielles</h3><p>Ses pétales soyeux au toucher n'ont presque aucun parfum.</p><h3>Propriétés et usages</h3><p>Une fleur posée sur une plaie ouverte arrête le saignement, adhère aux chairs et devient rouge sang. Elle doit demeurer en place dix minutes, sinon le saignement reprend. Elle ne referme pas la plaie.</p><p><strong>Autres usages :</strong> Les montagnards en gardent un vase dans leur demeure pour la beauté des fleurs et les premiers secours.</p><p><strong>Prix :</strong> 24 po/fleur</p><p><strong>Difficulté de recherche :</strong> Folie pure</p><p><strong>Type :</strong> Soins circulatoires</p>"
       }
     },
     "en": {
-      "name": "Míretári’ Crown",
+      "name": "Míretári’s Crown (Bloodsuckers)",
       "system": {
-        "notes": "<p>This flower is found chiefly in cool temperate climates, especially in high alpine zones, and is best known throughout Endor. Even in suitable terrain, it remains almost impossible to find.</p><p>The whole flower is laid across a wound for ten minutes. It stops the bleeding without closing the flesh, so the wound still requires further treatment. This distinction helps explain why Míretári&#x27;s Crown is sometimes called Bloodsuckers. Its extreme rarity makes every use exceptional.</p>"
+        "notes": "<h3>Botanical description</h3><p>A small lily-like flower blooming through most of the short high-mountain growing season. Picked blooms kept in water remain fresh a week.</p><p><strong>Learned and other names:</strong> S. Rî Mirríain ; Q. Ríë Míretarío ; Bloodsuckers</p><h3>Habitat and gathering</h3><p>Meadows and grasslands at extreme elevations.</p><h3>Sensory characteristics</h3><p>Silky petals are almost scentless.</p><h3>Properties and uses</h3><p>A flower laid across an open wound stops bleeding, adheres to flesh and turns blood-red. It must remain in place ten minutes or bleeding resumes. It does not close the wound.</p><p><strong>Other uses:</strong> Mountain folk keep a vase for the beauty of the flowers and rudimentary first aid.</p><p><strong>Price:</strong> 24 gp/flower</p><p><strong>Finding difficulty:</strong> Sheer Folly</p><p><strong>Type:</strong> Circulatory Relief</p>"
       }
     }
   },

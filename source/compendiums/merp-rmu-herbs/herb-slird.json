@@ -1,7 +1,7 @@
 {
   "key": "herb-slird",
   "sourceFile": "data/merp-rmu/herbs-v1.json",
-  "folderKey": "poison-nerveux",
+  "folderKey": "poison-circulatoires",
   "document": {
     "name": "Slird",
     "type": "herb",
@@ -14,21 +14,52 @@
       "merp-ui": {
         "key": "herb-slird",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "h-J-8-SW",
-        "sourceCost": "13gp",
-        "sourceCategory": "Poisons",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 136",
+        "sourceCode": "",
+        "sourceCost": "35 gp/dose of poison; 3 sp/fruit",
+        "sourceCategory": "Circulatoires",
         "utilityGroups": [
-          "Poisons",
-          "Nerveux"
+          "Circulatoires"
         ],
-        "poisonType": "Nerveux",
-        "climateCode": "h",
+        "poisonType": "Circulatoire",
+        "climateCode": "",
         "localeCode": "J",
-        "regionCode": "SW",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Slird"
+        "sourceName": "Slird",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "136",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "136",
+          "names": {
+            "fr": "S. Caramir ; Q. Carniyávé ; Offalplant",
+            "en": "S. Caramir ; Q. Carniyávé ; Offalplant"
+          },
+          "type": {
+            "fr": "Poison",
+            "en": "Poison"
+          },
+          "originalReferences": "ToMe, Shadow in the South",
+          "cost": {
+            "fr": "35 po/dose de poison ; 3 pa/fruit",
+            "en": "35 gp/dose of poison; 3 sp/fruit"
+          },
+          "findDifficulty": "Light"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : ToMe, Shadow in the South",
+            "Référence botanique : Hands of the Healer, p. 136."
+          ],
+          "en": [
+            "Original references: ToMe, Shadow in the South",
+            "Botanical reference: Hands of the Healer, p. 136."
+          ]
+        }
       }
     },
     "system": {
@@ -39,13 +70,13 @@
       "weightUnit": "oz",
       "equipped": "carried",
       "biome": "J",
-      "findDifficulty": "Sheer Folly",
+      "findDifficulty": "Light",
       "form": "Fruit",
       "prep": "paste",
       "season": "",
-      "cost": "13gp",
-      "notes": "<p>Le Slird est un fruit extrêmement rare des <strong>forêts tropicales humides</strong>, notamment connu dans le <strong>sud-ouest d'Endor</strong>. Sa présence peut passer inaperçue au milieu de la végétation dense ; la récolte exige de reconnaître précisément l'espèce.</p>\n<p>Le fruit permet d'obtenir une pâte agissant très rapidement, <strong>en 1 à 2 rounds</strong>. Elle peut priver la victime de toute sensation dans <strong>une à six extrémités</strong>, pour une durée allant de <strong>1 à 100 jours</strong>. Cette perte de sensibilité correspond à l'effet particulier maximal indiqué pour le Slird dans RMU ; le Jet de Résistance détermine la gravité de l'empoisonnement.</p>",
-      "addictionFactor": 1,
+      "cost": "35gp",
+      "notes": "<h3>Description botanique</h3><p>Petit agrume d'environ trois mètres, à l'écorce vert clair et parfaitement lisse, aux feuilles triangulaires. Ses fruits ressemblent à de petits citrons rouge vif, de saveur très sucrée.</p><p><strong>Noms savants et autres noms :</strong> S. Caramir ; Q. Carniyávé ; Offalplant</p><h3>Habitat et recherche</h3><p>Forêts tropicales, dans les ouvertures où l'arbre reçoit beaucoup de soleil.</p><h3>Caractéristiques sensorielles</h3><p>Fruit frais exceptionnellement sucré ; fruit altéré d'une puanteur caractéristique perceptible de très loin.</p><h3>Propriétés et usages</h3><p>Poison circulatoire fictif de niveau 2, prenant effet en dix à vingt secondes et paralysant 1 à 6 extrémités (tête, organes génitaux, mains, pieds) pendant <strong>1 à 100 jours</strong>. Le Sharag peut en neutraliser les effets sous un délai de un à deux jours.</p><p><strong>Précautions :</strong> La fermentation de ses fruits dégage une odeur insoutenable perceptible à près de huit cents mètres.</p><p><strong>Prix :</strong> 35 po/dose de poison ; 3 pa/fruit</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Poison</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 2
@@ -55,28 +86,28 @@
     "fr": {
       "name": "Slird",
       "system": {
-        "notes": "<p>Le Slird est un fruit extrêmement rare des <strong>forêts tropicales humides</strong>, notamment connu dans le <strong>sud-ouest d'Endor</strong>. Sa présence peut passer inaperçue au milieu de la végétation dense ; la récolte exige de reconnaître précisément l'espèce.</p>\n<p>Le fruit permet d'obtenir une pâte agissant très rapidement, <strong>en 1 à 2 rounds</strong>. Elle peut priver la victime de toute sensation dans <strong>une à six extrémités</strong>, pour une durée allant de <strong>1 à 100 jours</strong>. Cette perte de sensibilité correspond à l'effet particulier maximal indiqué pour le Slird dans RMU ; le Jet de Résistance détermine la gravité de l'empoisonnement.</p>"
+        "notes": "<h3>Description botanique</h3><p>Petit agrume d'environ trois mètres, à l'écorce vert clair et parfaitement lisse, aux feuilles triangulaires. Ses fruits ressemblent à de petits citrons rouge vif, de saveur très sucrée.</p><p><strong>Noms savants et autres noms :</strong> S. Caramir ; Q. Carniyávé ; Offalplant</p><h3>Habitat et recherche</h3><p>Forêts tropicales, dans les ouvertures où l'arbre reçoit beaucoup de soleil.</p><h3>Caractéristiques sensorielles</h3><p>Fruit frais exceptionnellement sucré ; fruit altéré d'une puanteur caractéristique perceptible de très loin.</p><h3>Propriétés et usages</h3><p>Poison circulatoire fictif de niveau 2, prenant effet en dix à vingt secondes et paralysant 1 à 6 extrémités (tête, organes génitaux, mains, pieds) pendant <strong>1 à 100 jours</strong>. Le Sharag peut en neutraliser les effets sous un délai de un à deux jours.</p><p><strong>Précautions :</strong> La fermentation de ses fruits dégage une odeur insoutenable perceptible à près de huit cents mètres.</p><p><strong>Prix :</strong> 35 po/dose de poison ; 3 pa/fruit</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Poison</p>"
       }
     },
     "en": {
       "name": "Slird",
       "system": {
-        "notes": "<p>Slird is an extraordinarily rare fruit of <strong>humid tropical forests</strong>, especially known in <strong>southwestern Endor</strong>. It can easily be overlooked amid the thick vegetation, and harvesting it requires accurate identification.</p>\n<p>The fruit yields a paste that acts very quickly, within <strong>1–2 rounds</strong>. It may deprive the victim of all sensation in <strong>one to six extremities</strong> for <strong>1–100 days</strong>. This loss of sensation is the most severe special effect listed for Slird in RMU; the Resistance Roll determines the gravity of the poisoning.</p>"
+        "notes": "<h3>Botanical description</h3><p>A small citrus tree about ten feet high, with smooth light-green bark and triangular leaves. Its fruits resemble bright-red lemons with an extremely sweet taste.</p><p><strong>Learned and other names:</strong> S. Caramir ; Q. Carniyávé ; Offalplant</p><h3>Habitat and gathering</h3><p>Tropical forests in openings where the tree receives ample sunlight.</p><h3>Sensory characteristics</h3><p>Exceptionally sweet fresh fruit; spoiled fruit has a distinctive foul stench perceptible from afar.</p><h3>Properties and uses</h3><p>Fictional level 2 circulatory poison taking effect in ten to twenty seconds, paralysing 1<strong>–6</strong> extremities (head, genitals, hands, feet) for 1<strong>–100</strong> days. Sharag may counteract the effects within one to two days.</p><p><strong>Warnings:</strong> Fermenting fruit gives off an unbearable stench detectable from nearly half a mile.</p><p><strong>Price:</strong> 35 gp/dose of poison; 3 sp/fruit</p><p><strong>Finding difficulty:</strong> Light</p><p><strong>Type:</strong> Poison</p>"
       }
     }
   },
   "compendiumFolderPath": {
     "fr": [
       "Poisons",
-      "Nerveux"
+      "Circulatoires"
     ],
     "en": [
       "Poisons",
-      "Nerve"
+      "Circulatory"
     ]
   },
   "compendiumFolderKeyPath": [
     "poisons",
-    "poison-nerveux"
+    "poison-circulatoires"
   ]
 }

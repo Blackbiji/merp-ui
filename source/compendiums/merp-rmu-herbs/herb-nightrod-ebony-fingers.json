@@ -14,21 +14,52 @@
       "merp-ui": {
         "key": "herb-nightrod-ebony-fingers",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "m-U-3-U",
-        "sourceCost": "15gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 126",
+        "sourceCode": "",
+        "sourceCost": "15 gp/dose",
         "sourceCategory": "Soins",
         "utilityGroups": [
-          "Soins",
-          "Récupération"
+          "Soins"
         ],
         "poisonType": null,
-        "climateCode": "m",
+        "climateCode": "",
         "localeCode": "U",
-        "regionCode": "U",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Nightrod (Ebony Fingers)"
+        "sourceName": "Nightrod",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "126",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "126",
+          "names": {
+            "fr": "S. Lebedmor ; Q. Morilepsé ; Ebony Fingers",
+            "en": "S. Lebedmor ; Q. Morilepsé ; Ebony Fingers"
+          },
+          "type": {
+            "fr": "Soins des contusions",
+            "en": "Concussion Relief"
+          },
+          "originalReferences": "LOR",
+          "cost": {
+            "fr": "15 po/dose",
+            "en": "15 gp/dose"
+          },
+          "findDifficulty": "Light"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : LOR",
+            "Référence botanique : Hands of the Healer, p. 126."
+          ],
+          "en": [
+            "Original references: LOR",
+            "Botanical reference: Hands of the Healer, p. 126."
+          ]
+        }
       }
     },
     "system": {
@@ -44,7 +75,7 @@
       "prep": "ingest",
       "season": "",
       "cost": "15gp",
-      "notes": "<p>Cette plante est signalée dans les milieux souterrains, dans les zones à climat tempéré doux. Les traditions de récolte la situent notamment dans plusieurs régions d’Endor.</p><p>Le champignon Tige-de-Nuit peut être mangé pour rendre 1 à 2 points de vie. Ses effets modestes le distinguent nettement des champignons médicinaux beaucoup plus puissants. Il se rencontre dans les milieux souterrains et constitue un soin d&#x27;appoint plutôt qu&#x27;un traitement pour les blessures graves.</p>",
+      "notes": "<h3>Description botanique</h3><p>Petit champignon noir brillant, au chapeau conique allongé et pointu, de la taille d'un index. Les individus forment généralement des colonies pouvant compter une douzaine de pieds.</p><p><strong>Noms savants et autres noms :</strong> S. Lebedmor ; Q. Morilepsé ; Ebony Fingers</p><h3>Habitat et recherche</h3><p>À l'intérieur des cavernes, sur ou à proximité des matières organiques.</p><h3>Caractéristiques sensorielles</h3><p>Surface luisante, chair appréciée pour sa saveur lorsqu'elle est fumée.</p><h3>Propriétés et usages</h3><p>Un chapeau frais rend <strong>1 à 2 points de vie</strong>. Gardé frais dans un récipient fermé, il conserve sa puissance plusieurs mois ; une fois sec, il perd ses vertus curatives.</p><p><strong>Autres usages :</strong> Séché et fumé, il agrémente les salades. Les Nains en tirent une soupe secrète réputée délicieuse, rarement servie aux étrangers.</p><p><strong>Prix :</strong> 15 po/dose</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Soins des contusions</p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -55,13 +86,13 @@
     "fr": {
       "name": "Tige-de-Nuit (Nightrod / Doigts d’Ébène / Ebony Fingers)",
       "system": {
-        "notes": "<p>Cette plante est signalée dans les milieux souterrains, dans les zones à climat tempéré doux. Les traditions de récolte la situent notamment dans plusieurs régions d’Endor.</p><p>Le champignon Tige-de-Nuit peut être mangé pour rendre 1 à 2 points de vie. Ses effets modestes le distinguent nettement des champignons médicinaux beaucoup plus puissants. Il se rencontre dans les milieux souterrains et constitue un soin d&#x27;appoint plutôt qu&#x27;un traitement pour les blessures graves.</p>"
+        "notes": "<h3>Description botanique</h3><p>Petit champignon noir brillant, au chapeau conique allongé et pointu, de la taille d'un index. Les individus forment généralement des colonies pouvant compter une douzaine de pieds.</p><p><strong>Noms savants et autres noms :</strong> S. Lebedmor ; Q. Morilepsé ; Ebony Fingers</p><h3>Habitat et recherche</h3><p>À l'intérieur des cavernes, sur ou à proximité des matières organiques.</p><h3>Caractéristiques sensorielles</h3><p>Surface luisante, chair appréciée pour sa saveur lorsqu'elle est fumée.</p><h3>Propriétés et usages</h3><p>Un chapeau frais rend <strong>1 à 2 points de vie</strong>. Gardé frais dans un récipient fermé, il conserve sa puissance plusieurs mois ; une fois sec, il perd ses vertus curatives.</p><p><strong>Autres usages :</strong> Séché et fumé, il agrémente les salades. Les Nains en tirent une soupe secrète réputée délicieuse, rarement servie aux étrangers.</p><p><strong>Prix :</strong> 15 po/dose</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Soins des contusions</p>"
       }
     },
     "en": {
       "name": "Nightrod (Ebony Fingers)",
       "system": {
-        "notes": "<p>This mushroom is found chiefly in mild temperate climates, especially in underground environments, and is best known throughout Endor. Even in suitable terrain, it remains fairly easy to find.</p><p>Nightrod fungus may be eaten to restore 1–2 concussion hits. Its modest effect distinguishes it from much stronger medicinal fungi. It grows underground and serves as an additional minor remedy rather than a treatment for serious wounds.</p>"
+        "notes": "<h3>Botanical description</h3><p>A little glossy black mushroom with an elongated pointed conical cap, about the size of an index finger. Colonies commonly number up to a dozen.</p><p><strong>Learned and other names:</strong> S. Lebedmor ; Q. Morilepsé ; Ebony Fingers</p><h3>Habitat and gathering</h3><p>Inside caves, on or near organic matter.</p><h3>Sensory characteristics</h3><p>Glossy surface; flesh prized for its flavour when smoked.</p><h3>Properties and uses</h3><p>A fresh cap restores 1<strong>–2</strong> hits. Kept fresh in a sealed container it retains potency for several months; once dried it loses its healing virtue.</p><p><strong>Other uses:</strong> Dried and smoked it flavours salads. Dwarves make a famously delicious secret soup from it, rarely served to outsiders.</p><p><strong>Price:</strong> 15 gp/dose</p><p><strong>Finding difficulty:</strong> Light</p><p><strong>Type:</strong> Concussion Relief</p>"
       }
     }
   },

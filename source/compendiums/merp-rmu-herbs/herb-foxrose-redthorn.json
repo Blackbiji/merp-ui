@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "soins",
   "document": {
-    "name": "Rose-de-Renard (Foxrose / Épine Rouge / Redthorn)",
+    "name": "Rose-Renard (Épine-Rouge / Foxrose)",
     "type": "herb",
     "img": "icons/commodities/flowers/flower-green.webp",
     "effects": [],
@@ -14,21 +14,52 @@
       "merp-ui": {
         "key": "herb-foxrose-redthorn",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "m-F-6-W",
-        "sourceCost": "5gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 105",
+        "sourceCode": "",
+        "sourceCost": "5 gp/dose",
         "sourceCategory": "Soins",
         "utilityGroups": [
-          "Soins",
-          "Récupération"
+          "Soins"
         ],
         "poisonType": null,
-        "climateCode": "m",
+        "climateCode": "",
         "localeCode": "F",
-        "regionCode": "W",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Foxrose (Redthorn)"
+        "sourceName": "Foxrose",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "105",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "105",
+          "names": {
+            "fr": "S. Rosmeril ; Q. Russamerillé ; Redthorn",
+            "en": "S. Rosmeril ; Q. Russamerillé ; Redthorn"
+          },
+          "type": {
+            "fr": "Récupération des points de vie",
+            "en": "Concussion Relief"
+          },
+          "originalReferences": "LOR",
+          "cost": {
+            "fr": "5 po/dose",
+            "en": "5 gp/dose"
+          },
+          "findDifficulty": "Very Hard"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : LOR",
+            "Référence botanique : Hands of the Healer, p. 105."
+          ],
+          "en": [
+            "Original references: LOR",
+            "Botanical reference: Hands of the Healer, p. 105."
+          ]
+        }
       }
     },
     "system": {
@@ -44,8 +75,8 @@
       "prep": "ingest",
       "season": "",
       "cost": "5gp",
-      "notes": "<p>La récolte est attestée sur les berges des cours d’eau douce, en climat tempéré doux. Cette ressource est connue dans l’ouest d’Endor.</p><p>Les pétales de Rose-de-Renard sont consommés pour restaurer 2 à 12 points de vie. Le guérisseur emploie directement la partie florale, sans préparation liquide particulière. La plante reste difficile à trouver sur les berges du monde occidental où elle est signalée.</p>",
-      "addictionFactor": 2,
+      "notes": "<h3>Description botanique</h3><p>Rosier aux rameaux et feuilles vert rougeâtre, s'élevant à plus d'un mètre. Ses corolles sont d'un rouge sombre et nuancé.</p><p><strong>Noms savants et autres noms :</strong> S. Rosmeril ; Q. Russamerillé ; Redthorn</p><h3>Habitat et recherche</h3><p>Dans les zones humides des régions tempérées, parmi les buissons des berges et des prairies fraîches.</p><h3>Caractéristiques sensorielles</h3><p>Les pétales veloutés exhalent une senteur florale discrète.</p><h3>Propriétés et usages</h3><p>La consommation d'un pétale restaure <strong>2d6</strong> points de vie (2 à 12).</p><p><strong>Autres usages :</strong> La Rose-Renard symbolise l'amour dans de nombreux pays. Un bouquet offert peut annoncer une intention amoureuse.</p><p><strong>Prix :</strong> 5 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Récupération des points de vie</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -53,15 +84,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Rose-de-Renard (Foxrose / Épine Rouge / Redthorn)",
+      "name": "Rose-Renard (Épine-Rouge / Foxrose)",
       "system": {
-        "notes": "<p>La récolte est attestée sur les berges des cours d’eau douce, en climat tempéré doux. Cette ressource est connue dans l’ouest d’Endor.</p><p>Les pétales de Rose-de-Renard sont consommés pour restaurer 2 à 12 points de vie. Le guérisseur emploie directement la partie florale, sans préparation liquide particulière. La plante reste difficile à trouver sur les berges du monde occidental où elle est signalée.</p>"
+        "notes": "<h3>Description botanique</h3><p>Rosier aux rameaux et feuilles vert rougeâtre, s'élevant à plus d'un mètre. Ses corolles sont d'un rouge sombre et nuancé.</p><p><strong>Noms savants et autres noms :</strong> S. Rosmeril ; Q. Russamerillé ; Redthorn</p><h3>Habitat et recherche</h3><p>Dans les zones humides des régions tempérées, parmi les buissons des berges et des prairies fraîches.</p><h3>Caractéristiques sensorielles</h3><p>Les pétales veloutés exhalent une senteur florale discrète.</p><h3>Propriétés et usages</h3><p>La consommation d'un pétale restaure <strong>2d6</strong> points de vie (2 à 12).</p><p><strong>Autres usages :</strong> La Rose-Renard symbolise l'amour dans de nombreux pays. Un bouquet offert peut annoncer une intention amoureuse.</p><p><strong>Prix :</strong> 5 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Récupération des points de vie</p>"
       }
     },
     "en": {
       "name": "Foxrose (Redthorn)",
       "system": {
-        "notes": "<p>This petal is found chiefly in mild temperate climates, especially in freshwater banks and shores, and is best known in western Endor. Even in suitable terrain, it remains very hard to find.</p><p>Foxrose petals are swallowed to restore 2–12 concussion hits. The flower parts are used directly, without any special liquid preparation. The plant is difficult to find on the riverbanks of the western lands where it is recorded.</p>"
+        "notes": "<h3>Botanical description</h3><p>A rose with reddish-green stems and leaves, reaching several feet in height. Its blossoms are a dusky, shaded red.</p><p><strong>Learned and other names:</strong> S. Rosmeril ; Q. Russamerillé ; Redthorn</p><h3>Habitat and gathering</h3><p>Temperate wetlands among bushes on river banks and in damp meadows.</p><h3>Sensory characteristics</h3><p>Velvety petals release a subtle floral fragrance.</p><h3>Properties and uses</h3><p>Eating a petal restores <strong>2d6</strong> hits (2<strong>–12</strong>).</p><p><strong>Other uses:</strong> Foxrose symbolises love in many lands. A gift of its blossoms may express romantic intentions.</p><p><strong>Price:</strong> 5 gp/dose</p><p><strong>Finding difficulty:</strong> Very Hard</p><p><strong>Type:</strong> Concussion Relief</p>"
       }
     }
   },

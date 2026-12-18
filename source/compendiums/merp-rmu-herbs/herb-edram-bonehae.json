@@ -14,21 +14,53 @@
       "merp-ui": {
         "key": "herb-edram-bonehae",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "c-F-6-N",
-        "sourceCost": "33gp",
+        "contentVersion": 4,
+        "source": "Hands of the Healer, p. 101–102",
+        "sourceCode": "",
+        "sourceCost": "31–35 gp/dose",
         "sourceCategory": "Soins",
         "utilityGroups": [
           "Soins",
           "Os & fractures"
         ],
         "poisonType": null,
-        "climateCode": "c",
+        "climateCode": "",
         "localeCode": "F",
-        "regionCode": "N",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Edram (Bonehae)"
+        "sourceName": "Edram (Bonehae)",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "101–102",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "101–102",
+          "names": {
+            "fr": "S. Mithnedh ; Q. Sinnirwa ; Bonehae, Jokisammal, Luunkorjataja",
+            "en": "S. Mithnedh; Q. Sinnirwa; Bonehae, Jokisammal, Luunkorjataja"
+          },
+          "type": {
+            "fr": "Réparation osseuse",
+            "en": "Bone repair"
+          },
+          "originalReferences": "MERP",
+          "cost": {
+            "fr": "31–35 po/dose",
+            "en": "31–35 gp/dose"
+          },
+          "findDifficulty": "Very Hard"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : MERP",
+            "Référence botanique : Hands of the Healer, p. 101–102."
+          ],
+          "en": [
+            "Original references : MERP",
+            "Botanical reference: Hands of the Healer, p. 101–102."
+          ]
+        }
       }
     },
     "system": {
@@ -44,8 +76,8 @@
       "prep": "ingest",
       "season": "",
       "cost": "33gp",
-      "notes": "<p>Cette plante est signalée sur les berges des cours d’eau douce, dans les zones à climat froid. Les traditions de récolte la situent notamment dans le nord d’Endor.</p><p>L&#x27;Edram doit être consommé très peu de temps après sa préparation, idéalement dans la minute. Lorsque les fragments de l&#x27;os ont été bien remis en place et immobilisés, cette mousse peut permettre leur réunion en deux heures environ. La rapidité du traitement le rend précieux dans les régions éloignées des guérisseurs, mais son emploi répété présente un risque d&#x27;accoutumance.</p>",
-      "addictionFactor": 10,
+      "notes": "<h3>Description botanique</h3><p>Mousse argentée, épaisse et duveteuse, formant parfois des tapis de plusieurs mètres sur la pierre constamment humide.</p><p><strong>Noms savants et autres noms :</strong> S. Mithnedh ; Q. Sinnirwa ; Bonehae, Jokisammal, Luunkorjataja</p><h3>Habitat et recherche</h3><p>Au voisinage immédiat des cascades froides, sur les pierres éclaboussées et les berges rocheuses d’eau douce.</p><h3>Caractéristiques sensorielles</h3><p>Son doux parfum persiste même après la perte de ses vertus médicinales.</p><h3>Propriétés et usages</h3><p>La mousse ingérée immédiatement réunit les fragments d’une fracture en deux heures. Il est impératif que les os aient été correctement réduits avant le traitement.</p><p><strong>Autres usages :</strong> Les populations locales en garnissent leurs matelas ; son doux parfum persiste des années.</p><p><strong>Précautions :</strong> Une fracture mal réduite risque de se consolider de travers. L’Edram perd ses propriétés médicinales une minute après la cueillette.</p><p><strong>Prix :</strong> 31–35 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Réparation osseuse</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -55,13 +87,13 @@
     "fr": {
       "name": "Edram (Bonehae)",
       "system": {
-        "notes": "<p>Cette plante est signalée sur les berges des cours d’eau douce, dans les zones à climat froid. Les traditions de récolte la situent notamment dans le nord d’Endor.</p><p>L&#x27;Edram doit être consommé très peu de temps après sa préparation, idéalement dans la minute. Lorsque les fragments de l&#x27;os ont été bien remis en place et immobilisés, cette mousse peut permettre leur réunion en deux heures environ. La rapidité du traitement le rend précieux dans les régions éloignées des guérisseurs, mais son emploi répété présente un risque d&#x27;accoutumance.</p>"
+        "notes": "<h3>Description botanique</h3><p>Mousse argentée, épaisse et duveteuse, formant parfois des tapis de plusieurs mètres sur la pierre constamment humide.</p><p><strong>Noms savants et autres noms :</strong> S. Mithnedh ; Q. Sinnirwa ; Bonehae, Jokisammal, Luunkorjataja</p><h3>Habitat et recherche</h3><p>Au voisinage immédiat des cascades froides, sur les pierres éclaboussées et les berges rocheuses d’eau douce.</p><h3>Caractéristiques sensorielles</h3><p>Son doux parfum persiste même après la perte de ses vertus médicinales.</p><h3>Propriétés et usages</h3><p>La mousse ingérée immédiatement réunit les fragments d’une fracture en deux heures. Il est impératif que les os aient été correctement réduits avant le traitement.</p><p><strong>Autres usages :</strong> Les populations locales en garnissent leurs matelas ; son doux parfum persiste des années.</p><p><strong>Précautions :</strong> Une fracture mal réduite risque de se consolider de travers. L’Edram perd ses propriétés médicinales une minute après la cueillette.</p><p><strong>Prix :</strong> 31–35 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Réparation osseuse</p>"
       }
     },
     "en": {
       "name": "Edram (Bonehae)",
       "system": {
-        "notes": "<p>This moss is found chiefly in cold climates, especially in freshwater banks and shores, and is best known in northern Endor. Even in suitable terrain, it remains very hard to find.</p><p>Edram must be swallowed soon after preparation, ideally within a minute. Once the bone fragments have been correctly aligned and immobilised, this moss can cause them to knit together in about two hours. Such rapid treatment is invaluable far from trained healers, although repeated doses carry a risk of habituation.</p>"
+        "notes": "<h3>Botanical description</h3><p>A thick, silvery, velvety moss, sometimes forming carpets several metres wide on perpetually damp stone.</p><p><strong>Learned and other names :</strong> S. Mithnedh; Q. Sinnirwa; Bonehae, Jokisammal, Luunkorjataja</p><h3>Habitat and gathering</h3><p>Seek cold waterfalls, splash-washed rocks and rocky freshwater banks.</p><h3>Sensory characteristics</h3><p>Its sweet fragrance lingers even after its medicinal virtues have faded.</p><h3>Properties and uses</h3><p>The moss, eaten immediately, mends a broken bone within two hours. The fracture must first be properly set.</p><p><strong>Other uses :</strong> Local people use it to stuff mattresses; its sweet scent lasts for years.</p><p><strong>Warnings :</strong> An improperly set bone may knit badly. Edram loses its medicinal potency one minute after gathering.</p><p><strong>Price :</strong> 31–35 gp/dose</p><p><strong>Finding difficulty :</strong> Very Hard</p><p><strong>Type :</strong> Bone repair</p>"
       }
     }
   },

@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "remedes-antidotes",
   "document": {
-    "name": "Cheveux de Moine (Monk Hair / Cheveux de Mer / Seahair)",
+    "name": "Cheveux-de-Moine (Monk Hair / Seahair)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,21 +14,52 @@
       "merp-ui": {
         "key": "herb-monk-hair-seahair",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "h-O-4-U",
-        "sourceCost": "12gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 122",
+        "sourceCode": "",
+        "sourceCost": "12 gp/dose",
         "sourceCategory": "Remèdes & Antidotes",
         "utilityGroups": [
-          "Remèdes & Antidotes",
-          "Soins"
+          "Remèdes & Antidotes"
         ],
         "poisonType": null,
-        "climateCode": "h",
+        "climateCode": "",
         "localeCode": "O",
-        "regionCode": "U",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Monk Hair (Seahair)"
+        "sourceName": "Monk Hair",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "122",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "122",
+          "names": {
+            "fr": "S. Uilfin ; Q. Uilefiné ; Seahair",
+            "en": "S. Uilfin ; Q. Uilefiné ; Seahair"
+          },
+          "type": {
+            "fr": "Soins circulatoires",
+            "en": "Circulatory Relief"
+          },
+          "originalReferences": "Hands of the Healer (inédit / previously unreported)",
+          "cost": {
+            "fr": "12 po/dose",
+            "en": "12 gp/dose"
+          },
+          "findDifficulty": "Medium"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Hands of the Healer (inédit)",
+            "Référence botanique : Hands of the Healer, p. 122."
+          ],
+          "en": [
+            "Original references: Hands of the Healer (previously unreported)",
+            "Botanical reference: Hands of the Healer, p. 122."
+          ]
+        }
       }
     },
     "system": {
@@ -44,24 +75,24 @@
       "prep": "powder",
       "season": "",
       "cost": "12gp",
-      "notes": "<p>Les Cheveux de Moine, aussi appelés Cheveux de Mer (<em>Seahair</em>), sont une algue des côtes chaudes et humides d’Endor. Ils se récoltent sur les rivages salés et restent de difficulté moyenne à trouver.</p><p>L’algue est <strong>réduite en poudre</strong>. Administrée dans la <strong>minute suivant l’empoisonnement</strong>, elle agit comme un <strong>antidote de niveau 12 contre le Karfar</strong>. La même poudre peut arrêter des <strong>hémorragies internes ou externes</strong> ; elle interrompt le saignement sans refermer la blessure, qui doit donc être soignée séparément.</p>",
-      "addictionFactor": 4,
+      "notes": "<h3>Description botanique</h3><p>Algue brun clair composée de filaments très fins d'environ trente centimètres, comparables à de gros cheveux. Elle forme des tapis de moins de soixante centimètres de diamètre.</p><p><strong>Noms savants et autres noms :</strong> S. Uilfin ; Q. Uilefiné ; Seahair</p><h3>Habitat et recherche</h3><p>Dans les mares soumises aux marées et les eaux marines peu profondes des régions tropicales.</p><h3>Caractéristiques sensorielles</h3><p>Filaments souples et soyeux, de saveur marine discrète.</p><h3>Propriétés et usages</h3><p>La poudre d'algue séchée arrête tous les saignements internes et externes, sans refermer les plaies. Elle neutralise également le poison Karfar si elle est administrée dans la minute suivant son activation.</p><p><strong>Prix :</strong> 12 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Soins circulatoires</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
-      "level": 12
+      "level": 0
     }
   },
   "localizations": {
     "fr": {
-      "name": "Cheveux de Moine (Monk Hair / Cheveux de Mer / Seahair)",
+      "name": "Cheveux-de-Moine (Monk Hair / Seahair)",
       "system": {
-        "notes": "<p>Les Cheveux de Moine, aussi appelés Cheveux de Mer (<em>Seahair</em>), sont une algue des côtes chaudes et humides d’Endor. Ils se récoltent sur les rivages salés et restent de difficulté moyenne à trouver.</p><p>L’algue est <strong>réduite en poudre</strong>. Administrée dans la <strong>minute suivant l’empoisonnement</strong>, elle agit comme un <strong>antidote de niveau 12 contre le Karfar</strong>. La même poudre peut arrêter des <strong>hémorragies internes ou externes</strong> ; elle interrompt le saignement sans refermer la blessure, qui doit donc être soignée séparément.</p>"
+        "notes": "<h3>Description botanique</h3><p>Algue brun clair composée de filaments très fins d'environ trente centimètres, comparables à de gros cheveux. Elle forme des tapis de moins de soixante centimètres de diamètre.</p><p><strong>Noms savants et autres noms :</strong> S. Uilfin ; Q. Uilefiné ; Seahair</p><h3>Habitat et recherche</h3><p>Dans les mares soumises aux marées et les eaux marines peu profondes des régions tropicales.</p><h3>Caractéristiques sensorielles</h3><p>Filaments souples et soyeux, de saveur marine discrète.</p><h3>Propriétés et usages</h3><p>La poudre d'algue séchée arrête tous les saignements internes et externes, sans refermer les plaies. Elle neutralise également le poison Karfar si elle est administrée dans la minute suivant son activation.</p><p><strong>Prix :</strong> 12 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Soins circulatoires</p>"
       }
     },
     "en": {
       "name": "Monk Hair (Seahair)",
       "system": {
-        "notes": "<p>Monk Hair, also called <em>Seahair</em>, is an alga gathered along the warm, humid coasts of Endor. It grows on saltwater shores and is moderately difficult to find.</p><p>The alga is <strong>ground into powder</strong>. If administered <strong>within one minute of poisoning</strong>, it acts as a <strong>level 12 antidote to Karfar</strong>. The powder can also stop <strong>internal or external bleeding</strong>, but it does not close the wound itself; the underlying injury still requires treatment.</p>"
+        "notes": "<h3>Botanical description</h3><p>A light brown alga consisting of very fine foot-long filaments, resembling thick hairs. It forms patches no more than two feet across.</p><p><strong>Learned and other names:</strong> S. Uilfin ; Q. Uilefiné ; Seahair</p><h3>Habitat and gathering</h3><p>Tidal pools and ocean shallows in tropical regions.</p><h3>Sensory characteristics</h3><p>Supple silky strands with a subtle marine flavour.</p><h3>Properties and uses</h3><p>Powdered dried alga halts all internal and external bleeding without closing wounds. It also neutralises karfar if administered within a minute of poison activation.</p><p><strong>Price:</strong> 12 gp/dose</p><p><strong>Finding difficulty:</strong> Medium</p><p><strong>Type:</strong> Circulatory Relief</p>"
       }
     }
   },

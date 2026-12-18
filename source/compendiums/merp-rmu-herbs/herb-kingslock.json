@@ -1,0 +1,110 @@
+{
+  "key": "herb-kingslock",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "remedes-antidotes",
+  "document": {
+    "name": "Mèche-des-Rois (Kingslock / Kly-bane)",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-kingslock",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 114",
+        "sourceCode": "",
+        "sourceCost": "34 gp/dose",
+        "sourceCategory": "Remèdes & Antidotes",
+        "utilityGroups": [
+          "Remèdes & Antidotes"
+        ],
+        "poisonType": null,
+        "climateCode": "",
+        "localeCode": "M",
+        "regionCode": "",
+        "sourceVariants": [],
+        "sourceName": "Kingslock (Kly-bane)",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "114",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "114",
+          "names": {
+            "fr": "S. Cammaidh ; Q. Malyama ; Kly-bane",
+            "en": "S. Cammaidh ; Q. Malyama ; Kly-bane"
+          },
+          "type": {
+            "fr": "Réparation des organes",
+            "en": "Organ repair/preservation"
+          },
+          "originalReferences": "Hands of the Healer",
+          "cost": {
+            "fr": "34 po/dose",
+            "en": "34 gp/dose"
+          },
+          "findDifficulty": "Extremely Hard"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Hands of the Healer",
+            "Référence botanique : Hands of the Healer, p. 114."
+          ],
+          "en": [
+            "Original references : Hands of the Healer",
+            "Botanical reference: Hands of the Healer, p. 114."
+          ]
+        }
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "biome": "M",
+      "findDifficulty": "Extremely Hard",
+      "form": "Lichen",
+      "prep": "ingest",
+      "season": "",
+      "cost": "34gp",
+      "notes": "<h3>Description botanique</h3><p>Lichen gris blanc fixé à la roche, formant des colonies nettement découpées en forme de main.</p><p><strong>Noms savants et autres noms :</strong> S. Cammaidh ; Q. Malyama ; Kly-bane</p><h3>Habitat et recherche</h3><p>Sur les affleurements rocheux exposés des montagnes tempérées, habituellement sous la limite des arbres.</p><h3>Caractéristiques sensorielles</h3><p>Le lichen sec présente une texture friable et une senteur minérale.</p><h3>Propriétés et usages</h3><p>Consommé fraîchement préparé, le lichen répare toutes les lésions organiques en une minute.</p><p><strong>Autres usages :</strong> Il sert également d’antidote au poison Kly.</p><p><strong>Prix :</strong> 34 po/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Réparation des organes</p>",
+      "addictionFactor": 0,
+      "effects": [],
+      "table": "",
+      "level": 0
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Mèche-des-Rois (Kingslock / Kly-bane)",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Lichen gris blanc fixé à la roche, formant des colonies nettement découpées en forme de main.</p><p><strong>Noms savants et autres noms :</strong> S. Cammaidh ; Q. Malyama ; Kly-bane</p><h3>Habitat et recherche</h3><p>Sur les affleurements rocheux exposés des montagnes tempérées, habituellement sous la limite des arbres.</p><h3>Caractéristiques sensorielles</h3><p>Le lichen sec présente une texture friable et une senteur minérale.</p><h3>Propriétés et usages</h3><p>Consommé fraîchement préparé, le lichen répare toutes les lésions organiques en une minute.</p><p><strong>Autres usages :</strong> Il sert également d’antidote au poison Kly.</p><p><strong>Prix :</strong> 34 po/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Réparation des organes</p>"
+      }
+    },
+    "en": {
+      "name": "Kingslock (Kly-bane)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A grey-white rock-clinging lichen forming distinctive hand-shaped colonies.</p><p><strong>Learned and other names :</strong> S. Cammaidh ; Q. Malyama ; Kly-bane</p><h3>Habitat and gathering</h3><p>On exposed rock outcrops in temperate mountains, usually below the treeline.</p><h3>Sensory characteristics</h3><p>Dry lichen is brittle and has a mineral scent.</p><h3>Properties and uses</h3><p>Freshly prepared lichen taken internally repairs any organ injury within one minute.</p><p><strong>Other uses :</strong> It also serves as an antidote to Kly poison.</p><p><strong>Price :</strong> 34 gp/dose</p><p><strong>Finding difficulty :</strong> Extremely Hard</p><p><strong>Type :</strong> Organ repair/preservation</p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Remèdes & Antidotes"
+    ],
+    "en": [
+      "Remedies & Antidotes"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "remedes-antidotes"
+  ]
+}

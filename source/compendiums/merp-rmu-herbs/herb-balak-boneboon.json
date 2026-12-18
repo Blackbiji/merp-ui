@@ -14,21 +14,53 @@
       "merp-ui": {
         "key": "herb-balak-boneboon",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "h-O-5-SW",
-        "sourceCost": "45gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 87–88",
+        "sourceCode": "",
+        "sourceCost": "45 gp/dose",
         "sourceCategory": "Soins",
         "utilityGroups": [
           "Soins",
           "Os & fractures"
         ],
         "poisonType": null,
-        "climateCode": "h",
+        "climateCode": "",
         "localeCode": "O",
-        "regionCode": "SW",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Balák (Boneboon)"
+        "sourceName": "Balák",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "87–88",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "87–88",
+          "names": {
+            "fr": "S. Aggnaith ; Q. Axonehta ; Boneboon",
+            "en": "S. Aggnaith ; Q. Axonehta ; Boneboon"
+          },
+          "type": {
+            "fr": "Réparation osseuse",
+            "en": "Bone Repair"
+          },
+          "originalReferences": "ToMe, Shadow in the South",
+          "cost": {
+            "fr": "45 po/dose",
+            "en": "45 gp/dose"
+          },
+          "findDifficulty": "Hard"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : ToMe, Shadow in the South",
+            "Référence botanique : Hands of the Healer, p. 87–88."
+          ],
+          "en": [
+            "Original references: ToMe, Shadow in the South",
+            "Botanical reference: Hands of the Healer, p. 87–88."
+          ]
+        }
       }
     },
     "system": {
@@ -44,8 +76,8 @@
       "prep": "brew",
       "season": "",
       "cost": "45gp",
-      "notes": "<p>La récolte est attestée sur les côtes et les rivages salés, en climat chaud et humide. Cette ressource est connue dans le sud-ouest d’Endor.</p><p>Ce roseau fournit une décoction recherchée pour les fractures complexes, notamment lorsqu&#x27;un os s&#x27;est brisé en plusieurs fragments. Après administration, le membre doit demeurer parfaitement immobile pendant huit heures afin que le remède puisse agir. Une constipation persistante fait partie des effets indésirables connus. Le caractère spectaculaire du traitement n&#x27;exclut pas un risque d&#x27;accoutumance en cas de prises répétées.</p>",
-      "addictionFactor": 12,
+      "notes": "<h3>Description botanique</h3><p>Grand roseau atteignant environ deux mètres, dont l'extrémité bleu éclatant dessine un fer de lance. Il forme des peuplements d'au moins une douzaine de tiges.</p><p><strong>Noms savants et autres noms :</strong> S. Aggnaith ; Q. Axonehta ; Boneboon</p><h3>Habitat et recherche</h3><p>Dans les marais soumis aux marées sur le littoral de l'Elorna.</p><h3>Caractéristiques sensorielles</h3><p>La tisane de tige fraîche est dense, presque comme une bouillie.</p><h3>Propriétés et usages</h3><p>Une demi-tasse de préparation de tiges fraîches répare même les fractures les plus graves si le patient reste immobilisé toute la nuit. Le moindre déplacement de la fracture risque d'en déformer la consolidation. Avec des tiges séchées, il faut cinq fois la quantité et huit fois le temps de guérison.</p><p><strong>Autres usages :</strong> Les guérisseurs vara-na signalent leur savoir par deux fers de lance croisés à leur porte.</p><p><strong>Précautions :</strong> Constipation pendant environ une semaine.</p><p><strong>Prix :</strong> 45 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Réparation osseuse</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -55,13 +87,13 @@
     "fr": {
       "name": "Balák (Don-des-Os / Boneboon)",
       "system": {
-        "notes": "<p>La récolte est attestée sur les côtes et les rivages salés, en climat chaud et humide. Cette ressource est connue dans le sud-ouest d’Endor.</p><p>Ce roseau fournit une décoction recherchée pour les fractures complexes, notamment lorsqu&#x27;un os s&#x27;est brisé en plusieurs fragments. Après administration, le membre doit demeurer parfaitement immobile pendant huit heures afin que le remède puisse agir. Une constipation persistante fait partie des effets indésirables connus. Le caractère spectaculaire du traitement n&#x27;exclut pas un risque d&#x27;accoutumance en cas de prises répétées.</p>"
+        "notes": "<h3>Description botanique</h3><p>Grand roseau atteignant environ deux mètres, dont l'extrémité bleu éclatant dessine un fer de lance. Il forme des peuplements d'au moins une douzaine de tiges.</p><p><strong>Noms savants et autres noms :</strong> S. Aggnaith ; Q. Axonehta ; Boneboon</p><h3>Habitat et recherche</h3><p>Dans les marais soumis aux marées sur le littoral de l'Elorna.</p><h3>Caractéristiques sensorielles</h3><p>La tisane de tige fraîche est dense, presque comme une bouillie.</p><h3>Propriétés et usages</h3><p>Une demi-tasse de préparation de tiges fraîches répare même les fractures les plus graves si le patient reste immobilisé toute la nuit. Le moindre déplacement de la fracture risque d'en déformer la consolidation. Avec des tiges séchées, il faut cinq fois la quantité et huit fois le temps de guérison.</p><p><strong>Autres usages :</strong> Les guérisseurs vara-na signalent leur savoir par deux fers de lance croisés à leur porte.</p><p><strong>Précautions :</strong> Constipation pendant environ une semaine.</p><p><strong>Prix :</strong> 45 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Réparation osseuse</p>"
       }
     },
     "en": {
       "name": "Balák (Boneboon)",
       "system": {
-        "notes": "<p>This reed is found chiefly in hot and humid climates, especially in sea coasts and saltwater shores, and is best known in south-western Endor. Even in suitable terrain, it remains hard to find.</p><p>This reed yields a decoction prized for complex fractures, especially when a bone has shattered into several pieces. Once administered, the affected limb must remain completely motionless for eight hours. Prolonged constipation is a known side effect, and repeated treatment carries a risk of habituation despite its remarkable results.</p>"
+        "notes": "<h3>Botanical description</h3><p>A tall reed reaching about seven feet, with a brilliant blue spear-shaped tip. It grows in stands of more than a dozen stalks.</p><p><strong>Learned and other names:</strong> S. Aggnaith ; Q. Axonehta ; Boneboon</p><h3>Habitat and gathering</h3><p>Tidal marshes along the Elornan shore.</p><h3>Sensory characteristics</h3><p>Tea made from fresh stalk has the thickness of porridge.</p><h3>Properties and uses</h3><p>Half a cup of brew from fresh stalks heals even the worst fractures if the patient remains immobilised overnight. Moving the fracture risks malformed healing. Dried stalk requires five times the dose and eight times the recovery time.</p><p><strong>Other uses:</strong> Vara-na healers advertise their skill with two crossed spearheads at the door.</p><p><strong>Warnings:</strong> Constipation for around one week.</p><p><strong>Price:</strong> 45 gp/dose</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Bone Repair</p>"
       }
     }
   },

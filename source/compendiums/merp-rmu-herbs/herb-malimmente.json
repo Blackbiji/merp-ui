@@ -1,0 +1,110 @@
+{
+  "key": "herb-malimmente",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "soins",
+  "document": {
+    "name": "Malimmenté (Pointe-Jaune)",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-malimmente",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 2,
+        "utilityGroups": [
+          "Soins"
+        ],
+        "sourceVariants": [],
+        "source": "Hands of the Healer, p. 120",
+        "sourceCode": "",
+        "sourceCost": "3 sp/dose",
+        "sourceCategory": "Soins",
+        "poisonType": null,
+        "climateCode": "",
+        "localeCode": "S",
+        "regionCode": "",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "120",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "120",
+          "names": {
+            "fr": "S. Malvent ; Q. « Yellow-point »",
+            "en": "S. Malvent ; Q. « Yellow-point »"
+          },
+          "type": {
+            "fr": "Remède général",
+            "en": "General Purpose"
+          },
+          "originalReferences": "Arnor",
+          "cost": {
+            "fr": "3 pa/dose",
+            "en": "3 sp/dose"
+          },
+          "findDifficulty": "Easy"
+        },
+        "sourceName": "Malimmenté",
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Arnor",
+            "Référence botanique : Hands of the Healer, p. 120."
+          ],
+          "en": [
+            "Original references: Arnor",
+            "Botanical reference: Hands of the Healer, p. 120."
+          ]
+        }
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "season": "",
+      "effects": [],
+      "table": "",
+      "level": 0,
+      "cost": "3sp",
+      "findDifficulty": "Easy",
+      "form": "Leaf",
+      "prep": "apply",
+      "biome": "S",
+      "addictionFactor": 0,
+      "notes": "<h3>Description botanique</h3><p>Grande plante atteignant 1,50 m, aux longues feuilles charnues évoquant un aloès étiré.</p><p><strong>Noms savants et autres noms :</strong> S. Malvent ; Q. « Yellow-point »</p><h3>Habitat et recherche</h3><p>Dans les prairies tempérées et les jardins où elle est courante ; plus rare à l'état sauvage.</p><h3>Caractéristiques sensorielles</h3><p>Feuilles épaisses, fraîches et souples au toucher.</p><h3>Propriétés et usages</h3><p>Les feuilles froissées ou appliquées en cataplasme réduisent l'enflure des contusions, entorses, lésions tendineuses et ligamentaires, et doublent la vitesse de récupération. Séchées ou transformées en onguent, elles ne gardent que <strong>25 %</strong> de leur efficacité.</p><p><strong>Prix :</strong> 3 pa/dose</p><p><strong>Difficulté de recherche :</strong> Facile</p><p><strong>Type :</strong> Remède général</p>"
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Malimmenté (Pointe-Jaune)",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Grande plante atteignant 1,50 m, aux longues feuilles charnues évoquant un aloès étiré.</p><p><strong>Noms savants et autres noms :</strong> S. Malvent ; Q. « Yellow-point »</p><h3>Habitat et recherche</h3><p>Dans les prairies tempérées et les jardins où elle est courante ; plus rare à l'état sauvage.</p><h3>Caractéristiques sensorielles</h3><p>Feuilles épaisses, fraîches et souples au toucher.</p><h3>Propriétés et usages</h3><p>Les feuilles froissées ou appliquées en cataplasme réduisent l'enflure des contusions, entorses, lésions tendineuses et ligamentaires, et doublent la vitesse de récupération. Séchées ou transformées en onguent, elles ne gardent que <strong>25 %</strong> de leur efficacité.</p><p><strong>Prix :</strong> 3 pa/dose</p><p><strong>Difficulté de recherche :</strong> Facile</p><p><strong>Type :</strong> Remède général</p>"
+      }
+    },
+    "en": {
+      "name": "Malimmenté (Yellow-point)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A tall plant around five feet high, with long fleshy leaves resembling an elongated aloe.</p><p><strong>Learned and other names:</strong> S. Malvent ; Q. « Yellow-point »</p><h3>Habitat and gathering</h3><p>Temperate grasslands and gardens where it is common; less frequent in the wild.</p><h3>Sensory characteristics</h3><p>Thick, cool, pliable leaves.</p><h3>Properties and uses</h3><p>Crushed leaves or a poultice reduce swelling from bruises, sprains, pulled tendons and ligaments and double the recovery rate. Dried or made into a salve they retain only <strong>25%</strong> of their efficacy.</p><p><strong>Price:</strong> 3 sp/dose</p><p><strong>Finding difficulty:</strong> Easy</p><p><strong>Type:</strong> General Purpose</p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Soins"
+    ],
+    "en": [
+      "Healing"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "soins"
+  ]
+}

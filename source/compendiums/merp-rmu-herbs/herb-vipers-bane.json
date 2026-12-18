@@ -1,0 +1,100 @@
+{
+  "key": "herb-vipers-bane",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "remedes-antidotes",
+  "document": {
+    "name": "Fléau-des-Vipères (Guérit-Tout)",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-vipers-bane",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 1,
+        "utilityGroups": [
+          "Remèdes & Antidotes"
+        ],
+        "sourceVariants": [],
+        "source": "Hands of the Healer, p. 143",
+        "sourceCode": "",
+        "sourceCost": "350 gp/dose",
+        "sourceCategory": "Remèdes & Antidotes",
+        "poisonType": null,
+        "climateCode": "",
+        "localeCode": "U",
+        "regionCode": "",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "143",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "143",
+          "names": {
+            "fr": "S. Mathern ; Q. Maxar ; Heal-all ; Softstone",
+            "en": "S. Mathern ; Q. Maxar ; Heal-all ; Softstone"
+          },
+          "type": {
+            "fr": "Altération physique",
+            "en": "Physical Alteration/Enhancement"
+          },
+          "originalReferences": "Hands of the Healer (inédit / previously unreported)",
+          "cost": {
+            "fr": "350 po/dose",
+            "en": "350 gp/dose"
+          },
+          "findDifficulty": "Absurd"
+        },
+        "sourceName": "Viper’s Bane"
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "season": "",
+      "effects": [],
+      "table": "",
+      "level": 0,
+      "cost": "350gp",
+      "findDifficulty": "Absurd",
+      "form": "Fungus",
+      "prep": "ingest",
+      "biome": "U",
+      "addictionFactor": 0,
+      "notes": "<h3>Description botanique</h3><p>Petit champignon de la taille d'un caillou, brun et parfois plus sombre, dont la silhouette et la couleur se confondent si bien avec la roche que même les Nains éprouvent des difficultés à le repérer.</p><p><strong>Noms savants et autres noms :</strong> S. Mathern ; Q. Maxar ; Heal-all ; Softstone</p><h3>Habitat et recherche</h3><p>Dans les cavernes profondes, entre les pierres et les éboulis.</p><h3>Caractéristiques sensorielles</h3><p>Aspect minéral brun ; une légère souplesse le différencie du caillou.</p><h3>Propriétés et usages</h3><p>Consommé entier dans le jeu, il est réputé neutraliser immédiatement les effets de tout poison.</p><p><strong>Prix :</strong> 350 po/dose</p><p><strong>Difficulté de recherche :</strong> Absurde</p><p><strong>Type :</strong> Altération physique</p>"
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Fléau-des-Vipères (Guérit-Tout)",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Petit champignon de la taille d'un caillou, brun et parfois plus sombre, dont la silhouette et la couleur se confondent si bien avec la roche que même les Nains éprouvent des difficultés à le repérer.</p><p><strong>Noms savants et autres noms :</strong> S. Mathern ; Q. Maxar ; Heal-all ; Softstone</p><h3>Habitat et recherche</h3><p>Dans les cavernes profondes, entre les pierres et les éboulis.</p><h3>Caractéristiques sensorielles</h3><p>Aspect minéral brun ; une légère souplesse le différencie du caillou.</p><h3>Propriétés et usages</h3><p>Consommé entier dans le jeu, il est réputé neutraliser immédiatement les effets de tout poison.</p><p><strong>Prix :</strong> 350 po/dose</p><p><strong>Difficulté de recherche :</strong> Absurde</p><p><strong>Type :</strong> Altération physique</p>"
+      }
+    },
+    "en": {
+      "name": "Viper’s Bane (Heal-all / Softstone)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A pebble-sized fungus, brown and sometimes darker, whose outline and colour so closely resemble stone that even Dwarves struggle to find it.</p><p><strong>Learned and other names:</strong> S. Mathern ; Q. Maxar ; Heal-all ; Softstone</p><h3>Habitat and gathering</h3><p>In deep caverns amongst stones and scree.</p><h3>Sensory characteristics</h3><p>Brown mineral-like appearance; a slight softness distinguishes it from a stone.</p><h3>Properties and uses</h3><p>Eaten whole in game, it is reputed to neutralise the effects of any toxin immediately.</p><p><strong>Price:</strong> 350 gp/dose</p><p><strong>Finding difficulty:</strong> Absurd</p><p><strong>Type:</strong> Physical Alteration/Enhancement</p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Remèdes & Antidotes"
+    ],
+    "en": [
+      "Remedies & Antidotes"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "remedes-antidotes"
+  ]
+}

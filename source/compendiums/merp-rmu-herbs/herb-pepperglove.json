@@ -1,0 +1,112 @@
+{
+  "key": "herb-pepperglove",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "soins",
+  "document": {
+    "name": "Gant-de-Poivre (Apaise-Âme)",
+    "type": "herb",
+    "img": "icons/consumables/fruit/berry-leaf-pink.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-pepperglove",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 2,
+        "utilityGroups": [
+          "Soins"
+        ],
+        "sourceVariants": [],
+        "source": "Hands of the Healer, p. 128",
+        "sourceCode": "",
+        "sourceCost": "1 gp/dose",
+        "sourceCategory": "Soins",
+        "poisonType": null,
+        "climateCode": "",
+        "localeCode": "J",
+        "regionCode": "",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "128",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "128",
+          "names": {
+            "fr": "S. Stágam ; Q. Sérema ; Handspice ; Soul-ease",
+            "en": "S. Stágam ; Q. Sérema ; Handspice ; Soul-ease"
+          },
+          "type": {
+            "fr": "Remède général",
+            "en": "General Purpose"
+          },
+          "originalReferences": "Hands of the Healer (inédit / previously unreported)",
+          "cost": {
+            "fr": "1 po/dose",
+            "en": "1 gp/dose"
+          },
+          "findDifficulty": "Medium"
+        },
+        "sourceName": "Pepperglove",
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Hands of the Healer (inédit)",
+            "Référence botanique : Hands of the Healer, p. 128.",
+            "(MERP, 2e éd., p. 257)"
+          ],
+          "en": [
+            "Original references: Hands of the Healer (previously unreported)",
+            "Botanical reference: Hands of the Healer, p. 128.",
+            "(MERP, 2nd ed., p. 257)"
+          ]
+        }
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "season": "",
+      "effects": [],
+      "table": "",
+      "level": 0,
+      "cost": "1gp",
+      "findDifficulty": "Medium",
+      "form": "Berry",
+      "prep": "ingest",
+      "biome": "J",
+      "addictionFactor": 0,
+      "notes": "<h3>Description botanique</h3><p>Petite orchidée épiphyte dont l'unique grande feuille se divise en cinq lobes. Sa fleur blanche, également à cinq lobes, est ponctuée de noir ; de petites baies noires lui succèdent.</p><p><strong>Noms savants et autres noms :</strong> S. Stágam ; Q. Sérema ; Handspice ; Soul-ease</p><h3>Habitat et recherche</h3><p>À la fourche des hautes branches des arbres des forêts pluviales tropicales, là où s'accumulent humidité et matière organique.</p><h3>Caractéristiques sensorielles</h3><p>Fleur blanche mouchetée de noir ; baies sombres à l'arôme discret et épicé.</p><h3>Propriétés et usages</h3><p>Les baies procurent en jeu une profonde sérénité, rendent <strong>1 à 10 points de vie</strong> et provoquent un sommeil réparateur de <strong>4 à 8 heures</strong>. Le personnage se réveille reposé quelle qu'ait été sa fatigue initiale. En association avec le Kingsfoot, elles guérissent le Grelnixar.</p><p><strong>Prix :</strong> 1 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Remède général</p>"
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Gant-de-Poivre (Apaise-Âme)",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Petite orchidée épiphyte dont l'unique grande feuille se divise en cinq lobes. Sa fleur blanche, également à cinq lobes, est ponctuée de noir ; de petites baies noires lui succèdent.</p><p><strong>Noms savants et autres noms :</strong> S. Stágam ; Q. Sérema ; Handspice ; Soul-ease</p><h3>Habitat et recherche</h3><p>À la fourche des hautes branches des arbres des forêts pluviales tropicales, là où s'accumulent humidité et matière organique.</p><h3>Caractéristiques sensorielles</h3><p>Fleur blanche mouchetée de noir ; baies sombres à l'arôme discret et épicé.</p><h3>Propriétés et usages</h3><p>Les baies procurent en jeu une profonde sérénité, rendent <strong>1 à 10 points de vie</strong> et provoquent un sommeil réparateur de <strong>4 à 8 heures</strong>. Le personnage se réveille reposé quelle qu'ait été sa fatigue initiale. En association avec le Kingsfoot, elles guérissent le Grelnixar.</p><p><strong>Prix :</strong> 1 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Remède général</p>"
+      }
+    },
+    "en": {
+      "name": "Pepperglove (Handspice / Soul-ease)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A small epiphytic orchid with a single large five-lobed leaf. Its white flower, also five-lobed, is speckled with black; small black berries follow.</p><p><strong>Learned and other names:</strong> S. Stágam ; Q. Sérema ; Handspice ; Soul-ease</p><h3>Habitat and gathering</h3><p>In forks high in the trees of tropical rainforests, where moisture and organic debris collect.</p><h3>Sensory characteristics</h3><p>White flower speckled with black; dark berries with a faint spicy aroma.</p><h3>Properties and uses</h3><p>In game, the berries bring deep peace of mind, restore 1<strong>–10</strong> hits and induce restful sleep for 4<strong>–8</strong> hours. The character wakes refreshed regardless of prior fatigue. Combined with kingsfoot they cure grelnixar.</p><p><strong>Price:</strong> 1 gp/dose</p><p><strong>Finding difficulty:</strong> Medium</p><p><strong>Type:</strong> General Purpose</p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Soins"
+    ],
+    "en": [
+      "Healing"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "soins"
+  ]
+}

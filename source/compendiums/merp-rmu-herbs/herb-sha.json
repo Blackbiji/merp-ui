@@ -14,20 +14,52 @@
       "merp-ui": {
         "key": "herb-sha",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "c-H-7-NW",
-        "sourceCost": "10gp",
+        "contentVersion": 4,
+        "source": "Hands of the Healer, p. 134",
+        "sourceCode": "",
+        "sourceCost": "10 gp/dose",
         "sourceCategory": "Renforts & Altérations",
         "utilityGroups": [
           "Renforts & Altérations"
         ],
         "poisonType": null,
-        "climateCode": "c",
-        "localeCode": "H",
-        "regionCode": "NW",
+        "climateCode": "",
+        "localeCode": "F",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Sha"
+        "sourceName": "Sha",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "134",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "134",
+          "names": {
+            "fr": "S. Ningalen ; Q. Nellaica",
+            "en": "S. Ningalen; Q. Nellaica"
+          },
+          "type": {
+            "fr": "Amplification sensorielle",
+            "en": "Physical alteration/enhancement"
+          },
+          "originalReferences": "ToMe, Arnor",
+          "cost": {
+            "fr": "10 po/dose",
+            "en": "10 gp/dose"
+          },
+          "findDifficulty": "Extremely Hard"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : ToMe, Arnor",
+            "Référence botanique : Hands of the Healer, p. 134."
+          ],
+          "en": [
+            "Original references : ToMe, Arnor",
+            "Botanical reference: Hands of the Healer, p. 134."
+          ]
+        }
       }
     },
     "system": {
@@ -37,14 +69,14 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "H",
+      "biome": "F",
       "findDifficulty": "Extremely Hard",
       "form": "Flower",
       "prep": "ingest",
       "season": "",
       "cost": "10gp",
-      "notes": "<p>Le <strong>Sha</strong> est une fleur récoltée dans les landes, les broussailles et les bruyères des régions froides du nord-ouest d’Endor. Elle reste extrêmement difficile à trouver dans son habitat naturel.</p><p>Les fleurs sont <strong>séchées puis réduites en poudre</strong>, et la préparation est répertoriée comme destinée à être ingérée. Elle permet de <strong>voir jusqu’à environ 300 pieds dans une obscurité presque complète pendant 10 à 50 rounds</strong>. Plusieurs heures après la prise, une <strong>diarrhée pénible</strong> survient fréquemment. Des utilisations répétées peuvent entraîner une accoutumance.</p>",
-      "addictionFactor": 5,
+      "notes": "<h3>Description botanique</h3><p>Plante aquatique aux feuilles vertes aplaties flottant en surface, aux longues racines immergées et à la fleur rose printanière.</p><p><strong>Noms savants et autres noms :</strong> S. Ningalen ; Q. Nellaica</p><h3>Habitat et recherche</h3><p>Dans les tourbières d’altitude de l’Eriador, les petites étendues d’eau immobiles et les cuvettes de lande saturées d’eau.</p><h3>Caractéristiques sensorielles</h3><p>La fleur a un parfum doux et discret de végétation aquatique.</p><h3>Propriétés et usages</h3><p>La fleur séchée et réduite en poudre, consommée avec une boisson, permet de voir jusqu’à 300 pieds (environ 90 m), sauf dans l’obscurité totale, durant <strong>1 à 5 rounds</strong>.</p><p><strong>Précautions :</strong> Onze à vingt heures après la prise, une diarrhée sévère frappe pendant un à cinq jours ; la victime subit un malus d’au moins –25 jusqu’à son rétablissement.</p><p><strong>Prix :</strong> 10 po/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Amplification sensorielle</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -54,13 +86,13 @@
     "fr": {
       "name": "Sha",
       "system": {
-        "notes": "<p>Le <strong>Sha</strong> est une fleur récoltée dans les landes, les broussailles et les bruyères des régions froides du nord-ouest d’Endor. Elle reste extrêmement difficile à trouver dans son habitat naturel.</p><p>Les fleurs sont <strong>séchées puis réduites en poudre</strong>, et la préparation est répertoriée comme destinée à être ingérée. Elle permet de <strong>voir jusqu’à environ 300 pieds dans une obscurité presque complète pendant 10 à 50 rounds</strong>. Plusieurs heures après la prise, une <strong>diarrhée pénible</strong> survient fréquemment. Des utilisations répétées peuvent entraîner une accoutumance.</p>"
+        "notes": "<h3>Description botanique</h3><p>Plante aquatique aux feuilles vertes aplaties flottant en surface, aux longues racines immergées et à la fleur rose printanière.</p><p><strong>Noms savants et autres noms :</strong> S. Ningalen ; Q. Nellaica</p><h3>Habitat et recherche</h3><p>Dans les tourbières d’altitude de l’Eriador, les petites étendues d’eau immobiles et les cuvettes de lande saturées d’eau.</p><h3>Caractéristiques sensorielles</h3><p>La fleur a un parfum doux et discret de végétation aquatique.</p><h3>Propriétés et usages</h3><p>La fleur séchée et réduite en poudre, consommée avec une boisson, permet de voir jusqu’à 300 pieds (environ 90 m), sauf dans l’obscurité totale, durant <strong>1 à 5 rounds</strong>.</p><p><strong>Précautions :</strong> Onze à vingt heures après la prise, une diarrhée sévère frappe pendant un à cinq jours ; la victime subit un malus d’au moins –25 jusqu’à son rétablissement.</p><p><strong>Prix :</strong> 10 po/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Amplification sensorielle</p>"
       }
     },
     "en": {
       "name": "Sha",
       "system": {
-        "notes": "<p><strong>Sha</strong> is a flower gathered from the heaths, scrublands and moors of cold north-western Endor. It remains extremely difficult to find in its natural habitat.</p><p>The flowers are <strong>dried and ground into powder</strong>, with ingestion listed as the preparation’s method of use. The powder allows the user to <strong>see up to about 300 feet in almost complete darkness for 10–50 rounds</strong>. A <strong>painful bout of diarrhoea</strong> often follows several hours later. Repeated use can cause habituation.</p>"
+        "notes": "<h3>Botanical description</h3><p>An aquatic plant with flat floating green leaves, long submerged roots and a pink spring bloom.</p><p><strong>Learned and other names :</strong> S. Ningalen; Q. Nellaica</p><h3>Habitat and gathering</h3><p>Seek upland bogs in Eriador, small still pools and waterlogged heathland hollows.</p><h3>Sensory characteristics</h3><p>The flower has a faint, sweet scent of aquatic vegetation.</p><h3>Properties and uses</h3><p>The dried, powdered flower taken with a drink enables vision up to 300 feet (approximately 90 metres), except in total darkness, for 1<strong>–5</strong> rounds.</p><p><strong>Warnings :</strong> Eleven to twenty hours after use, severe diarrhoea lasts one to five days; the subject suffers a penalty of at least –25 until recovery.</p><p><strong>Price :</strong> 10 gp/dose</p><p><strong>Finding difficulty :</strong> Extremely Hard</p><p><strong>Type :</strong> Physical alteration/enhancement</p>"
       }
     }
   },

@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "soins",
   "document": {
-    "name": "Ronce-de-Sorcière (Witchbriar)",
+    "name": "Ronce-des-Sorcières",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,21 +14,42 @@
       "merp-ui": {
         "key": "herb-witchbriar",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "t-C-5-NE",
-        "sourceCost": "14gp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 145–146",
+        "sourceCode": "",
+        "sourceCost": "12 gp/dose",
         "sourceCategory": "Soins",
         "utilityGroups": [
-          "Soins",
-          "Récupération"
+          "Soins"
         ],
         "poisonType": null,
-        "climateCode": "t",
+        "climateCode": "",
         "localeCode": "C",
-        "regionCode": "NE",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Witchbriar"
+        "sourceName": "Witchbriar",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "145–146",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "145–146",
+          "names": {
+            "fr": "S. Aegnestad ; Q. Nestalaica ; Prick of Health",
+            "en": "S. Aegnestad ; Q. Nestalaica ; Prick of Health"
+          },
+          "type": {
+            "fr": "Soins des contusions",
+            "en": "Concussion Relief"
+          },
+          "originalReferences": "LOR",
+          "cost": {
+            "fr": "12 po/dose",
+            "en": "12 gp/dose"
+          },
+          "findDifficulty": "Hard"
+        }
       }
     },
     "system": {
@@ -43,9 +64,9 @@
       "form": "Thorn",
       "prep": "inject",
       "season": "",
-      "cost": "14gp",
-      "notes": "<p>La Ronce-de-Sorcière pousse dans les forêts de conifères des régions tempérées fraîches, notamment dans le nord-est d’Endor. Ce sont les aiguillons de cette ronce, plutôt que ses feuilles, qui présentent un intérêt médicinal.</p><p>Lorsqu’un aiguillon perce la peau, il libère un suc aux propriétés curatives, capable de restaurer 1 à 5 points de vie. Les aiguillons prélevés peuvent être conservés au sec pendant environ un an. Leur utilisation repose sur cette piqûre et non sur l’ingestion de la plante.</p>",
-      "addictionFactor": 2,
+      "cost": "12gp",
+      "notes": "<h3>Description botanique</h3><p>Liane ligneuse et épineuse qui s'enroule autour du tronc des arbres persistants et s'insinue dans l'écorce pour tirer sa nourriture. Une petite fleur grise apparaît avant la chute des feuilles vert sombre ; les tiges brunes portent d'aiguilles très acérées atteignant environ un centimètre. Les oiseaux venant nicher dans les épines disséminent ses graines collantes.</p><p><strong>Noms savants et autres noms :</strong> S. Aegnestad ; Q. Nestalaica ; Prick of Health</p><h3>Habitat et recherche</h3><p>Forêts de conifères, sur les troncs et dans les branches basses des arbres persistants.</p><h3>Caractéristiques sensorielles</h3><p>Épines très acérées, tige rugueuse.</p><h3>Propriétés et usages</h3><p>La piqûre d'une épine restitue instantanément <strong>1 à 5 points de vie</strong> en jeu. Les épines restent efficaces jusqu'à un an si elles sont maintenues au sec.</p><p><strong>Précautions :</strong> Les marchands peuvent surfacturer l'emballage étanche, parfois vendre des épines dépourvues de vertu. Le Meneur peut en faire un élément de négociation ou d'enquête.</p><p><strong>Prix :</strong> 12 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Soins des contusions</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -53,15 +74,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Ronce-de-Sorcière (Witchbriar)",
+      "name": "Ronce-des-Sorcières",
       "system": {
-        "notes": "<p>La Ronce-de-Sorcière pousse dans les forêts de conifères des régions tempérées fraîches, notamment dans le nord-est d’Endor. Ce sont les aiguillons de cette ronce, plutôt que ses feuilles, qui présentent un intérêt médicinal.</p><p>Lorsqu’un aiguillon perce la peau, il libère un suc aux propriétés curatives, capable de restaurer 1 à 5 points de vie. Les aiguillons prélevés peuvent être conservés au sec pendant environ un an. Leur utilisation repose sur cette piqûre et non sur l’ingestion de la plante.</p>"
+        "notes": "<h3>Description botanique</h3><p>Liane ligneuse et épineuse qui s'enroule autour du tronc des arbres persistants et s'insinue dans l'écorce pour tirer sa nourriture. Une petite fleur grise apparaît avant la chute des feuilles vert sombre ; les tiges brunes portent d'aiguilles très acérées atteignant environ un centimètre. Les oiseaux venant nicher dans les épines disséminent ses graines collantes.</p><p><strong>Noms savants et autres noms :</strong> S. Aegnestad ; Q. Nestalaica ; Prick of Health</p><h3>Habitat et recherche</h3><p>Forêts de conifères, sur les troncs et dans les branches basses des arbres persistants.</p><h3>Caractéristiques sensorielles</h3><p>Épines très acérées, tige rugueuse.</p><h3>Propriétés et usages</h3><p>La piqûre d'une épine restitue instantanément <strong>1 à 5 points de vie</strong> en jeu. Les épines restent efficaces jusqu'à un an si elles sont maintenues au sec.</p><p><strong>Précautions :</strong> Les marchands peuvent surfacturer l'emballage étanche, parfois vendre des épines dépourvues de vertu. Le Meneur peut en faire un élément de négociation ou d'enquête.</p><p><strong>Prix :</strong> 12 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Soins des contusions</p>"
       }
     },
     "en": {
-      "name": "Witchbriar",
+      "name": "Witchbriar (Prick of Health)",
       "system": {
-        "notes": "<p>This thorn is found chiefly in cool temperate climates, especially in coniferous forests, and is best known in north-eastern Endor. Even in suitable terrain, it remains hard to find.</p><p>When one of its thorns pierces the skin, Witchbriar releases a healing sap capable of restoring 1–5 concussion hits. Harvested thorns can be kept dry for approximately a year. The remedy works through this prick and the sap it delivers, <strong>not by swallowing the plant</strong>.</p>"
+        "notes": "<h3>Botanical description</h3><p>A prickly woody vine winding round evergreen trunks and burrowing into bark for nourishment. A small grey flower appears before the dark-green leaves fall; brown stems bear very sharp half-inch thorns. Birds nesting in the thorns spread its sticky seeds.</p><p><strong>Learned and other names:</strong> S. Aegnestad ; Q. Nestalaica ; Prick of Health</p><h3>Habitat and gathering</h3><p>Conifer woods, on trunks and lower branches of evergreens.</p><h3>Sensory characteristics</h3><p>Very sharp thorns and rough stem.</p><h3>Properties and uses</h3><p>A thorn prick instantly restores 1<strong>–5</strong> hits in game. Thorns retain potency for up to a year if kept dry.</p><p><strong>Warnings:</strong> Merchants may overcharge for waterproof wrapping, sometimes selling worthless thorns. The GM may use this in negotiation or investigation.</p><p><strong>Price:</strong> 12 gp/dose</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Concussion Relief</p>"
       }
     }
   },

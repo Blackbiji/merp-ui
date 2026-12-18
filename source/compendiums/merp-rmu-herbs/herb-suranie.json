@@ -14,21 +14,53 @@
       "merp-ui": {
         "key": "herb-suranie",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "t-F-3-U",
-        "sourceCost": "2gp",
+        "contentVersion": 4,
+        "source": "Hands of the Healer, p. 138–139",
+        "sourceCode": "",
+        "sourceCost": "2 gp/berry",
         "sourceCategory": "Soins",
         "utilityGroups": [
           "Soins",
           "Étourdissement"
         ],
         "poisonType": null,
-        "climateCode": "t",
+        "climateCode": "",
         "localeCode": "F",
-        "regionCode": "U",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Suranie"
+        "sourceName": "Suranie",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "138–139",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "138–139",
+          "names": {
+            "fr": "S. Gwaenir ; Q. « Larme du vent » ; Surinié",
+            "en": "S. Gwaenir; Q. “Wind-tear”; Surinié"
+          },
+          "type": {
+            "fr": "Altération physique",
+            "en": "Physical alteration/enhancement"
+          },
+          "originalReferences": "MERP, ToMe",
+          "cost": {
+            "fr": "2 po/baie",
+            "en": "2 gp/berry"
+          },
+          "findDifficulty": "Light"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : MERP, ToMe",
+            "Référence botanique : Hands of the Healer, p. 138–139."
+          ],
+          "en": [
+            "Original references : MERP, ToMe",
+            "Botanical reference: Hands of the Healer, p. 138–139."
+          ]
+        }
       }
     },
     "system": {
@@ -41,17 +73,12 @@
       "biome": "F",
       "findDifficulty": "Light",
       "form": "Berry",
-      "prep": "ingest",
+      "prep": "inhale",
       "season": "",
       "cost": "2gp",
-      "notes": "<p>Les herboristes recherchent cette ressource sur les berges des cours d’eau douce, principalement en climat tempéré frais. Sa présence est documentée dans plusieurs régions d’Endor.</p><p>Une baie de Suranie dissipe un round d&#x27;étourdissement lorsqu&#x27;elle est consommée. Son effet est ciblé : il ne restaure pas nécessairement des points de vie et n&#x27;efface pas les autres conséquences d&#x27;une blessure. Sa recherche est relativement accessible sur les berges d&#x27;eau douce où elle pousse.</p>",
-      "addictionFactor": 3,
-      "effects": [
-        {
-          "effect": "reduce-stun",
-          "value": 1
-        }
-      ],
+      "notes": "<h3>Description botanique</h3><p>Arbuste d’environ un mètre cinquante aux feuilles parfaitement rondes disposées par cinq. De petites baies rouges apparaissent en grappes après le solstice d’été.</p><p><strong>Noms savants et autres noms :</strong> S. Gwaenir ; Q. « Larme du vent » ; Surinié</p><h3>Habitat et recherche</h3><p>Sur les berges des ruisseaux tempérés, au bord des eaux courantes et dans les fourrés riverains.</p><h3>Caractéristiques sensorielles</h3><p>Les fruits libèrent lorsqu’ils sont écrasés une odeur âcre et pénétrante, assez violente pour réveiller un inconscient.</p><h3>Propriétés et usages</h3><p>Une baie écrasée sous le nez d’un personnage inconscient le réveille brusquement à la manière des sels. Les fruits se gardent plusieurs mois avant de sécher et de perdre leurs propriétés.</p><p><strong>Autres usages :</strong> Agiter un bouquet de rameaux permet d’éloigner les insectes volants.</p><p><strong>Précautions :</strong> Une baie éclatée dans une besace laisse une odeur puissante pendant un mois, perceptible jusqu’à cinquante pieds (environ quinze mètres) sous le vent.</p><p><strong>Prix :</strong> 2 po/baie</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Altération physique</p>",
+      "addictionFactor": 0,
+      "effects": [],
       "table": "",
       "level": 0
     }
@@ -60,13 +87,13 @@
     "fr": {
       "name": "Suranie",
       "system": {
-        "notes": "<p>Les herboristes recherchent cette ressource sur les berges des cours d’eau douce, principalement en climat tempéré frais. Sa présence est documentée dans plusieurs régions d’Endor.</p><p>Une baie de Suranie dissipe un round d&#x27;étourdissement lorsqu&#x27;elle est consommée. Son effet est ciblé : il ne restaure pas nécessairement des points de vie et n&#x27;efface pas les autres conséquences d&#x27;une blessure. Sa recherche est relativement accessible sur les berges d&#x27;eau douce où elle pousse.</p>"
+        "notes": "<h3>Description botanique</h3><p>Arbuste d’environ un mètre cinquante aux feuilles parfaitement rondes disposées par cinq. De petites baies rouges apparaissent en grappes après le solstice d’été.</p><p><strong>Noms savants et autres noms :</strong> S. Gwaenir ; Q. « Larme du vent » ; Surinié</p><h3>Habitat et recherche</h3><p>Sur les berges des ruisseaux tempérés, au bord des eaux courantes et dans les fourrés riverains.</p><h3>Caractéristiques sensorielles</h3><p>Les fruits libèrent lorsqu’ils sont écrasés une odeur âcre et pénétrante, assez violente pour réveiller un inconscient.</p><h3>Propriétés et usages</h3><p>Une baie écrasée sous le nez d’un personnage inconscient le réveille brusquement à la manière des sels. Les fruits se gardent plusieurs mois avant de sécher et de perdre leurs propriétés.</p><p><strong>Autres usages :</strong> Agiter un bouquet de rameaux permet d’éloigner les insectes volants.</p><p><strong>Précautions :</strong> Une baie éclatée dans une besace laisse une odeur puissante pendant un mois, perceptible jusqu’à cinquante pieds (environ quinze mètres) sous le vent.</p><p><strong>Prix :</strong> 2 po/baie</p><p><strong>Difficulté de recherche :</strong> Aisé</p><p><strong>Type :</strong> Altération physique</p>"
       }
     },
     "en": {
       "name": "Suranie",
       "system": {
-        "notes": "<p>This berry is found chiefly in cool temperate climates, especially in freshwater banks and shores, and is best known throughout Endor. Even in suitable terrain, it remains fairly easy to find.</p><p>One Suranie berry removes one round of stun when eaten. Its effect is specific: it need not restore concussion hits or remove the other consequences of an injury. The berry is relatively easy to find along suitable freshwater banks.</p>"
+        "notes": "<h3>Botanical description</h3><p>A shrub around one and a half metres tall with perfectly round leaves arranged in groups of five. Clusters of small red berries appear after the summer solstice.</p><p><strong>Learned and other names :</strong> S. Gwaenir; Q. “Wind-tear”; Surinié</p><h3>Habitat and gathering</h3><p>Seek temperate stream banks, beside flowing water and in riverside thickets.</p><h3>Sensory characteristics</h3><p>Crushed berries give off an acrid, penetrating smell powerful enough to wake an unconscious person.</p><h3>Properties and uses</h3><p>A berry crushed beneath an unconscious character’s nose startles them awake like smelling salts. Berries keep for months before drying out and losing their potency.</p><p><strong>Other uses :</strong> Waving a bundle of branches helps repel flying insects.</p><p><strong>Warnings :</strong> A crushed berry in a pouch leaves a powerful odour for a month, detectable up to fifty feet (about fifteen metres) downwind.</p><p><strong>Price :</strong> 2 gp/berry</p><p><strong>Finding difficulty :</strong> Light</p><p><strong>Type :</strong> Physical alteration/enhancement</p>"
       }
     }
   },

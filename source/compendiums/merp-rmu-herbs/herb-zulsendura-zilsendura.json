@@ -14,20 +14,42 @@
       "merp-ui": {
         "key": "herb-zulsendura-zilsendura",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "a-U-4-U",
-        "sourceCost": "70gp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 148",
+        "sourceCode": "",
+        "sourceCost": "70 gp/dose",
         "sourceCategory": "Renforts & Altérations",
         "utilityGroups": [
           "Renforts & Altérations"
         ],
         "poisonType": null,
-        "climateCode": "a",
+        "climateCode": "",
         "localeCode": "U",
-        "regionCode": "U",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Zulsendura (Zilsendura)"
+        "sourceName": "Zulsendura",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "148",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "148",
+          "names": {
+            "fr": "S. Horthor ; Q. Hortar ; Dry-rot ; Hurry-up ; Zilzendura ; Zilsendura",
+            "en": "S. Horthor ; Q. Hortar ; Dry-rot ; Hurry-up ; Zilzendura ; Zilsendura"
+          },
+          "type": {
+            "fr": "Altération physique",
+            "en": "Physical Alteration/Enhancement"
+          },
+          "originalReferences": "MERP, Gorgoroth",
+          "cost": {
+            "fr": "70 po/dose",
+            "en": "70 gp/dose"
+          },
+          "findDifficulty": "Medium"
+        }
       }
     },
     "system": {
@@ -43,8 +65,8 @@
       "prep": "ingest",
       "season": "",
       "cost": "70gp",
-      "notes": "<p>Le <strong>Zulsendura</strong>, également nommé <em>Zilsendura</em>, <em>Dry-rot</em> ou <em>Hurry-up</em>, est un champignon des milieux souterrains arides d’Endor. Sa découverte présente une difficulté moyenne dans les lieux où il pousse.</p><p>Le champignon <strong>se consomme directement</strong> et confère une <strong>accélération remarquable pendant trois rounds</strong>. La fiche ne chiffre pas davantage cette accélération ; il convient donc d’en conserver l’interprétation déjà appliquée par le Meneur. Les usages répétés présentent un risque notable de dépendance.</p>",
-      "addictionFactor": 22,
+      "notes": "<h3>Description botanique</h3><p>Champignon gris sombre de forme irrégulière, de la grosseur d'un orteil, qui se confond avec la roche. Il pousse souvent au plafond des cavernes.</p><p><strong>Noms savants et autres noms :</strong> S. Horthor ; Q. Hortar ; Dry-rot ; Hurry-up ; Zilzendura ; Zilsendura</p><h3>Habitat et recherche</h3><p>Cavernes volcaniques ou autres salles souterraines chaudes et sèches ; examiner les plafonds.</p><h3>Caractéristiques sensorielles</h3><p>Aspect minéral gris sombre, surface irrégulière.</p><h3>Propriétés et usages</h3><p>Confère Hâte pendant trois rounds. Un repos d'au moins cinq rounds est ensuite nécessaire.</p><p><strong>Précautions :</strong> Le supplément indique que chaque dose ultérieure augmente la durée de l'accélération par un multiple de trois minutes ; à l'issue de cet effet, le sujet sombre dans un sommeil impossible à interrompre, d'une durée en heures égale à trois fois le nombre de doses. L'interprétation de la progression exacte est laissée au Meneur.</p><p><strong>Prix :</strong> 70 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Altération physique</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -54,13 +76,13 @@
     "fr": {
       "name": "Zulsendura (Zilsendura)",
       "system": {
-        "notes": "<p>Le <strong>Zulsendura</strong>, également nommé <em>Zilsendura</em>, <em>Dry-rot</em> ou <em>Hurry-up</em>, est un champignon des milieux souterrains arides d’Endor. Sa découverte présente une difficulté moyenne dans les lieux où il pousse.</p><p>Le champignon <strong>se consomme directement</strong> et confère une <strong>accélération remarquable pendant trois rounds</strong>. La fiche ne chiffre pas davantage cette accélération ; il convient donc d’en conserver l’interprétation déjà appliquée par le Meneur. Les usages répétés présentent un risque notable de dépendance.</p>"
+        "notes": "<h3>Description botanique</h3><p>Champignon gris sombre de forme irrégulière, de la grosseur d'un orteil, qui se confond avec la roche. Il pousse souvent au plafond des cavernes.</p><p><strong>Noms savants et autres noms :</strong> S. Horthor ; Q. Hortar ; Dry-rot ; Hurry-up ; Zilzendura ; Zilsendura</p><h3>Habitat et recherche</h3><p>Cavernes volcaniques ou autres salles souterraines chaudes et sèches ; examiner les plafonds.</p><h3>Caractéristiques sensorielles</h3><p>Aspect minéral gris sombre, surface irrégulière.</p><h3>Propriétés et usages</h3><p>Confère Hâte pendant trois rounds. Un repos d'au moins cinq rounds est ensuite nécessaire.</p><p><strong>Précautions :</strong> Le supplément indique que chaque dose ultérieure augmente la durée de l'accélération par un multiple de trois minutes ; à l'issue de cet effet, le sujet sombre dans un sommeil impossible à interrompre, d'une durée en heures égale à trois fois le nombre de doses. L'interprétation de la progression exacte est laissée au Meneur.</p><p><strong>Prix :</strong> 70 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Altération physique</p>"
       }
     },
     "en": {
       "name": "Zulsendura (Zilsendura)",
       "system": {
-        "notes": "<p><strong>Zulsendura</strong>, also called <em>Zilsendura</em>, <em>Dry-rot</em> or <em>Hurry-up</em>, is a fungus of arid underground environments in Endor. It is moderately difficult to find where it grows.</p><p>The mushroom is <strong>eaten directly</strong> and produces <strong>remarkable acceleration for three rounds</strong>. The entry does not quantify this acceleration further, so its existing interpretation should be retained by the GM. Repeated use carries a significant risk of dependence.</p>"
+        "notes": "<h3>Botanical description</h3><p>An irregular dark-grey fungus the size of a toe, resembling the surrounding rock. It often grows on cave ceilings.</p><p><strong>Learned and other names:</strong> S. Horthor ; Q. Hortar ; Dry-rot ; Hurry-up ; Zilzendura ; Zilsendura</p><h3>Habitat and gathering</h3><p>Volcanic or other hot dry caves; inspect ceilings.</p><h3>Sensory characteristics</h3><p>Dark-grey mineral-like appearance and irregular surface.</p><h3>Properties and uses</h3><p>Grants Haste for three rounds. At least five rounds of rest are then required.</p><p><strong>Warnings:</strong> The supplement states that each subsequent dose increases the duration of acceleration in multiples of three minutes; upon expiry the subject falls into uninterruptible sleep lasting three hours per dose. The exact progression is left to the GM.</p><p><strong>Price:</strong> 70 gp/dose</p><p><strong>Finding difficulty:</strong> Medium</p><p><strong>Type:</strong> Physical Alteration/Enhancement</p>"
       }
     }
   },

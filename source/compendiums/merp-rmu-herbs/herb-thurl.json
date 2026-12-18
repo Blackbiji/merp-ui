@@ -14,21 +14,53 @@
       "merp-ui": {
         "key": "herb-thurl",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "t-D-1-U",
-        "sourceCost": "2sp",
+        "contentVersion": 4,
+        "source": "Hands of the Healer, p. 140",
+        "sourceCode": "",
+        "sourceCost": "1 sp/dose",
         "sourceCategory": "Soins",
         "utilityGroups": [
           "Soins",
           "Récupération"
         ],
         "poisonType": null,
-        "climateCode": "t",
+        "climateCode": "",
         "localeCode": "D",
-        "regionCode": "U",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Thurl"
+        "sourceName": "Thurl",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "140",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "140",
+          "names": {
+            "fr": "S. Hadron ; Q. Hatar ; Thorl, Tharl, Thell, Thile",
+            "en": "S. Hadron; Q. Hatar; Thorl, Tharl, Thell, Thile"
+          },
+          "type": {
+            "fr": "Altération physique",
+            "en": "Physical alteration/enhancement"
+          },
+          "originalReferences": "MERP",
+          "cost": {
+            "fr": "1 pa/dose",
+            "en": "1 sp/dose"
+          },
+          "findDifficulty": "Routine"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : MERP",
+            "Référence botanique : Hands of the Healer, p. 140."
+          ],
+          "en": [
+            "Original references : MERP",
+            "Botanical reference: Hands of the Healer, p. 140."
+          ]
+        }
       }
     },
     "system": {
@@ -41,11 +73,11 @@
       "biome": "D",
       "findDifficulty": "Routine",
       "form": "Clove",
-      "prep": "brew",
+      "prep": "ingest",
       "season": "",
-      "cost": "2sp",
-      "notes": "<p>Cette plante est signalée dans les forêts de feuillus et les boisements mixtes, dans les zones à climat tempéré frais. Les traditions de récolte la situent notamment dans plusieurs régions d’Endor.</p><p>Les parties utilisées du Thurl fournissent une décoction qui restaure 1 à 4 points de vie. Cette préparation se conserve une à deux semaines. La plante est facile à repérer dans les bois tempérés frais, ce qui en fait un remède courant plutôt qu&#x27;une ressource exceptionnelle.</p>",
-      "addictionFactor": 1,
+      "cost": "1sp",
+      "notes": "<h3>Description botanique</h3><p>Petite plante rappelant un oignon sauvage, aux feuilles étroites terminées de rouge et au bulbe souterrain divisé en gousses.</p><p><strong>Noms savants et autres noms :</strong> S. Hadron ; Q. Hatar ; Thorl, Tharl, Thell, Thile</p><h3>Habitat et recherche</h3><p>Aux lisières des bois, dans les clairières et sur les talus frais du nord-est de l’Eriador.</p><h3>Caractéristiques sensorielles</h3><p>Une odeur alliacée et soufrée, voisine de celle de l’ail, s’affirme lorsque le bulbe est entamé.</p><h3>Propriétés et usages</h3><p>Une gousse consommée à jeun rend <strong>1 à 4 points de vie</strong>.</p><p><strong>Autres usages :</strong> Les Hommes des Collines lui donnent des surnoms rappelant la mésaventure d’un chef auquel son guérisseur faisait boire du vin assaisonné de Thurl. Le chef, excédé par ses malaises, aurait demandé la mort du guérisseur.</p><p><strong>Précautions :</strong> Consommée autrement qu’à jeun, elle provoque de violents vomissements.</p><p><strong>Prix :</strong> 1 pa/dose</p><p><strong>Difficulté de recherche :</strong> Routine</p><p><strong>Type :</strong> Altération physique</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -55,13 +87,13 @@
     "fr": {
       "name": "Thurl",
       "system": {
-        "notes": "<p>Cette plante est signalée dans les forêts de feuillus et les boisements mixtes, dans les zones à climat tempéré frais. Les traditions de récolte la situent notamment dans plusieurs régions d’Endor.</p><p>Les parties utilisées du Thurl fournissent une décoction qui restaure 1 à 4 points de vie. Cette préparation se conserve une à deux semaines. La plante est facile à repérer dans les bois tempérés frais, ce qui en fait un remède courant plutôt qu&#x27;une ressource exceptionnelle.</p>"
+        "notes": "<h3>Description botanique</h3><p>Petite plante rappelant un oignon sauvage, aux feuilles étroites terminées de rouge et au bulbe souterrain divisé en gousses.</p><p><strong>Noms savants et autres noms :</strong> S. Hadron ; Q. Hatar ; Thorl, Tharl, Thell, Thile</p><h3>Habitat et recherche</h3><p>Aux lisières des bois, dans les clairières et sur les talus frais du nord-est de l’Eriador.</p><h3>Caractéristiques sensorielles</h3><p>Une odeur alliacée et soufrée, voisine de celle de l’ail, s’affirme lorsque le bulbe est entamé.</p><h3>Propriétés et usages</h3><p>Une gousse consommée à jeun rend <strong>1 à 4 points de vie</strong>.</p><p><strong>Autres usages :</strong> Les Hommes des Collines lui donnent des surnoms rappelant la mésaventure d’un chef auquel son guérisseur faisait boire du vin assaisonné de Thurl. Le chef, excédé par ses malaises, aurait demandé la mort du guérisseur.</p><p><strong>Précautions :</strong> Consommée autrement qu’à jeun, elle provoque de violents vomissements.</p><p><strong>Prix :</strong> 1 pa/dose</p><p><strong>Difficulté de recherche :</strong> Routine</p><p><strong>Type :</strong> Altération physique</p>"
       }
     },
     "en": {
       "name": "Thurl",
       "system": {
-        "notes": "<p>This clove is found chiefly in cool temperate climates, especially in deciduous or mixed forests, and is best known throughout Endor. Even in suitable terrain, it remains routine to find.</p><p>The usable parts of Thurl yield a decoction that restores 1–4 concussion hits. The prepared remedy keeps for one to two weeks. The plant is easy to find in cool temperate woodland, making it an everyday aid rather than an exceptional resource.</p>"
+        "notes": "<h3>Botanical description</h3><p>A small plant resembling a wild onion, with narrow red-tipped leaves and an underground bulb divided into cloves.</p><p><strong>Learned and other names :</strong> S. Hadron; Q. Hatar; Thorl, Tharl, Thell, Thile</p><h3>Habitat and gathering</h3><p>Seek woodland margins, clearings and cool banks in north-eastern Eriador.</p><h3>Sensory characteristics</h3><p>A pungent, sulphurous garlic-like scent becomes stronger when the bulb is cut.</p><h3>Properties and uses</h3><p>A clove eaten on an empty stomach restores 1<strong>–4</strong> hits.</p><p><strong>Other uses :</strong> The Hillmen give it humorous names recalling a chief whose healer insisted on treating him with wine seasoned with Thurl; the disgruntled chief reportedly called for the healer’s death.</p><p><strong>Warnings :</strong> Unless taken on an empty stomach, it causes violent vomiting.</p><p><strong>Price :</strong> 1 sp/dose</p><p><strong>Finding difficulty :</strong> Routine</p><p><strong>Type :</strong> Physical alteration/enhancement</p>"
       }
     }
   },

@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "nourriture",
   "document": {
-    "name": "Chap-beechnuts",
+    "name": "Faînes de Chap (Chap-beechnuts)",
     "type": "herb",
     "img": "icons/consumables/nuts/chestnut-roasted-brown-white.webp",
     "effects": [],
@@ -14,20 +14,52 @@
       "merp-ui": {
         "key": "herb-chap-beechnuts",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "m-D-4-NW",
-        "sourceCost": "1bp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 94",
+        "sourceCode": "",
+        "sourceCost": "4 sp/nut",
         "sourceCategory": "Nourriture",
         "utilityGroups": [
           "Nourriture"
         ],
         "poisonType": null,
-        "climateCode": "m",
+        "climateCode": "",
         "localeCode": "D",
-        "regionCode": "NW",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Chap-beechnuts"
+        "sourceName": "Chap-beechnuts",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "94",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "94",
+          "names": {
+            "fr": "S. Hlosneldor ; Q. Lussaferen",
+            "en": "S. Hlosneldor ; Q. Lussaferen"
+          },
+          "type": {
+            "fr": "Divers",
+            "en": "Miscellaneous"
+          },
+          "originalReferences": "Mirkwood",
+          "cost": {
+            "fr": "4 pa/noix",
+            "en": "4 sp/nut"
+          },
+          "findDifficulty": "Medium"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Mirkwood",
+            "Référence botanique : Hands of the Healer, p. 94."
+          ],
+          "en": [
+            "Original references: Mirkwood",
+            "Botanical reference: Hands of the Healer, p. 94."
+          ]
+        }
       }
     },
     "system": {
@@ -42,8 +74,8 @@
       "form": "Nut",
       "prep": "ingest",
       "season": "",
-      "cost": "1bp",
-      "notes": "<p>Les <strong>Chap-beechnuts</strong> sont des faînes récoltées dans les <strong>forêts de feuillus ou mixtes des régions tempérées douces</strong>, principalement dans le <strong>nord-ouest d’Endor</strong>. Leur découverte présente une <strong>difficulté moyenne</strong>, même dans les bois qui les abritent.</p><p>Ces faînes <strong>se consomment directement</strong>. Leur intérêt tient à leur valeur nourrissante : <strong>cinq faînes fournissent à une personne l’équivalent d’une journée de nourriture</strong>. Cette propriété en fait une ressource utile pour préparer des réserves ou prolonger des provisions au cours d’un voyage.</p>",
+      "cost": "4sp",
+      "notes": "<h3>Description botanique</h3><p>Arbre dont l'écorce prend une pâleur surnaturelle à la nouvelle lune. Les feuilles papyracées, extrêmement serrées, se mettent à siffler les unes après les autres au moindre souffle. Les bogues épineuses tombent au milieu de l'été.</p><p><strong>Noms savants et autres noms :</strong> S. Hlosneldor ; Q. Lussaferen</p><h3>Habitat et recherche</h3><p>Dans les bois de feuillus, sous les arbres adultes au milieu de l'été.</p><h3>Caractéristiques sensorielles</h3><p>La faîne dégage une agréable douceur lorsqu'elle est débarrassée de son enveloppe ; le feuillage produit un sifflement continu.</p><h3>Propriétés et usages</h3><p>Aucun usage médicinal.</p><p><strong>Autres usages :</strong> Les faînes sont appréciées pour leur chair douce.</p><p><strong>Précautions :</strong> Les épines des bogues inoculent un poison de niveau 1 qui immobilise la victime pendant une heure.</p><p><strong>Prix :</strong> 4 pa/noix</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Divers</p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -54,13 +86,13 @@
     "fr": {
       "name": "Faînes de Chap (Chap-beechnuts)",
       "system": {
-        "notes": "<p>Les <strong>Chap-beechnuts</strong> sont des faînes récoltées dans les <strong>forêts de feuillus ou mixtes des régions tempérées douces</strong>, principalement dans le <strong>nord-ouest d’Endor</strong>. Leur découverte présente une <strong>difficulté moyenne</strong>, même dans les bois qui les abritent.</p><p>Ces faînes <strong>se consomment directement</strong>. Leur intérêt tient à leur valeur nourrissante : <strong>cinq faînes fournissent à une personne l’équivalent d’une journée de nourriture</strong>. Cette propriété en fait une ressource utile pour préparer des réserves ou prolonger des provisions au cours d’un voyage.</p>"
+        "notes": "<h3>Description botanique</h3><p>Arbre dont l'écorce prend une pâleur surnaturelle à la nouvelle lune. Les feuilles papyracées, extrêmement serrées, se mettent à siffler les unes après les autres au moindre souffle. Les bogues épineuses tombent au milieu de l'été.</p><p><strong>Noms savants et autres noms :</strong> S. Hlosneldor ; Q. Lussaferen</p><h3>Habitat et recherche</h3><p>Dans les bois de feuillus, sous les arbres adultes au milieu de l'été.</p><h3>Caractéristiques sensorielles</h3><p>La faîne dégage une agréable douceur lorsqu'elle est débarrassée de son enveloppe ; le feuillage produit un sifflement continu.</p><h3>Propriétés et usages</h3><p>Aucun usage médicinal.</p><p><strong>Autres usages :</strong> Les faînes sont appréciées pour leur chair douce.</p><p><strong>Précautions :</strong> Les épines des bogues inoculent un poison de niveau 1 qui immobilise la victime pendant une heure.</p><p><strong>Prix :</strong> 4 pa/noix</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Divers</p>"
       }
     },
     "en": {
       "name": "Chap-beechnuts",
       "system": {
-        "notes": "<p><strong>Chap-beechnuts</strong> are beechnuts gathered from the <strong>deciduous or mixed forests of mild temperate regions</strong>, chiefly in <strong>north-western Endor</strong>. They are <strong>moderately difficult to find</strong>, even within suitable woodland.</p><p>These beechnuts can be <strong>eaten directly</strong>. Their value lies in their nourishment: <strong>five beechnuts provide one person with the equivalent of a full day’s food</strong>. They can therefore serve as a useful source of provisions for travellers or people seeking to extend their food supplies.</p>"
+        "notes": "<h3>Botanical description</h3><p>A tree whose bark gleams unnaturally white at the new moon. Densely packed papery leaves hiss in succession at the slightest breeze. Spiny seed pods fall in midsummer.</p><p><strong>Learned and other names:</strong> S. Hlosneldor ; Q. Lussaferen</p><h3>Habitat and gathering</h3><p>Deciduous woodlands, beneath mature trees in midsummer.</p><h3>Sensory characteristics</h3><p>The shelled nut has a pleasant sweetness; the foliage produces a continuous hiss.</p><h3>Properties and uses</h3><p>No medicinal use.</p><p><strong>Other uses:</strong> The nuts are prized for their sweet flesh.</p><p><strong>Warnings:</strong> The seed-pod spines carry a level 1 poison that immobilises the victim for one hour.</p><p><strong>Price:</strong> 4 sp/nut</p><p><strong>Finding difficulty:</strong> Medium</p><p><strong>Type:</strong> Miscellaneous</p>"
       }
     }
   },

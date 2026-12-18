@@ -1,0 +1,113 @@
+{
+  "key": "herb-dinfuin",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "poison-nerveux",
+  "document": {
+    "name": "Dinfuin (Silence-de-Nuit)",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-dinfuin",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 2,
+        "utilityGroups": [
+          "Nerveux"
+        ],
+        "sourceVariants": [],
+        "source": "Hands of the Healer, p. 99",
+        "sourceCode": "",
+        "sourceCost": "2 gp/dose of oil; 250+ gp/mattress",
+        "sourceCategory": "Nerveux",
+        "poisonType": "Nerveux",
+        "climateCode": "",
+        "localeCode": "D",
+        "regionCode": "",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "99",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "99",
+          "names": {
+            "fr": "S. « Silence de nuit » / « Night-silence » ; Q. Fuineliné",
+            "en": "S. « Silence de nuit » / « Night-silence » ; Q. Fuineliné"
+          },
+          "type": {
+            "fr": "Poison",
+            "en": "Poison"
+          },
+          "originalReferences": "ToMe, Mirkwood",
+          "cost": {
+            "fr": "2 po/dose d'huile ; 250 po ou plus/matelas",
+            "en": "2 gp/dose of oil; 250+ gp/mattress"
+          },
+          "findDifficulty": "Very Hard"
+        },
+        "sourceName": "Dinfuin",
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : ToMe, Mirkwood",
+            "Référence botanique : Hands of the Healer, p. 99."
+          ],
+          "en": [
+            "Original references: ToMe, Mirkwood",
+            "Botanical reference: Hands of the Healer, p. 99."
+          ]
+        }
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "season": "",
+      "effects": [],
+      "table": "",
+      "level": 0,
+      "cost": "2gp",
+      "findDifficulty": "Very Hard",
+      "form": "Moss",
+      "prep": "apply",
+      "biome": "D",
+      "addictionFactor": 0,
+      "notes": "<h3>Description botanique</h3><p>Mousse vert sombre formant de larges tapis de la taille d'un adulte, extrêmement doux et souples.</p><p><strong>Noms savants et autres noms :</strong> S. « Silence de nuit » / « Night-silence » ; Q. Fuineliné</p><h3>Habitat et recherche</h3><p>Sur les rochers et les pentes boisées de la Forêt Noire.</p><h3>Caractéristiques sensorielles</h3><p>Sa douceur évoque un édredon de plumes ; elle libère une huile volatile sous la pression.</p><h3>Propriétés et usages</h3><p>Aucun usage médicinal. Dans le jeu, l'huile exsudée par compression provoque une amnésie de <strong>1 à 100 jours</strong>, selon la capacité intellectuelle de la victime, avec <strong>5 %</strong> de risque de permanence.</p><p><strong>Autres usages :</strong> Les plaques rendues inoffensives par les artisans garnissent des matelas luxueux qui conservent leur moelleux plusieurs années.</p><p><strong>Précautions :</strong> La récolte est dangereuse ; les récoltants portent des gants.</p><p><strong>Prix :</strong> 2 po/dose d'huile ; 250 po ou plus/matelas</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Poison</p>"
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Dinfuin (Silence-de-Nuit)",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Mousse vert sombre formant de larges tapis de la taille d'un adulte, extrêmement doux et souples.</p><p><strong>Noms savants et autres noms :</strong> S. « Silence de nuit » / « Night-silence » ; Q. Fuineliné</p><h3>Habitat et recherche</h3><p>Sur les rochers et les pentes boisées de la Forêt Noire.</p><h3>Caractéristiques sensorielles</h3><p>Sa douceur évoque un édredon de plumes ; elle libère une huile volatile sous la pression.</p><h3>Propriétés et usages</h3><p>Aucun usage médicinal. Dans le jeu, l'huile exsudée par compression provoque une amnésie de <strong>1 à 100 jours</strong>, selon la capacité intellectuelle de la victime, avec <strong>5 %</strong> de risque de permanence.</p><p><strong>Autres usages :</strong> Les plaques rendues inoffensives par les artisans garnissent des matelas luxueux qui conservent leur moelleux plusieurs années.</p><p><strong>Précautions :</strong> La récolte est dangereuse ; les récoltants portent des gants.</p><p><strong>Prix :</strong> 2 po/dose d'huile ; 250 po ou plus/matelas</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Poison</p>"
+      }
+    },
+    "en": {
+      "name": "Dinfuin (Night-silence)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>Dark green moss growing in large man-sized mats, exceptionally soft and yielding.</p><p><strong>Learned and other names:</strong> S. « Silence de nuit » / « Night-silence » ; Q. Fuineliné</p><h3>Habitat and gathering</h3><p>Rocks and wooded slopes of Mirkwood.</p><h3>Sensory characteristics</h3><p>Its softness resembles a feather bed; pressure releases volatile oil.</p><h3>Properties and uses</h3><p>No medicinal use. In game, oil exuded under pressure causes amnesia lasting 1<strong>–100</strong> days according to the victim’s intellect, with a <strong>5%</strong> chance of permanence.</p><p><strong>Other uses:</strong> Mats treated by craftspeople to render them harmless fill luxurious mattresses that remain soft for years.</p><p><strong>Warnings:</strong> Gathering is hazardous; gatherers wear gloves.</p><p><strong>Price:</strong> 2 gp/dose of oil; 250+ gp/mattress</p><p><strong>Finding difficulty:</strong> Very Hard</p><p><strong>Type:</strong> Poison</p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Poisons",
+      "Nerveux"
+    ],
+    "en": [
+      "Poisons",
+      "Nerve"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "poisons",
+    "poison-nerveux"
+  ]
+}

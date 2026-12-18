@@ -14,21 +14,52 @@
       "merp-ui": {
         "key": "herb-nehtelasse-keihaanlehti",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "t-S-4-NW",
-        "sourceCost": "4sp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 125",
+        "sourceCode": "",
+        "sourceCost": "4 sp/dose",
         "sourceCategory": "Soins",
         "utilityGroups": [
-          "Soins",
-          "Récupération"
+          "Soins"
         ],
         "poisonType": null,
-        "climateCode": "t",
-        "localeCode": "S",
-        "regionCode": "NW",
+        "climateCode": "",
+        "localeCode": "G",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Nehtelassë (Keihäänlehti)"
+        "sourceName": "Nehtelassë",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "125",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "125",
+          "names": {
+            "fr": "S. Neithlas ; Q. Spearleaf ; Keihäänlehti",
+            "en": "S. Neithlas ; Q. Spearleaf ; Keihäänlehti"
+          },
+          "type": {
+            "fr": "Soins des contusions",
+            "en": "Concussion Relief"
+          },
+          "originalReferences": "Arnor, Northern Waste",
+          "cost": {
+            "fr": "4 pa/dose",
+            "en": "4 sp/dose"
+          },
+          "findDifficulty": "Medium"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Arnor, Northern Waste",
+            "Référence botanique : Hands of the Healer, p. 125."
+          ],
+          "en": [
+            "Original references: Arnor, Northern Waste",
+            "Botanical reference: Hands of the Healer, p. 125."
+          ]
+        }
       }
     },
     "system": {
@@ -38,14 +69,14 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "S",
+      "biome": "G",
       "findDifficulty": "Medium",
       "form": "Leaf",
       "prep": "apply",
       "season": "",
       "cost": "4sp",
-      "notes": "<p>La récolte est attestée dans les prairies à végétation basse, en climat tempéré frais. Cette ressource est connue dans le nord-ouest d’Endor.</p><p>La feuille de Nehtelassë est frottée directement sur une blessure pour restaurer 1 à 6 points de vie. L&#x27;application demande d&#x27;avoir accès à la zone lésée, mais aucune décoction ni délai complexe n&#x27;est indiqué dans notre source. La plante se recherche dans les prairies fraîches du Nord-Ouest.</p>",
-      "addictionFactor": 1,
+      "notes": "<h3>Description botanique</h3><p>Arbuste pouvant atteindre quatre-vingt-dix centimètres, à l'écorce argentée et aux épines rougeâtres. Les feuilles vert argenté, longues comme un doigt, évoquent des pointes de lance.</p><p><strong>Noms savants et autres noms :</strong> S. Neithlas ; Q. Spearleaf ; Keihäänlehti</p><h3>Habitat et recherche</h3><p>Prairies tempérées et jardins, en terrain ouvert.</p><h3>Caractéristiques sensorielles</h3><p>Feuillage argenté et écorce claire ; épines rougeâtres.</p><h3>Propriétés et usages</h3><p>Employées sur la peau dans le jeu, ses feuilles soulagent les ecchymoses et les bosses, restaurant <strong>1 à 6 points de vie</strong>.</p><p><strong>Prix :</strong> 4 pa/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Soins des contusions</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -55,13 +86,13 @@
     "fr": {
       "name": "Nehtelassë (Keihäänlehti)",
       "system": {
-        "notes": "<p>La récolte est attestée dans les prairies à végétation basse, en climat tempéré frais. Cette ressource est connue dans le nord-ouest d’Endor.</p><p>La feuille de Nehtelassë est frottée directement sur une blessure pour restaurer 1 à 6 points de vie. L&#x27;application demande d&#x27;avoir accès à la zone lésée, mais aucune décoction ni délai complexe n&#x27;est indiqué dans notre source. La plante se recherche dans les prairies fraîches du Nord-Ouest.</p>"
+        "notes": "<h3>Description botanique</h3><p>Arbuste pouvant atteindre quatre-vingt-dix centimètres, à l'écorce argentée et aux épines rougeâtres. Les feuilles vert argenté, longues comme un doigt, évoquent des pointes de lance.</p><p><strong>Noms savants et autres noms :</strong> S. Neithlas ; Q. Spearleaf ; Keihäänlehti</p><h3>Habitat et recherche</h3><p>Prairies tempérées et jardins, en terrain ouvert.</p><h3>Caractéristiques sensorielles</h3><p>Feuillage argenté et écorce claire ; épines rougeâtres.</p><h3>Propriétés et usages</h3><p>Employées sur la peau dans le jeu, ses feuilles soulagent les ecchymoses et les bosses, restaurant <strong>1 à 6 points de vie</strong>.</p><p><strong>Prix :</strong> 4 pa/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Soins des contusions</p>"
       }
     },
     "en": {
       "name": "Nehtelassë (Keihäänlehti)",
       "system": {
-        "notes": "<p>This leaf is found chiefly in cool temperate climates, especially in short-grass plains, and is best known in north-western Endor. Even in suitable terrain, it remains of medium difficulty to find.</p><p>A Nehtelassë leaf is rubbed directly onto a wound to restore 1–6 concussion hits. The injured area must be accessible, but the source specifies no decoction or complicated preparation. The plant may be sought in the cool grasslands of the North-west.</p>"
+        "notes": "<h3>Botanical description</h3><p>A shrub growing up to three feet high, with silvery bark and reddish thorns. Its finger-length silver-green leaves resemble spearheads.</p><p><strong>Learned and other names:</strong> S. Neithlas ; Q. Spearleaf ; Keihäänlehti</p><h3>Habitat and gathering</h3><p>Temperate meadows and gardens in open ground.</p><h3>Sensory characteristics</h3><p>Silvery foliage and pale bark; reddish thorns.</p><h3>Properties and uses</h3><p>Applied to the skin in game, the leaves ease bruises and bumps, restoring 1<strong>–6</strong> hits.</p><p><strong>Price:</strong> 4 sp/dose</p><p><strong>Finding difficulty:</strong> Medium</p><p><strong>Type:</strong> Concussion Relief</p>"
       }
     }
   },

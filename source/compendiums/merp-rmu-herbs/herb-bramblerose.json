@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "soins",
   "document": {
-    "name": "Bramblerose",
+    "name": "Rose des ronces (Bramblerose)",
     "type": "herb",
     "img": "icons/consumables/fruit/berry-leaf-pink.webp",
     "effects": [],
@@ -14,10 +14,10 @@
       "merp-ui": {
         "key": "herb-bramblerose",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "m-F-4-SE",
-        "sourceCost": "4gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 91",
+        "sourceCode": "",
+        "sourceCost": "4 gp/serving",
         "sourceCategory": "Soins",
         "utilityGroups": [
           "Soins",
@@ -25,9 +25,9 @@
           "Nourriture"
         ],
         "poisonType": null,
-        "climateCode": "m",
+        "climateCode": "",
         "localeCode": "F",
-        "regionCode": "SE",
+        "regionCode": "",
         "sourceVariants": [
           {
             "group": "Nourriture",
@@ -39,7 +39,39 @@
             "effect": "Deux fruits suffisent à soutenir un homme pendant une journée. Les graines, en revanche, provoquent de fortes douleurs intestinales."
           }
         ],
-        "sourceName": "Bramblerose"
+        "sourceName": "Bramblerose",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "91",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "91",
+          "names": {
+            "fr": "S. Aegmeril ; Q. Aicamerillé",
+            "en": "S. Aegmeril ; Q. Aicamerillé"
+          },
+          "type": {
+            "fr": "Récupération des points de vie",
+            "en": "Concussion Relief"
+          },
+          "originalReferences": "Hands of the Healer (inédit / previously unreported)",
+          "cost": {
+            "fr": "4 po/portion",
+            "en": "4 gp/serving"
+          },
+          "findDifficulty": "Medium"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Hands of the Healer (inédit)",
+            "Référence botanique : Hands of the Healer, p. 91."
+          ],
+          "en": [
+            "Original references: Hands of the Healer (previously unreported)",
+            "Botanical reference: Hands of the Healer, p. 91."
+          ]
+        }
       }
     },
     "system": {
@@ -55,8 +87,8 @@
       "prep": "ingest",
       "season": "",
       "cost": "4gp",
-      "notes": "<p>Cette plante est signalée sur les berges des cours d’eau douce, dans les zones à climat tempéré doux. Les traditions de récolte la situent notamment dans le sud-est d’Endor.</p><p>La chair du fruit de Bramblerose rend 4 à 10 points de vie. Deux fruits constituent également une ration suffisante pour nourrir un Homme pendant une journée. Les graines, en revanche, provoquent de violentes douleurs intestinales : la consommation du fruit exige d&#x27;en séparer soigneusement les parties comestibles et les graines.</p>",
-      "addictionFactor": 1,
+      "notes": "<h3>Description botanique</h3><p>Grand buisson épineux de plus de deux mètres, portant d'immenses fleurs roses pendant plusieurs semaines au début du printemps. Il donne de gros fruits pourpre sombre à chair orangée, contenant de nombreuses graines noires.</p><p><strong>Noms savants et autres noms :</strong> S. Aegmeril ; Q. Aicamerillé</p><h3>Habitat et recherche</h3><p>Sur les berges des cours d'eau des régions tempérées, au sein des fourrés humides.</p><h3>Caractéristiques sensorielles</h3><p>La chair orangée du fruit est très douce.</p><h3>Propriétés et usages</h3><p>Une portion de fruit restaure <strong>4 à 10 points de vie</strong>. Les portions supplémentaires ne procurent pas de guérison additionnelle ; deux portions suffisent à nourrir une personne pour une journée.</p><p><strong>Précautions :</strong> Une graine avalée provoque dix minutes de douleur incapacitante, cumulatives par graine.</p><p><strong>Prix :</strong> 4 po/portion</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Récupération des points de vie</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -66,13 +98,13 @@
     "fr": {
       "name": "Rose des ronces (Bramblerose)",
       "system": {
-        "notes": "<p>Cette plante est signalée sur les berges des cours d’eau douce, dans les zones à climat tempéré doux. Les traditions de récolte la situent notamment dans le sud-est d’Endor.</p><p>La chair du fruit de Bramblerose rend 4 à 10 points de vie. Deux fruits constituent également une ration suffisante pour nourrir un Homme pendant une journée. Les graines, en revanche, provoquent de violentes douleurs intestinales : la consommation du fruit exige d&#x27;en séparer soigneusement les parties comestibles et les graines.</p>"
+        "notes": "<h3>Description botanique</h3><p>Grand buisson épineux de plus de deux mètres, portant d'immenses fleurs roses pendant plusieurs semaines au début du printemps. Il donne de gros fruits pourpre sombre à chair orangée, contenant de nombreuses graines noires.</p><p><strong>Noms savants et autres noms :</strong> S. Aegmeril ; Q. Aicamerillé</p><h3>Habitat et recherche</h3><p>Sur les berges des cours d'eau des régions tempérées, au sein des fourrés humides.</p><h3>Caractéristiques sensorielles</h3><p>La chair orangée du fruit est très douce.</p><h3>Propriétés et usages</h3><p>Une portion de fruit restaure <strong>4 à 10 points de vie</strong>. Les portions supplémentaires ne procurent pas de guérison additionnelle ; deux portions suffisent à nourrir une personne pour une journée.</p><p><strong>Précautions :</strong> Une graine avalée provoque dix minutes de douleur incapacitante, cumulatives par graine.</p><p><strong>Prix :</strong> 4 po/portion</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Récupération des points de vie</p>"
       }
     },
     "en": {
       "name": "Bramblerose",
       "system": {
-        "notes": "<p>This fruit is found chiefly in mild temperate climates, especially in freshwater banks and shores, and is best known in south-eastern Endor. Even in suitable terrain, it remains of medium difficulty to find.</p><p>The flesh of a Bramblerose fruit restores 4–10 concussion hits. Two fruits also provide enough nourishment to feed a Man for one day. The seeds, however, cause violent intestinal pain, so the edible flesh must be carefully separated from them before consumption.</p>"
+        "notes": "<h3>Botanical description</h3><p>A thorny shrub exceeding seven feet, bearing huge pink flowers over several weeks in early spring. Its large dark purple fruits have orange flesh and numerous black seeds.</p><p><strong>Learned and other names:</strong> S. Aegmeril ; Q. Aicamerillé</p><h3>Habitat and gathering</h3><p>Temperate river banks amid moist thickets.</p><h3>Sensory characteristics</h3><p>The orange flesh is very sweet.</p><h3>Properties and uses</h3><p>A serving restores 4<strong>–10</strong> hits. Further servings provide no additional healing; two servings nourish a person for a day.</p><p><strong>Warnings:</strong> Swallowed seeds cause ten minutes of incapacitating pain per seed, cumulatively.</p><p><strong>Price:</strong> 4 gp/serving</p><p><strong>Finding difficulty:</strong> Medium</p><p><strong>Type:</strong> Concussion Relief</p>"
       }
     }
   },

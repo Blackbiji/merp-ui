@@ -14,21 +14,53 @@
       "merp-ui": {
         "key": "herb-olvatari-kelventari",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "t-T-5-U",
-        "sourceCost": "5gp",
+        "contentVersion": 4,
+        "source": "Hands of the Healer, p. 127",
+        "sourceCode": "",
+        "sourceCost": "5 gp/dose",
         "sourceCategory": "Soins",
         "utilityGroups": [
           "Soins",
           "Brûlures & exposition"
         ],
         "poisonType": null,
-        "climateCode": "t",
+        "climateCode": "",
         "localeCode": "T",
-        "regionCode": "U",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Olvatári (Kelventari)"
+        "sourceName": "Olvatári (Kelventari)",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "127",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "127",
+          "names": {
+            "fr": "S. Galathrian ; Q. « Reine des choses qui croissent » ; Kelventari",
+            "en": "S. Galathrian; Q. “Queen of Growing Things”; Kelventari"
+          },
+          "type": {
+            "fr": "Soins des brûlures",
+            "en": "Burn/exposure relief"
+          },
+          "originalReferences": "Arnor",
+          "cost": {
+            "fr": "5 po/dose",
+            "en": "5 gp/dose"
+          },
+          "findDifficulty": "Hard"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Arnor",
+            "Référence botanique : Hands of the Healer, p. 127."
+          ],
+          "en": [
+            "Original references : Arnor",
+            "Botanical reference: Hands of the Healer, p. 127."
+          ]
+        }
       }
     },
     "system": {
@@ -44,7 +76,7 @@
       "prep": "apply",
       "season": "",
       "cost": "5gp",
-      "notes": "<p>Les herboristes recherchent cette ressource dans les prairies de hautes herbes, principalement en climat tempéré frais. Sa présence est documentée dans plusieurs régions d’Endor.</p><p>Le jus d&#x27;Olvatári est étendu sur une brûlure afin d&#x27;en favoriser la guérison. Il rend 1 à 10 points de vie perdus à cause de la chaleur et réduit fortement la formation de cicatrices. Bien conservé, ce liquide garde ses propriétés pendant deux ans, durée remarquable pour un remède végétal prêt à l&#x27;emploi.</p>",
+      "notes": "<h3>Description botanique</h3><p>Arbuste bas aux feuilles rondes et luisantes et aux épines longues d’environ deux à trois centimètres. De brèves fleurs blanc argenté précèdent les baies estivales.</p><p><strong>Noms savants et autres noms :</strong> S. Galathrian ; Q. « Reine des choses qui croissent » ; Kelventari</p><h3>Habitat et recherche</h3><p>Dans les broussailles tempérées, les prairies de hautes herbes et les marges des pâtures ensoleillées.</p><h3>Caractéristiques sensorielles</h3><p>La fleur a un parfum léger ; le jus des fruits présente une note fruitée et acidulée.</p><h3>Propriétés et usages</h3><p>Le jus du fruit guérit les brûlures quelle que soit leur gravité, restaure <strong>1 à 10 points de vie</strong> et élimine les tissus cicatriciels. Il conserve ses vertus jusqu’à deux ans.</p><p><strong>Prix :</strong> 5 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Soins des brûlures</p>",
       "addictionFactor": 0,
       "effects": [
         {
@@ -60,13 +92,13 @@
     "fr": {
       "name": "Olvatári (Kelventari)",
       "system": {
-        "notes": "<p>Les herboristes recherchent cette ressource dans les prairies de hautes herbes, principalement en climat tempéré frais. Sa présence est documentée dans plusieurs régions d’Endor.</p><p>Le jus d&#x27;Olvatári est étendu sur une brûlure afin d&#x27;en favoriser la guérison. Il rend 1 à 10 points de vie perdus à cause de la chaleur et réduit fortement la formation de cicatrices. Bien conservé, ce liquide garde ses propriétés pendant deux ans, durée remarquable pour un remède végétal prêt à l&#x27;emploi.</p>"
+        "notes": "<h3>Description botanique</h3><p>Arbuste bas aux feuilles rondes et luisantes et aux épines longues d’environ deux à trois centimètres. De brèves fleurs blanc argenté précèdent les baies estivales.</p><p><strong>Noms savants et autres noms :</strong> S. Galathrian ; Q. « Reine des choses qui croissent » ; Kelventari</p><h3>Habitat et recherche</h3><p>Dans les broussailles tempérées, les prairies de hautes herbes et les marges des pâtures ensoleillées.</p><h3>Caractéristiques sensorielles</h3><p>La fleur a un parfum léger ; le jus des fruits présente une note fruitée et acidulée.</p><h3>Propriétés et usages</h3><p>Le jus du fruit guérit les brûlures quelle que soit leur gravité, restaure <strong>1 à 10 points de vie</strong> et élimine les tissus cicatriciels. Il conserve ses vertus jusqu’à deux ans.</p><p><strong>Prix :</strong> 5 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Soins des brûlures</p>"
       }
     },
     "en": {
       "name": "Olvatári (Kelventari)",
       "system": {
-        "notes": "<p>This juice is found chiefly in cool temperate climates, especially in tall grasslands, and is best known throughout Endor. Even in suitable terrain, it remains hard to find.</p><p>Olvatári juice is spread over burns to encourage healing. It restores 1–10 concussion hits lost to heat and greatly reduces scarring. Properly preserved, the liquid remains potent for two years, an unusually long period for a prepared herbal remedy.</p>"
+        "notes": "<h3>Botanical description</h3><p>A low shrub with glossy round leaves and spines roughly two to three centimetres long. Short-lived silvery-white flowers precede summer berries.</p><p><strong>Learned and other names :</strong> S. Galathrian; Q. “Queen of Growing Things”; Kelventari</p><h3>Habitat and gathering</h3><p>Seek temperate scrub, tall-grass meadows and the sunny margins of pastures.</p><h3>Sensory characteristics</h3><p>The flowers are lightly scented; the fruit juice has a sharp, fruity note.</p><h3>Properties and uses</h3><p>Fruit juice heals burns regardless of severity, restores 1<strong>–10</strong> hits and removes scar tissue. It retains its potency for up to two years.</p><p><strong>Price :</strong> 5 gp/dose</p><p><strong>Finding difficulty :</strong> Hard</p><p><strong>Type :</strong> Burn/exposure relief</p>"
       }
     }
   },

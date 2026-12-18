@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "renforts-alterations",
   "document": {
-    "name": "Rud-Tekma",
+    "name": "Rud Temka",
     "type": "herb",
     "img": "icons/consumables/fruit/berry-leaf-pink.webp",
     "effects": [],
@@ -14,20 +14,52 @@
       "merp-ui": {
         "key": "herb-rud-tekma",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "h-J-6-S",
-        "sourceCost": "23gp",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 132",
+        "sourceCode": "",
+        "sourceCost": "87 gp/fruit",
         "sourceCategory": "Renforts & Altérations",
         "utilityGroups": [
           "Renforts & Altérations"
         ],
         "poisonType": null,
-        "climateCode": "h",
+        "climateCode": "",
         "localeCode": "J",
-        "regionCode": "S",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Rud-Tekma"
+        "sourceName": "Rud Temka",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "132",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "132",
+          "names": {
+            "fr": "S. Cargam ; Q. Carnima ; Rud Temka",
+            "en": "S. Cargam ; Q. Carnima ; Rud Temka"
+          },
+          "type": {
+            "fr": "Altération physique",
+            "en": "Physical Alteration/Enhancement"
+          },
+          "originalReferences": "Greater Harad",
+          "cost": {
+            "fr": "87 po/fruit",
+            "en": "87 gp/fruit"
+          },
+          "findDifficulty": "Very Hard"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : Greater Harad",
+            "Référence botanique : Hands of the Healer, p. 132."
+          ],
+          "en": [
+            "Original references: Greater Harad",
+            "Botanical reference: Hands of the Healer, p. 132."
+          ]
+        }
       }
     },
     "system": {
@@ -42,9 +74,9 @@
       "form": "Fruit",
       "prep": "ingest",
       "season": "",
-      "cost": "23gp",
-      "notes": "<p>Le <strong>Rud-Tekma</strong> est un fruit originaire des jungles et des forêts pluviales du sud d’Endor. Il pousse sous des climats chauds et humides, mais demeure très difficile à trouver.</p><p>Le fruit <strong>se consomme directement</strong>. Pendant <strong>une heure</strong>, il procure environ <strong>+20 aux jets d’incantation</strong>, au prix d’un <strong>malus de −20 au combat rapproché et aux manœuvres</strong>. Les <strong>Sorts dirigés</strong> peuvent en outre <strong>dévier vers la cible la plus proche</strong>. Les prises répétées comportent un risque d’accoutumance.</p>",
-      "addictionFactor": 10,
+      "cost": "87gp",
+      "notes": "<h3>Description botanique</h3><p>Arbre d'environ douze mètres à l'écorce noire, noueuse et torturée. Ses feuilles rouges palmées ressemblent à des mains. Des fruits rougeâtres en forme de poire, à la saveur acidulée, pendent aux branches la majeure partie de l'année.</p><p><strong>Noms savants et autres noms :</strong> S. Cargam ; Q. Carnima ; Rud Temka</p><h3>Habitat et recherche</h3><p>Forêts tropicales, en recherchant les silhouettes sombres portant un feuillage rouge.</p><h3>Caractéristiques sensorielles</h3><p>Écorce sombre et rugueuse, fruit rouge légèrement acide.</p><h3>Propriétés et usages</h3><p>Le fruit frais améliore la capacité à lancer des sorts d'un magicien pendant une heure. Aucun bonus chiffré n'est indiqué. Il garde ses vertus une semaine environ après la cueillette.</p><p><strong>Précautions :</strong> Le mouvement et le combat de mêlée sont pénalisés pendant une heure sans valeur chiffrée. Plus de trois fruits par semaine ou dix par mois provoquent une dépendance ; le sevrage entraîne la perte de tous les points de pouvoir pendant 1 à 6 mois.</p><p><strong>Prix :</strong> 87 po/fruit</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Altération physique</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -52,15 +84,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Rud-Tekma",
+      "name": "Rud Temka",
       "system": {
-        "notes": "<p>Le <strong>Rud-Tekma</strong> est un fruit originaire des jungles et des forêts pluviales du sud d’Endor. Il pousse sous des climats chauds et humides, mais demeure très difficile à trouver.</p><p>Le fruit <strong>se consomme directement</strong>. Pendant <strong>une heure</strong>, il procure environ <strong>+20 aux jets d’incantation</strong>, au prix d’un <strong>malus de −20 au combat rapproché et aux manœuvres</strong>. Les <strong>Sorts dirigés</strong> peuvent en outre <strong>dévier vers la cible la plus proche</strong>. Les prises répétées comportent un risque d’accoutumance.</p>"
+        "notes": "<h3>Description botanique</h3><p>Arbre d'environ douze mètres à l'écorce noire, noueuse et torturée. Ses feuilles rouges palmées ressemblent à des mains. Des fruits rougeâtres en forme de poire, à la saveur acidulée, pendent aux branches la majeure partie de l'année.</p><p><strong>Noms savants et autres noms :</strong> S. Cargam ; Q. Carnima ; Rud Temka</p><h3>Habitat et recherche</h3><p>Forêts tropicales, en recherchant les silhouettes sombres portant un feuillage rouge.</p><h3>Caractéristiques sensorielles</h3><p>Écorce sombre et rugueuse, fruit rouge légèrement acide.</p><h3>Propriétés et usages</h3><p>Le fruit frais améliore la capacité à lancer des sorts d'un magicien pendant une heure. Aucun bonus chiffré n'est indiqué. Il garde ses vertus une semaine environ après la cueillette.</p><p><strong>Précautions :</strong> Le mouvement et le combat de mêlée sont pénalisés pendant une heure sans valeur chiffrée. Plus de trois fruits par semaine ou dix par mois provoquent une dépendance ; le sevrage entraîne la perte de tous les points de pouvoir pendant 1 à 6 mois.</p><p><strong>Prix :</strong> 87 po/fruit</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Altération physique</p>"
       }
     },
     "en": {
-      "name": "Rud-Tekma",
+      "name": "Rud Temka",
       "system": {
-        "notes": "<p><strong>Rud-Tekma</strong> is a fruit native to the jungles and rainforests of southern Endor. It grows in hot, humid climates but remains very hard to find.</p><p>The fruit is <strong>eaten directly</strong>. For <strong>one hour</strong>, it provides about <strong>+20 to spell-casting rolls</strong> at the cost of <strong>−20 to melee combat and maneuvers</strong>. <strong>Directed Spells</strong> may also <strong>veer toward the nearest target</strong>. Repeated doses carry a risk of habituation.</p>"
+        "notes": "<h3>Botanical description</h3><p>A tree about forty feet high, with gnarled twisted black bark. Its red palmate leaves resemble hands. Reddish tart pear-like fruit hangs from the branches for most of the year.</p><p><strong>Learned and other names:</strong> S. Cargam ; Q. Carnima ; Rud Temka</p><h3>Habitat and gathering</h3><p>Tropical forests; search for dark trunks with red foliage.</p><h3>Sensory characteristics</h3><p>Dark rough bark and reddish tart fruit.</p><h3>Properties and uses</h3><p>The fresh fruit enhances a magician's ability to cast spells for one hour. No numerical bonus is specified. It retains its virtue for about one week after picking.</p><p><strong>Warnings:</strong> Movement and melee are impaired for one hour without a numerical penalty. More than three fruits per week or ten per month causes addiction; withdrawal strips all power points for 1–6 months.</p><p><strong>Price:</strong> 87 gp/fruit</p><p><strong>Finding difficulty:</strong> Very Hard</p><p><strong>Type:</strong> Physical Alteration/Enhancement</p>"
       }
     }
   },

@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "poison-circulatoires",
   "document": {
-    "name": "Pelenaur (Madarch)",
+    "name": "Pelenaur (Norechor non dilué)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,21 +14,53 @@
       "merp-ui": {
         "key": "herb-pelenaur-madarch",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "m-U-6-NW",
-        "sourceCost": "80gp",
-        "sourceCategory": "Poisons",
+        "contentVersion": 3,
+        "source": "Hands of the Healer, p. 119",
+        "sourceCode": "",
+        "sourceCost": "100 gp/pint of norechor",
+        "sourceCategory": "Circulatoires",
         "utilityGroups": [
-          "Poisons",
-          "Circulatoire"
+          "Circulatoires"
         ],
         "poisonType": "Circulatoire",
-        "climateCode": "m",
+        "climateCode": "",
         "localeCode": "U",
-        "regionCode": "NW",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Pelenaur (Madarch)"
+        "sourceName": "Pelenaur",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "119",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "119",
+          "names": {
+            "fr": "S. Arachwan ; Q. Arnabwan ; Madarch ; Zûrumul ; Pelenaur (catalogue MERP-RMU)",
+            "en": "S. Arachwan ; Q. Arnabwan ; Madarch ; Zûrumul ; Pelenaur (catalogue MERP-RMU)"
+          },
+          "type": {
+            "fr": "Poison (forme non diluée)",
+            "en": "Poison (undiluted form)"
+          },
+          "originalReferences": "ToMe, Moria",
+          "cost": {
+            "fr": "100 po/pinte de Norechor",
+            "en": "100 gp/pint of norechor"
+          },
+          "findDifficulty": "Very Hard",
+          "alternateRecordKey": "herb-madarch-zurumul"
+        },
+        "removedVisibleReferences": {
+          "fr": [
+            "Références d’origine : ToMe, Moria",
+            "Référence botanique : Hands of the Healer, p. 119."
+          ],
+          "en": [
+            "Original references: ToMe, Moria",
+            "Botanical reference: Hands of the Healer, p. 119."
+          ]
+        }
       }
     },
     "system": {
@@ -41,27 +73,27 @@
       "biome": "U",
       "findDifficulty": "Very Hard",
       "form": "Mushroom",
-      "prep": "paste",
+      "prep": "liquid",
       "season": "",
-      "cost": "80gp",
-      "notes": "<p>Le <strong>Madarch</strong>, dont est tiré le Pelenaur, est un champignon associé aux <strong>cavités souterraines des régions tempérées</strong> du nord-ouest d'Endor. Ses lieux de croissance sont difficiles d'accès et la récolte exige de connaître les milieux obscurs et humides où il se développe.</p>\n<p>Le Pelenaur est obtenu à partir de <strong>Madarch non dilué</strong>, préparé en pâte. Il perturbe la circulation du sang au point de <strong>rouvrir des blessures encore imparfaitement guéries</strong> ; les hémorragies peuvent alors se produire <strong>deux fois plus rapidement</strong>. Dans les cas les plus graves, le poison peut faire éclater des vaisseaux sanguins et entraîner la mort. Son niveau relativement faible ne doit donc pas masquer la dangerosité de son effet particulier.</p>",
-      "addictionFactor": 3,
+      "cost": "100gp",
+      "notes": "<h3>Description botanique</h3><p>Le Pelenaur est le suc non dilué des crêtes situées sous le chapeau du Madarch, grand champignon pourpre à points orange et revers blanc. Cette fiche distingue la forme toxique de la préparation curative du même champignon.</p><p><strong>Noms savants et autres noms :</strong> S. Arachwan ; Q. Arnabwan ; Madarch ; Zûrumul ; Pelenaur (catalogue MERP-RMU)</p><h3>Habitat et recherche</h3><p>Dans les cavités humides et obscures, notamment dans la Moria, auprès des colonies de Madarch.</p><h3>Caractéristiques sensorielles</h3><p>Suc pourpre appelé Norechor ; sa chair est comestible indépendamment de ce suc.</p><h3>Propriétés et usages</h3><p>Dans le jeu, le Norechor non dilué bouleverse la circulation : les plaies incomplètement cicatrisées se rouvrent et les coupures s'élargissent. Les vaisseaux peuvent subir une rupture mortelle. Le supplément ne fixe pas de niveau d'attaque, de multiplicateur de saignement ni de prix propre à cette forme.</p><p><strong>Précautions :</strong> À ne pas confondre avec la préparation curative Madarch, qui possède l'effet inverse.</p><p><strong>Prix :</strong> 100 po/pinte de Norechor</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Poison (forme non diluée)</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
-      "level": 2
+      "level": 0
     }
   },
   "localizations": {
     "fr": {
-      "name": "Pelenaur (Madarch)",
+      "name": "Pelenaur (Norechor non dilué)",
       "system": {
-        "notes": "<p>Le <strong>Madarch</strong>, dont est tiré le Pelenaur, est un champignon associé aux <strong>cavités souterraines des régions tempérées</strong> du nord-ouest d'Endor. Ses lieux de croissance sont difficiles d'accès et la récolte exige de connaître les milieux obscurs et humides où il se développe.</p>\n<p>Le Pelenaur est obtenu à partir de <strong>Madarch non dilué</strong>, préparé en pâte. Il perturbe la circulation du sang au point de <strong>rouvrir des blessures encore imparfaitement guéries</strong> ; les hémorragies peuvent alors se produire <strong>deux fois plus rapidement</strong>. Dans les cas les plus graves, le poison peut faire éclater des vaisseaux sanguins et entraîner la mort. Son niveau relativement faible ne doit donc pas masquer la dangerosité de son effet particulier.</p>"
+        "notes": "<h3>Description botanique</h3><p>Le Pelenaur est le suc non dilué des crêtes situées sous le chapeau du Madarch, grand champignon pourpre à points orange et revers blanc. Cette fiche distingue la forme toxique de la préparation curative du même champignon.</p><p><strong>Noms savants et autres noms :</strong> S. Arachwan ; Q. Arnabwan ; Madarch ; Zûrumul ; Pelenaur (catalogue MERP-RMU)</p><h3>Habitat et recherche</h3><p>Dans les cavités humides et obscures, notamment dans la Moria, auprès des colonies de Madarch.</p><h3>Caractéristiques sensorielles</h3><p>Suc pourpre appelé Norechor ; sa chair est comestible indépendamment de ce suc.</p><h3>Propriétés et usages</h3><p>Dans le jeu, le Norechor non dilué bouleverse la circulation : les plaies incomplètement cicatrisées se rouvrent et les coupures s'élargissent. Les vaisseaux peuvent subir une rupture mortelle. Le supplément ne fixe pas de niveau d'attaque, de multiplicateur de saignement ni de prix propre à cette forme.</p><p><strong>Précautions :</strong> À ne pas confondre avec la préparation curative Madarch, qui possède l'effet inverse.</p><p><strong>Prix :</strong> 100 po/pinte de Norechor</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Poison (forme non diluée)</p>"
       }
     },
     "en": {
-      "name": "Pelenaur (Madarch)",
+      "name": "Pelenaur (Undiluted Norechor)",
       "system": {
-        "notes": "<p><strong>Madarch</strong>, the fungus from which Pelenaur is obtained, grows in <strong>underground cavities in the temperate regions</strong> of northwestern Endor. Reaching its habitat is often difficult, and gathering it requires knowledge of the dark, damp places where it thrives.</p>\n<p>Pelenaur is prepared as a paste from <strong>undiluted Madarch</strong>. It interferes with circulation so severely that <strong>partially healed wounds may reopen</strong>, with bleeding occurring <strong>twice as quickly</strong>. In the worst cases, blood vessels may rupture and the victim may die. Its relatively low attack level should not obscure the danger of this particular effect.</p>"
+        "notes": "<h3>Botanical description</h3><p>Pelenaur is the undiluted juice of the ridges beneath the Madarch cap, a giant purple mushroom with orange speckles and a white underside. This entry distinguishes the toxic form from the medicinal preparation of the same fungus.</p><p><strong>Learned and other names:</strong> S. Arachwan ; Q. Arnabwan ; Madarch ; Zûrumul ; Pelenaur (catalogue MERP-RMU)</p><h3>Habitat and gathering</h3><p>Damp dark caverns, particularly Moria, among Madarch colonies.</p><h3>Sensory characteristics</h3><p>Purple juice called norechor; the flesh itself is edible independently of the juice.</p><h3>Properties and uses</h3><p>In game, undiluted norechor disrupts circulation: incompletely healed wounds reopen and cuts widen. Blood vessels may rupture fatally. The supplement assigns no attack level, bleeding multiplier or separate price to this form.</p><p><strong>Warnings:</strong> Do not confuse it with the medicinal Madarch preparation, which has the opposite effect.</p><p><strong>Price:</strong> 100 gp/pint of norechor</p><p><strong>Finding difficulty:</strong> Very Hard</p><p><strong>Type:</strong> Poison (undiluted form)</p>"
       }
     }
   },

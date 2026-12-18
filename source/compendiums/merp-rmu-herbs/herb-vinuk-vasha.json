@@ -14,21 +14,42 @@
       "merp-ui": {
         "key": "herb-vinuk-vasha",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "s-S-5-U",
-        "sourceCost": "2gp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 143",
+        "sourceCode": "",
+        "sourceCost": "2 gp/dose",
         "sourceCategory": "Soins",
         "utilityGroups": [
-          "Soins",
-          "Étourdissement"
+          "Soins"
         ],
         "poisonType": null,
-        "climateCode": "s",
-        "localeCode": "S",
-        "regionCode": "U",
+        "climateCode": "",
+        "localeCode": "X",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Vinuk (Vasha)"
+        "sourceName": "Vinuk",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "143",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "143",
+          "names": {
+            "fr": "S. Erchrim ; Q. Linercéa ; Vasha",
+            "en": "S. Erchrim ; Q. Linercéa ; Vasha"
+          },
+          "type": {
+            "fr": "Récupération d’étourdissement",
+            "en": "Stun Relief"
+          },
+          "originalReferences": "MERP",
+          "cost": {
+            "fr": "2 po/dose",
+            "en": "2 gp/dose"
+          },
+          "findDifficulty": "Hard"
+        }
       }
     },
     "system": {
@@ -38,14 +59,14 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "S",
+      "biome": "X",
       "findDifficulty": "Hard",
       "form": "Root",
       "prep": "brew",
       "season": "",
       "cost": "2gp",
-      "notes": "<p>La récolte est attestée dans les prairies à végétation basse, en climat semi-aride. Cette ressource est connue dans plusieurs régions d’Endor.</p><p>La racine de Vinuk est préparée en décoction pour dissiper 1 à 10 rounds d&#x27;étourdissement. La matière première se conserve environ une semaine, ce qui impose de renouveler régulièrement les réserves. La quantité de rounds supprimés dépend de l&#x27;effet propre au remède et ne doit pas être confondue avec un soin des blessures qui ont provoqué l&#x27;étourdissement.</p>",
-      "addictionFactor": 4,
+      "notes": "<h3>Description botanique</h3><p>Buisson bas hérissé d'une multitude de longues épines ligneuses. Les petites feuilles brun rouge de la taille d'un ongle sont presque indiscernables. Une grosse racine pivotante blanche et lisse l'ancre dans le sol.</p><p><strong>Noms savants et autres noms :</strong> S. Erchrim ; Q. Linercéa ; Vasha</p><h3>Habitat et recherche</h3><p>Herbages courts et semi-arides, sur les terrains secs.</p><h3>Caractéristiques sensorielles</h3><p>Racine charnue de saveur agréable une fois rôtie ; le sel en relève le goût.</p><h3>Propriétés et usages</h3><p>La préparation épaisse de la racine annule <strong>1 à 10 rounds</strong> d'étourdissement. La racine ne se conserve qu'une semaine avant de moisir.</p><p><strong>Autres usages :</strong> Rôtie ou écrasée avec du beurre et du lait, la racine accompagne les plats en sauce et les viandes.</p><p><strong>Précautions :</strong> Les longues épines infligent 1 point de vie perdu à chaque contact.</p><p><strong>Prix :</strong> 2 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Récupération d’étourdissement</p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -55,13 +76,13 @@
     "fr": {
       "name": "Vinuk (Vasha)",
       "system": {
-        "notes": "<p>La récolte est attestée dans les prairies à végétation basse, en climat semi-aride. Cette ressource est connue dans plusieurs régions d’Endor.</p><p>La racine de Vinuk est préparée en décoction pour dissiper 1 à 10 rounds d&#x27;étourdissement. La matière première se conserve environ une semaine, ce qui impose de renouveler régulièrement les réserves. La quantité de rounds supprimés dépend de l&#x27;effet propre au remède et ne doit pas être confondue avec un soin des blessures qui ont provoqué l&#x27;étourdissement.</p>"
+        "notes": "<h3>Description botanique</h3><p>Buisson bas hérissé d'une multitude de longues épines ligneuses. Les petites feuilles brun rouge de la taille d'un ongle sont presque indiscernables. Une grosse racine pivotante blanche et lisse l'ancre dans le sol.</p><p><strong>Noms savants et autres noms :</strong> S. Erchrim ; Q. Linercéa ; Vasha</p><h3>Habitat et recherche</h3><p>Herbages courts et semi-arides, sur les terrains secs.</p><h3>Caractéristiques sensorielles</h3><p>Racine charnue de saveur agréable une fois rôtie ; le sel en relève le goût.</p><h3>Propriétés et usages</h3><p>La préparation épaisse de la racine annule <strong>1 à 10 rounds</strong> d'étourdissement. La racine ne se conserve qu'une semaine avant de moisir.</p><p><strong>Autres usages :</strong> Rôtie ou écrasée avec du beurre et du lait, la racine accompagne les plats en sauce et les viandes.</p><p><strong>Précautions :</strong> Les longues épines infligent 1 point de vie perdu à chaque contact.</p><p><strong>Prix :</strong> 2 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Récupération d’étourdissement</p>"
       }
     },
     "en": {
       "name": "Vinuk (Vasha)",
       "system": {
-        "notes": "<p>This root is found chiefly in semi-arid climates, especially in short-grass plains, and is best known throughout Endor. Even in suitable terrain, it remains hard to find.</p><p>Vinuk root is brewed into a decoction to remove 1–10 rounds of stun. The raw material keeps for about one week, so supplies require regular renewal. The number of stun rounds removed comes from the remedy&#x27;s specific effect and should not be confused with healing the injury that caused the stun.</p>"
+        "notes": "<h3>Botanical description</h3><p>A low bush bristling with numerous long woody spines. Tiny reddish-brown thumbnail-sized leaves are barely visible. A large smooth white taproot anchors the bush.</p><p><strong>Learned and other names:</strong> S. Erchrim ; Q. Linercéa ; Vasha</p><h3>Habitat and gathering</h3><p>Short semi-arid grassland on dry ground.</p><h3>Sensory characteristics</h3><p>Fleshy root with a pleasant roasted flavour enhanced by salt.</p><h3>Properties and uses</h3><p>A thick root brew cancels 1<strong>–10</strong> rounds of stun. The root keeps for only one week before moulding.</p><p><strong>Other uses:</strong> Roasted or mashed with butter and milk, the root accompanies meat and gravy.</p><p><strong>Warnings:</strong> The long thorns inflict 1 hit per contact.</p><p><strong>Price:</strong> 2 gp/dose</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Stun Relief</p>"
       }
     }
   },

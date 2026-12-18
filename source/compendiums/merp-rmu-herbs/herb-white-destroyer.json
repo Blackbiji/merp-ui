@@ -1,0 +1,103 @@
+{
+  "key": "herb-white-destroyer",
+  "sourceFile": "data/merp-rmu/herbs-v1.json",
+  "folderKey": "poison-musculaires",
+  "document": {
+    "name": "Destructeur Blanc (Urk)",
+    "type": "herb",
+    "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "merp-ui": {
+        "key": "herb-white-destroyer",
+        "collection": "merp-rmu-herbs",
+        "contentVersion": 1,
+        "utilityGroups": [
+          "Musculaires"
+        ],
+        "sourceVariants": [],
+        "source": "Hands of the Healer, p. 144",
+        "sourceCode": "",
+        "sourceCost": "32 gp/dose",
+        "sourceCategory": "Musculaires",
+        "poisonType": "Musculaire",
+        "climateCode": "",
+        "localeCode": "U",
+        "regionCode": "",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "144",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "144",
+          "names": {
+            "fr": "S. Nimdagnir ; Q. Ninguenahtar ; Urk",
+            "en": "S. Nimdagnir ; Q. Ninguenahtar ; Urk"
+          },
+          "type": {
+            "fr": "Poison",
+            "en": "Poison"
+          },
+          "originalReferences": "Mount Gundabad",
+          "cost": {
+            "fr": "32 po/dose",
+            "en": "32 gp/dose"
+          },
+          "findDifficulty": "Hard"
+        },
+        "sourceName": "White Destroyer"
+      }
+    },
+    "system": {
+      "stackable": true,
+      "stackType": "",
+      "quantity": 1,
+      "weight": 0.5,
+      "weightUnit": "oz",
+      "equipped": "carried",
+      "season": "",
+      "effects": [],
+      "table": "",
+      "level": 5,
+      "cost": "32gp",
+      "findDifficulty": "Hard",
+      "form": "Mushroom",
+      "prep": "liquid",
+      "biome": "U",
+      "addictionFactor": 0,
+      "notes": "<h3>Description botanique</h3><p>Champignon massif, au chapeau d'une trentaine de centimètres sur un pied de soixante. Un anneau rougeâtre déchiqueté et évasé orne le milieu du pied, dont la base est entourée d'une volve en forme de sac.</p><p><strong>Noms savants et autres noms :</strong> S. Nimdagnir ; Q. Ninguenahtar ; Urk</p><h3>Habitat et recherche</h3><p>Cavernes et galeries souterraines.</p><h3>Caractéristiques sensorielles</h3><p>Anneau rougeâtre et volve enveloppant la base, traits caractéristiques.</p><h3>Propriétés et usages</h3><p>Poison paralysant fictif de niveau 5. La tisane de Gorkin-Visqueux (Slimy Gorkin) est son seul antidote cité ; l'effet cesse au bout de dix-huit heures.</p><p><strong>Prix :</strong> 32 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Poison</p>"
+    }
+  },
+  "localizations": {
+    "fr": {
+      "name": "Destructeur Blanc (Urk)",
+      "system": {
+        "notes": "<h3>Description botanique</h3><p>Champignon massif, au chapeau d'une trentaine de centimètres sur un pied de soixante. Un anneau rougeâtre déchiqueté et évasé orne le milieu du pied, dont la base est entourée d'une volve en forme de sac.</p><p><strong>Noms savants et autres noms :</strong> S. Nimdagnir ; Q. Ninguenahtar ; Urk</p><h3>Habitat et recherche</h3><p>Cavernes et galeries souterraines.</p><h3>Caractéristiques sensorielles</h3><p>Anneau rougeâtre et volve enveloppant la base, traits caractéristiques.</p><h3>Propriétés et usages</h3><p>Poison paralysant fictif de niveau 5. La tisane de Gorkin-Visqueux (Slimy Gorkin) est son seul antidote cité ; l'effet cesse au bout de dix-huit heures.</p><p><strong>Prix :</strong> 32 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Poison</p>"
+      }
+    },
+    "en": {
+      "name": "White Destroyer (Urk)",
+      "system": {
+        "notes": "<h3>Botanical description</h3><p>A massive mushroom with a one-foot cap on a two-foot stalk. A ragged flaring reddish ring adorns the middle of the stalk, and a sac-like volva surrounds its base.</p><p><strong>Learned and other names:</strong> S. Nimdagnir ; Q. Ninguenahtar ; Urk</p><h3>Habitat and gathering</h3><p>Underground caves and passages.</p><h3>Sensory characteristics</h3><p>Reddish ring and enveloping basal volva, distinctive features.</p><h3>Properties and uses</h3><p>Fictional level 5 paralytic poison. Slimy gorkin tea is its only named antidote; the effect wears off in eighteen hours.</p><p><strong>Price:</strong> 32 gp/dose</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Poison</p>"
+      }
+    }
+  },
+  "compendiumFolderPath": {
+    "fr": [
+      "Poisons",
+      "Musculaires"
+    ],
+    "en": [
+      "Poisons",
+      "Muscle"
+    ]
+  },
+  "compendiumFolderKeyPath": [
+    "poisons",
+    "poison-musculaires"
+  ]
+}

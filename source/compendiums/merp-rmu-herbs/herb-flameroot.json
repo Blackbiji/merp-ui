@@ -14,21 +14,42 @@
       "merp-ui": {
         "key": "herb-flameroot",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "t-U-4-U",
-        "sourceCost": "26gp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 105",
+        "sourceCode": "",
+        "sourceCost": "26 gp/dose",
         "sourceCategory": "Soins",
         "utilityGroups": [
-          "Soins",
-          "Récupération"
+          "Soins"
         ],
         "poisonType": null,
-        "climateCode": "t",
+        "climateCode": "",
         "localeCode": "U",
-        "regionCode": "U",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Flameroot"
+        "sourceName": "Flameroot",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "105",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "105",
+          "names": {
+            "fr": "S. Lachthond ; Q. Narsunda",
+            "en": "S. Lachthond ; Q. Narsunda"
+          },
+          "type": {
+            "fr": "Récupération des points de vie",
+            "en": "Concussion Relief"
+          },
+          "originalReferences": "Moria",
+          "cost": {
+            "fr": "26 po/dose",
+            "en": "26 gp/dose"
+          },
+          "findDifficulty": "Medium"
+        }
       }
     },
     "system": {
@@ -44,8 +65,8 @@
       "prep": "brew",
       "season": "",
       "cost": "26gp",
-      "notes": "<p>Les herboristes recherchent cette ressource dans les milieux souterrains, principalement en climat tempéré frais. Sa présence est documentée dans plusieurs régions d’Endor.</p><p>La Racine-de-Flamme est un champignon souterrain utilisé en décoction. Son effet ne consiste pas à restaurer immédiatement une quantité fixe de points de vie : il double la vitesse naturelle de récupération. Il convient donc davantage aux périodes de repos et de convalescence qu&#x27;aux soins d&#x27;urgence pendant un combat.</p>",
-      "addictionFactor": 4,
+      "notes": "<h3>Description botanique</h3><p>Champignon formant de petites touffes rouges hérissées, hautes d'environ quinze centimètres. Il se développe sur d'autres champignons morts, du bois ou des végétaux en décomposition.</p><p><strong>Noms savants et autres noms :</strong> S. Lachthond ; Q. Narsunda</p><h3>Habitat et recherche</h3><p>Dans les profondeurs souterraines et parfois les forêts particulièrement obscures, sur des matières végétales mortes.</p><h3>Caractéristiques sensorielles</h3><p>Sa chair a une saveur amère et acide qui lui vaut une réputation injustifiée de poison.</p><h3>Propriétés et usages</h3><p>Une infusion est un remède général aux blessures et affections ; elle double la vitesse naturelle de récupération des points de vie.</p><p><strong>Prix :</strong> 26 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Récupération des points de vie</p><p><strong>Références d’origine :</strong> Moria</p><p><em>Référence botanique : Hands of the Healer, p. 105.</em></p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -55,13 +76,13 @@
     "fr": {
       "name": "Racine-de-Flamme (Flameroot)",
       "system": {
-        "notes": "<p>Les herboristes recherchent cette ressource dans les milieux souterrains, principalement en climat tempéré frais. Sa présence est documentée dans plusieurs régions d’Endor.</p><p>La Racine-de-Flamme est un champignon souterrain utilisé en décoction. Son effet ne consiste pas à restaurer immédiatement une quantité fixe de points de vie : il double la vitesse naturelle de récupération. Il convient donc davantage aux périodes de repos et de convalescence qu&#x27;aux soins d&#x27;urgence pendant un combat.</p>"
+        "notes": "<h3>Description botanique</h3><p>Champignon formant de petites touffes rouges hérissées, hautes d'environ quinze centimètres. Il se développe sur d'autres champignons morts, du bois ou des végétaux en décomposition.</p><p><strong>Noms savants et autres noms :</strong> S. Lachthond ; Q. Narsunda</p><h3>Habitat et recherche</h3><p>Dans les profondeurs souterraines et parfois les forêts particulièrement obscures, sur des matières végétales mortes.</p><h3>Caractéristiques sensorielles</h3><p>Sa chair a une saveur amère et acide qui lui vaut une réputation injustifiée de poison.</p><h3>Propriétés et usages</h3><p>Une infusion est un remède général aux blessures et affections ; elle double la vitesse naturelle de récupération des points de vie.</p><p><strong>Prix :</strong> 26 po/dose</p><p><strong>Difficulté de recherche :</strong> Moyenne</p><p><strong>Type :</strong> Récupération des points de vie</p><p><strong>Références d’origine :</strong> Moria</p><p><em>Référence botanique : Hands of the Healer, p. 105.</em></p>"
       }
     },
     "en": {
       "name": "Flameroot",
       "system": {
-        "notes": "<p>This fungus is found chiefly in cool temperate climates, especially in underground environments, and is best known throughout Endor. Even in suitable terrain, it remains of medium difficulty to find.</p><p>Flameroot is an underground fungus prepared as a decoction. It does not immediately restore a fixed number of concussion hits; instead, it doubles the natural recovery rate. It is therefore better suited to rest and convalescence than to emergency treatment in combat.</p>"
+        "notes": "<h3>Botanical description</h3><p>A fungus forming spiky red tufts about six inches high. It grows on dead fungi, wood or decaying vegetation.</p><p><strong>Learned and other names:</strong> S. Lachthond ; Q. Narsunda</p><h3>Habitat and gathering</h3><p>Underground and occasionally in dark forests, on dead organic matter.</p><h3>Sensory characteristics</h3><p>Its flesh is bitter and acidic, giving it an undeserved reputation as a poison.</p><h3>Properties and uses</h3><p>An infusion serves as a general remedy for ailments and wounds, doubling the normal healing rate for concussion hits.</p><p><strong>Price:</strong> 26 gp/dose</p><p><strong>Finding difficulty:</strong> Medium</p><p><strong>Type:</strong> Concussion Relief</p><p><strong>Original references:</strong> Moria</p><p><em>Botanical reference: Hands of the Healer, p. 105.</em></p>"
       }
     }
   },

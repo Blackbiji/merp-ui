@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "renforts-alterations",
   "document": {
-    "name": "Gylvir",
+    "name": "Gylvir (Don-de-Branchies)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,20 +14,42 @@
       "merp-ui": {
         "key": "herb-gylvir",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "m-O-6-U",
-        "sourceCost": "45gp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 108–109",
+        "sourceCode": "",
+        "sourceCost": "45 gp/dose",
         "sourceCategory": "Renforts & Altérations",
         "utilityGroups": [
           "Renforts & Altérations"
         ],
         "poisonType": null,
-        "climateCode": "m",
+        "climateCode": "",
         "localeCode": "O",
-        "regionCode": "U",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Gylvir"
+        "sourceName": "Gylvir",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "108–109",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "108–109",
+          "names": {
+            "fr": "S. Caledhros ; Q. Laicarossé ; Gill-giver",
+            "en": "S. Caledhros ; Q. Laicarossé ; Gill-giver"
+          },
+          "type": {
+            "fr": "Altération physique",
+            "en": "Physical Alteration/Enhancement"
+          },
+          "originalReferences": "MERP",
+          "cost": {
+            "fr": "45 po/dose",
+            "en": "45 gp/dose"
+          },
+          "findDifficulty": "Hard"
+        }
       }
     },
     "system": {
@@ -38,13 +60,13 @@
       "weightUnit": "oz",
       "equipped": "carried",
       "biome": "O",
-      "findDifficulty": "Very Hard",
+      "findDifficulty": "Hard",
       "form": "Algae",
       "prep": "ingest",
       "season": "",
       "cost": "45gp",
-      "notes": "<p>Le <strong>Gylvir</strong> est une algue des côtes et des rivages marins des régions tempérées douces d’Endor. Présente sur l’ensemble du continent, elle demeure néanmoins très difficile à trouver dans son habitat naturel.</p><p>L’algue <strong>se consomme directement</strong> et permet de <strong>respirer sous l’eau pendant environ quatre heures</strong>. La restriction est essentielle : son effet s’applique <strong>uniquement à la respiration sous l’eau</strong>. La fiche lui attribue un risque notable de dépendance en cas d’utilisation répétée.</p>",
-      "addictionFactor": 20,
+      "notes": "<h3>Description botanique</h3><p>Algue flottante semblable à une lentille d'eau : ses minuscules disques verts de la taille d'une tête de mouche forment des colonies de dizaines à centaines de milliers d'individus, occultant parfois toute la surface.</p><p><strong>Noms savants et autres noms :</strong> S. Caledhros ; Q. Laicarossé ; Gill-giver</p><h3>Habitat et recherche</h3><p>Dans les mares d'eau salée immobile du littoral tempéré et plus souvent dans les marais salants.</p><h3>Caractéristiques sensorielles</h3><p>La préparation donne une gelée verte ; les petits disques flottants ont un aspect frais et luisant.</p><h3>Propriétés et usages</h3><p>La préparation des algues dans de l’eau douce chauffée jusqu’au début de l’ébullition puis refroidie donne un gel vert. Dans le jeu, le gel donne la faculté de respirer sous l'eau pendant quatre heures, après <strong>5 à 10 rounds</strong> d'attente. Il tapisse les poumons et empêche la respiration aérienne, imposant l'immersion dans les trois minutes. Lorsque le pouvoir cesse, le personnage doit être assisté pour évacuer le gel et l'eau ; sans aide, le risque de suffocation est de <strong>75 %</strong>.</p><p><strong>Précautions :</strong> Le personnage survivant souffre d'hypothermie incapacitante durant huit heures, et risque de mourir en 12 à 14 heures si celle-ci n'est pas traitée. Effets strictement fantastiques, ne pas appliquer à la plongée réelle.</p><p><strong>Prix :</strong> 45 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Altération physique</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 108–109.</em></p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -52,15 +74,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Gylvir",
+      "name": "Gylvir (Don-de-Branchies)",
       "system": {
-        "notes": "<p>Le <strong>Gylvir</strong> est une algue des côtes et des rivages marins des régions tempérées douces d’Endor. Présente sur l’ensemble du continent, elle demeure néanmoins très difficile à trouver dans son habitat naturel.</p><p>L’algue <strong>se consomme directement</strong> et permet de <strong>respirer sous l’eau pendant environ quatre heures</strong>. La restriction est essentielle : son effet s’applique <strong>uniquement à la respiration sous l’eau</strong>. La fiche lui attribue un risque notable de dépendance en cas d’utilisation répétée.</p>"
+        "notes": "<h3>Description botanique</h3><p>Algue flottante semblable à une lentille d'eau : ses minuscules disques verts de la taille d'une tête de mouche forment des colonies de dizaines à centaines de milliers d'individus, occultant parfois toute la surface.</p><p><strong>Noms savants et autres noms :</strong> S. Caledhros ; Q. Laicarossé ; Gill-giver</p><h3>Habitat et recherche</h3><p>Dans les mares d'eau salée immobile du littoral tempéré et plus souvent dans les marais salants.</p><h3>Caractéristiques sensorielles</h3><p>La préparation donne une gelée verte ; les petits disques flottants ont un aspect frais et luisant.</p><h3>Propriétés et usages</h3><p>La préparation des algues dans de l’eau douce chauffée jusqu’au début de l’ébullition puis refroidie donne un gel vert. Dans le jeu, le gel donne la faculté de respirer sous l'eau pendant quatre heures, après <strong>5 à 10 rounds</strong> d'attente. Il tapisse les poumons et empêche la respiration aérienne, imposant l'immersion dans les trois minutes. Lorsque le pouvoir cesse, le personnage doit être assisté pour évacuer le gel et l'eau ; sans aide, le risque de suffocation est de <strong>75 %</strong>.</p><p><strong>Précautions :</strong> Le personnage survivant souffre d'hypothermie incapacitante durant huit heures, et risque de mourir en 12 à 14 heures si celle-ci n'est pas traitée. Effets strictement fantastiques, ne pas appliquer à la plongée réelle.</p><p><strong>Prix :</strong> 45 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Altération physique</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 108–109.</em></p>"
       }
     },
     "en": {
-      "name": "Gylvir",
+      "name": "Gylvir (Gill-giver)",
       "system": {
-        "notes": "<p><strong>Gylvir</strong> is a seaweed found on coasts and saltwater shores in the mild temperate regions of Endor. Although recorded across the continent, it remains very difficult to find in its natural habitat.</p><p>The seaweed is <strong>eaten directly</strong> and allows the user to <strong>breathe underwater for about four hours</strong>. The restriction is essential: its benefit applies <strong>only to breathing underwater</strong>. The entry records a significant risk of dependence with repeated use.</p>"
+        "notes": "<h3>Botanical description</h3><p>A floating alga resembling duckweed, its minute green fly-head-sized discs forming colonies of tens to hundreds of thousands, sometimes obscuring the entire surface.</p><p><strong>Learned and other names:</strong> S. Caledhros ; Q. Laicarossé ; Gill-giver</p><h3>Habitat and gathering</h3><p>Still tide pools along temperate shores and, more commonly, salt marshes.</p><h3>Sensory characteristics</h3><p>The preparation yields a green gel; the minute floating discs look fresh and glossy.</p><h3>Properties and uses</h3><p>The algae are gently heated in fresh water until just beginning to boil, then cooled into a green gel. In game, the gel confers underwater breathing for four hours after 5<strong>–10</strong> rounds. It coats the lungs and prevents air breathing, requiring immersion within three minutes. When the effect ends the character requires assistance to clear the gel and water; without help there is a <strong>75%</strong> chance of suffocation.</p><p><strong>Warnings:</strong> The surviving character experiences incapacitating hypothermia for eight hours and risks death in 12–14 hours if untreated. Strictly fictional effects, not real diving guidance.</p><p><strong>Price:</strong> 45 gp/dose</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Physical Alteration/Enhancement</p><p><strong>Original references:</strong> MERP</p><p><em>Botanical reference: Hands of the Healer, p. 108–109.</em></p>"
       }
     }
   },

@@ -1,9 +1,9 @@
 {
   "key": "herb-elendils-basket",
   "sourceFile": "data/merp-rmu/herbs-v1.json",
-  "folderKey": "renforts-alterations",
+  "folderKey": "remedes-antidotes",
   "document": {
-    "name": "Elendil’s Basket",
+    "name": "Panier d’Elendil (Roseau-Rouge)",
     "type": "herb",
     "img": "icons/consumables/nuts/chestnut-roasted-brown-white.webp",
     "effects": [],
@@ -14,20 +14,42 @@
       "merp-ui": {
         "key": "herb-elendils-basket",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "f-H-7-N",
-        "sourceCost": "8gp",
-        "sourceCategory": "Renforts & Altérations",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 102",
+        "sourceCode": "",
+        "sourceCost": "8 gp/dose",
+        "sourceCategory": "Remèdes & Antidotes",
         "utilityGroups": [
-          "Renforts & Altérations"
+          "Remèdes & Antidotes"
         ],
         "poisonType": null,
-        "climateCode": "f",
-        "localeCode": "H",
-        "regionCode": "N",
+        "climateCode": "",
+        "localeCode": "T",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Elendil’s Basket"
+        "sourceName": "Elendil’s Basket",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "102",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "102",
+          "names": {
+            "fr": "S. Cargarag ; Q. Carnicarca ; Redreed ; Poisonbane ; Elendil’s Spear",
+            "en": "S. Cargarag ; Q. Carnicarca ; Redreed ; Poisonbane ; Elendil’s Spear"
+          },
+          "type": {
+            "fr": "Altération physique",
+            "en": "Physical Alteration/Enhancement"
+          },
+          "originalReferences": "ToMe",
+          "cost": {
+            "fr": "8 po/dose",
+            "en": "8 gp/dose"
+          },
+          "findDifficulty": "Extremely Hard"
+        }
       }
     },
     "system": {
@@ -37,13 +59,13 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "H",
+      "biome": "T",
       "findDifficulty": "Extremely Hard",
       "form": "Root",
       "prep": "brew",
       "season": "",
       "cost": "8gp",
-      "notes": "<p>La racine d’<strong>Elendil’s Basket</strong> provient des landes, des broussailles et des bruyères des régions glaciales du nord d’Endor. Même dans cet environnement, elle reste extrêmement difficile à récolter.</p><p>La racine doit être <strong>préparée en infusion ou en décoction</strong>. Le breuvage <strong>purifie l’eau</strong> et <strong>ralentit environ dix fois la progression des poisons pendant douze heures</strong>. Le catalogue ne lui attribue <strong>aucun facteur d’accoutumance</strong> et ne précise pas qu’il neutralise définitivement un poison.</p>",
+      "notes": "<h3>Description botanique</h3><p>Rare roseau brun haut de plus de deux mètres, surmonté d'un épi rouge vif dont la longueur peut atteindre la moitié de la plante.</p><p><strong>Noms savants et autres noms :</strong> S. Cargarag ; Q. Carnicarca ; Redreed ; Poisonbane ; Elendil’s Spear</p><h3>Habitat et recherche</h3><p>Dans la toundra septentrionale, durant les dégels estivaux.</p><h3>Caractéristiques sensorielles</h3><p>L'épi écarlate se détache nettement des herbes brunes de la toundra.</p><h3>Propriétés et usages</h3><p>Une décoction de la racine ralentit d'un facteur dix l'effet de nombreux poisons pendant douze heures. Elle purifie également les eaux souillées. La racine intacte se conserve six mois.</p><p><strong>Prix :</strong> 8 po/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Altération physique</p><p><strong>Références d’origine :</strong> ToMe</p><p><em>Référence botanique : Hands of the Healer, p. 102.</em></p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -52,27 +74,27 @@
   },
   "localizations": {
     "fr": {
-      "name": "Panier d’Elendil (Elendil’s Basket)",
+      "name": "Panier d’Elendil (Roseau-Rouge)",
       "system": {
-        "notes": "<p>La racine d’<strong>Elendil’s Basket</strong> provient des landes, des broussailles et des bruyères des régions glaciales du nord d’Endor. Même dans cet environnement, elle reste extrêmement difficile à récolter.</p><p>La racine doit être <strong>préparée en infusion ou en décoction</strong>. Le breuvage <strong>purifie l’eau</strong> et <strong>ralentit environ dix fois la progression des poisons pendant douze heures</strong>. Le catalogue ne lui attribue <strong>aucun facteur d’accoutumance</strong> et ne précise pas qu’il neutralise définitivement un poison.</p>"
+        "notes": "<h3>Description botanique</h3><p>Rare roseau brun haut de plus de deux mètres, surmonté d'un épi rouge vif dont la longueur peut atteindre la moitié de la plante.</p><p><strong>Noms savants et autres noms :</strong> S. Cargarag ; Q. Carnicarca ; Redreed ; Poisonbane ; Elendil’s Spear</p><h3>Habitat et recherche</h3><p>Dans la toundra septentrionale, durant les dégels estivaux.</p><h3>Caractéristiques sensorielles</h3><p>L'épi écarlate se détache nettement des herbes brunes de la toundra.</p><h3>Propriétés et usages</h3><p>Une décoction de la racine ralentit d'un facteur dix l'effet de nombreux poisons pendant douze heures. Elle purifie également les eaux souillées. La racine intacte se conserve six mois.</p><p><strong>Prix :</strong> 8 po/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Altération physique</p><p><strong>Références d’origine :</strong> ToMe</p><p><em>Référence botanique : Hands of the Healer, p. 102.</em></p>"
       }
     },
     "en": {
-      "name": "Elendil’s Basket",
+      "name": "Elendil’s Basket (Redreed)",
       "system": {
-        "notes": "<p>The root of <strong>Elendil’s Basket</strong> comes from the heaths, scrublands and moors of frigid northern Endor. Even there, it is extremely difficult to gather.</p><p>The root must be <strong>prepared as an infusion or decoction</strong>. The resulting drink <strong>purifies water</strong> and <strong>slows the progression of poisons by roughly a factor of ten for twelve hours</strong>. The catalogue records <strong>no addiction factor</strong> and does not state that the poison is permanently neutralized.</p>"
+        "notes": "<h3>Botanical description</h3><p>A rare brown reed up to eight feet high, crowned with a brilliant red spike reaching up to half its height.</p><p><strong>Learned and other names:</strong> S. Cargarag ; Q. Carnicarca ; Redreed ; Poisonbane ; Elendil’s Spear</p><h3>Habitat and gathering</h3><p>Northern tundra during summer thaws.</p><h3>Sensory characteristics</h3><p>The scarlet spike stands out against the brown tundra vegetation.</p><h3>Properties and uses</h3><p>A root decoction slows the effects of many poisons tenfold for twelve hours. It also purifies tainted water. The undamaged root keeps for six months.</p><p><strong>Price:</strong> 8 gp/dose</p><p><strong>Finding difficulty:</strong> Extremely Hard</p><p><strong>Type:</strong> Physical Alteration/Enhancement</p><p><strong>Original references:</strong> ToMe</p><p><em>Botanical reference: Hands of the Healer, p. 102.</em></p>"
       }
     }
   },
   "compendiumFolderPath": {
     "fr": [
-      "Renforts & Altérations"
+      "Remèdes & Antidotes"
     ],
     "en": [
-      "Enhancements & Alterations"
+      "Remedies & Antidotes"
     ]
   },
   "compendiumFolderKeyPath": [
-    "renforts-alterations"
+    "remedes-antidotes"
   ]
 }

@@ -14,21 +14,42 @@
       "merp-ui": {
         "key": "herb-karfar",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "h-J-4",
-        "sourceCost": "142gp",
-        "sourceCategory": "Poisons",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 113",
+        "sourceCode": "",
+        "sourceCost": "150 gp/leaf; 350 gp/dose of poison",
+        "sourceCategory": "Circulatoires",
         "utilityGroups": [
-          "Poisons",
-          "Circulatoire"
+          "Circulatoires"
         ],
         "poisonType": "Circulatoire",
-        "climateCode": "h",
+        "climateCode": "",
         "localeCode": "J",
-        "regionCode": null,
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Karfar"
+        "sourceName": "Karfar",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "113",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "113",
+          "names": {
+            "fr": "S. Lanthand ; Q. Landasanda ; Durnak",
+            "en": "S. Lanthand ; Q. Landasanda ; Durnak"
+          },
+          "type": {
+            "fr": "Poison",
+            "en": "Poison"
+          },
+          "originalReferences": "MERP, ToMe, Far Harad",
+          "cost": {
+            "fr": "150 po/feuille ; 350 po/dose de poison",
+            "en": "150 gp/leaf; 350 gp/dose of poison"
+          },
+          "findDifficulty": "Extremely Hard"
+        }
       }
     },
     "system": {
@@ -39,12 +60,12 @@
       "weightUnit": "oz",
       "equipped": "carried",
       "biome": "J",
-      "findDifficulty": "Medium",
+      "findDifficulty": "Extremely Hard",
       "form": "Leaf",
       "prep": "paste",
       "season": "",
-      "cost": "142gp",
-      "notes": "<p>Le Karfar se rencontre dans les forêts tropicales humides, où sa croissance est favorisée par une chaleur constante et une végétation abondante. Sa présence reste relativement accessible à un herboriste connaissant ces milieux ; encore faut-il distinguer ses feuilles parmi les autres espèces de la forêt.</p>\n<p>Les feuilles fournissent une pâte rougeâtre qui agit directement sur le système circulatoire. Après exposition, ses effets se manifestent <strong>en 2 à 12 rounds</strong>. Le cœur se met alors à fonctionner de manière anormale, avec des conséquences dont la gravité dépend du Jet de Résistance. Ce délai concerne l'ensemble des effets du Karfar et peut laisser à la victime un court intervalle avant l'apparition des premiers symptômes.</p>",
+      "cost": "350gp",
+      "notes": "<h3>Description botanique</h3><p>Arbre qui demeure inoffensif de nombreuses années. Ses premières feuilles toxiques apparaissent lorsque le tronc dépasse six mètres, sur des branches situées tout en haut. Adulte, l'arbre atteint vingt-quatre mètres ; les grandes feuilles vert sombre sont larges comme un bouclier.</p><p><strong>Noms savants et autres noms :</strong> S. Lanthand ; Q. Landasanda ; Durnak</p><h3>Habitat et recherche</h3><p>Au cœur de la forêt pluviale de Suza Sumar, au Harad Lointain. Les seules feuilles utiles se trouvent très haut dans les arbres adultes.</p><h3>Caractéristiques sensorielles</h3><p>Larges feuilles sombres, épaisses et imposantes.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 7, actif lorsqu'il pénètre dans le corps en jeu : la mort survient généralement en <strong>2 à 12 rounds</strong>. La poudre de Monk Hair neutralise Karfar uniquement si elle est administrée dans la minute qui suit l'empoisonnement. Gaifas est également cité comme antidote dans sa propre fiche (p. 106).</p><p><strong>Précautions :</strong> La nature toxique de la préparation risque de mettre en danger celui qui la manipule.</p><p><strong>Prix :</strong> 150 po/feuille ; 350 po/dose de poison</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Poison</p><p><strong>Références d’origine :</strong> MERP, ToMe, Far Harad</p><p><em>Référence botanique : Hands of the Healer, p. 113.</em></p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -55,13 +76,13 @@
     "fr": {
       "name": "Karfar",
       "system": {
-        "notes": "<p>Le Karfar se rencontre dans les forêts tropicales humides, où sa croissance est favorisée par une chaleur constante et une végétation abondante. Sa présence reste relativement accessible à un herboriste connaissant ces milieux ; encore faut-il distinguer ses feuilles parmi les autres espèces de la forêt.</p>\n<p>Les feuilles fournissent une pâte rougeâtre qui agit directement sur le système circulatoire. Après exposition, ses effets se manifestent <strong>en 2 à 12 rounds</strong>. Le cœur se met alors à fonctionner de manière anormale, avec des conséquences dont la gravité dépend du Jet de Résistance. Ce délai concerne l'ensemble des effets du Karfar et peut laisser à la victime un court intervalle avant l'apparition des premiers symptômes.</p>"
+        "notes": "<h3>Description botanique</h3><p>Arbre qui demeure inoffensif de nombreuses années. Ses premières feuilles toxiques apparaissent lorsque le tronc dépasse six mètres, sur des branches situées tout en haut. Adulte, l'arbre atteint vingt-quatre mètres ; les grandes feuilles vert sombre sont larges comme un bouclier.</p><p><strong>Noms savants et autres noms :</strong> S. Lanthand ; Q. Landasanda ; Durnak</p><h3>Habitat et recherche</h3><p>Au cœur de la forêt pluviale de Suza Sumar, au Harad Lointain. Les seules feuilles utiles se trouvent très haut dans les arbres adultes.</p><h3>Caractéristiques sensorielles</h3><p>Larges feuilles sombres, épaisses et imposantes.</p><h3>Propriétés et usages</h3><p>Poison fictif de niveau 7, actif lorsqu'il pénètre dans le corps en jeu : la mort survient généralement en <strong>2 à 12 rounds</strong>. La poudre de Monk Hair neutralise Karfar uniquement si elle est administrée dans la minute qui suit l'empoisonnement. Gaifas est également cité comme antidote dans sa propre fiche (p. 106).</p><p><strong>Précautions :</strong> La nature toxique de la préparation risque de mettre en danger celui qui la manipule.</p><p><strong>Prix :</strong> 150 po/feuille ; 350 po/dose de poison</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Poison</p><p><strong>Références d’origine :</strong> MERP, ToMe, Far Harad</p><p><em>Référence botanique : Hands of the Healer, p. 113.</em></p>"
       }
     },
     "en": {
       "name": "Karfar",
       "system": {
-        "notes": "<p>Karfar grows in <strong>humid tropical forests</strong>, where constant warmth and dense vegetation favor its growth. Finding it is not exceptionally difficult for someone familiar with these habitats, although the leaves must still be distinguished from those of the surrounding plants.</p>\n<p>The leaves yield a <strong>reddish paste</strong> that attacks the circulatory system. After exposure, its effects begin in <strong>2–12 rounds</strong>. The victim's heart starts functioning abnormally; the severity of the consequences depends on the Resistance Roll. The delay applies to Karfar's effects generally and may leave the victim a brief interval before symptoms appear.</p>"
+        "notes": "<h3>Botanical description</h3><p>A tree that remains harmless for many years. Its first poisonous foliage appears once the trunk exceeds twenty feet, on branches near the crown. Mature trees reach eighty feet; the dark green leaves are as broad as a shield.</p><p><strong>Learned and other names:</strong> S. Lanthand ; Q. Landasanda ; Durnak</p><h3>Habitat and gathering</h3><p>Deep in the Suza Sumar rainforest of Far Harad. Useful leaves occur high in mature tree crowns.</p><h3>Sensory characteristics</h3><p>Broad, dark, substantial foliage.</p><h3>Properties and uses</h3><p>Fictional level 7 poison, effective when it enters the body in game: death generally follows within 2<strong>–12</strong> rounds. Powdered monk hair neutralises karfar only within one minute of poisoning. Gaifas is also listed as an antidote in its own entry (p. 106).</p><p><strong>Warnings:</strong> The toxic preparation endangers those handling it.</p><p><strong>Price:</strong> 150 gp/leaf; 350 gp/dose of poison</p><p><strong>Finding difficulty:</strong> Extremely Hard</p><p><strong>Type:</strong> Poison</p><p><strong>Original references:</strong> MERP, ToMe, Far Harad</p><p><em>Botanical reference: Hands of the Healer, p. 113.</em></p>"
       }
     }
   },

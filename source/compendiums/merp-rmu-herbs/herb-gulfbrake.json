@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "soins",
   "document": {
-    "name": "Gulfbrake",
+    "name": "Algue-du-Golfe (Gulfbrake)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,21 +14,42 @@
       "merp-ui": {
         "key": "herb-gulfbrake",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "m-O-7-U",
-        "sourceCost": "20gp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 108",
+        "sourceCode": "",
+        "sourceCost": "20 gp/dose sufficient for an arm",
         "sourceCategory": "Soins",
         "utilityGroups": [
-          "Soins",
-          "Os & fractures"
+          "Soins"
         ],
         "poisonType": null,
-        "climateCode": "m",
+        "climateCode": "",
         "localeCode": "O",
-        "regionCode": "U",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Gulfbrake"
+        "sourceName": "Gulfbrake",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "108",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "108",
+          "names": {
+            "fr": "S. Thanduil ; Q. Sanduilé",
+            "en": "S. Thanduil ; Q. Sanduilé"
+          },
+          "type": {
+            "fr": "Réparation osseuse",
+            "en": "Bone Repair"
+          },
+          "originalReferences": "Hands of the Healer (inédit / previously unreported)",
+          "cost": {
+            "fr": "20 po/dose couvrant un bras",
+            "en": "20 gp/dose sufficient for an arm"
+          },
+          "findDifficulty": "Extremely Hard"
+        }
       }
     },
     "system": {
@@ -44,7 +65,7 @@
       "prep": "apply",
       "season": "",
       "cost": "20gp",
-      "notes": "<p>Les herboristes recherchent cette ressource sur les côtes et les rivages salés, principalement en climat tempéré doux. Sa présence est documentée dans plusieurs régions d’Endor.</p><p>L&#x27;algue Gulfbrake est plongée dans une eau très chaude, sans atteindre l&#x27;ébullition, puis enroulée autour du membre blessé à la manière d&#x27;une attelle ou d&#x27;un plâtre souple. Elle multiplie par cinq la vitesse de consolidation d&#x27;une fracture correctement traitée. L&#x27;algue peut également être séchée pour être transportée et conservée avant utilisation.</p>",
+      "notes": "<h3>Description botanique</h3><p>Algue aux frondes brun clair, épaisses, pointues et caoutchouteuses de la taille d'un pied humain. La tige brune, épaisse comme un doigt, résiste à la rupture et doit être coupée.</p><p><strong>Noms savants et autres noms :</strong> S. Thanduil ; Q. Sanduilé</p><h3>Habitat et recherche</h3><p>Au large des côtes ; les tempêtes en rejettent parfois des fragments sur les plages.</p><h3>Caractéristiques sensorielles</h3><p>Frondes souples et élastiques qui deviennent adhésives au contact de l'eau chaude.</p><h3>Propriétés et usages</h3><p>Les frondes préparées dans une eau très chaude mais non bouillante entourent une fracture comme une attelle. Le suc multiplie la vitesse normale de guérison par cinq ; l'attelle durcit en deux heures, solide comme l'acier et légère comme le papier. On la brise seulement après consolidation. Préparation de vingt minutes à l'état frais, plus de deux heures à l'état sec. L'algue se conserve bien séchée.</p><p><strong>Précautions :</strong> Une eau bouillante détruit le pouvoir curatif et produit une matière aussi résistante que le cuir, mais qui absorbe peu à peu l'humidité, devient lourde comme une armure et pourrit après quelques semaines. Retirer trop tôt l'attelle peut laisser une infirmité permanente.</p><p><strong>Prix :</strong> 20 po/dose couvrant un bras</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Réparation osseuse</p><p><strong>Références d’origine :</strong> Hands of the Healer (inédit)</p><p><em>Référence botanique : Hands of the Healer, p. 108.</em></p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -53,15 +74,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Algue des golfes (Gulfbrake)",
+      "name": "Algue-du-Golfe (Gulfbrake)",
       "system": {
-        "notes": "<p>Les herboristes recherchent cette ressource sur les côtes et les rivages salés, principalement en climat tempéré doux. Sa présence est documentée dans plusieurs régions d’Endor.</p><p>L&#x27;algue Gulfbrake est plongée dans une eau très chaude, sans atteindre l&#x27;ébullition, puis enroulée autour du membre blessé à la manière d&#x27;une attelle ou d&#x27;un plâtre souple. Elle multiplie par cinq la vitesse de consolidation d&#x27;une fracture correctement traitée. L&#x27;algue peut également être séchée pour être transportée et conservée avant utilisation.</p>"
+        "notes": "<h3>Description botanique</h3><p>Algue aux frondes brun clair, épaisses, pointues et caoutchouteuses de la taille d'un pied humain. La tige brune, épaisse comme un doigt, résiste à la rupture et doit être coupée.</p><p><strong>Noms savants et autres noms :</strong> S. Thanduil ; Q. Sanduilé</p><h3>Habitat et recherche</h3><p>Au large des côtes ; les tempêtes en rejettent parfois des fragments sur les plages.</p><h3>Caractéristiques sensorielles</h3><p>Frondes souples et élastiques qui deviennent adhésives au contact de l'eau chaude.</p><h3>Propriétés et usages</h3><p>Les frondes préparées dans une eau très chaude mais non bouillante entourent une fracture comme une attelle. Le suc multiplie la vitesse normale de guérison par cinq ; l'attelle durcit en deux heures, solide comme l'acier et légère comme le papier. On la brise seulement après consolidation. Préparation de vingt minutes à l'état frais, plus de deux heures à l'état sec. L'algue se conserve bien séchée.</p><p><strong>Précautions :</strong> Une eau bouillante détruit le pouvoir curatif et produit une matière aussi résistante que le cuir, mais qui absorbe peu à peu l'humidité, devient lourde comme une armure et pourrit après quelques semaines. Retirer trop tôt l'attelle peut laisser une infirmité permanente.</p><p><strong>Prix :</strong> 20 po/dose couvrant un bras</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Réparation osseuse</p><p><strong>Références d’origine :</strong> Hands of the Healer (inédit)</p><p><em>Référence botanique : Hands of the Healer, p. 108.</em></p>"
       }
     },
     "en": {
       "name": "Gulfbrake",
       "system": {
-        "notes": "<p>This algae is found chiefly in mild temperate climates, especially in sea coasts and saltwater shores, and is best known throughout Endor. Even in suitable terrain, it remains extremely hard to find.</p><p>Gulfbrake seaweed is dipped into very hot, but not boiling, water and wrapped around the injured limb like a flexible splint or cast. It increases the knitting rate of a correctly set fracture fivefold. The seaweed can also be dried for transport and storage before use.</p>"
+        "notes": "<h3>Botanical description</h3><p>An alga with thick rubbery pointed pale-brown fronds about the size of a human foot. The finger-thick brown stalk resists breaking and must be cut.</p><p><strong>Learned and other names:</strong> S. Thanduil ; Q. Sanduilé</p><h3>Habitat and gathering</h3><p>Far offshore; storms occasionally wash fragments ashore.</p><h3>Sensory characteristics</h3><p>Supple elastic fronds that become adhesive in hot water.</p><h3>Properties and uses</h3><p>Fronds prepared in scalding but not boiling water enclose a fracture like a cast. Their juice multiplies normal healing speed by five; the cast hardens in two hours, strong as steel and light as paper. It is broken only after healing. Preparation takes twenty minutes fresh or over two hours dried. The alga stores well when dried.</p><p><strong>Warnings:</strong> Boiling destroys healing properties and produces leather-like material that gradually absorbs moisture, grows as heavy as armour and rots after weeks. Premature removal of the cast can leave permanent impairment.</p><p><strong>Price:</strong> 20 gp/dose sufficient for an arm</p><p><strong>Finding difficulty:</strong> Extremely Hard</p><p><strong>Type:</strong> Bone Repair</p><p><strong>Original references:</strong> Hands of the Healer (previously unreported)</p><p><em>Botanical reference: Hands of the Healer, p. 108.</em></p>"
       }
     }
   },

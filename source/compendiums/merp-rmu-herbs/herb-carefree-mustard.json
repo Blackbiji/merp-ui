@@ -14,21 +14,42 @@
       "merp-ui": {
         "key": "herb-carefree-mustard",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "m-C-8-W",
-        "sourceCost": "10gp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 93",
+        "sourceCode": "",
+        "sourceCost": "10 gp/dose",
         "sourceCategory": "Soins",
         "utilityGroups": [
-          "Soins",
-          "Récupération"
+          "Soins"
         ],
         "poisonType": null,
-        "climateCode": "m",
-        "localeCode": "C",
-        "regionCode": "W",
+        "climateCode": "",
+        "localeCode": "S",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Carefree Mustard"
+        "sourceName": "Carefree Mustard",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "93",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "93",
+          "names": {
+            "fr": "S. Sauruin ; Q. Roinaséva ; Roan Mustard",
+            "en": "S. Sauruin ; Q. Roinaséva ; Roan Mustard"
+          },
+          "type": {
+            "fr": "Remède général",
+            "en": "General Purpose"
+          },
+          "originalReferences": "ToMe, Mirkwood",
+          "cost": {
+            "fr": "10 po/dose",
+            "en": "10 gp/dose"
+          },
+          "findDifficulty": "Sheer Folly"
+        }
       }
     },
     "system": {
@@ -38,20 +59,15 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "C",
+      "biome": "S",
       "findDifficulty": "Sheer Folly",
       "form": "Seed",
       "prep": "apply",
       "season": "",
       "cost": "10gp",
-      "notes": "<p>Les herboristes recherchent cette ressource dans les forêts de conifères, principalement en climat tempéré doux. Sa présence est documentée dans l’ouest d’Endor.</p><p>Les graines de Moutarde Insouciante sont préparées avec soin puis appliquées sur les blessures. Le traitement restaure 3 à 30 points de vie en environ une heure. Cette action importante est contrebalancée par la rareté extraordinaire de la plante, presque impossible à retrouver même lorsqu&#x27;on connaît le milieu forestier qui lui convient.</p>",
-      "addictionFactor": 1,
-      "effects": [
-        {
-          "effect": "heal-hits",
-          "formula": "3d10"
-        }
-      ],
+      "notes": "<h3>Description botanique</h3><p>Plante aux tiges hautes de soixante centimètres, au feuillage découpé bleu-vert rappelant une moutarde. Elle fleurit à la fin de l'été et porte en automne des graines violettes minuscules qui tombent au moindre contact.</p><p><strong>Noms savants et autres noms :</strong> S. Sauruin ; Q. Roinaséva ; Roan Mustard</p><h3>Habitat et recherche</h3><p>Dans les prairies des vallées de l'Anduin au Rhovanion. Rechercher des pieds intacts à l'automne, avant que les graines ne soient tombées.</p><h3>Caractéristiques sensorielles</h3><p>Les feuilles ont une saveur douce proche du brocoli avant la floraison. Les graines peuvent relever un condiment.</p><h3>Propriétés et usages</h3><p>Un cataplasme d'une tasse de graines broyées avec un peu d'eau guérit les blessures superficielles en une heure. Sur les plaies plus sérieuses, il apaise la douleur et accélère la guérison sans quantité de points de vie ou multiplicateur précisé. Les graines se conservent plusieurs mois, mais le cataplasme perd son efficacité après quelques heures.</p><p><strong>Autres usages :</strong> Un condiment à base de graines, de vinaigre, de sel et de sucre accompagne les saucisses.</p><p><strong>Prix :</strong> 10 po/dose</p><p><strong>Difficulté de recherche :</strong> Folie pure</p><p><strong>Type :</strong> Remède général</p><p><strong>Références d’origine :</strong> ToMe, Mirkwood</p><p><em>Référence botanique : Hands of the Healer, p. 93.</em></p>",
+      "addictionFactor": 0,
+      "effects": [],
       "table": "",
       "level": 0
     }
@@ -60,13 +76,13 @@
     "fr": {
       "name": "Moutarde Insouciante (Carefree Mustard)",
       "system": {
-        "notes": "<p>Les herboristes recherchent cette ressource dans les forêts de conifères, principalement en climat tempéré doux. Sa présence est documentée dans l’ouest d’Endor.</p><p>Les graines de Moutarde Insouciante sont préparées avec soin puis appliquées sur les blessures. Le traitement restaure 3 à 30 points de vie en environ une heure. Cette action importante est contrebalancée par la rareté extraordinaire de la plante, presque impossible à retrouver même lorsqu&#x27;on connaît le milieu forestier qui lui convient.</p>"
+        "notes": "<h3>Description botanique</h3><p>Plante aux tiges hautes de soixante centimètres, au feuillage découpé bleu-vert rappelant une moutarde. Elle fleurit à la fin de l'été et porte en automne des graines violettes minuscules qui tombent au moindre contact.</p><p><strong>Noms savants et autres noms :</strong> S. Sauruin ; Q. Roinaséva ; Roan Mustard</p><h3>Habitat et recherche</h3><p>Dans les prairies des vallées de l'Anduin au Rhovanion. Rechercher des pieds intacts à l'automne, avant que les graines ne soient tombées.</p><h3>Caractéristiques sensorielles</h3><p>Les feuilles ont une saveur douce proche du brocoli avant la floraison. Les graines peuvent relever un condiment.</p><h3>Propriétés et usages</h3><p>Un cataplasme d'une tasse de graines broyées avec un peu d'eau guérit les blessures superficielles en une heure. Sur les plaies plus sérieuses, il apaise la douleur et accélère la guérison sans quantité de points de vie ou multiplicateur précisé. Les graines se conservent plusieurs mois, mais le cataplasme perd son efficacité après quelques heures.</p><p><strong>Autres usages :</strong> Un condiment à base de graines, de vinaigre, de sel et de sucre accompagne les saucisses.</p><p><strong>Prix :</strong> 10 po/dose</p><p><strong>Difficulté de recherche :</strong> Folie pure</p><p><strong>Type :</strong> Remède général</p><p><strong>Références d’origine :</strong> ToMe, Mirkwood</p><p><em>Référence botanique : Hands of the Healer, p. 93.</em></p>"
       }
     },
     "en": {
-      "name": "Carefree Mustard",
+      "name": "Carefree Mustard (Roan Mustard)",
       "system": {
-        "notes": "<p>This seed is found chiefly in mild temperate climates, especially in coniferous forests, and is best known in western Endor. Even in suitable terrain, it remains almost impossible to find.</p><p>Carefree Mustard seeds are carefully prepared and applied to wounds. The treatment restores 3–30 concussion hits in about an hour. Such substantial healing is offset by the plant&#x27;s extraordinary rarity: finding it is almost impossible even when one knows its preferred forest habitat.</p>"
+        "notes": "<h3>Botanical description</h3><p>A plant reaching two feet, with feathery blue-green foliage reminiscent of mustard. It blooms late in summer and bears minute purple seeds in autumn that scatter at the slightest disturbance.</p><p><strong>Learned and other names:</strong> S. Sauruin ; Q. Roinaséva ; Roan Mustard</p><h3>Habitat and gathering</h3><p>Meadows in the Anduin vales of Rhovanion. Seek intact plants in autumn before the seeds have scattered.</p><h3>Sensory characteristics</h3><p>The leaves taste sweet and broccoli-like before flowering. The seeds make a flavoursome condiment.</p><h3>Properties and uses</h3><p>A plaster of a cupful of ground seeds with a little water heals superficial wounds in one hour. On more serious injuries it eases pain and accelerates recovery without a specified hit total or multiplier. Seeds keep several months, but the plaster loses efficacy within hours.</p><p><strong>Other uses:</strong> A condiment of seeds, vinegar, salt and sugar accompanies sausages.</p><p><strong>Price:</strong> 10 gp/dose</p><p><strong>Finding difficulty:</strong> Sheer Folly</p><p><strong>Type:</strong> General Purpose</p><p><strong>Original references:</strong> ToMe, Mirkwood</p><p><em>Botanical reference: Hands of the Healer, p. 93.</em></p>"
       }
     }
   },

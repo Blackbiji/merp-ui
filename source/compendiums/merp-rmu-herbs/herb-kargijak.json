@@ -14,21 +14,42 @@
       "merp-ui": {
         "key": "herb-kargijak",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "a-V-2-W",
-        "sourceCost": "8gp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 113",
+        "sourceCode": "",
+        "sourceCost": "8 gp/berry",
         "sourceCategory": "Soins",
         "utilityGroups": [
-          "Soins",
-          "Récupération"
+          "Soins"
         ],
         "poisonType": null,
-        "climateCode": "a",
-        "localeCode": "V",
-        "regionCode": "W",
+        "climateCode": "",
+        "localeCode": "X",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Kargîjak"
+        "sourceName": "Kargîjak",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "113",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "113",
+          "names": {
+            "fr": "S. Aegmor ; Q. Mornaica ; Tears of Blood ; Brambles of Mordor",
+            "en": "S. Aegmor ; Q. Mornaica ; Tears of Blood ; Brambles of Mordor"
+          },
+          "type": {
+            "fr": "Récupération des points de vie",
+            "en": "Concussion Relief"
+          },
+          "originalReferences": "Gorgoroth",
+          "cost": {
+            "fr": "8 po/baie",
+            "en": "8 gp/berry"
+          },
+          "findDifficulty": "Easy"
+        }
       }
     },
     "system": {
@@ -38,14 +59,14 @@
       "weight": 0.5,
       "weightUnit": "oz",
       "equipped": "carried",
-      "biome": "V",
+      "biome": "X",
       "findDifficulty": "Easy",
       "form": "Berry",
-      "prep": "paste",
+      "prep": "S",
       "season": "",
       "cost": "8gp",
-      "notes": "<p>Le Kargîjak pousse dans les terrains volcaniques arides. Il est surtout connu au Mordor, où ses baies sont recherchées pour leurs propriétés médicinales. Cette localisation privilégiée n&#x27;exclut pas sa présence dans d&#x27;autres régions appropriées.</p><p>Sa baie est écrasée en pâte puis appliquée sur la blessure. Elle restaure 20 points de vie et double la vitesse naturelle de guérison, mais son action est pénible : elle brûle la peau, provoque 1 à 10 rounds d&#x27;étourdissement et laisse presque toujours une cicatrice. L&#x27;efficacité de la guérison ne doit pas faire oublier ces conséquences.</p>",
-      "addictionFactor": 1,
+      "notes": "<h3>Description botanique</h3><p>Buissons épineux qui forment des murs presque impénétrables. Durant leur très courte saison végétative, au mois de Gwirith, mûrissent des baies rouge sang de la taille d'un œil humain.</p><p><strong>Noms savants et autres noms :</strong> S. Aegmor ; Q. Mornaica ; Tears of Blood ; Brambles of Mordor</p><h3>Habitat et recherche</h3><p>Dans les fourrés du Mordor, pendant le mois de Gwirith.</p><h3>Caractéristiques sensorielles</h3><p>Baies juteuses mais très amères ; le cataplasme est extrêmement piquant.</p><h3>Propriétés et usages</h3><p>Une baie broyée en pâte et appliquée directement à une blessure restaure immédiatement <strong>20 points de vie</strong> et double la vitesse normale de guérison. Les baies conservent leurs vertus soixante jours ; les soldats orques en font grand cas.</p><p><strong>Précautions :</strong> La douleur à l'application étourdit le patient pendant 1 à 10 rounds et laisse toujours une cicatrice.</p><p><strong>Prix :</strong> 8 po/baie</p><p><strong>Difficulté de recherche :</strong> Facile</p><p><strong>Type :</strong> Récupération des points de vie</p><p><strong>Références d’origine :</strong> Gorgoroth</p><p><em>Référence botanique : Hands of the Healer, p. 113.</em></p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -55,13 +76,13 @@
     "fr": {
       "name": "Kargîjak",
       "system": {
-        "notes": "<p>Le Kargîjak pousse dans les terrains volcaniques arides. Il est surtout connu au Mordor, où ses baies sont recherchées pour leurs propriétés médicinales. Cette localisation privilégiée n&#x27;exclut pas sa présence dans d&#x27;autres régions appropriées.</p><p>Sa baie est écrasée en pâte puis appliquée sur la blessure. Elle restaure 20 points de vie et double la vitesse naturelle de guérison, mais son action est pénible : elle brûle la peau, provoque 1 à 10 rounds d&#x27;étourdissement et laisse presque toujours une cicatrice. L&#x27;efficacité de la guérison ne doit pas faire oublier ces conséquences.</p>"
+        "notes": "<h3>Description botanique</h3><p>Buissons épineux qui forment des murs presque impénétrables. Durant leur très courte saison végétative, au mois de Gwirith, mûrissent des baies rouge sang de la taille d'un œil humain.</p><p><strong>Noms savants et autres noms :</strong> S. Aegmor ; Q. Mornaica ; Tears of Blood ; Brambles of Mordor</p><h3>Habitat et recherche</h3><p>Dans les fourrés du Mordor, pendant le mois de Gwirith.</p><h3>Caractéristiques sensorielles</h3><p>Baies juteuses mais très amères ; le cataplasme est extrêmement piquant.</p><h3>Propriétés et usages</h3><p>Une baie broyée en pâte et appliquée directement à une blessure restaure immédiatement <strong>20 points de vie</strong> et double la vitesse normale de guérison. Les baies conservent leurs vertus soixante jours ; les soldats orques en font grand cas.</p><p><strong>Précautions :</strong> La douleur à l'application étourdit le patient pendant 1 à 10 rounds et laisse toujours une cicatrice.</p><p><strong>Prix :</strong> 8 po/baie</p><p><strong>Difficulté de recherche :</strong> Facile</p><p><strong>Type :</strong> Récupération des points de vie</p><p><strong>Références d’origine :</strong> Gorgoroth</p><p><em>Référence botanique : Hands of the Healer, p. 113.</em></p>"
       }
     },
     "en": {
       "name": "Kargîjak",
       "system": {
-        "notes": "<p>This berry is found chiefly in arid climates, especially in volcanic terrain, and is best known in western Endor. It is particularly associated with Mordor. Even in suitable terrain, it remains easy to find.</p><p>A Kargîjak berry is crushed into a paste and applied to the wound. It restores 20 concussion hits and doubles the natural healing rate, but its action is painful: it burns the skin, inflicts 1–10 rounds of stun and almost always leaves a scar. The benefit of the cure does not remove these consequences.</p>"
+        "notes": "<h3>Botanical description</h3><p>Thorny bushes forming nearly impenetrable walls. During their short growing season, the month of Gwirith, blood-red eye-sized berries develop and ripen.</p><p><strong>Learned and other names:</strong> S. Aegmor ; Q. Mornaica ; Tears of Blood ; Brambles of Mordor</p><h3>Habitat and gathering</h3><p>Thickets of Mordor during the month of Gwirith.</p><h3>Sensory characteristics</h3><p>Juicy but very bitter berries; the plaster stings fiercely.</p><h3>Properties and uses</h3><p>A berry ground into a paste and applied directly to a wound instantly restores <strong>20 hits</strong> and doubles normal healing speed. The berries retain potency for sixty days and are prized by Orc soldiers.</p><p><strong>Warnings:</strong> Pain on application stuns the patient for 1–10 rounds and invariably leaves a scar.</p><p><strong>Price:</strong> 8 gp/berry</p><p><strong>Finding difficulty:</strong> Easy</p><p><strong>Type:</strong> Concussion Relief</p><p><strong>Original references:</strong> Gorgoroth</p><p><em>Botanical reference: Hands of the Healer, p. 113.</em></p>"
       }
     }
   },

@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "soins",
   "document": {
-    "name": "Charash (Feuille de Fer / Iron Leaf)",
+    "name": "Charash (Feuille-de-Fer / Ironleaf)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,21 +14,42 @@
       "merp-ui": {
         "key": "herb-charash-iron-leaf",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "c-A-6-NE",
-        "sourceCost": "4gp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 111",
+        "sourceCode": "",
+        "sourceCost": "4 gp/dose",
         "sourceCategory": "Soins",
         "utilityGroups": [
-          "Soins",
-          "Brûlures & exposition"
+          "Soins"
         ],
         "poisonType": null,
-        "climateCode": "c",
+        "climateCode": "",
         "localeCode": "A",
-        "regionCode": "NE",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Charash (Iron Leaf)"
+        "sourceName": "Ironleaf",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "111",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "111",
+          "names": {
+            "fr": "S. Anglas ; Q. Angalassé ; Charash",
+            "en": "S. Anglas ; Q. Angalassé ; Charash"
+          },
+          "type": {
+            "fr": "Brûlures et exposition",
+            "en": "Burn/Exposure Relief"
+          },
+          "originalReferences": "Hands of the Healer (inédit / previously unreported)",
+          "cost": {
+            "fr": "4 po/dose",
+            "en": "4 gp/dose"
+          },
+          "findDifficulty": "Very Hard"
+        }
       }
     },
     "system": {
@@ -44,7 +65,7 @@
       "prep": "apply",
       "season": "",
       "cost": "4gp",
-      "notes": "<p>Cette plante est signalée dans les hauteurs alpines, dans les zones à climat froid. Les traditions de récolte la situent notamment dans le nord-est d’Endor.</p><p>Les feuilles de Charash sont séchées ou traitées de manière à être réduites en poudre, puis appliquées en cataplasme sur les parties brûlées. Cette préparation peut venir à bout de brûlures sévères, même lorsque les lésions dépassent les petites blessures superficielles. Sa rareté dans les hautes régions froides limite toutefois l&#x27;accès à ce remède.</p>",
+      "notes": "<h3>Description botanique</h3><p>Buisson robuste haut d'environ 1,20 m. Ses feuilles allongées gris-vert, parcourues d'une nervure centrale, portent huit pointes dont l'extrémité. Elles sont rigides et difficiles à plier.</p><p><strong>Noms savants et autres noms :</strong> S. Anglas ; Q. Angalassé ; Charash</p><h3>Habitat et recherche</h3><p>Dans les régions alpines froides du Nord et au-dessus de la limite des arbres en montagne.</p><h3>Caractéristiques sensorielles</h3><p>Feuilles raides et acérées, capables d'occasionner de profondes égratignures.</p><h3>Propriétés et usages</h3><p>Les feuilles séchées, broyées et mêlées à l'eau en cataplasme guérissent toute brûlure. Elles apaisent également la douleur causée par le Saule Vénéneux (Poison Willow) et soignent sa blessure en une heure.</p><p><strong>Prix :</strong> 4 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Brûlures et exposition</p><p><strong>Références d’origine :</strong> Hands of the Healer (inédit)</p><p><em>Référence botanique : Hands of the Healer, p. 111.</em></p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -53,15 +74,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Charash (Feuille de Fer / Iron Leaf)",
+      "name": "Charash (Feuille-de-Fer / Ironleaf)",
       "system": {
-        "notes": "<p>Cette plante est signalée dans les hauteurs alpines, dans les zones à climat froid. Les traditions de récolte la situent notamment dans le nord-est d’Endor.</p><p>Les feuilles de Charash sont séchées ou traitées de manière à être réduites en poudre, puis appliquées en cataplasme sur les parties brûlées. Cette préparation peut venir à bout de brûlures sévères, même lorsque les lésions dépassent les petites blessures superficielles. Sa rareté dans les hautes régions froides limite toutefois l&#x27;accès à ce remède.</p>"
+        "notes": "<h3>Description botanique</h3><p>Buisson robuste haut d'environ 1,20 m. Ses feuilles allongées gris-vert, parcourues d'une nervure centrale, portent huit pointes dont l'extrémité. Elles sont rigides et difficiles à plier.</p><p><strong>Noms savants et autres noms :</strong> S. Anglas ; Q. Angalassé ; Charash</p><h3>Habitat et recherche</h3><p>Dans les régions alpines froides du Nord et au-dessus de la limite des arbres en montagne.</p><h3>Caractéristiques sensorielles</h3><p>Feuilles raides et acérées, capables d'occasionner de profondes égratignures.</p><h3>Propriétés et usages</h3><p>Les feuilles séchées, broyées et mêlées à l'eau en cataplasme guérissent toute brûlure. Elles apaisent également la douleur causée par le Saule Vénéneux (Poison Willow) et soignent sa blessure en une heure.</p><p><strong>Prix :</strong> 4 po/dose</p><p><strong>Difficulté de recherche :</strong> Très difficile</p><p><strong>Type :</strong> Brûlures et exposition</p><p><strong>Références d’origine :</strong> Hands of the Healer (inédit)</p><p><em>Référence botanique : Hands of the Healer, p. 111.</em></p>"
       }
     },
     "en": {
-      "name": "Charash (Iron Leaf)",
+      "name": "Ironleaf (Charash)",
       "system": {
-        "notes": "<p>This leaf is found chiefly in cold climates, especially in high alpine zones, and is best known in north-eastern Endor. Even in suitable terrain, it remains very hard to find.</p><p>Charash leaves are dried or otherwise processed into powder and applied to burns as a poultice. This preparation can treat even severe burns, beyond minor surface injuries. Its scarcity in cold alpine heights makes the remedy difficult to obtain.</p>"
+        "notes": "<h3>Botanical description</h3><p>A hardy bush about four feet high. Elongated grey-green leaves carry a central vein and eight points including their tip. They are stiff and hard to bend.</p><p><strong>Learned and other names:</strong> S. Anglas ; Q. Angalassé ; Charash</p><h3>Habitat and gathering</h3><p>Cold alpine regions of the north or above mountain treelines.</p><h3>Sensory characteristics</h3><p>Stiff sharp leaves capable of causing formidable scratches.</p><h3>Properties and uses</h3><p>Dried leaves ground and mixed with water into a poultice heal any burn. They also soothe pain caused by Poison Willow, curing the injury in one hour.</p><p><strong>Price:</strong> 4 gp/dose</p><p><strong>Finding difficulty:</strong> Very Hard</p><p><strong>Type:</strong> Burn/Exposure Relief</p><p><strong>Original references:</strong> Hands of the Healer (previously unreported)</p><p><em>Botanical reference: Hands of the Healer, p. 111.</em></p>"
       }
     }
   },

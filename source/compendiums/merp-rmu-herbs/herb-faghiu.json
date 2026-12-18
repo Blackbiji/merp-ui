@@ -14,20 +14,42 @@
       "merp-ui": {
         "key": "herb-faghiu",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "f-M-9-NW",
-        "sourceCost": "330gp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 103",
+        "sourceCode": "",
+        "sourceCost": "330–500 gp/dose",
         "sourceCategory": "Renforts & Altérations",
         "utilityGroups": [
           "Renforts & Altérations"
         ],
         "poisonType": null,
-        "climateCode": "f",
+        "climateCode": "",
         "localeCode": "M",
-        "regionCode": "NW",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Faghiu"
+        "sourceName": "Faghiu",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "103",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "103",
+          "names": {
+            "fr": "S. Beimell ; Q. Vanimelda ; Blue Star ; Loveboon",
+            "en": "S. Beimell ; Q. Vanimelda ; Blue Star ; Loveboon"
+          },
+          "type": {
+            "fr": "Altération physique",
+            "en": "Physical Alteration/Enhancement"
+          },
+          "originalReferences": "ToMe, Arnor",
+          "cost": {
+            "fr": "330–500 po/dose",
+            "en": "330–500 gp/dose"
+          },
+          "findDifficulty": "Absurd"
+        }
       }
     },
     "system": {
@@ -40,10 +62,10 @@
       "biome": "M",
       "findDifficulty": "Absurd",
       "form": "Flower",
-      "prep": "brew",
+      "prep": "liquid",
       "season": "",
       "cost": "330gp",
-      "notes": "<p>Le <strong>Faghiu</strong> est une fleur des montagnes soumises au climat glacial dans le nord-ouest d’Endor. Elle possède une <strong>rareté légendaire</strong>, qui rend sa recherche extrêmement incertaine.</p><p>Préparée en <strong>infusion ou décoction</strong>, elle donne une potion qui <strong>pousse la personne l’ayant reçue à aimer ou à servir celui qui la lui a administrée pendant 1 à 100 jours</strong>. L’effet possède une limite explicite : la victime ne se fera pas <strong>volontairement du mal</strong> sous son influence. Le catalogue n’indique aucun facteur d’accoutumance.</p>",
+      "notes": "<h3>Description botanique</h3><p>Plante minuscule de quelques centimètres, remarquable en floraison par l'éclat bleuté et blanc de sa corolle. Les jeunes gens du Rhudaur comparent traditionnellement sa beauté à celle de leur bien-aimée.</p><p><strong>Noms savants et autres noms :</strong> S. Beimell ; Q. Vanimelda ; Blue Star ; Loveboon</p><h3>Habitat et recherche</h3><p>Dans les régions montagneuses du Rhudaur.</p><h3>Caractéristiques sensorielles</h3><p>Une floraison blanche et bleutée d'une beauté exceptionnelle.</p><h3>Propriétés et usages</h3><p>Aucun usage médicinal. Dans le cadre fantastique du jeu, un élixir rarissime, longuement préparé et soumis à une consécration lunaire d'un mois, crée un charme d'affection durant <strong>1 à 100 jours</strong> : le personnage charmé ne nuit pas au bénéficiaire et lui rend service, sans mettre sa propre vie en danger. Ce charme relève du jeu et de l'interprétation du Meneur.</p><p><strong>Précautions :</strong> Chez les personnes de sang elfique, le charme produit de l'animosité plutôt que de l'affection.</p><p><strong>Prix :</strong> 330–500 po/dose</p><p><strong>Difficulté de recherche :</strong> Absurde</p><p><strong>Type :</strong> Altération physique</p><p><strong>Références d’origine :</strong> ToMe, Arnor</p><p><em>Référence botanique : Hands of the Healer, p. 103.</em></p>",
       "addictionFactor": 0,
       "effects": [],
       "table": "",
@@ -54,13 +76,13 @@
     "fr": {
       "name": "Faghiu",
       "system": {
-        "notes": "<p>Le <strong>Faghiu</strong> est une fleur des montagnes soumises au climat glacial dans le nord-ouest d’Endor. Elle possède une <strong>rareté légendaire</strong>, qui rend sa recherche extrêmement incertaine.</p><p>Préparée en <strong>infusion ou décoction</strong>, elle donne une potion qui <strong>pousse la personne l’ayant reçue à aimer ou à servir celui qui la lui a administrée pendant 1 à 100 jours</strong>. L’effet possède une limite explicite : la victime ne se fera pas <strong>volontairement du mal</strong> sous son influence. Le catalogue n’indique aucun facteur d’accoutumance.</p>"
+        "notes": "<h3>Description botanique</h3><p>Plante minuscule de quelques centimètres, remarquable en floraison par l'éclat bleuté et blanc de sa corolle. Les jeunes gens du Rhudaur comparent traditionnellement sa beauté à celle de leur bien-aimée.</p><p><strong>Noms savants et autres noms :</strong> S. Beimell ; Q. Vanimelda ; Blue Star ; Loveboon</p><h3>Habitat et recherche</h3><p>Dans les régions montagneuses du Rhudaur.</p><h3>Caractéristiques sensorielles</h3><p>Une floraison blanche et bleutée d'une beauté exceptionnelle.</p><h3>Propriétés et usages</h3><p>Aucun usage médicinal. Dans le cadre fantastique du jeu, un élixir rarissime, longuement préparé et soumis à une consécration lunaire d'un mois, crée un charme d'affection durant <strong>1 à 100 jours</strong> : le personnage charmé ne nuit pas au bénéficiaire et lui rend service, sans mettre sa propre vie en danger. Ce charme relève du jeu et de l'interprétation du Meneur.</p><p><strong>Précautions :</strong> Chez les personnes de sang elfique, le charme produit de l'animosité plutôt que de l'affection.</p><p><strong>Prix :</strong> 330–500 po/dose</p><p><strong>Difficulté de recherche :</strong> Absurde</p><p><strong>Type :</strong> Altération physique</p><p><strong>Références d’origine :</strong> ToMe, Arnor</p><p><em>Référence botanique : Hands of the Healer, p. 103.</em></p>"
       }
     },
     "en": {
       "name": "Faghiu",
       "system": {
-        "notes": "<p><strong>Faghiu</strong> is a flower of the frigid mountains of north-western Endor. It is of <strong>legendary rarity</strong>, making any attempt to find it exceptionally uncertain.</p><p>Prepared as an <strong>infusion or decoction</strong>, it yields a potion that <strong>compels the recipient to love or serve the person who administered it for 1–100 days</strong>. The effect has an explicit limit: it will not induce the victim to <strong>willingly harm themself</strong>. No addiction factor is recorded in the catalogue.</p>"
+        "notes": "<h3>Botanical description</h3><p>A tiny plant a few inches high, remarkable in bloom for its luminous blue-white corolla. Young people of Rhudaur traditionally compare its beauty to that of a beloved.</p><p><strong>Learned and other names:</strong> S. Beimell ; Q. Vanimelda ; Blue Star ; Loveboon</p><h3>Habitat and gathering</h3><p>Mountainous regions of Rhudaur.</p><h3>Sensory characteristics</h3><p>An exceptionally beautiful blue-white blossom.</p><h3>Properties and uses</h3><p>No medicinal use. In the fantasy setting, an exceptionally rare elixir, painstakingly prepared and subject to a month-long lunar attunement, creates an affection charm lasting 1<strong>–100</strong> days: the charmed character will not harm the beneficiary and renders services short of risking their own life. Romantic attraction may also manifest; the GM adjudicates the charm.</p><p><strong>Warnings:</strong> In those of Elven blood, the charm produces animosity instead of affection.</p><p><strong>Price:</strong> 330–500 gp/dose</p><p><strong>Finding difficulty:</strong> Absurd</p><p><strong>Type:</strong> Physical Alteration/Enhancement</p><p><strong>Original references:</strong> ToMe, Arnor</p><p><em>Botanical reference: Hands of the Healer, p. 103.</em></p>"
       }
     }
   },

@@ -3,7 +3,7 @@
   "sourceFile": "data/merp-rmu/herbs-v1.json",
   "folderKey": "soins",
   "document": {
-    "name": "Gefnul (Cendre-de-Terre / Earthash)",
+    "name": "Gefnul (Cendre-de-Terre / Earth Ash)",
     "type": "herb",
     "img": "icons/consumables/plants/grass-leaves-stems-green.webp",
     "effects": [],
@@ -14,21 +14,42 @@
       "merp-ui": {
         "key": "herb-gefnul-earthash",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "e-V-5-N",
-        "sourceCost": "90gp",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 106",
+        "sourceCode": "",
+        "sourceCost": "90 gp/dose",
         "sourceCategory": "Soins",
         "utilityGroups": [
-          "Soins",
-          "Récupération"
+          "Soins"
         ],
         "poisonType": null,
-        "climateCode": "e",
+        "climateCode": "",
         "localeCode": "V",
-        "regionCode": "N",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Gefnul (Earthash)"
+        "sourceName": "Gefnul",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "106",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "106",
+          "names": {
+            "fr": "S. Gonbel ; Q. Ondobellé ; Earth Ash",
+            "en": "S. Gonbel ; Q. Ondobellé ; Earth Ash"
+          },
+          "type": {
+            "fr": "Récupération des points de vie",
+            "en": "Concussion Relief"
+          },
+          "originalReferences": "MERP",
+          "cost": {
+            "fr": "90 po/dose",
+            "en": "90 gp/dose"
+          },
+          "findDifficulty": "Hard"
+        }
       }
     },
     "system": {
@@ -44,8 +65,8 @@
       "prep": "ingest",
       "season": "",
       "cost": "90gp",
-      "notes": "<p>Les herboristes recherchent cette ressource sur les terrains volcaniques, principalement en climat e. Sa présence est documentée dans le nord d’Endor.</p><p>Une plaque de Gefnul de la taille d&#x27;une main restaure jusqu&#x27;à 90 points de vie, progressivement, sur vingt-quatre heures. Ce lichen des terrains volcaniques froids conserve ses propriétés un mois après sa récolte. Sa puissance est considérable, mais l&#x27;usage répété peut conduire à une accoutumance.</p>",
-      "addictionFactor": 10,
+      "notes": "<h3>Description botanique</h3><p>Lichen blanc étroitement adhérent à la pierre, en plaques pouvant atteindre trente centimètres de côté. Sa croûte ne se détache guère sans lame.</p><p><strong>Noms savants et autres noms :</strong> S. Gonbel ; Q. Ondobellé ; Earth Ash</p><h3>Habitat et recherche</h3><p>Sur les roches des volcans éteints ou inactifs depuis longtemps.</p><h3>Caractéristiques sensorielles</h3><p>Aspect de cendre pâle et texture croûteuse, presque minérale.</p><h3>Propriétés et usages</h3><p>Une plaque de la taille de la paume restaure <strong>90 points de vie</strong> au cours des vingt-quatre heures suivantes. Elle se conserve un mois après récolte ; certains guérisseurs auraient découvert une conservation indéfinie.</p><p><strong>Prix :</strong> 90 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Récupération des points de vie</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 106.</em></p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -53,15 +74,15 @@
   },
   "localizations": {
     "fr": {
-      "name": "Gefnul (Cendre-de-Terre / Earthash)",
+      "name": "Gefnul (Cendre-de-Terre / Earth Ash)",
       "system": {
-        "notes": "<p>Les herboristes recherchent cette ressource sur les terrains volcaniques, principalement en climat e. Sa présence est documentée dans le nord d’Endor.</p><p>Une plaque de Gefnul de la taille d&#x27;une main restaure jusqu&#x27;à 90 points de vie, progressivement, sur vingt-quatre heures. Ce lichen des terrains volcaniques froids conserve ses propriétés un mois après sa récolte. Sa puissance est considérable, mais l&#x27;usage répété peut conduire à une accoutumance.</p>"
+        "notes": "<h3>Description botanique</h3><p>Lichen blanc étroitement adhérent à la pierre, en plaques pouvant atteindre trente centimètres de côté. Sa croûte ne se détache guère sans lame.</p><p><strong>Noms savants et autres noms :</strong> S. Gonbel ; Q. Ondobellé ; Earth Ash</p><h3>Habitat et recherche</h3><p>Sur les roches des volcans éteints ou inactifs depuis longtemps.</p><h3>Caractéristiques sensorielles</h3><p>Aspect de cendre pâle et texture croûteuse, presque minérale.</p><h3>Propriétés et usages</h3><p>Une plaque de la taille de la paume restaure <strong>90 points de vie</strong> au cours des vingt-quatre heures suivantes. Elle se conserve un mois après récolte ; certains guérisseurs auraient découvert une conservation indéfinie.</p><p><strong>Prix :</strong> 90 po/dose</p><p><strong>Difficulté de recherche :</strong> Difficile</p><p><strong>Type :</strong> Récupération des points de vie</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 106.</em></p>"
       }
     },
     "en": {
-      "name": "Gefnul (Earthash)",
+      "name": "Gefnul (Earth Ash)",
       "system": {
-        "notes": "<p>This lichen is found chiefly in permanently frozen climates, especially in volcanic terrain, and is best known in northern Endor. Even in suitable terrain, it remains hard to find.</p><p>A hand-sized piece of Gefnul restores up to 90 concussion hits gradually over twenty-four hours. This lichen from cold volcanic terrain remains potent for a month after gathering. Its healing power is considerable, but repeated use can lead to habituation.</p>"
+        "notes": "<h3>Botanical description</h3><p>A white lichen closely adhering to rock in patches up to one foot square. Its crust scarcely detaches without a blade.</p><p><strong>Learned and other names:</strong> S. Gonbel ; Q. Ondobellé ; Earth Ash</p><h3>Habitat and gathering</h3><p>Rocks on long-extinct or dormant volcanoes.</p><h3>Sensory characteristics</h3><p>Pale ash-like appearance and a crusty, almost mineral texture.</p><h3>Properties and uses</h3><p>A palm-sized patch restores <strong>90 hits</strong> over the next twenty-four hours. It keeps one month after gathering; some healers are rumoured to have discovered indefinite preservation.</p><p><strong>Price:</strong> 90 gp/dose</p><p><strong>Finding difficulty:</strong> Hard</p><p><strong>Type:</strong> Concussion Relief</p><p><strong>Original references:</strong> MERP</p><p><em>Botanical reference: Hands of the Healer, p. 106.</em></p>"
       }
     }
   },

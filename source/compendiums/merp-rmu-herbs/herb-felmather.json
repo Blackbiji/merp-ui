@@ -1,7 +1,7 @@
 {
   "key": "herb-felmather",
   "sourceFile": "data/merp-rmu/herbs-v1.json",
-  "folderKey": "remedes-antidotes",
+  "folderKey": "renforts-alterations",
   "document": {
     "name": "Felmather",
     "type": "herb",
@@ -14,20 +14,43 @@
       "merp-ui": {
         "key": "herb-felmather",
         "collection": "merp-rmu-herbs",
-        "contentVersion": 1,
-        "source": "MERP Character Creation Using RMSS/RMFRP v2.5, pp. 206–211",
-        "sourceCode": "m-O-5-U",
-        "sourceCost": "105gp",
-        "sourceCategory": "Remèdes & Antidotes",
+        "contentVersion": 2,
+        "source": "Hands of the Healer, p. 104",
+        "sourceCode": "",
+        "sourceCost": "12 sp/dose",
+        "sourceCategory": "Renforts & Altérations",
         "utilityGroups": [
-          "Remèdes & Antidotes"
+          "Renforts & Altérations"
         ],
         "poisonType": null,
-        "climateCode": "m",
+        "climateCode": "",
         "localeCode": "O",
-        "regionCode": "U",
+        "regionCode": "",
         "sourceVariants": [],
-        "sourceName": "Felmather"
+        "sourceName": "Felmather",
+        "botanicalReference": {
+          "work": "Hands of the Healer",
+          "printedPages": "104",
+          "editorialEnrichment": true
+        },
+        "handsOfTheHealer": {
+          "pages": "104",
+          "names": {
+            "fr": "S. Innuil ; Q. Induilé ; Soulspeak ; Fartalk",
+            "en": "S. Innuil ; Q. Induilé ; Soulspeak ; Fartalk"
+          },
+          "type": {
+            "fr": "Altération physique",
+            "en": "Physical Alteration/Enhancement"
+          },
+          "originalReferences": "MERP",
+          "cost": {
+            "fr": "12 pa/dose",
+            "en": "12 sp/dose"
+          },
+          "findDifficulty": "Extremely Hard",
+          "acquisitionDifficulty": "Light (dead leaves); Extremely Hard (live leaves)"
+        }
       }
     },
     "system": {
@@ -38,13 +61,13 @@
       "weightUnit": "oz",
       "equipped": "carried",
       "biome": "O",
-      "findDifficulty": "Hard",
+      "findDifficulty": "Extremely Hard",
       "form": "Leaf",
       "prep": "ingest",
       "season": "",
-      "cost": "105gp",
-      "notes": "<p>Le Felmather fournit des feuilles sur les côtes et les rivages salés des régions tempérées douces d’Endor. La plante est connue sur l’ensemble du continent, mais demeure difficile à trouver.</p><p>La feuille est <strong>consommée directement</strong>. Elle permet d’<strong>appeler mentalement un ami déjà connu</strong>, animal ou personne, à une distance d’environ <strong>300 pieds par niveau</strong>. Elle peut également aider un patient à sortir du coma, sans délai chiffré précisé dans les données. Des prises répétées peuvent entraîner une dépendance notable.</p>",
-      "addictionFactor": 15,
+      "cost": "12sp",
+      "notes": "<h3>Description botanique</h3><p>Algue brune feuillue d'environ soixante centimètres, élastique et rebondissante. Les exemplaires que rejettent les tempêtes sont généralement trop anciens pour être efficaces.</p><p><strong>Noms savants et autres noms :</strong> S. Innuil ; Q. Induilé ; Soulspeak ; Fartalk</p><h3>Habitat et recherche</h3><p>Sous la mer, le long des côtes tempérées, à une profondeur de neuf à vingt-sept mètres. Les feuilles mortes échouées sont aisées à trouver, les feuilles vivantes extrêmement difficiles.</p><h3>Caractéristiques sensorielles</h3><p>Feuille coriace et élastique, qu'il faut mâcher longuement ; saveur marine.</p><h3>Propriétés et usages</h3><p>La consommation d'une feuille, qui demande environ une heure de mastication, permet d'adresser un appel mental à un ami dans un rayon de 300 pieds par niveau. Il ressent vaguement que le personnage a besoin de lui sans connaître sa position. Le pressentiment se dissipe après une heure.</p><p><strong>Prix :</strong> 12 pa/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Altération physique</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 104.</em></p>",
+      "addictionFactor": 0,
       "effects": [],
       "table": "",
       "level": 0
@@ -54,25 +77,25 @@
     "fr": {
       "name": "Felmather",
       "system": {
-        "notes": "<p>Le Felmather fournit des feuilles sur les côtes et les rivages salés des régions tempérées douces d’Endor. La plante est connue sur l’ensemble du continent, mais demeure difficile à trouver.</p><p>La feuille est <strong>consommée directement</strong>. Elle permet d’<strong>appeler mentalement un ami déjà connu</strong>, animal ou personne, à une distance d’environ <strong>300 pieds par niveau</strong>. Elle peut également aider un patient à sortir du coma, sans délai chiffré précisé dans les données. Des prises répétées peuvent entraîner une dépendance notable.</p>"
+        "notes": "<h3>Description botanique</h3><p>Algue brune feuillue d'environ soixante centimètres, élastique et rebondissante. Les exemplaires que rejettent les tempêtes sont généralement trop anciens pour être efficaces.</p><p><strong>Noms savants et autres noms :</strong> S. Innuil ; Q. Induilé ; Soulspeak ; Fartalk</p><h3>Habitat et recherche</h3><p>Sous la mer, le long des côtes tempérées, à une profondeur de neuf à vingt-sept mètres. Les feuilles mortes échouées sont aisées à trouver, les feuilles vivantes extrêmement difficiles.</p><h3>Caractéristiques sensorielles</h3><p>Feuille coriace et élastique, qu'il faut mâcher longuement ; saveur marine.</p><h3>Propriétés et usages</h3><p>La consommation d'une feuille, qui demande environ une heure de mastication, permet d'adresser un appel mental à un ami dans un rayon de 300 pieds par niveau. Il ressent vaguement que le personnage a besoin de lui sans connaître sa position. Le pressentiment se dissipe après une heure.</p><p><strong>Prix :</strong> 12 pa/dose</p><p><strong>Difficulté de recherche :</strong> Extrêmement difficile</p><p><strong>Type :</strong> Altération physique</p><p><strong>Références d’origine :</strong> MERP</p><p><em>Référence botanique : Hands of the Healer, p. 104.</em></p>"
       }
     },
     "en": {
       "name": "Felmather",
       "system": {
-        "notes": "<p>Felmather leaves are found along saltwater coasts and shores in Endor’s mild temperate regions. The plant is recorded across the continent but remains hard to locate.</p><p>The leaf is <strong>swallowed directly</strong>. It enables the user to <strong>call mentally to a known friend</strong>, animal or person, within a range of approximately <strong>300 feet per level</strong>. It may also help someone emerge from a coma, although no precise recovery time is given. Repeated doses can lead to significant dependence.</p>"
+        "notes": "<h3>Botanical description</h3><p>A leafy brown alga about two feet long, elastic and springy. Specimens washed ashore after storms are usually too old to be useful.</p><p><strong>Learned and other names:</strong> S. Innuil ; Q. Induilé ; Soulspeak ; Fartalk</p><h3>Habitat and gathering</h3><p>Underwater along temperate coasts at depths of thirty to ninety feet. Beached dead leaves are Light to find; live leaves are Extremely Hard.</p><h3>Sensory characteristics</h3><p>A tough springy leaf requiring prolonged chewing, with a marine flavour.</p><h3>Properties and uses</h3><p>Eating a leaf, requiring about an hour of chewing, allows a mental summons to one friend within 300 feet per level. They vaguely sense that the character needs help without learning their location. The premonition fades after one hour.</p><p><strong>Price:</strong> 12 sp/dose</p><p><strong>Finding difficulty:</strong> Extremely Hard</p><p><strong>Type:</strong> Physical Alteration/Enhancement</p><p><strong>Original references:</strong> MERP</p><p><em>Botanical reference: Hands of the Healer, p. 104.</em></p>"
       }
     }
   },
   "compendiumFolderPath": {
     "fr": [
-      "Remèdes & Antidotes"
+      "Renforts & Altérations"
     ],
     "en": [
-      "Remedies & Antidotes"
+      "Enhancements & Alterations"
     ]
   },
   "compendiumFolderKeyPath": [
-    "remedes-antidotes"
+    "renforts-alterations"
   ]
 }

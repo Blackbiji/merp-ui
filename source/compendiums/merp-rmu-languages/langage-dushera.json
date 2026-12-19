@@ -1,7 +1,7 @@
 {
   "key": "langage-dushera",
-  "sourceFile": "data/merp-rmu/khazad.json",
-  "folderKey": "regles-langages",
+  "sourceFile": "data/merp-rmu/languages-v1.json",
+  "folderKey": "langues-south",
   "document": {
     "name": "Langue de Dûshera",
     "folder": null,
@@ -37,7 +37,7 @@
         "text": {
           "format": 1,
           "markdown": "",
-          "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Langue de Dûshera</h1><p>La langue de Dûshera est celle des communautés rurales issues de l'ancien royaume de Geshaan. Les récits familiaux et les traditions locales y tiennent une place importante. Les échanges avec les Kirani et les Elfes permettent à certains habitants de découvrir d'autres langues.</p></div>"
+          "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Langue de Dûshera</h1><h3><strong>Origines et diffusion</strong></h3><p style=\"text-align: justify;\">Le parler de Dûshera est associé aux communautés humaines du Sud d’Endor dont l’histoire remonte à l’ancien royaume de Geshaan. Les habitants des campagnes forment une composante importante de cette population. Les vicissitudes politiques de la région ont contribué à maintenir des identités locales distinctes de celles des peuples voisins.</p><h3><strong>Caractéristiques linguistiques</strong></h3><p style=\"text-align: justify;\">Les établissements de Dûshera entretiennent des relations avec les Kirani et diverses communautés elfiques. Ces liens commerciaux favorisent l’apprentissage des langues de leurs partenaires, parallèlement au maintien de leur propre parler.</p><h3><strong>Usages en jeu</strong></h3><p style=\"text-align: justify;\">Dans les villages, comprendre le parler local peut permettre de retrouver des familles, de recueillir une tradition sur Geshaan ou de négocier des provisions. Sur les routes marchandes, un interlocuteur peut passer à une langue commune lorsqu’il s’adresse à des voyageurs.</p></div>"
         }
       }
     ]
@@ -49,7 +49,7 @@
         {
           "name": "Langue de Dûshera",
           "text": {
-            "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Langue de Dûshera</h1><p>La langue de Dûshera est celle des communautés rurales issues de l'ancien royaume de Geshaan. Les récits familiaux et les traditions locales y tiennent une place importante. Les échanges avec les Kirani et les Elfes permettent à certains habitants de découvrir d'autres langues.</p></div>"
+            "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Langue de Dûshera</h1><h3><strong>Origines et diffusion</strong></h3><p style=\"text-align: justify;\">Le parler de Dûshera est associé aux communautés humaines du Sud d’Endor dont l’histoire remonte à l’ancien royaume de Geshaan. Les habitants des campagnes forment une composante importante de cette population. Les vicissitudes politiques de la région ont contribué à maintenir des identités locales distinctes de celles des peuples voisins.</p><h3><strong>Caractéristiques linguistiques</strong></h3><p style=\"text-align: justify;\">Les établissements de Dûshera entretiennent des relations avec les Kirani et diverses communautés elfiques. Ces liens commerciaux favorisent l’apprentissage des langues de leurs partenaires, parallèlement au maintien de leur propre parler.</p><h3><strong>Usages en jeu</strong></h3><p style=\"text-align: justify;\">Dans les villages, comprendre le parler local peut permettre de retrouver des familles, de recueillir une tradition sur Geshaan ou de négocier des provisions. Sur les routes marchandes, un interlocuteur peut passer à une langue commune lorsqu’il s’adresse à des voyageurs.</p></div>"
           },
           "title": {
             "show": false
@@ -63,7 +63,7 @@
         {
           "name": "Dûshera language",
           "text": {
-            "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Dûshera language</h1><p>The language of Dûshera is spoken by rural communities descended from the ancient kingdom of Geshaan. Family tales and local traditions occupy an important place in its use. Exchanges with the Kirani and Elves allow certain inhabitants to discover other tongues.</p></div>"
+            "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Dûshera language</h1><h3><strong>Origins and distribution</strong></h3><p style=\"text-align: justify;\">The speech of Dûshera is associated with Human communities of southern Endor whose history reaches back to the old kingdom of Geshaan. Rural inhabitants form an important part of this population. The political fortunes of the region have helped sustain local identities distinct from those of neighbouring peoples.</p><h3><strong>Linguistic characteristics</strong></h3><p style=\"text-align: justify;\">The settlements of Dûshera maintain relations with the Kirani and various Elven communities. These trading connections encourage the learning of their partners’ languages alongside the preservation of their own speech.</p><h3><strong>Usage in play</strong></h3><p style=\"text-align: justify;\">In villages, understanding local speech may help locate families, collect a tradition concerning Geshaan or bargain for supplies. On trading routes a speaker may switch to a shared language when addressing travellers.</p></div>"
           },
           "title": {
             "show": false
@@ -73,8 +73,14 @@
     }
   },
   "compendiumFolderPath": {
-    "fr": [],
-    "en": []
+    "fr": [
+      "Extrême Sud – Ardor"
+    ],
+    "en": [
+      "Far South – Ardor"
+    ]
   },
-  "compendiumFolderKeyPath": []
+  "compendiumFolderKeyPath": [
+    "langues-south"
+  ]
 }

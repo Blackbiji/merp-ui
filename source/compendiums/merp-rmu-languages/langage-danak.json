@@ -1,7 +1,7 @@
 {
   "key": "langage-danak",
-  "sourceFile": "data/merp-rmu/khazad.json",
-  "folderKey": "regles-langages",
+  "sourceFile": "data/merp-rmu/languages-v1.json",
+  "folderKey": "langues-greater-harad",
   "document": {
     "name": "Langue des Danak",
     "folder": null,
@@ -37,7 +37,7 @@
         "text": {
           "format": 1,
           "markdown": "",
-          "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Langue des Danak</h1><p>La langue des Danak est celle des communautés des hautes vallées du Tûr Betark. Elle conserve les termes propres à leur organisation familiale et à leurs croyances, tels que Hac, Kadan et Sakalluk. Les échanges avec les Sirani et les Nains favorisent l'apprentissage d'autres langues.</p></div>"
+          "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Langue des Danak</h1><h3><strong>Origines et diffusion</strong></h3><p style=\"text-align: justify;\">La langue des Danak appartient aux communautés montagnardes établies dans les vallées et les hauteurs du Tûr Betark. Leur vie est liée aux terres qu’occupent leurs clans, aux itinéraires de montagne et aux relations avec les populations des vallées voisines. Leurs traditions accordent une place importante aux ancêtres.</p><h3><strong>Caractéristiques linguistiques</strong></h3><p style=\"text-align: justify;\">Le parler des Danak appartient aux traditions des communautés montagnardes du Tûr Betark. Leur vocabulaire coutumier conserve notamment les termes associés à leurs institutions et à leur héritage religieux. Les relations avec les Nains de la région et les voyageurs originaires des basses terres favorisent l’apprentissage d’autres langues.</p><h3><strong>Usages en jeu</strong></h3><p style=\"text-align: justify;\">Un personnage qui maîtrise ce parler pourra demander le passage sur les terres d’un clan ou s’entretenir avec ses membres au sujet de leurs traditions. La présence d’un interprète familier des usages locaux peut faciliter une première rencontre.</p></div>"
         }
       }
     ]
@@ -49,7 +49,7 @@
         {
           "name": "Langue des Danak",
           "text": {
-            "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Langue des Danak</h1><p>La langue des Danak est celle des communautés des hautes vallées du Tûr Betark. Elle conserve les termes propres à leur organisation familiale et à leurs croyances, tels que Hac, Kadan et Sakalluk. Les échanges avec les Sirani et les Nains favorisent l'apprentissage d'autres langues.</p></div>"
+            "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Langue des Danak</h1><h3><strong>Origines et diffusion</strong></h3><p style=\"text-align: justify;\">La langue des Danak appartient aux communautés montagnardes établies dans les vallées et les hauteurs du Tûr Betark. Leur vie est liée aux terres qu’occupent leurs clans, aux itinéraires de montagne et aux relations avec les populations des vallées voisines. Leurs traditions accordent une place importante aux ancêtres.</p><h3><strong>Caractéristiques linguistiques</strong></h3><p style=\"text-align: justify;\">Le parler des Danak appartient aux traditions des communautés montagnardes du Tûr Betark. Leur vocabulaire coutumier conserve notamment les termes associés à leurs institutions et à leur héritage religieux. Les relations avec les Nains de la région et les voyageurs originaires des basses terres favorisent l’apprentissage d’autres langues.</p><h3><strong>Usages en jeu</strong></h3><p style=\"text-align: justify;\">Un personnage qui maîtrise ce parler pourra demander le passage sur les terres d’un clan ou s’entretenir avec ses membres au sujet de leurs traditions. La présence d’un interprète familier des usages locaux peut faciliter une première rencontre.</p></div>"
           },
           "title": {
             "show": false
@@ -63,7 +63,7 @@
         {
           "name": "Danak language",
           "text": {
-            "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Danak language</h1><p>The language of the Danak is spoken in the communities of the high valleys of the Tûr Betark. It preserves terms peculiar to their family organisation and beliefs, including Hac, Kadan and Sakalluk. Exchanges with the Sirani and Dwarves encourage the learning of other tongues.</p></div>"
+            "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Danak language</h1><h3><strong>Origins and distribution</strong></h3><p style=\"text-align: justify;\">The language of the Danak belongs to mountain communities settled in the valleys and heights of Tûr Betark. Their lives are bound to clan lands, mountain routes and relations with inhabitants of neighbouring valleys. Ancestral traditions hold an important place in their culture.</p><h3><strong>Linguistic characteristics</strong></h3><p style=\"text-align: justify;\">The speech of the Danak belongs to the traditions of the mountain communities of Tûr Betark. Their customary vocabulary preserves terms connected with their institutions and religious heritage. Relations with local Dwarves and travellers from lower ground encourage the learning of other tongues.</p><h3><strong>Usage in play</strong></h3><p style=\"text-align: justify;\">A character who knows this speech may request passage across a clan’s territory or discuss its traditions with its members. An interpreter acquainted with local customs may facilitate a first encounter.</p></div>"
           },
           "title": {
             "show": false
@@ -73,8 +73,14 @@
     }
   },
   "compendiumFolderPath": {
-    "fr": [],
-    "en": []
+    "fr": [
+      "Grand Harad et Sirayn"
+    ],
+    "en": [
+      "Greater Harad and Sirayn"
+    ]
   },
-  "compendiumFolderKeyPath": []
+  "compendiumFolderKeyPath": [
+    "langues-greater-harad"
+  ]
 }

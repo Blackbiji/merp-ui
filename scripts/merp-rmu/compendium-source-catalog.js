@@ -9,7 +9,7 @@ const PACKS = new Set([
   'merp-rmu-skills', 'merp-rmu-spell-lists', 'merp-rmu-talents-flaws', 'merp-rmu-rules'
 ]);
 const DATASETS = new Set([
-  'khazad.json', 'herbs-v1.json', 'talents-flaws-v2.json',
+  'khazad.json', 'languages-v1.json', 'herbs-v1.json', 'talents-flaws-v2.json',
   'non-rmu-spell-lists.json', 'honnin-priest-beta-v1.json',
   'special-power-skills.json', 'introduction-v1.json', 'profession-descriptions.json'
 ]);
@@ -82,3 +82,4 @@ export async function decodeCompendiumSource(catalog, pack, key, loadJson) {
   }
   return source;
 }
+

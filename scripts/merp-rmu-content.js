@@ -190,6 +190,20 @@ async function pruneManagedJournals(validKeys) {
   return obsolete.length;
 }
 
+// The dedicated catalogue is authoritative for language prose. Historical
+// campaign data still provide mechanics and the original world-folder location.
+async function currentJournalDefinitions(data) {
+  const catalogue = await loadModuleJson("data/merp-rmu/languages-v1.json", {readOnly: true});
+  if (!Array.isArray(catalogue?.journals)) throw new Error("Missing language catalogue");
+  return [
+    ...(data.journals ?? []).filter(entry => !entry.key.startsWith("langage-")),
+    ...catalogue.journals.map(({key, document, localizations}) => ({
+      key, document: structuredClone(document), localizations: structuredClone(localizations),
+      folder: "regles-langages"
+    }))
+  ];
+}
+
 async function refreshMerpRmuLocalization({ data = null, notify = true } = {}) {
   if (!game.user?.isGM) return { skipped: true, reason: "not-gm" };
   if (game.system?.id !== "rmu") return { skipped: true, reason: "wrong-system" };
@@ -213,6 +227,7 @@ async function refreshMerpRmuLocalization({ data = null, notify = true } = {}) {
   );
 
   const result = await refreshManagedDatasetLocalization(data, {
+    journalDefinitions: await currentJournalDefinitions(data),
     itemCollection: "merp-rmu",
     journalCollection: "merp-rmu-rules",
     itemFolderRoot: itemRoot,
@@ -360,12 +375,13 @@ export async function installMerpRmuContent({ force = false, notify = true } = {
       typeof folder === "string" ? { key: folder, name: folder, parent: null } : folder
     );
     const journalFolders = await ensureConfiguredFolders(journalFolderDefs, journalRoot, "JournalEntry");
-    for (const entry of data.journals ?? []) {
+    const journalDefinitions = await currentJournalDefinitions(data);
+    for (const entry of journalDefinitions) {
       const folder = entry.folder ? journalFolders.get(entry.folder) : journalRoot;
       if (!folder) throw new Error(`Sous-dossier de Journal MERP-RMU inconnu : ${entry.folder}`);
       journalResults.push(await upsertManagedJournal(entry, folder));
     }
-    const validJournalKeys = new Set((data.journals ?? []).map((entry) => entry.key));
+    const validJournalKeys = new Set(journalDefinitions.map((entry) => entry.key));
     deletedJournals = data.pruneManagedJournals ? await pruneManagedJournals(validJournalKeys) : 0;
     linkedJournalPages = await linkManagedJournalPages();
   }
@@ -1902,4 +1918,5 @@ Hooks.on("preCreateJournalEntryPage", (page, data, options) => {
     console.warn(`${MODULE_ID} | Impossible de masquer le titre d’une nouvelle page MERP-RMU`, error);
   }
 });
+
 

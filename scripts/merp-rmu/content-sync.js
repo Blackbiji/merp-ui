@@ -40,7 +40,7 @@ export function registerMerpRmuContentSyncSettings() {
 // The manifest remains fresh; immutable catalogue data are shared across all
 // MERP-ui runtime consumers. Reconstruction clones each returned document.
 const SOURCE_MANIFEST = 'source/compendiums/content-sync-manifest.json';
-const LANGUAGE_DATA = 'data/merp-rmu/khazad.json';
+const LANGUAGE_DATA = 'data/merp-rmu/languages-v1.json';
 const LANGUAGE_PACK = 'merp-rmu-languages';
 const HERB_DATA = 'data/merp-rmu/herbs-v1.json';
 const HERB_PACK = 'merp-rmu-herbs';
@@ -60,9 +60,9 @@ async function loadJson(relativePath) {
   if (relativePath === SOURCE_MANIFEST) return loadCompendiumSourceManifest();
   if (!isConsolidatedSourcePath(relativePath)) throw Error(`Invalid MERP-RMU source path: ${relativePath}`);
   const data = await loadModuleJson(relativePath, { readOnly: true });
-  if (relativePath === LANGUAGE_DATA && !Array.isArray(data?.journals)) {
+  if (relativePath === LANGUAGE_DATA && (!Array.isArray(data?.journals) || !Array.isArray(data?.folders))) {
     invalidateModuleJson(relativePath);
-    throw Error('Missing consolidated journals');
+    throw Error('Missing consolidated language journals or folders');
   }
   if (relativePath === HERB_DATA && (!Array.isArray(data?.items) || !Array.isArray(data?.folders))) {
     invalidateModuleJson(relativePath);
@@ -73,8 +73,8 @@ async function loadJson(relativePath) {
 
 /** Reconstruct the exact published language source envelope from data already
  * shipped with MERP-ui. Unlike reading the pack as its own authority, this
- * also repairs stale or missing entries in older worlds. No text is copied
- * into another file. The release build must verify this mapping against all
+ * also repairs stale or missing entries in older worlds. Geographic folders
+ * are maintained in the dedicated language catalogue. The release build must verify this mapping against all
  * canonical language source JSONs before omitting them from distribution. */
 export function languageSourceFromData(data, row) {
   const matches = (data?.journals ?? []).filter(entry => entry.key === row.key);
@@ -82,7 +82,7 @@ export function languageSourceFromData(data, row) {
     throw Error(`Invalid consolidated language source: ${row.key}`);
   }
   const entry = matches[0];
-  if (entry.folder !== 'regles-langages' || !Array.isArray(entry.document?.pages)) {
+  if (!entry.folder || !Array.isArray(entry.document?.pages)) {
     throw Error(`Unexpected language journal structure: ${row.key}`);
   }
   const localizations = foundry.utils.deepClone(entry.localizations);
@@ -100,14 +100,24 @@ export function languageSourceFromData(data, row) {
       page.title.show = false;
     }
   }
+  const folders = (data?.folders ?? []).filter(folder => folder.key === entry.folder);
+  if (folders.length !== 1 || folders[0].parent != null) {
+    throw Error(`Invalid geographic language folder: ${row.key}`);
+  }
+  const paths = {fr: [], en: []};
+  for (const locale of ['fr', 'en']) {
+    const name = folders[0].localizations?.[locale]?.name;
+    if (!name) throw Error(`Incomplete ${locale} language folder: ${row.key}`);
+    paths[locale].push(name);
+  }
   return {
     key: entry.key,
     sourceFile: LANGUAGE_DATA,
     folderKey: entry.folder,
     document: foundry.utils.deepClone(entry.document),
     localizations,
-    compendiumFolderPath: { fr: [], en: [] },
-    compendiumFolderKeyPath: []
+    compendiumFolderPath: paths,
+    compendiumFolderKeyPath: [entry.folder]
   };
 }
 
@@ -514,7 +524,7 @@ async function synchronizePack(packDefinition, { language, dryRun, worldJournals
   // Race folder assignments can change without adding any documents (for
   // example moving the five common races into "Races Communes"). Reorganize
   // the Race pack after such source metadata updates too, in the same boot.
-  if ((result.created || (packDefinition.name === 'merp-rmu-races' && result.changed)) && !dryRun) {
+  if ((result.created || (['merp-rmu-races', LANGUAGE_PACK].includes(packDefinition.name) && result.changed)) && !dryRun) {
     try {
       await organizeUpdatedCompendium(packDefinition.name, language);
     } catch (error) {
@@ -676,3 +686,4 @@ export function synchronizeMerpRmuSources(options = {}) {
   synchronizationQueue = operation.catch(() => undefined);
   return operation;
 }
+

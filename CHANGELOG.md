@@ -1,5 +1,13 @@
 # MERP-ui — Changelog
 
+## 2.2.5 — Bilingual languages and campaign language options
+
+- Revise all 41 bilingual language journal entries and organise them into 13 geographical folders.
+- Add Iglishmêk as a distinct signed language, and limit signalling options to Iglishmêk and Waildyth.
+- Align written-language options with the documented traditions, including oral Labba and Debased Labba and Pûkael pictograms; correct the Umli written Labba starting ranks.
+- Preserve existing journal identities and custom campaign languages; validate source regeneration and bilingual idempotent synchronisation.
+- See the [complete bilingual release notes](https://github.com/Blackbiji/merp-ui/releases/tag/v2.2.5).
+
 ## 2.2.4 — Bilingual Herbs & Substances
 
 - Complete the bilingual botanical catalogue with 334 entries, including 295 documented against *Hands of the Healer* and 39 retained from the existing catalogue.

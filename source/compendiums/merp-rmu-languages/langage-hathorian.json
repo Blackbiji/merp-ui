@@ -1,7 +1,7 @@
 {
   "key": "langage-hathorian",
-  "sourceFile": "data/merp-rmu/khazad.json",
-  "folderKey": "regles-langages",
+  "sourceFile": "data/merp-rmu/languages-v1.json",
+  "folderKey": "langues-south",
   "document": {
     "name": "Langue des Hathoriens",
     "folder": null,
@@ -37,7 +37,7 @@
         "text": {
           "format": 1,
           "markdown": "",
-          "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Langue des Hathoriens</h1><p>La langue des Hathoriens accompagne la vie des communautés de Hathor. Les échanges avec Koronande et Taaliraan offrent à leurs marchands et artisans des occasions d'apprendre les langues de leurs voisins.</p></div>"
+          "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Langue des Hathoriens</h1><h3><strong>Origines et diffusion</strong></h3><p style=\"text-align: justify;\">La langue des Hathoriens appartient aux communautés du Sud d’Endor dont le peuplement associe des héritages númenóréens et locaux. Les Hathoriens présentent une grande diversité d’ascendances, héritée de l’établissement de colons venus de l’Ouest et de leurs relations avec les habitants de la région.</p><h3><strong>Caractéristiques linguistiques</strong></h3><p style=\"text-align: justify;\">Cette histoire met leur parler en contact avec les langues des Númenóréens et celles des autres peuples méridionaux. Elle ne permet pas de l’identifier pour autant à l’adûnaïque classique. Les traditions familiales et les relations entre établissements constituent des cadres différents de transmission de la langue.</p><h3><strong>Usages en jeu</strong></h3><p style=\"text-align: justify;\">Au cours d’un séjour en pays hathorien, la langue locale peut ouvrir l’accès aux récits familiaux, aux traditions des premiers établissements et aux relations entre les différentes communautés. Un personnage connaissant l’héritage númenóréen pourra y chercher des liens historiques sans présumer une intelligibilité linguistique.</p></div>"
         }
       }
     ]
@@ -49,7 +49,7 @@
         {
           "name": "Langue des Hathoriens",
           "text": {
-            "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Langue des Hathoriens</h1><p>La langue des Hathoriens accompagne la vie des communautés de Hathor. Les échanges avec Koronande et Taaliraan offrent à leurs marchands et artisans des occasions d'apprendre les langues de leurs voisins.</p></div>"
+            "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Langue des Hathoriens</h1><h3><strong>Origines et diffusion</strong></h3><p style=\"text-align: justify;\">La langue des Hathoriens appartient aux communautés du Sud d’Endor dont le peuplement associe des héritages númenóréens et locaux. Les Hathoriens présentent une grande diversité d’ascendances, héritée de l’établissement de colons venus de l’Ouest et de leurs relations avec les habitants de la région.</p><h3><strong>Caractéristiques linguistiques</strong></h3><p style=\"text-align: justify;\">Cette histoire met leur parler en contact avec les langues des Númenóréens et celles des autres peuples méridionaux. Elle ne permet pas de l’identifier pour autant à l’adûnaïque classique. Les traditions familiales et les relations entre établissements constituent des cadres différents de transmission de la langue.</p><h3><strong>Usages en jeu</strong></h3><p style=\"text-align: justify;\">Au cours d’un séjour en pays hathorien, la langue locale peut ouvrir l’accès aux récits familiaux, aux traditions des premiers établissements et aux relations entre les différentes communautés. Un personnage connaissant l’héritage númenóréen pourra y chercher des liens historiques sans présumer une intelligibilité linguistique.</p></div>"
           },
           "title": {
             "show": false
@@ -63,7 +63,7 @@
         {
           "name": "Hathorian language",
           "text": {
-            "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Hathorian language</h1><p>The language of the Hathorians accompanies the life of the communities of Hathor. Exchanges with Koronande and Taaliraan provide their merchants and craftsmen with opportunities to learn neighbouring tongues.</p></div>"
+            "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Hathorian language</h1><h3><strong>Origins and distribution</strong></h3><p style=\"text-align: justify;\">The language of the Hathorians belongs to southern Endor communities whose settlement reflects both Númenórean and local heritage. Hathorians have diverse ancestries derived from the arrival of settlers from the West and their relations with the inhabitants of the region.</p><h3><strong>Linguistic characteristics</strong></h3><p style=\"text-align: justify;\">This history brings their speech into contact with Númenórean tongues and those of other southern peoples. It does not thereby identify it with classical Adûnaic. Family traditions and relations between settlements provide different settings in which the language is transmitted.</p><h3><strong>Usage in play</strong></h3><p style=\"text-align: justify;\">During a stay in Hathorian lands, local speech may grant access to family accounts, traditions of early settlements and relations among different communities. A character familiar with Númenórean heritage may seek historical connections without presuming linguistic intelligibility.</p></div>"
           },
           "title": {
             "show": false
@@ -73,8 +73,14 @@
     }
   },
   "compendiumFolderPath": {
-    "fr": [],
-    "en": []
+    "fr": [
+      "Extrême Sud – Ardor"
+    ],
+    "en": [
+      "Far South – Ardor"
+    ]
   },
-  "compendiumFolderKeyPath": []
+  "compendiumFolderKeyPath": [
+    "langues-south"
+  ]
 }

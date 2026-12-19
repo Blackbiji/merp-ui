@@ -58,7 +58,9 @@ try{
   const entries=command('unzip',['-Z1',output]).trim().split(/\r?\n/).filter(e=>!e.endsWith('/'));
   for(const file of [...roots,...docs,syncManifest,'source/compendiums/manifest.json','source/creatures/actors/wolf.json','source/creatures/actors/warg.json'])assert.ok(entries.includes(file),`ZIP missing ${file}`);
   for(const pack of mod.packs){assert.ok(entries.includes(`${pack.path}/CURRENT`));assert.ok(entries.some(e=>e.startsWith(`${pack.path}/`)&&e.endsWith('.ldb')));}
+  assert.ok(entries.includes('data/merp-rmu/languages-v1.json'),'ZIP missing language catalogue');
   for(const pack of canonical.packs.filter(p=>!['merp-rmu-languages','merp-rmu-herbs'].includes(p.name)))assert.ok(entries.includes(`data/merp-rmu/compendium-sources/${pack.name}.json`));
   assert.ok(!entries.some(e=>excluded(e)||/^(?:\.git|\.github|tools|tests|node_modules|dist)\//.test(e)),'Development or editorial files in ZIP');
   console.log(JSON.stringify({file:output,version:mod.version,files:entries.length,bytes:statSync(output).size,sha256:createHash('sha256').update(readFileSync(output)).digest('hex')},null,2));
 }catch(error){rmSync(output,{force:true});throw error;}finally{rmSync(stage,{recursive:true,force:true});}
+

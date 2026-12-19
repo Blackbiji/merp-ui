@@ -1,7 +1,7 @@
 {
   "key": "langage-quenya",
-  "sourceFile": "data/merp-rmu/khazad.json",
-  "folderKey": "regles-langages",
+  "sourceFile": "data/merp-rmu/languages-v1.json",
+  "folderKey": "langues-eldar",
   "document": {
     "name": "Quenya",
     "folder": null,
@@ -33,7 +33,7 @@
         "text": {
           "format": 1,
           "markdown": "",
-          "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Quenya</h1><p>Le quenya est l’ancienne langue des Hauts-Elfes, façonnée à Aman et préservée par les Noldor revenus en Terre du Milieu. Au Premier Âge, le sindarin devient la langue usuelle de nombreux royaumes elfiques de Beleriand, tandis que le quenya conserve son importance dans les traditions des Exilés.</p><p>Au Troisième Âge, il sert surtout aux cérémonies, à la poésie, au savoir et à la mémoire des temps anciens. Les Dúnedain cultivés en connaissent également certains usages, notamment les noms royaux. Les tengwar de Fëanor permettent de l’écrire, parmi d’autres systèmes employés par les Elfes.</p><section class=\"merp-rmu-rule-summary merp-rmu-language-notes\"><p><strong>Statut :</strong> Tolkien</p><p><strong>Usage dans MERP-RMU :</strong> Les rangs effectivement connus par le personnage sont gérés par les compétences RMU <em>Language Spoken</em>, <em>Language Written</em>, <em>Lip Reading</em> et <em>Language Signaled</em>, selon sa Culture.</p><p><strong>Sources :</strong> RMSS/RMFRP pp. 218–219 ; Tolkien Estate — Tolkien’s Invented Languages ; Tolkien Estate — Writing Systems ; Le Seigneur des Anneaux, Appendice F ; <a href=\"https://tolkiengateway.net/wiki/Quenya\" target=\"_blank\" rel=\"noopener noreferrer\">Tolkien Gateway — Quenya</a></p></section></div>"
+          "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Quenya</h1><h3><strong>Origines et diffusion</strong></h3><p style=\"text-align: justify;\">Le quenya est l’une des grandes langues eldarines, élaborée en Aman par les Elfes qui ont achevé le Grand Voyage. Lorsque les Noldor reviennent en Terre du Milieu, ils emportent cette langue avec eux. Après leur arrivée en Beleriand, le sindarin prend progressivement le pas dans les échanges quotidiens ; l’interdiction prononcée par Thingol après le massacre d’Alqualondë accélère ce changement.</p><h3><strong>Caractéristiques linguistiques</strong></h3><p style=\"text-align: justify;\">Sa phonologie possède une grande clarté vocalique ; les voyelles longues et les combinaisons de consonnes suivent des règles précises. Les noms, pronoms et verbes peuvent porter des marques grammaticales qui rendent son système flexionnel particulièrement riche. Ses formes littéraires s’écrivent notamment en tengwar, les lettres élaborées par Fëanor. Au Troisième Âge, il demeure une langue de savoir, de poésie, de serments solennels et de transmission, quoique certains Noldor le pratiquent encore entre eux.</p><h3><strong>Usages en jeu</strong></h3><p style=\"text-align: justify;\">Les rois des Dúnedain ont longtemps choisi des noms en quenya. Dans l’Arnor décrit par ICE, Eärendur interdit à ses fils certains rites et titres sacrés au moment de la division du royaume en 861 T.A. Un personnage peut ainsi rencontrer le quenya dans une généalogie royale, une inscription rituelle, un poème ancien ou un nom dont le sens éclaire la vocation d’un lieu.</p></div>"
         }
       }
     ]
@@ -45,7 +45,7 @@
         {
           "name": "Quenya",
           "text": {
-            "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Quenya</h1><p>Le quenya est l’ancienne langue des Hauts-Elfes, façonnée à Aman et préservée par les Noldor revenus en Terre du Milieu. Au Premier Âge, le sindarin devient la langue usuelle de nombreux royaumes elfiques de Beleriand, tandis que le quenya conserve son importance dans les traditions des Exilés.</p><p>Au Troisième Âge, il sert surtout aux cérémonies, à la poésie, au savoir et à la mémoire des temps anciens. Les Dúnedain cultivés en connaissent également certains usages, notamment les noms royaux. Les tengwar de Fëanor permettent de l’écrire, parmi d’autres systèmes employés par les Elfes.</p><section class=\"merp-rmu-rule-summary merp-rmu-language-notes\"><p><strong>Statut :</strong> Tolkien</p><p><strong>Usage dans MERP-RMU :</strong> Les rangs effectivement connus par le personnage sont gérés par les compétences RMU <em>Language Spoken</em>, <em>Language Written</em>, <em>Lip Reading</em> et <em>Language Signaled</em>, selon sa Culture.</p><p><strong>Sources :</strong> RMSS/RMFRP pp. 218–219 ; Tolkien Estate — Tolkien’s Invented Languages ; Tolkien Estate — Writing Systems ; Le Seigneur des Anneaux, Appendice F ; <a href=\"https://tolkiengateway.net/wiki/Quenya\" target=\"_blank\" rel=\"noopener noreferrer\">Tolkien Gateway — Quenya</a></p></section></div>"
+            "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Quenya</h1><h3><strong>Origines et diffusion</strong></h3><p style=\"text-align: justify;\">Le quenya est l’une des grandes langues eldarines, élaborée en Aman par les Elfes qui ont achevé le Grand Voyage. Lorsque les Noldor reviennent en Terre du Milieu, ils emportent cette langue avec eux. Après leur arrivée en Beleriand, le sindarin prend progressivement le pas dans les échanges quotidiens ; l’interdiction prononcée par Thingol après le massacre d’Alqualondë accélère ce changement.</p><h3><strong>Caractéristiques linguistiques</strong></h3><p style=\"text-align: justify;\">Sa phonologie possède une grande clarté vocalique ; les voyelles longues et les combinaisons de consonnes suivent des règles précises. Les noms, pronoms et verbes peuvent porter des marques grammaticales qui rendent son système flexionnel particulièrement riche. Ses formes littéraires s’écrivent notamment en tengwar, les lettres élaborées par Fëanor. Au Troisième Âge, il demeure une langue de savoir, de poésie, de serments solennels et de transmission, quoique certains Noldor le pratiquent encore entre eux.</p><h3><strong>Usages en jeu</strong></h3><p style=\"text-align: justify;\">Les rois des Dúnedain ont longtemps choisi des noms en quenya. Dans l’Arnor décrit par ICE, Eärendur interdit à ses fils certains rites et titres sacrés au moment de la division du royaume en 861 T.A. Un personnage peut ainsi rencontrer le quenya dans une généalogie royale, une inscription rituelle, un poème ancien ou un nom dont le sens éclaire la vocation d’un lieu.</p></div>"
           },
           "title": {
             "show": false
@@ -59,7 +59,7 @@
         {
           "name": "Quenya",
           "text": {
-            "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Quenya</h1><p>Quenya is the ancient language of the High Elves, developed in Aman and preserved by the Noldor who returned to Middle-earth. During the First Age, Sindarin became the everyday language of many Elvish realms in Beleriand, while Quenya retained its importance in the traditions of the Exiles.</p><p>By the Third Age it was used chiefly for ceremony, poetry, learning, and remembrance of earlier times. Learned Dúnedain also knew some of its uses, notably royal names. Fëanor&#x27;s tengwar could be used to write it, alongside other Elvish writing practices.</p><section class=\"merp-rmu-rule-summary merp-rmu-language-notes\"><p><strong>Status :</strong> Tolkien</p><p><strong>Use in MERP-RMU :</strong> The character’s actual language ranks are governed by the RMU skills <em>Language Spoken</em>, <em>Language Written</em>, <em>Lip Reading</em> and <em>Language Signaled</em>, according to Culture.</p><p><strong>Sources :</strong> RMSS/RMFRP pp. 218–219 ; Tolkien Estate — Tolkien’s Invented Languages ; Tolkien Estate — Writing Systems ; The Lord of the Rings, Appendix F ; <a href=\"https://tolkiengateway.net/wiki/Quenya\" target=\"_blank\" rel=\"noopener noreferrer\">Tolkien Gateway — Quenya</a></p></section></div>"
+            "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Quenya</h1><h3><strong>Origins and distribution</strong></h3><p style=\"text-align: justify;\">Quenya is one of the great Eldarin languages, developed in Aman by the Elves who completed the Great Journey. The returning Noldor bring it to Middle-earth. After their arrival in Beleriand, Sindarin gradually prevails in everyday exchanges; Thingol’s prohibition after the Kinslaying at Alqualondë accelerates the change.</p><h3><strong>Linguistic characteristics</strong></h3><p style=\"text-align: justify;\">Its phonology has a distinctive clarity of vowels; long vowels and consonant combinations obey defined patterns. Nouns, pronouns and verbs can take grammatical markings, creating a rich inflectional system. Literary forms can be written in tengwar, the letters developed by Fëanor. In the Third Age it remains a language of learning, poetry, solemn oaths and transmission, although some Noldor still use it among themselves.</p><h3><strong>Usage in play</strong></h3><p style=\"text-align: justify;\">Kings of the Dúnedain long chose Quenya names. In ICE’s Arnor, Eärendur forbids his sons certain sacred rites and titles when the kingdom divides in T.A. 861. A character may therefore encounter this language in a royal genealogy, ritual inscription, ancient poem or name whose meaning illuminates the purpose of a place.</p></div>"
           },
           "title": {
             "show": false
@@ -69,8 +69,14 @@
     }
   },
   "compendiumFolderPath": {
-    "fr": [],
-    "en": []
+    "fr": [
+      "Aman et Beleriand"
+    ],
+    "en": [
+      "Aman and Beleriand"
+    ]
   },
-  "compendiumFolderKeyPath": []
+  "compendiumFolderKeyPath": [
+    "langues-eldar"
+  ]
 }

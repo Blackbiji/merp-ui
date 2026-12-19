@@ -1,7 +1,7 @@
 {
   "key": "langage-danak",
-  "sourceFile": "data/merp-rmu/khazad.json",
-  "folderKey": "regles-langages",
+  "sourceFile": "data/merp-rmu/languages-v1.json",
+  "folderKey": "langues-greater-harad",
   "document": {
     "name": "Langue des Danak",
     "folder": null,
@@ -37,7 +37,7 @@
         "text": {
           "format": 1,
           "markdown": "",
-          "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Langue des Danak</h1><p>La langue des Danak est celle des communautés des hautes vallées du Tûr Betark. Elle conserve les termes propres à leur organisation familiale et à leurs croyances, tels que Hac, Kadan et Sakalluk. Les échanges avec les Sirani et les Nains favorisent l'apprentissage d'autres langues.</p></div>"
+          "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Langue des Danak</h1><h3><strong>Origines et diffusion</strong></h3><p style=\"text-align: justify;\">La langue des Danak appartient aux communautés montagnardes établies dans les vallées et les hauteurs du Tûr Betark. Leur vie est liée aux terres qu’occupent leurs clans, aux itinéraires de montagne et aux relations avec les populations des vallées voisines. Leurs traditions accordent une place importante aux ancêtres.</p><h3><strong>Caractéristiques linguistiques</strong></h3><p style=\"text-align: justify;\">Ce parler est distinct de ceux des populations haradrim des plaines. Les termes que conservent les descriptions des Danak témoignent de leurs institutions et de leur héritage religieux. Les contacts avec les Nains de la région et les voyageurs des basses terres donnent à l’apprentissage des langues étrangères une utilité particulière ; aucune parenté linguistique avec le khuzdul n’en découle.</p><h3><strong>Usages en jeu</strong></h3><p style=\"text-align: justify;\">Pour des étrangers, la compréhension du parler local est particulièrement utile lors d’une demande de passage, d’une rencontre avec un clan ou d’une conversation portant sur ses traditions. Un interprète familier des coutumes sera souvent aussi précieux que la connaissance des mots.</p></div>"
         }
       }
     ]
@@ -49,7 +49,7 @@
         {
           "name": "Langue des Danak",
           "text": {
-            "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Langue des Danak</h1><p>La langue des Danak est celle des communautés des hautes vallées du Tûr Betark. Elle conserve les termes propres à leur organisation familiale et à leurs croyances, tels que Hac, Kadan et Sakalluk. Les échanges avec les Sirani et les Nains favorisent l'apprentissage d'autres langues.</p></div>"
+            "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Langue des Danak</h1><h3><strong>Origines et diffusion</strong></h3><p style=\"text-align: justify;\">La langue des Danak appartient aux communautés montagnardes établies dans les vallées et les hauteurs du Tûr Betark. Leur vie est liée aux terres qu’occupent leurs clans, aux itinéraires de montagne et aux relations avec les populations des vallées voisines. Leurs traditions accordent une place importante aux ancêtres.</p><h3><strong>Caractéristiques linguistiques</strong></h3><p style=\"text-align: justify;\">Ce parler est distinct de ceux des populations haradrim des plaines. Les termes que conservent les descriptions des Danak témoignent de leurs institutions et de leur héritage religieux. Les contacts avec les Nains de la région et les voyageurs des basses terres donnent à l’apprentissage des langues étrangères une utilité particulière ; aucune parenté linguistique avec le khuzdul n’en découle.</p><h3><strong>Usages en jeu</strong></h3><p style=\"text-align: justify;\">Pour des étrangers, la compréhension du parler local est particulièrement utile lors d’une demande de passage, d’une rencontre avec un clan ou d’une conversation portant sur ses traditions. Un interprète familier des coutumes sera souvent aussi précieux que la connaissance des mots.</p></div>"
           },
           "title": {
             "show": false
@@ -63,7 +63,7 @@
         {
           "name": "Danak language",
           "text": {
-            "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Danak language</h1><p>The language of the Danak is spoken in the communities of the high valleys of the Tûr Betark. It preserves terms peculiar to their family organisation and beliefs, including Hac, Kadan and Sakalluk. Exchanges with the Sirani and Dwarves encourage the learning of other tongues.</p></div>"
+            "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Danak language</h1><h3><strong>Origins and distribution</strong></h3><p style=\"text-align: justify;\">The language of the Danak belongs to mountain communities settled in the valleys and heights of Tûr Betark. Their lives are bound to clan lands, mountain routes and relations with inhabitants of neighbouring valleys. Ancestral traditions hold an important place in their culture.</p><h3><strong>Linguistic characteristics</strong></h3><p style=\"text-align: justify;\">This speech is distinct from that of the Haradrim of the plains. Terms preserved in descriptions of the Danak reflect their institutions and religious heritage. Contacts with the Dwarves of the region and travellers from lower ground make foreign languages particularly useful; they do not imply linguistic kinship with Khuzdul.</p><h3><strong>Usage in play</strong></h3><p style=\"text-align: justify;\">For outsiders, an understanding of local speech is especially useful when requesting passage, meeting a clan or discussing traditions. An interpreter acquainted with local customs may prove as valuable as knowledge of the words themselves.</p></div>"
           },
           "title": {
             "show": false
@@ -73,8 +73,14 @@
     }
   },
   "compendiumFolderPath": {
-    "fr": [],
-    "en": []
+    "fr": [
+      "Grand Harad et Sirayn"
+    ],
+    "en": [
+      "Greater Harad and Sirayn"
+    ]
   },
-  "compendiumFolderKeyPath": []
+  "compendiumFolderKeyPath": [
+    "langues-greater-harad"
+  ]
 }

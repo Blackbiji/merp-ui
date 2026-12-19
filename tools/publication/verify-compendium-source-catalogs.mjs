@@ -43,6 +43,17 @@ for (const pack of manifest.packs) {
     assert.deepEqual(reconstructed,source,`Lossless reconstruction failed: ${row.file}`);
     if (pack.name==='merp-rmu-races') for(const lang of ['fr','en']) assert.ok(source.localizations?.[lang]?.system?.description?.length>100,`${row.key}: ${lang}`);
     if (pack.name==='merp-rmu-talents-flaws' && ['dunedain-western-endurance','dunedain-disease-resistance','dunedain-longevity'].includes(row.key)) for(const lang of ['fr','en']) {assert.ok(source.localizations?.[lang]?.name);assert.ok(source.localizations?.[lang]?.system?.description);}
+    if (pack.name==='merp-rmu-languages') {
+      assert.equal(source.sourceFile,'data/merp-rmu/languages-v1.json');
+      assert.equal(source.compendiumFolderKeyPath.length,1);
+      for (const locale of ['fr','en']) {
+        assert.equal(source.compendiumFolderPath[locale].length,1);
+        const html=source.localizations[locale].pages[0].text.content;
+        assert.equal((html.match(/<h3><strong>/g)||[]).length,3,row.key);
+        assert.ok(!html.includes('merp-rmu-language-notes'),row.key);
+        assert.ok(html.length>600,row.key);
+      }
+    }
     if (pack.name==='merp-rmu-herbs' && source.document.flags?.['merp-ui']?.botanicalReference) {
       for (const locale of ['fr','en']) {
         const notes=source.localizations[locale].system.notes;
@@ -58,3 +69,4 @@ assert.equal(count,623);
 assert.equal(seenPacks.size,expectedPacks.size);
 assert.ok([...reads.values()].every(n=>n===1),'Redundant runtime catalogue read');
 console.log(JSON.stringify({documents:count,packs:seenPacks.size,reads:Object.fromEntries(reads),identical:true},null,2));
+

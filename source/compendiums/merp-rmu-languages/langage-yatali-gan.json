@@ -1,7 +1,7 @@
 {
   "key": "langage-yatali-gan",
-  "sourceFile": "data/merp-rmu/khazad.json",
-  "folderKey": "regles-langages",
+  "sourceFile": "data/merp-rmu/languages-v1.json",
+  "folderKey": "langues-greater-harad",
   "document": {
     "name": "Langue des Yatali-gan",
     "folder": null,
@@ -37,7 +37,7 @@
         "text": {
           "format": 1,
           "markdown": "",
-          "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Langue des Yatali-gan</h1><p>La langue des Yatali-gan est parlée dans les communautés forestières de Sára Bask. Elle diffère profondément des langues haradrim de Sirayn. Les traditions orales accompagnent la transmission des connaissances forestières, des récits des ancêtres et des rites communautaires.</p></div>"
+          "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Langue des Yatali-gan</h1><h3><strong>Origines et diffusion</strong></h3><p style=\"text-align: justify;\">Le parler des Yatali-gan appartient aux populations forestières du Sára Bask. Leur implantation dans les terres boisées du Grand Harad les distingue des communautés urbaines du Sirayn ainsi que des groupes nomades qui parcourent les espaces ouverts de la région.</p><h3><strong>Caractéristiques linguistiques</strong></h3><p style=\"text-align: justify;\">La langue participe à la transmission des traditions propres aux habitants de la forêt. Les descriptions régionales la distinguent des parlers haradrim voisins. Leurs contacts avec d’autres populations rendent naturellement possible l’apprentissage de langues étrangères, mais ne permettent pas d’établir une parenté précise avec le tazinaïn ou le danak.</p><h3><strong>Usages en jeu</strong></h3><p style=\"text-align: justify;\">Dans le Sára Bask, les personnages pourront avoir besoin de comprendre les indications d’un guide, d’échanger avec les habitants des bois ou de demander l’autorisation de traverser un territoire. L’interprétation du parler gagne alors à s’accompagner d’une connaissance des coutumes locales.</p></div>"
         }
       }
     ]
@@ -49,7 +49,7 @@
         {
           "name": "Langue des Yatali-gan",
           "text": {
-            "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Langue des Yatali-gan</h1><p>La langue des Yatali-gan est parlée dans les communautés forestières de Sára Bask. Elle diffère profondément des langues haradrim de Sirayn. Les traditions orales accompagnent la transmission des connaissances forestières, des récits des ancêtres et des rites communautaires.</p></div>"
+            "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Langue des Yatali-gan</h1><h3><strong>Origines et diffusion</strong></h3><p style=\"text-align: justify;\">Le parler des Yatali-gan appartient aux populations forestières du Sára Bask. Leur implantation dans les terres boisées du Grand Harad les distingue des communautés urbaines du Sirayn ainsi que des groupes nomades qui parcourent les espaces ouverts de la région.</p><h3><strong>Caractéristiques linguistiques</strong></h3><p style=\"text-align: justify;\">La langue participe à la transmission des traditions propres aux habitants de la forêt. Les descriptions régionales la distinguent des parlers haradrim voisins. Leurs contacts avec d’autres populations rendent naturellement possible l’apprentissage de langues étrangères, mais ne permettent pas d’établir une parenté précise avec le tazinaïn ou le danak.</p><h3><strong>Usages en jeu</strong></h3><p style=\"text-align: justify;\">Dans le Sára Bask, les personnages pourront avoir besoin de comprendre les indications d’un guide, d’échanger avec les habitants des bois ou de demander l’autorisation de traverser un territoire. L’interprétation du parler gagne alors à s’accompagner d’une connaissance des coutumes locales.</p></div>"
           },
           "title": {
             "show": false
@@ -63,7 +63,7 @@
         {
           "name": "Yatali-gan language",
           "text": {
-            "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Yatali-gan language</h1><p>The language of the Yatali-gan is spoken within the forest communities of Sára Bask. It differs markedly from the Haradrim tongues of Sirayn. Oral traditions accompany the transmission of woodland knowledge, ancestral tales and communal rites.</p></div>"
+            "content": "<div class=\"merp-rmu-rules merp-rmu-language-entry\"><h1>Yatali-gan language</h1><h3><strong>Origins and distribution</strong></h3><p style=\"text-align: justify;\">The speech of the Yatali-gan belongs to the forest populations of Sára Bask. Their presence in the wooded lands of Greater Harad distinguishes them from the urban communities of Sirayn and from nomadic groups travelling the region’s open spaces.</p><h3><strong>Linguistic characteristics</strong></h3><p style=\"text-align: justify;\">The language contributes to the transmission of traditions peculiar to the forest inhabitants. Regional descriptions distinguish it from neighbouring Haradrim speech. Contacts with other populations naturally allow foreign languages to be learned but do not establish precise kinship with Tazinain or Danak.</p><h3><strong>Usage in play</strong></h3><p style=\"text-align: justify;\">In Sára Bask, characters may need to understand a guide’s directions, converse with woodland inhabitants or request permission to cross territory. Interpretation of local speech benefits from accompanying knowledge of local customs.</p></div>"
           },
           "title": {
             "show": false
@@ -73,8 +73,14 @@
     }
   },
   "compendiumFolderPath": {
-    "fr": [],
-    "en": []
+    "fr": [
+      "Grand Harad et Sirayn"
+    ],
+    "en": [
+      "Greater Harad and Sirayn"
+    ]
   },
-  "compendiumFolderKeyPath": []
+  "compendiumFolderKeyPath": [
+    "langues-greater-harad"
+  ]
 }

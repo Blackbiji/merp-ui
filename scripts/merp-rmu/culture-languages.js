@@ -4,6 +4,16 @@ import { getRmuCompendiumIndex } from "./rmu-adapter.js";
 
 const MODULE_ID = "merp-ui";
 
+// Signalling is reserved for explicitly attested systems. Iglishmêk is
+// separate from Khuzdul; Waildyth uses RMU's signalling proficiency for
+// acoustic signals. Labba and Debased Labba are exclusively oral in MERP-RMU.
+const ORAL_ONLY_LANGUAGES = new Set(["labba", "debased-labba"]);
+const SIGNAL_ONLY_LANGUAGES = new Map([
+  ["waildyth", "Waildyth"],
+  ["iglishmek", "Iglishmêk"]
+]);
+
+
 // RMU Core uses the native Skill names "Spoken" and "Written" (Lore).
 // Legacy MERP-UI Actors may still carry the older names; recognize them
 // when comparing embedded Skills, but always create from RMU Core sources.
@@ -104,7 +114,7 @@ export function merpRmuCampaignLanguagesFromCultures(
       if (!key) continue;
 
       const signaledOnly =
-        language.mode === "signaled" || key === "waildyth";
+        language.mode === "signaled" || SIGNAL_ONLY_LANGUAGES.has(key);
       const visibleName = localizedCampaignLanguageName(language, data, {
         languageCode
       });
@@ -119,8 +129,8 @@ export function merpRmuCampaignLanguagesFromCultures(
         : {
             name: visibleName,
             spoken: true,
-            written: true,
-            signaled: true,
+            written: !ORAL_ONLY_LANGUAGES.has(key),
+            signaled: false,
             lipReading: true
           };
 
@@ -140,6 +150,15 @@ export function merpRmuCampaignLanguagesFromCultures(
       current.signaled ||= candidate.signaled;
       current.lipReading ||= candidate.lipReading;
     }
+  }
+
+  // This specialised language is independent of the spoken/written culture
+  // ranks, so it remains available even before gestural cultural ranks exist.
+  for (const [key, name] of SIGNAL_ONLY_LANGUAGES) {
+    if (!registry.has(key)) registry.set(key, {
+      name, spoken: false, written: false, signaled: true, lipReading: false,
+      flags: { merpUiTechnicalName: name }
+    });
   }
 
   return [...registry.values()].sort((a, b) =>
@@ -612,3 +631,4 @@ export async function syncCultureLanguagesForAllActors({ notify = false } = {}) 
   }
   return { actors: actors.length, results };
 }
+

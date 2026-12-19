@@ -232,23 +232,18 @@ for p in stage["profiles"]:
     index_source(cp,{"key":key,"sourceFile":base_path,"folderKey":None,"document":doc,"localizations":loc,"ageVariants":variants,"compendiumFolderPath":{"fr":[fr],"en":[en]},"compendiumFolderKeyPath":[folder_key]})
     entry={"type":"culture","keys":[key,*[f"{key}-age-{a}" for a in p["ages"]]],"names":{"source":p["fr"],"fr":p["fr"],"en":p["en"]}}
     identity["entries"]=[x for x in identity["entries"] if key not in x["keys"]]+[entry]
-# Language journals use the established native registry and consolidated source envelope.
-language_template=next(x for x in data["journals"] if x["key"]=="langage-varadja")
-for i,l in enumerate(stage["languageDefs"]):
-    j=copy.deepcopy(language_template["document"]);loc={}
-    def body(lang):
-        return '<div class="merp-rmu-rules merp-rmu-language-entry"><h1>'+html.escape(l[lang],quote=False)+'</h1><p>'+html.escape(l["textFr" if lang=="fr" else "textEn"],quote=False)+'</p></div>'
-    j.update(name=l["fr"],sort=400000+i*10000)
-    j["flags"]["merp-ui"].update(key=l["key"],source={"reference":l["ref"],"status":l["status"]})
-    j["pages"][0]["name"]=l["fr"];j["pages"][0]["text"]["content"]=body("fr")
+# Language prose now has its own authoritative bilingual catalogue. The
+# southern-culture staging material supplies names for the culture registry
+# only; it must never regenerate or overwrite the reviewed language journals.
+language_catalogue=load("data/merp-rmu/languages-v1.json")
+language_keys={j["key"] for j in language_catalogue["journals"]}
+assert len(language_keys)==len(language_catalogue["journals"])
+assert language_keys=={r["key"] for r in lp["sources"]}
+for l in stage["languageDefs"]:
+    assert l["key"] in language_keys,l["key"]
     for lang in ("fr","en"):
-        loc[lang]={"name":l[lang],"pages":[{"name":l[lang],"text":{"content":body(lang)}}]}
         data["metadata"]["languageDisplayNames"][lang][l["name"]]=l[lang]
-    upsert(data["journals"],{"key":l["key"],"folder":"regles-langages","document":j,"localizations":copy.deepcopy(loc)})
-    for x in loc.values():
-        for page in x["pages"]: page["title"]={"show":False}
-    index_source(lp,{"key":l["key"],"sourceFile":base_path,"folderKey":"regles-langages","document":j,"localizations":loc,"compendiumFolderPath":{"fr":[],"en":[]},"compendiumFolderKeyPath":[]})
-data["metadata"]["languageGazetteer"]["entries"]=sum(x["key"].startswith("langage-") for x in data["journals"])
+data["metadata"]["languageGazetteer"]["entries"]=len(language_keys)
 # The optional cultural flaw is already a canonical, bilingual RMU Item.
 fear=load(source_path(tp,"fear-of-the-open-sea"))
 upsert(talents["items"],{"key":fear["key"],"folder":fear["folderKey"],"document":fear["document"],"localizations":fear["localizations"]})
@@ -285,7 +280,7 @@ for x in data["items"]:
     if x["document"].get("type")=="culture" and len(r)==32:
         assert sum(a["ranks"]*c for a,c in zip(r,stage["costs"]))==80,x["key"]
         tested+=1
-assert len(cp["sources"])==72 and len(lp["sources"])==40 and len(tp["sources"])==86
+assert len(cp["sources"])==72 and len(lp["sources"])==len(language_keys) and len(tp["sources"])==86
 for p in manifest["packs"]:
     p["sources"].sort(key=lambda x:x["key"])
     assert len({x["key"] for x in p["sources"]})==len(p["sources"])

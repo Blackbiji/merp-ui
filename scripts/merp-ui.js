@@ -5,6 +5,7 @@ import "./merp-rmu/actor-identity-descriptions.js";
 import { buildWebpIconMigrationMap, migrateValueDeep } from "./merp-rmu/icon-path-migration.js";
 import { createMerpAssetCatalog } from "./merp-rmu/asset-catalog.js";
 import { localizeMerpHerbSheet } from "./merp-rmu/herb-sheet-localization.js";
+import { enhanceMerpHerbPresentation } from "./merp-rmu/herb-presentation.js";
 import { loadCreationLabels } from "./merp-rmu/creation-skill-labels.js";
 import { localizeCreationIdentitiesAndTalents } from "./merp-rmu/creation-identity-labels.js";
 import { localizeActorSkillRows } from "./merp-rmu/actor-skill-display.js";
@@ -723,8 +724,12 @@ Hooks.on("renderApplication", (app, html) => {
 });
 
 
-Hooks.on("renderApplicationV2", (app, html) => localizeMerpHerbSheet(app, html, getApplicationRoots));
-Hooks.on("renderApplication", (app, html) => localizeMerpHerbSheet(app, html, getApplicationRoots));
+function renderMerpHerbPresentation(app, html) {
+  localizeMerpHerbSheet(app, html, getApplicationRoots);
+  enhanceMerpHerbPresentation(app, html, getApplicationRoots);
+}
+Hooks.on("renderApplicationV2", renderMerpHerbPresentation);
+Hooks.on("renderApplication", renderMerpHerbPresentation);
 
 /**
  * Translate Item sheet chrome in the MERP-RMU content language (FR/EN).

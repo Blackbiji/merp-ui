@@ -1022,3 +1022,28 @@
     0 -1px 1px #171310, 0 1px 1px #171310,
     0 2px 3px rgba(0,0,0,.95), 0 0 5px rgba(0,0,0,.85) !important;
 }
+
+
+/* Herbs & Substances: semantic section headings in the native Item sheet.
+ * Scope to herb sheets, leave the general RMU prose and typography alone.
+ * The current font may only provide a regular face; allow synthetic bold. */
+.merp-ui-herb-sheet :is(
+  .merp-ui-herb-section-heading,
+  :is(.rmu-prose-editor,.rmu-prose-content,.rmu-prose,.editor-content,.ProseMirror,.prosemirror,.tiptap,.description-content,.item-description,[name="system.notes"])
+    :is(h1,h2,h3,h4,h5,h6)
+) {
+  font-weight: 700 !important;
+  font-synthesis: weight !important;
+  font-size: 1em !important;
+  line-height: 1.25 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  margin-block: .7em .25em !important;
+}
+.merp-ui-herb-sheet :is(
+  .merp-ui-herb-section-heading,
+  :is(.rmu-prose-editor,.rmu-prose-content,.rmu-prose,.editor-content,.ProseMirror,.prosemirror,.tiptap,.description-content,.item-description,[name="system.notes"])
+    :is(h1,h2,h3,h4,h5,h6)
+):first-child {
+  margin-block-start: 0 !important;
+}

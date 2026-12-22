@@ -7,9 +7,9 @@
     "generate:sources": "python3 tools/publication/build-compendium-source-catalogs.py . data/merp-rmu/compendium-sources",
     "verify:sources": "node tools/publication/verify-compendium-source-catalogs.mjs",
     "validate:release": "node .github/ci/validate-release.mjs",
-    "test:identity": "node --test tests/identity-compaction.test.mjs tests/foundry-v14-startup.test.mjs",
+    "test:identity": "node --test tests/identity-compaction.test.mjs tests/foundry-v14-startup.test.mjs tests/identity-toolbar-scope.test.mjs",
     "build:release": "npm run generate:sources && npm run package:release",
-    "test:ui": "node --test tests/creation-talents.test.mjs",
+    "test:ui": "node --test tests/creation-talents.test.mjs tests/herb-presentation.test.mjs",
     "test:talent-sheet": "node --test tests/talents-sheet-compact.test.mjs",
     "test:racial-size": "node --test tests/native-racial-size.test.mjs",
     "test:rmu-theme": "node --test tests/rmu-theme-preset.test.mjs",
@@ -29,3 +29,4 @@
     "node": ">=18"
   }
 }
+

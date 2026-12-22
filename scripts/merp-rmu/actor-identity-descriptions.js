@@ -37,9 +37,28 @@ function getRoot(app, html) {
   if (!(candidate instanceof HTMLElement)) return null;
   return candidate.closest(".application, .window-app") ?? candidate;
 }
-function getActor(app) {
-  const doc = app?.actor ?? app?._actor ?? app?.document ?? app?.object;
-  return doc?.documentName === "Actor" && String(doc.type).toLowerCase() === "character" ? doc : null;
+const ACTOR_SHEET_SELECTOR = ".actor-sheet, .rmu-actor-sheet, .character-sheet, .rmu-character-sheet, .rmu.actor, [data-document-class='Actor']";
+const ITEM_SHEET_SELECTOR = ".item-sheet, .rmu-item-sheet, .rmu.item, [data-document-class='Item'], [data-document-type='Item']";
+const documentNameOf = doc => doc?.documentName ?? doc?.constructor?.documentName;
+
+/** An embedded Item sheet exposes its owning Actor as app.actor too.
+ * Resolve the document being edited first, then require a native Actor sheet.
+ * Never use our theme marker merp-ui-actor / data-document-name as proof:
+ * those can already have been applied to an embedded Item window. */
+export function getActorForIdentityToolbar(app, root) {
+  if (!app || !root) return null;
+  if (root.matches?.(ITEM_SHEET_SELECTOR) || documentNameOf(app.item) === "Item") return null;
+  const edited = [app.document, app.object, app.options?.document]
+    .find(doc => documentNameOf(doc));
+  if (edited && documentNameOf(edited) !== "Actor") return null;
+  const declared = app.documentName ?? app.options?.documentName;
+  if (declared && declared !== "Actor") return null;
+
+  const actor = edited ?? app.actor ?? app._actor;
+  if (documentNameOf(actor) !== "Actor" || String(actor.type).toLowerCase() !== "character") return null;
+  const isActorSheet = root.matches?.(ACTOR_SHEET_SELECTOR) ||
+    /(?:Actor|Character)Sheet(?:V[12])?$/i.test(app.constructor?.name ?? "");
+  return isActorSheet ? actor : null;
 }
 function cleanKey(value) { return String(value ?? "").trim().toLocaleLowerCase(); }
 function ageFor(item) {
@@ -221,8 +240,8 @@ function makeReferenceButton(actor, type) {
 }
 
 function installLinks(app, html) {
-  const actor = getActor(app);
   const root = getRoot(app, html);
+  const actor = getActorForIdentityToolbar(app, root);
   if (!actor || !root || game.system?.id !== "rmu") return;
 
   // The RMU creation flow embeds Race, Culture and Profession one at a time.
@@ -277,7 +296,7 @@ function refreshActorLinksForItem(item) {
     const apps = new Set(Object.values(ui.windows ?? {}));
     if (actor.sheet?.rendered) apps.add(actor.sheet);
     for (const app of apps) {
-      if (getActor(app)?.id === actor.id) installLinks(app);
+      if (getActorForIdentityToolbar(app, getRoot(app))?.id === actor.id) installLinks(app);
     }
   });
 }
@@ -286,3 +305,4 @@ Hooks.on("renderApplicationV2", installLinks);
 Hooks.on("renderActorSheet", installLinks);
 Hooks.on("createItem", refreshActorLinksForItem);
 Hooks.on("deleteItem", refreshActorLinksForItem);
+

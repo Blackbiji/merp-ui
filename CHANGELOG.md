@@ -1,5 +1,13 @@
 # MERP-ui — Changelog
 
+## 2.2.6 — Herb presentation and character reference buttons
+
+- Restore bold section headings and consistent spacing in structured Herb & Substance descriptions, in both languages.
+- Show a concise Properties and uses preview in the Actor inventory instead of the flattened introductory heading; preserve the full notes and Item data.
+- Restrict Race, Culture and Profession reference buttons to character Actor sheets, including character creation. Prevent their insertion or refresh on embedded Item sheets and other applications.
+- Add regression tests for both presentation fixes; no changes to canonical compendium content, UUIDs or game mechanics.
+- See the [complete bilingual release notes](https://github.com/Blackbiji/merp-ui/releases/tag/v2.2.6).
+
 ## 2.2.5 — Bilingual languages and campaign language options
 
 - Revise all 41 bilingual language journal entries and organise them into 13 geographical folders.

@@ -11,6 +11,7 @@ import { localizeCreationIdentitiesAndTalents } from "./merp-rmu/creation-identi
 import { localizeActorSkillRows } from "./merp-rmu/actor-skill-display.js";
 import { configuredContentLanguage, contentLanguage, localizeContentValue } from "./merp-rmu/localization.js";
 import { registerSettingsUiLocalizationHooks, rerenderSettingsApplications } from "./merp-rmu/settings-ui-localization.js";
+import { registerMerpDiceHooks } from "./merp-rmu/dice-so-nice.js";
 import { registerMerpUiCoreSettings } from "./merp-rmu/settings-registration.js";
 import { dropcapAsset, observeJournalDropcaps } from "./merp-rmu/journal-dropcaps.js";
 import { scheduleItemSheetMetadataLocalization } from "./merp-rmu/item-sheet-metadata.js";
@@ -623,6 +624,7 @@ Hooks.once("init", () => {
     })
   });
   registerRmuTheme();
+  registerMerpDiceHooks();
 });
 
 Hooks.once("ready", async () => {

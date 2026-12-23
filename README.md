@@ -1,10 +1,10 @@
-# MERP-ui 2.1.1
+# MERP-ui 2.2.7
 
 **MERP-UI** is a free, unofficial, non-commercial English/French module for **Foundry Virtual Tabletop**, designed to bring Middle-earth-oriented content to the **Rolemaster Unified (RMU)** system. RMU remains the rules engine: MERP-UI provides supplemental content, presentation and localization rather than replacing RMU.
 
 > **Rights and naming.** **Rolemaster Unified (RMU)** is a copyrighted and trademarked property of **Iron Crown Enterprises Ltd (ICE)**. **MERP-RMU** is used purely as a **descriptive title**, without any intention of challenging ICE's rights. This is an **unofficial** fan add-on: it is not authorised, licensed, affiliated with or endorsed by ICE or by Tolkien/Middle-earth rights holders. ICE's rights in RMU do not constitute permission to use Middle-earth material. See [NOTICE.md](NOTICE.md).
 
-**Release:** 2.1.1 — Spell list selection and localisation. Catalogue-driven shared Base lists, original UUID references, MERP Restricted-list filtering and expanded French spell-list titles. Retains the native Adventure and Nazgûl themes introduced in 2.1.0. See the [bilingual release notes](https://github.com/Blackbiji/merp-ui/releases/tag/v2.1.1).
+**Release:** 2.2.7 — MERP-UI Eye dice for Dice So Nice!, contributed by BobM (wibobm). Two optional presets for light and dark dice, with bilingual labels and no changes to RMU roll mechanics. See the [bilingual release notes](https://github.com/Blackbiji/merp-ui/releases/tag/v2.2.7).
 
 **Documentation:** [User guide (FR/EN)](docs/USER-GUIDE.md) · [Developer guide](docs/DEVELOPER-GUIDE.md)
 

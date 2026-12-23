@@ -1,5 +1,13 @@
 # MERP-ui — Changelog
 
+## 2.2.7 — MERP-UI dice for Dice So Nice!
+
+- Add two bilingual Eye dice presets, with light and dark face artwork, bump maps and emissive maps, contributed by BobM (wibobm) in [PR #43](https://github.com/Blackbiji/merp-ui/pull/43).
+- Offer a contrasting Eye preset once to users of the Standard or RMU Iron Crown dice; preserve the player's colours and later choices.
+- Dice So Nice! remains optional. RMU roll mechanics and compendium data are unchanged.
+- Run the new dice regression suite as part of release validation.
+- See the [complete bilingual release notes](https://github.com/Blackbiji/merp-ui/releases/tag/v2.2.7).
+
 ## 2.2.6 — Herb presentation and character reference buttons
 
 - Restore bold section headings and consistent spacing in structured Herb & Substance descriptions, in both languages.

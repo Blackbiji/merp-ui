@@ -44,7 +44,6 @@ for(const pack of mod.packs){
 for(const path of [...mod.esmodules,...mod.styles,...mod.languages.map(x=>x.path),...docs])assert.ok(existsSync(path),`Missing ${path}`);
 command(process.execPath,['tools/publication/verify-compendium-source-catalogs.mjs'],{stdio:'inherit'});
 mkdirSync(resolve(root,'dist'),{recursive:true});assert.ok(!existsSync(output),`Refusing overwrite: ${output}`);
-await import('./build-bestiary.mjs');
 const stage=mkdtempSync(join(tmpdir(),'merp-ui-release-'));
 try{
   for(const file of roots)cpSync(file,join(stage,file));

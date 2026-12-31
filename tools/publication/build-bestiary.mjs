@@ -41,7 +41,7 @@ for (const lang of ['fr','en']) {
   const adventure=anchor('https://github.com/Blackbiji/at-the-gates-of-fennas-drunin/releases/latest',fr?'Au Seuil du Garde-Porte':'At the Gates of Fennas Drúnin');
   const content=`<h2>${name}</h2><h3>${fr?'La Terre du Milieu':'Middle-earth'}</h3>${section(links[0])}
 <h3>${fr?'Nos scénarios':'Our adventures'}</h3><p><strong>${adventure}</strong><br>${fr?'Une aventure d’introduction sur les routes de l’Angle.':'An introductory adventure on the roads of the Angle.'}</p>
-<p>${fr?'En préparation':'In preparation'} · <em>Adventure at Minas Anghen</em> &amp; <em>The Fate of Fennas Drúnin</em></p>
+<p>${fr?'Liens à venir':'Links coming soon'} · <em>Adventure at Minas Anghen</em> &amp; <em>The Fate of Fennas Drúnin</em></p>
 <h3>${fr?'Communauté et aide de jeu':'Community and support'}</h3>${links.slice(1).map(section).join('')}`;
   localizations[lang]={name,pages:[{name,text:{content}}]};
 }

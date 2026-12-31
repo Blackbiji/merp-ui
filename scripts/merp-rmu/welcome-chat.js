@@ -42,7 +42,7 @@ async function showWelcomeDialog(language = contentLanguage()) {
   await dialog.render({ force: true });
   welcomeDialog = dialog;
   welcomeDialogLanguage = language;
-  // Reuse the very same action handlers as in the chat card. The two buttons
+  // Reuse the very same action handlers as in the chat card. The buttons
   // remain operational inside the fallback dialog.
   bindWelcomeActions({
     getFlag: (namespace, key) => namespace === MODULE_ID && key === FLAG_KEY
@@ -198,22 +198,22 @@ function welcomeContent(language = contentLanguage()) {
   const fr = language === "fr";
 
   const title = fr
-    ? "Bienvenue dans MERP-UI / MERP-RMU"
-    : "Welcome to MERP-UI / MERP-RMU";
+    ? "Bienvenue dans MERP-ui"
+    : "Welcome to MERP-ui";
 
   const intro = fr
-    ? "MERP-UI est prêt. Avant de commencer la création des personnages, vérifiez les réglages de campagne."
-    : "MERP-UI is ready. Before starting character creation, review the campaign settings.";
+    ? "Avant votre première partie, consultez le journal « Les modules Foundry » pour préparer le bestiaire, les sorts et les pions. Vous le retrouverez dans Règles &amp; Références."
+    : "Before your first game, open Foundry Modules to set up the bestiary, spells and tokens. You can find the journal again in Rules &amp; References.";
 
   const bullets = fr
     ? [
-        "Choisissez la langue du contenu MERP-RMU.",
+        "Choisissez la langue du contenu MERP-ui.",
         "Définissez l’Âge de la campagne.",
         "Réglez l’activité de l’Ombre et les conséquences de la magie si vous utilisez ces automatisations.",
         "Les Langues de Campagne de la Terre du Milieu sont ajoutées directement au réglage RMU correspondant."
       ]
     : [
-        "Choose the MERP-RMU content language.",
+        "Choose the MERP-ui content language.",
         "Set the Campaign Age.",
         "Configure Shadow Activity and magic consequences if you use those automations.",
         "Middle-earth Campaign Languages are inserted directly into the corresponding RMU setting."
@@ -228,6 +228,9 @@ function welcomeContent(language = contentLanguage()) {
       <p>${intro}</p>
       <ul>${bullets.map((entry) => `<li>${entry}</li>`).join("")}</ul>
       <div class="merp-ui-welcome-chat-actions">
+        <button type="button" data-merp-ui-action="show-modules-guide">
+          <i class="fa-solid fa-book"></i><span class="merp-ui-welcome-button-label">${fr ? "Ouvrir « Les modules Foundry »" : "Open Foundry Modules"}</span>
+        </button>
         <button type="button" data-merp-ui-action="show-settings-guide">
           <i class="fa-solid fa-book-open"></i><span class="merp-ui-welcome-button-label">${guideLabel}</span>
         </button>
@@ -270,6 +273,9 @@ export async function maybePostWelcomeChat() {
     return { skipped: true, reason: "not-gm-or-rmu" };
   }
 
+  if (game.users?.activeGM && game.users.activeGM.id !== game.user.id) {
+    return { skipped: true, reason: "secondary-gm" };
+  }
   const posted = Boolean(game.settings.get(MODULE_ID, SETTING_KEY));
   if (posted) return { skipped: true, reason: "already-posted" };
 
@@ -284,14 +290,10 @@ export async function maybePostWelcomeChat() {
     }
   });
 
+  // The world flag is shared with the original welcome card. Updates and
+  // language changes must never trigger the first-run window again.
+  const notification = await showWelcomeDialog(contentLanguage());
   await game.settings.set(MODULE_ID, SETTING_KEY, true);
-  // At world startup the chat UI may be ready before the sidebar notification
-  // queue receives the createChatMessage event. Ask Foundry explicitly; its
-  // own UI rules decide whether to show the short-lived floating card.
-  const notification = requestWelcomeNotification(message);
-  if (!notification.requested) {
-    notification.fallback = await showWelcomeDialog(contentLanguage());
-  }
   return { posted: true, messageId: message?.id ?? null, notification };
 }
 
@@ -311,6 +313,22 @@ function bindWelcomeActions(message, html) {
     if (!button) return;
 
     const action = button.dataset.merpUiAction;
+    if (action === "show-modules-guide") {
+      event.preventDefault();
+      try {
+        const pack = game.packs.get("merp-ui.merp-rmu-rules");
+        const journal = await pack?.getDocument("MerpModules0231x");
+        if (!journal?.sheet?.render) throw Error("Missing MerpModules0231x");
+        await journal.sheet.render({ force: true });
+        if (welcomeDialog?.rendered) await welcomeDialog.close();
+      } catch (error) {
+        console.warn("MERP-ui | Foundry Modules", error);
+        ui.notifications.warn(contentLanguage() === "fr"
+          ? "Ouvrez « Les modules Foundry » dans le compendium MERP-ui — Règles & Références."
+          : "Open Foundry Modules in the MERP-ui — Rules & References compendium.");
+      }
+      return;
+    }
     if (action === "show-settings-guide") {
       event.preventDefault();
       await openPresentationGuidePage();

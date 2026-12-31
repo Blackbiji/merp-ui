@@ -1,5 +1,14 @@
 # MERP-ui — Changelog
 
+## MERP-ui 2.3.1 — Creatures of Middle-earth
+
+[Release notes / Notes de version](https://github.com/Blackbiji/merp-ui/releases/tag/v2.3.1)
+
+- FR — Les 283 notices de l’encyclopédie renvoient à leurs fiches RMU. Les Neuf bénéficient de 45 chapitres et de nouvelles scènes à lire aux joueurs. Le guide de démarrage présente Creature Law, Spell Law et les pions facultatifs de FA Nexus.
+- EN — The 283 encyclopaedia entries link to their RMU sheets. The Nine receive 45 chapters and new read-aloud encounters. The first-run guide covers Creature Law, Spell Law and optional FA Nexus tokens.
+- FR — Le bestiaire rassemble 298 acteurs dont les Neuf Nazgûl. Les profils utilisent les ressources RMU installées. Les 14 compendiums partagent un même dossier avec un classement par couleur puis par ordre alphabétique. Les tests de Connaissance restent limités au Loup et à l’Ouargue.
+- EN — The bestiary contains 298 actors including the Nine Nazgûl. Profiles use installed RMU resources. All 14 compendiums share a folder sorted by colour and then alphabetically. Lore checks remain limited to the Wolf and Warg.
+
 ## MERP-ui 2.3.0 — Bestiaire / Bestiary
 
 **FR** — L’Encyclopédie des créatures rassemble 273 fiches bilingues réparties en 17 chapitres. Le sommaire interactif donne accès aux descriptions à lire aux joueurs et aux informations du Meneur. Les fiches du Loup et de l’Ouargue renvoient à leurs acteurs. Retrouvez aussi les ressources et liens utiles dans Règles & Références.

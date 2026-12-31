@@ -733,7 +733,7 @@ export function planCompendiumLocaleUpdate(source, localizations, language, docu
   return { patch, pages };
 }
 
-export async function localizeCompendiumPack(pack, language) {
+export async function localizeCompendiumPack(pack, language, onlyId = null) {
   if (!pack) return { skipped: true, reason: "missing-pack" };
   const index = await pack.getIndex({
     fields: ["name", "flags.merp-ui.compendiumLocalizations"]
@@ -741,6 +741,7 @@ export async function localizeCompendiumPack(pack, language) {
   const proposed = [];
   let scanned = 0;
   for (const entry of index) {
+    if (onlyId && entry._id !== onlyId) continue;
     const localizations = entry.flags?.[MODULE_ID]?.compendiumLocalizations;
     if (!localizations?.[language]) continue;
     const document = await pack.getDocument(entry._id);

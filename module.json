@@ -2,7 +2,7 @@
   "id": "merp-ui",
   "title": "MERP-UI",
   "description": "MERP-UI / MERP-RMU is a free, non-commercial, unofficial English/French Foundry VTT add-on for Rolemaster Unified (RMU) and Middle-earth-oriented content. RMU is an ICE property; MERP-RMU is a purely descriptive title with no trademark challenge or ICE/Middle-earth endorsement. Official RMU software and relevant paid modules are required separately. See NOTICE.md.",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "authors": [
     {
       "name": "Jean-Brice Gayet"
@@ -20,7 +20,11 @@
     "scripts/merp-rmu/rmu-picker-overlay.js",
     "scripts/merp-rmu/creature-lore.js",
     "scripts/merp-rmu/coin-compendium-entry.js",
-    "scripts/merp-rmu/bestiary.js"
+    "scripts/merp-rmu/bestiary.js",
+    "scripts/merp-rmu/pack-display.js",
+    "scripts/merp-rmu/useful-links.js",
+    "scripts/merp-rmu/parasites.js",
+    "scripts/merp-rmu/bestiary-art.js"
   ],
   "styles": [
     "styles/merp-typography.css",
@@ -95,9 +99,9 @@
       "system": "rmu"
     },
     {
-      "name": "merp-rmu-spell-lists",
-      "label": "MERP-ui — Spell Lists",
-      "path": "packs/merp-rmu-spell-lists",
+      "name": "merp-rmu-talents-flaws",
+      "label": "MERP-ui — Talents & Flaws",
+      "path": "packs/merp-rmu-talents-flaws",
       "type": "Item",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -107,9 +111,9 @@
       "system": "rmu"
     },
     {
-      "name": "merp-rmu-talents-flaws",
-      "label": "MERP-ui — Talents & Flaws",
-      "path": "packs/merp-rmu-talents-flaws",
+      "name": "merp-rmu-spell-lists",
+      "label": "MERP-ui — Spell Lists",
+      "path": "packs/merp-rmu-spell-lists",
       "type": "Item",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -165,13 +169,13 @@
       }
     },
     {
-      "name": "merp-ui-lore",
-      "label": "MERP-ui — Creature Lore",
-      "path": "packs/merp-ui-lore",
-      "type": "RollTable",
+      "name": "merp-ui-links",
+      "label": "MERP-ui — Useful Links",
+      "path": "packs/merp-ui-links",
+      "type": "JournalEntry",
       "ownership": {
-        "PLAYER": "NONE",
-        "TRUSTED": "NONE",
+        "PLAYER": "OBSERVER",
+        "TRUSTED": "OBSERVER",
         "ASSISTANT": "OWNER"
       }
     },
@@ -193,6 +197,17 @@
       "path": "packs/merp-ui-bestiary",
       "type": "JournalEntry",
       "system": "rmu",
+      "ownership": {
+        "PLAYER": "NONE",
+        "TRUSTED": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "merp-ui-lore",
+      "label": "MERP-ui — Creature Lore",
+      "path": "packs/merp-ui-lore",
+      "type": "RollTable",
       "ownership": {
         "PLAYER": "NONE",
         "TRUSTED": "NONE",
@@ -233,27 +248,28 @@
       "identityReferenceReader": "on-demand",
       "embeddedIdentityCompaction": 1,
       "creatureLoreSchema": 1,
-      "testedRmuVersion": "1.5.15"
+      "testedRmuVersion": "1.5.25"
     }
   },
   "packFolders": [
     {
-      "name": "MERP-RMU",
-      "sorting": "m",
+      "name": "MERP-ui",
+      "sorting": "a",
       "packs": [
-        "merp-rmu-races",
-        "merp-rmu-cultures",
-        "merp-rmu-professions",
-        "merp-rmu-skills",
-        "merp-rmu-spell-lists",
-        "merp-rmu-talents-flaws",
-        "merp-rmu-herbs",
-        "merp-rmu-coins",
-        "merp-rmu-languages",
-        "merp-rmu-rules",
-        "merp-ui-lore",
         "merp-ui-creatures",
-        "merp-ui-bestiary"
+        "merp-rmu-skills",
+        "merp-ui-lore",
+        "merp-rmu-cultures",
+        "merp-ui-bestiary",
+        "merp-rmu-herbs",
+        "merp-rmu-languages",
+        "merp-ui-links",
+        "merp-rmu-spell-lists",
+        "merp-rmu-coins",
+        "merp-rmu-professions",
+        "merp-rmu-races",
+        "merp-rmu-rules",
+        "merp-rmu-talents-flaws"
       ],
       "folders": []
     }
@@ -268,14 +284,36 @@
         "type": "system",
         "compatibility": {
           "minimum": "1.5.15",
-          "verified": "1.5.15"
+          "verified": "1.5.25"
         }
+      }
+    ],
+    "recommends": [
+      {
+        "id": "rmu-creature-law",
+        "type": "module",
+        "compatibility": {
+          "minimum": "1.5.25",
+          "verified": "1.5.25"
+        }
+      },
+      {
+        "id": "rmu-spell-law",
+        "type": "module",
+        "compatibility": {
+          "minimum": "1.5.25",
+          "verified": "1.5.25"
+        }
+      },
+      {
+        "id": "fa-nexus",
+        "type": "module"
       }
     ]
   },
   "url": "https://github.com/Blackbiji/merp-ui",
   "manifest": "https://raw.githubusercontent.com/Blackbiji/merp-ui/main/module.json",
   "bugs": "https://github.com/Blackbiji/merp-ui/issues",
-  "download": "https://github.com/Blackbiji/merp-ui/releases/download/v2.3.0/merp-ui-2.3.0.zip",
-  "changelog": "https://github.com/Blackbiji/merp-ui/releases/tag/v2.3.0"
+  "download": "https://github.com/Blackbiji/merp-ui/releases/download/v2.3.1/merp-ui-2.3.1.zip",
+  "changelog": "https://github.com/Blackbiji/merp-ui/releases/tag/v2.3.1"
 }

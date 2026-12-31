@@ -1,10 +1,16 @@
-# MERP-ui 2.2.7
+# MERP-ui 2.3.1
 
 **MERP-UI** is a free, unofficial, non-commercial English/French module for **Foundry Virtual Tabletop**, designed to bring Middle-earth-oriented content to the **Rolemaster Unified (RMU)** system. RMU remains the rules engine: MERP-UI provides supplemental content, presentation and localization rather than replacing RMU.
 
 > **Rights and naming.** **Rolemaster Unified (RMU)** is a copyrighted and trademarked property of **Iron Crown Enterprises Ltd (ICE)**. **MERP-RMU** is used purely as a **descriptive title**, without any intention of challenging ICE's rights. This is an **unofficial** fan add-on: it is not authorised, licensed, affiliated with or endorsed by ICE or by Tolkien/Middle-earth rights holders. ICE's rights in RMU do not constitute permission to use Middle-earth material. See [NOTICE.md](NOTICE.md).
 
-**Release:** 2.2.7 — MERP-UI Eye dice for Dice So Nice!, contributed by BobM (wibobm). Two optional presets for light and dark dice, with bilingual labels and no changes to RMU roll mechanics. See the [bilingual release notes](https://github.com/Blackbiji/merp-ui/releases/tag/v2.2.7).
+### Creatures of Middle-earth · Les Créatures des Terres du Milieu
+
+**EN** — The interactive contents link 283 bilingual entries to 298 RMU Actors. Open the world as the active GM, enable Creature Law for the new Actors and Spell Law for their magic, then wait for **298/298 creatures ready** before importing. See *Rules & References → Foundry Modules* for optional FA Nexus tokens.
+
+**FR** — Le sommaire donne accès à 283 notices bilingues reliées à 298 acteurs RMU. Ouvrez le monde comme Meneur actif, activez Creature Law pour les nouveaux acteurs et Spell Law pour leur magie, puis attendez **298/298 créatures prêtes** avant de les importer. Pour les pions facultatifs de FA Nexus, consultez *Règles & Références → Les modules Foundry*.
+
+[Release notes / Notes de version](https://github.com/Blackbiji/merp-ui/releases/tag/v2.3.1)
 
 **Documentation:** [User guide (FR/EN)](docs/USER-GUIDE.md) · [Developer guide](docs/DEVELOPER-GUIDE.md)
 
@@ -119,7 +125,7 @@ The Wolf's approved GM biography has been **moved without rewriting** from the p
 ## Compatibility
 
 - **Foundry VTT:** minimum generation 13; declared verified through generation 14.
-- **RMU system:** declared minimum 1.3.55; author-tested reference 1.4.83.
+- **RMU system:** minimum 1.5.15. The reference version for RMU, Creature Law and Spell Law is 1.5.25.
 - The module only activates in RMU Worlds. Versions at the minimum compatibility boundaries have not all been retested; a new blank World is also recommended for independent validation.
 
 **Required official products:** MERP-UI depends on the official RMU Foundry implementation. Users need to obtain the official RMU system and separately purchase and install whichever official RMU modules their game requires. This free add-on is not intended to supply or replace ICE's commercial RMU publications, attack tables, critical charts or Bob's paid Foundry modules.
@@ -130,7 +136,7 @@ Thanks to Bob's native currency registry contribution, the GM can select **MERP*
 
 ## What's included
 
-MERP-UI uses a **Compendium-first** design. Instead of filling a new World with hundreds of Items, it makes twelve Compendiums available under **MERP-RMU**:
+MERP-ui provides 14 compendiums in the **MERP-ui** folder. You can browse them and import individual entries into your world as needed.
 
 1. Races
 2. Cultures
@@ -143,9 +149,11 @@ MERP-UI uses a **Compendium-first** design. Instead of filling a new World with 
 9. Languages
 10. Rules & References
 11. Creature Lore (private GM RollTables)
-12. Creatures of Middle-earth (Actor folders only in this preview)
+12. Creatures of Middle-earth (298 Actors)
+13. Encyclopaedia of Middle-earth Creatures (283 entries and an interactive contents page)
+14. Useful Links
 
-The content includes **12 Races**, **21 Professions**, **85 Talents & Flaws**, and a **187-entry Herbs & Substances catalogue**. Race and Profession entries have substantial English/French descriptions; Race and Culture content includes historical variants for the First through Fourth Ages. The module retains spell-list support and the established Middle-earth settings, including optional Shadow attraction and Corruption features.
+The content includes **12 Races**, **21 Professions**, **85 Talents & Flaws**, and a **334-entry Herbs & Substances catalogue**. Race and Profession entries have substantial English/French descriptions; Race and Culture content includes historical variants for the First through Fourth Ages. The module retains spell-list support and the established Middle-earth settings, including optional Shadow attraction and Corruption features.
 
 The **MERP-RMU Content Language** setting chooses English or French editorial content independently of Foundry's own interface language. English is the default for new Worlds; localized text and display names are available where supplied. Existing Compendium documents are synchronized from their canonical sources when the GM starts the World, while character-owned and independently edited World Items are preserved.
 
@@ -231,13 +239,13 @@ Use this module manifest in Foundry's **Install Module** dialog:
 
 `https://raw.githubusercontent.com/Blackbiji/merp-ui/main/module.json`
 
-For manual installation, download the official release archive `merp-ui-2.2.1.zip` from the [v2.2.1 release page](https://github.com/Blackbiji/merp-ui/releases/tag/v2.2.1), extract the archive contents into Foundry's `Data/modules/merp-ui/` folder, then enable the module in an RMU World. The twelve LevelDB Compendium folders are included in the release ZIP.
+For manual installation, download the official release archive `merp-ui-2.3.1.zip` from the [v2.3.1 release page](https://github.com/Blackbiji/merp-ui/releases/tag/v2.3.1), extract the archive contents into Foundry's `Data/modules/merp-ui/` folder, then enable the module in an RMU World. The 14 LevelDB Compendium folders are included in the release ZIP.
 
 **Back up your Worlds and module files before upgrading.** The 2.0.6 reader and Culture Skills fixes, plus the 2.0.5 Hobbit talents and Culture/Hobby layout fixes, have been validated in Foundry by the author. Automated Foundry runtime tests, clean installs and every upgrade path have not been independently verified.
 
 ## Developer notes
 
-The installed ZIP contains runtime JavaScript, styles, consolidated source catalogues and twelve prebuilt LevelDB Compendiums. Development-only build scripts, old NeDB seed files and `package.json` are deliberately excluded. In the development repository, `npm run validate:release` checks the distribution metadata, packaged Compendiums, source references, and bilingual Race descriptions.
+The installed ZIP contains runtime JavaScript, styles, consolidated source catalogues and 14 prebuilt LevelDB Compendiums. Development-only build scripts, old NeDB seed files and `package.json` are deliberately excluded. In the development repository, `npm run validate:release` checks the distribution metadata, packaged Compendiums, source references, and bilingual Race descriptions.
 
 The canonical editorial sources remain under `source/compendiums/` in the development repository. The reduced distribution keeps the source manifests and reconstructs individual source documents from consolidated datasets and generated lossless recipes. For deeper information about source synchronization, see [source/README.md](source/README.md). MERP-UI does not replace the RMU system's own rules, professions or magical effects.
 

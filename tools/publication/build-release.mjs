@@ -19,6 +19,8 @@ const syncManifest='source/compendiums/content-sync-manifest.json';
 const canonical=JSON.parse(readFileSync(syncManifest,'utf8'));
 const editorial=new Set(canonical.packs.map(p=>`source/compendiums/${p.name}`));
 const excluded=p=>{
+  // Omit transient LevelDB locks and diagnostics, preserving numbered WAL files.
+  if(p.startsWith('packs/') && ['LOCK','LOG','LOG.old'].includes(p.split('/').pop()))return true;
   if(/(?:^|\/)(?:\.DS_Store|Thumbs\.db|desktop\.ini|\.gitkeep)$/i.test(p)||/\.(?:zip|bak|old|tmp|pyc)$/i.test(p)) return true;
   if(p==='source/coins'||p.startsWith('source/coins/'))return true;
   if(p==='source/creature-lore'||p.startsWith('source/creature-lore/'))return true;
@@ -35,7 +37,7 @@ command('python3',['tools/publication/apply-southern-cultures.py','--require-edi
 assert.equal(mod.id,'merp-ui');assert.equal(mod.version,pkg.version);
 assert.match(mod.version,/^\d+\.\d+\.\d+(?:-(?:alpha|rc)\.\d+)?$/);
 assert.equal(mod.download,`https://github.com/Blackbiji/merp-ui/releases/download/v${mod.version}/${expectedName}`);
-assert.equal(mod.packs.length,13);
+assert.equal(mod.packs.length,14);
 for(const pack of mod.packs){
   const path=resolve(root,pack.path);assert.ok(path.startsWith(root+sep));
   assert.ok(existsSync(join(path,'CURRENT')),`${pack.name}: missing CURRENT`);

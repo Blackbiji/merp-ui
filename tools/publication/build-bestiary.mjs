@@ -11,7 +11,7 @@ for (const file of readdirSync(dir).filter(x=>x.endsWith('.json')).sort()) {
     rows[key] = record;
   }
 }
-assert.equal(Object.keys(rows).length,590);
+assert.equal(Object.keys(rows).length,610);
 for (const [key, journal] of Object.entries(rows)) {
   if (!key.startsWith('!journal!')) continue;
   const locales = journal.flags['merp-ui'].compendiumLocalizations;
@@ -53,7 +53,20 @@ const resources={
   ['!journal.pages!'+id+'.'+page]:{_id:page,name:fr.name,type:'text',title:{show:false,level:1},text:{format:1,...fr.pages[0].text},sort:100000,flags:{},ownership:{default:-1},system:{}}
 };
 assert(existsSync('packs/'+pack+'/CURRENT'));
-for (const [name,data] of [[pack,resources],['merp-ui-bestiary',rows]]) {
+const useful=structuredClone(resources);
+useful['!journal!'+id].flags['merp-ui'].compendiumPack='merp-ui-links';
+const actors=JSON.parse(readFileSync('editorial/creatures.json'));
+const register=JSON.parse(readFileSync('editorial/conversion-register.json'));
+assert.equal(register.profiles.length,296);
+for(const {technical:p} of register.profiles){
+ assert.equal(actors['!actors!'+p.actor].flags['merp-ui'].creatureProfile,p.key);
+ assert(rows['!journal!'+p.journal]);
+}
+const bard=JSON.parse(readFileSync('data/merp-rmu/non-rmu-spell-lists.json')).spellLists.find(x=>x.key==='bard-lores');
+const lore=structuredClone(bard.document);
+lore._id='MerpBardLores231';
+Object.assign(lore.flags['merp-ui'],{compendiumSourceKey:bard.key,compendiumPack:'merp-rmu-spell-lists',compendiumLocalizations:bard.localizations,compendiumBuildLanguage:'en'});
+for (const [name,data] of [['merp-rmu-spell-lists',{['!items!'+lore._id]:lore}],[pack,resources],['merp-ui-links',useful],['merp-ui-creatures',actors],['merp-ui-bestiary',rows]]) {
   const db=new ClassicLevel('packs/'+name,{valueEncoding:'json'});
   await db.open();
   try {
@@ -61,3 +74,14 @@ for (const [name,data] of [[pack,resources],['merp-ui-bestiary',rows]]) {
     for(const [key,value] of Object.entries(data)) assert.deepEqual(await db.get(key),value);
   } finally { await db.close(); }
 }
+
+const modulesGuide=JSON.parse(readFileSync('editorial/modules.json'));
+const rulesDb=new ClassicLevel('packs/'+pack,{valueEncoding:'json',createIfMissing:false});
+try {
+ const entry=structuredClone(resources['!journal!'+id]);
+ const chapter=structuredClone(resources['!journal.pages!'+id+'.'+page]);
+ Object.assign(entry,{_id:'MerpModules0231x',name:modulesGuide.fr.name,pages:['MerpModGuide0231']});
+ Object.assign(entry.flags['merp-ui'],{compendiumSourceKey:'modules',compendiumLocalizations:modulesGuide});
+ Object.assign(chapter,{_id:entry.pages[0],name:modulesGuide.fr.pages[0].name,text:{format:1,...modulesGuide.fr.pages[0].text}});
+ await rulesDb.batch([{type:'put',key:'!journal!'+entry._id,value:entry},{type:'put',key:'!journal.pages!'+entry._id+'.'+chapter._id,value:chapter}]);
+} finally { await rulesDb.close(); }

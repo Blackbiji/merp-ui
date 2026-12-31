@@ -38,10 +38,10 @@ test('no automatic switch, and repeated registration cannot mutate the canonical
  assert.ok(entry.includes('Hooks.once("rmu.registerCoinSystems", registerMerpCoinSystem)'));
 });
 test('twelfth pack is an Item pack outside the nine source synchronisation packs',()=>{
- assert.equal(manifest.packs.length,13);
+ assert.equal(manifest.packs.length,14);
  const pack=manifest.packs.find(p=>p.name==='merp-rmu-coins');
  assert.equal(pack.type,'Item');assert.equal(pack.system,'rmu');assert.equal(pack.path,'packs/merp-rmu-coins');
- assert.ok(manifest.packFolders.find(f=>f.name==='MERP-RMU').packs.includes(pack.name));
+ assert.ok(manifest.packFolders.find(f=>f.name==='MERP-ui').packs.includes(pack.name));
  const sync=read('source/compendiums/content-sync-manifest.json');
  assert.equal(sync.packs.length,9);assert.ok(!sync.packs.some(p=>p.name===pack.name));
 });

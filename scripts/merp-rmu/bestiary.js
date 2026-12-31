@@ -1,3 +1,4 @@
+import { installProfiles, regroupBestiary } from "./creature-native.js";
 import { configuredContentLanguage } from "./localization.js";
 import { queueCompendiumMaintenance, localizeCompendiumPack } from "./compendium-content.js";
 
@@ -6,7 +7,7 @@ const labels = { fr: "MERP-ui — Encyclopédie des créatures", en: "MERP-ui �
 const language = () => configuredContentLanguage() === "fr" ? "fr" : "en";
 let timer;
 
-async function sync() {
+async function syncEncyclopaedia() {
   const pack = game.packs.get(id);
   if (!pack) return;
   const lang = language();
@@ -15,6 +16,7 @@ async function sync() {
     ui.compendium?.render?.({force:true});
   }
   if (!game.user.isGM || (game.users.activeGM && game.users.activeGM.id !== game.user.id)) return;
+
   const folders = [];
   for (const folder of pack.folders.contents) {
     const name = folder.flags?.["merp-ui"]?.names?.[lang];
@@ -54,6 +56,23 @@ function schedule() {
 }
 Hooks.once("ready",schedule);
 Hooks.on("updateSetting",setting => {
-  if (setting.key === "merp-ui.contentLanguage") schedule();
+  if (setting.key === "merp-ui.contentLanguage" || setting.key === "core.moduleConfiguration") schedule();
 });
 Hooks.on("userConnected",schedule);
+
+
+async function sync() {
+  const gm=game.user.isGM && (!game.users.activeGM || game.users.activeGM.id===game.user.id);
+  const pack=game.packs.get(id);
+  const jobs=[];
+  if (gm && pack) jobs.push(["Dossier",()=>regroupBestiary(pack)]);
+  jobs.push(["Encyclopédie",syncEncyclopaedia]);
+  if (gm) jobs.push(["Bestiaire",()=>installProfiles(language())]);
+  for (const [label,run] of jobs) {
+    try { await run(); }
+    catch (error) {
+      console.error("MERP-ui | "+label,error);
+      ui.notifications.error("MERP-ui · "+label+" · "+error.message,{permanent:true});
+    }
+  }
+}

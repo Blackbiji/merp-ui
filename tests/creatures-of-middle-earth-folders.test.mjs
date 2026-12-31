@@ -44,7 +44,7 @@ test('The 26 native folders replicate all chapter 5 and 6 headings',()=>{
 });
 
 test('The new Actor Compendium is separate from the private Lore RollTables',()=>{
-  assert.equal(module.packs.length,13);
+  assert.equal(module.packs.length,14);
   const journal=module.packs.find(p=>p.name==='merp-ui-bestiary');
   assert.equal(journal.type,'JournalEntry');
   assert.equal(journal.ownership.PLAYER,'NONE');
@@ -114,7 +114,7 @@ test('Native Actor compendium contains Wolf and Warg in their exact folders',asy
     }
   }finally{await db.close();}
   assert.equal(folders.length,26);
-  assert.equal(actors.length,2,'Actors must be visible in the compendium, not mere folder placeholders');
+  assert.equal(actors.length,298,'Actors must be visible in the compendium, not mere folder placeholders');
   const wolf=actors.find(a=>a.flags?.['merp-ui']?.creatureLore?.key==='wolf');
   const warg=actors.find(a=>a.flags?.['merp-ui']?.creatureLore?.key==='warg');
   assert.equal(wolf?.folder,id('animal-glossary/apsanakuni'));

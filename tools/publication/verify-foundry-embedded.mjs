@@ -25,7 +25,7 @@ try{
  const actors=rawActors.filter(x=>x._key?.startsWith('!actors!'));
  const folders=rawActors.filter(x=>x._key?.startsWith('!folders!'));
  assert.equal(tables.length,2,'Official Foundry extractor must find 2 tables');
- assert.equal(actors.length,2,'Official Foundry extractor must find 2 Actors');
+ assert.equal(actors.length,298,'Official Foundry extractor must find 298 Actors');
  assert.equal(folders.length,26,'Official Foundry extractor must find 26 folders');
  const counts=new Map([['wolf',535],['warg',520]]);
  for(const table of tables){
@@ -46,6 +46,7 @@ try{
  }
  let embeddedCount=0;
  for(const actor of actors){
+   if(actor.flags?.['merp-ui']?.creatureProfile){assert.equal(actor.items?.length??0,0); assert.ok(actor.flags['merp-ui'].journalUuid);continue;}
    const kind=actor.flags?.['merp-ui']?.creatureLore?.key;
    const count=kind==='wolf'?27:kind==='warg'?28:null;
    assert.ok(count,'Unknown Actor '+actor.name);

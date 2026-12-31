@@ -1,3 +1,4 @@
+import "./merp-rmu/watcher-ward.js";
 import { registerMerpCoinSystem } from "./merp-rmu/coin-system.js";
 import "./merp-rmu/talents-sheet-compact.js"; // MERP-UI 2.0.8: actor Talents/Flaws previews
 import "./merp-rmu/culture-scroll-preservation.js";

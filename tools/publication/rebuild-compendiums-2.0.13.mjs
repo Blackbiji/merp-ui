@@ -2,7 +2,7 @@
 /**
  * MERP-UI 2.0.13 — lossless OFFLINE LevelDB rebuild.
  *
- * This operates solely on the twelve distribution packs in a checkout. It never
+ * This operates solely on the thirteen distribution packs in a checkout. It never
  * connects to a Foundry World and never edits source/compendiums definitions.
  *
  * The original and replacement LevelDBs are independently iterated using
@@ -23,15 +23,16 @@ const assert=(test,message)=>{if(!test)throw new Error(message);};
 
 assert(process.env.CI==='true' && process.env.MERPUI_OFFLINE_PACK_COMPACTION==='1',
   'Refusing to rebuild packs outside a designated offline CI checkout.');
-assert(manifest.id==='merp-ui' && manifest.packs?.length===12,
-  'Expected MERP-UI with exactly twelve Compendiums');
+assert(manifest.id==='merp-ui' && manifest.packs?.length===13,
+  'Expected MERP-UI with exactly thirteen Compendiums');
 const expected=['merp-rmu-races','merp-rmu-cultures','merp-rmu-professions',
   'merp-rmu-skills','merp-rmu-spell-lists','merp-rmu-talents-flaws',
   'merp-rmu-herbs','merp-rmu-coins','merp-rmu-languages','merp-rmu-rules','merp-ui-lore',
-  'merp-ui-creatures'];
+  'merp-ui-creatures','merp-ui-bestiary'];
 assert(expected.every(name=>manifest.packs.some(p=>p.name===name && p.path==='packs/'+name)),
   'Compendium manifest identity or location mismatch');
 assert(existsSync(packsRoot),'Missing packs directory');
+await import('./build-bestiary.mjs');
 const stage=mkdtempSync(join(packsRoot,'.merp-offline-rebuild-'));
 const encoding={keyEncoding:'buffer',valueEncoding:'buffer'};
 const counters=new Map();
@@ -123,7 +124,7 @@ try {
       beforeBytes:rawBefore.bytes,afterBytes:rawAfter.bytes,savedBytes:rawBefore.bytes-rawAfter.bytes}));
   }
   const total=rows.reduce((sum,row)=>sum+row.savedBytes,0);
-  assert(rows.length===12,'Incomplete compendium rebuild');
+  assert(rows.length===13,'Incomplete compendium rebuild');
   const coins=rows.find(x=>x.pack==='merp-rmu-coins');
   assert(coins.logical.types['!items']===6 && coins.logical.entries===6,'Expected exactly six native coin Items');
   const creatures=rows.find(x=>x.pack==='merp-ui-creatures');

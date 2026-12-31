@@ -35,7 +35,7 @@ command('python3',['tools/publication/apply-southern-cultures.py','--require-edi
 assert.equal(mod.id,'merp-ui');assert.equal(mod.version,pkg.version);
 assert.match(mod.version,/^\d+\.\d+\.\d+(?:-(?:alpha|rc)\.\d+)?$/);
 assert.equal(mod.download,`https://github.com/Blackbiji/merp-ui/releases/download/v${mod.version}/${expectedName}`);
-assert.equal(mod.packs.length,12);
+assert.equal(mod.packs.length,13);
 for(const pack of mod.packs){
   const path=resolve(root,pack.path);assert.ok(path.startsWith(root+sep));
   assert.ok(existsSync(join(path,'CURRENT')),`${pack.name}: missing CURRENT`);
@@ -44,6 +44,7 @@ for(const pack of mod.packs){
 for(const path of [...mod.esmodules,...mod.styles,...mod.languages.map(x=>x.path),...docs])assert.ok(existsSync(path),`Missing ${path}`);
 command(process.execPath,['tools/publication/verify-compendium-source-catalogs.mjs'],{stdio:'inherit'});
 mkdirSync(resolve(root,'dist'),{recursive:true});assert.ok(!existsSync(output),`Refusing overwrite: ${output}`);
+await import('./build-bestiary.mjs');
 const stage=mkdtempSync(join(tmpdir(),'merp-ui-release-'));
 try{
   for(const file of roots)cpSync(file,join(stage,file));
@@ -63,4 +64,3 @@ try{
   assert.ok(!entries.some(e=>excluded(e)||/^(?:\.git|\.github|tools|tests|node_modules|dist)\//.test(e)),'Development or editorial files in ZIP');
   console.log(JSON.stringify({file:output,version:mod.version,files:entries.length,bytes:statSync(output).size,sha256:createHash('sha256').update(readFileSync(output)).digest('hex')},null,2));
 }catch(error){rmSync(output,{force:true});throw error;}finally{rmSync(stage,{recursive:true,force:true});}
-

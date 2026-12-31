@@ -1,5 +1,11 @@
 # MERP-ui — Changelog
 
+## MERP-ui 2.3.0 — Bestiaire / Bestiary
+
+**FR** — L’Encyclopédie des créatures rassemble 273 fiches bilingues réparties en 17 chapitres. Le sommaire interactif donne accès aux descriptions à lire aux joueurs et aux informations du Meneur. Les fiches du Loup et de l’Ouargue renvoient à leurs acteurs. Retrouvez aussi les ressources et liens utiles dans Règles & Références.
+
+**EN** — The Creature Encyclopaedia brings together 273 bilingual entries in 17 chapters. Browse the interactive contents for read-aloud descriptions and Gamemaster notes. The Wolf and Warg entries link to their Actors. Rules & References now includes a page of useful links.
+
 ## 2.2.7 — MERP-UI dice for Dice So Nice!
 
 - Add two bilingual Eye dice presets, with light and dark face artwork, bump maps and emissive maps, contributed by BobM (wibobm) in [PR #43](https://github.com/Blackbiji/merp-ui/pull/43).

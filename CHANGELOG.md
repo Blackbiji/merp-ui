@@ -1,5 +1,11 @@
 # MERP-ui — Changelog
 
+## MERP-ui 2.3.2 — Connaissance des créatures / Creature Lore
+
+**FR** — Le Meneur peut proposer une identification depuis les 283 notices et les 298 fiches d’acteurs. Les récits distinguent les acquis du personnage des indices qu’il perçoit sur place. Chaque résultat attend la décision du Meneur. Un nom propre exige son autorisation et des conditions favorables. Cinq spécialisations complètent le choix proposé aux personnages, Ours, Félins, Renards, Chiens et Rapaces. Les anciennes tables du Loup et de l’Ouargue conservent leurs identifiants. Le nouveau journal *Les tests de compétences* détaille les trois modes, les modificateurs et la validation du Meneur. Le bouton d’identification se trouve désormais près de *Repos* sur les fiches et sous le titre des notices.
+
+**EN** — GMs can offer identification checks from all 283 entries and 298 Actor sheets. Narratives distinguish prior knowledge from clues perceived during the encounter. Each result awaits GM approval. Revealing an individual's name requires permission and suitable conditions. Five new specialisations cover Bears, Cats, Foxes, Hounds and Birds of Prey. The Wolf and Warg tables retain their original IDs. The new *Skill Checks* journal covers the three modes, modifiers and GM approval. The identification button now sits next to *Rest* on Actor sheets and below the title in encyclopaedia entries.
+
 ## MERP-ui 2.3.1 — Creatures of Middle-earth
 
 [Release notes / Notes de version](https://github.com/Blackbiji/merp-ui/releases/tag/v2.3.1)

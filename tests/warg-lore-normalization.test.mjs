@@ -3,13 +3,14 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {canonicalLoreMetadata,resolveLoreNarrative,needsWargRacialTranslation} from '../scripts/merp-rmu/creature-lore-localizations.js';
 import {planWargLoreNormalization,approvedCatalogue} from '../tools/publication/normalize-warg-lore.mjs';
-const rows=process.env.MERP_LORE_FIXTURE ? JSON.parse(readFileSync(process.env.MERP_LORE_FIXTURE,'utf8')) : await (async()=>{
+const records=process.env.MERP_LORE_FIXTURE ? JSON.parse(readFileSync(process.env.MERP_LORE_FIXTURE,'utf8')) : await (async()=>{
   const {ClassicLevel}=await import('classic-level');
   const db=new ClassicLevel('packs/merp-ui-lore',{keyEncoding:'utf8',valueEncoding:'utf8',createIfMissing:false});
   const result=[];await db.open();
   try {for await(const [key,value] of db.iterator())result.push({key,doc:JSON.parse(value)});}finally{await db.close();}
   return result;
 })();
+const rows=records.filter(({doc})=>doc.flags?.['merp-ui']?.creatureLoreTable||doc.flags?.['merp-ui']?.creatureLoreEntry);
 const metadata=doc=>doc.flags?.['merp-ui']?.creatureLoreEntry;
 const plan=planWargLoreNormalization(rows), edits=new Map(plan.ops.map(x=>[x.key,x.doc]));
 const migrated=rows.map(r=>({...r,doc:edits.get(r.key)??r.doc}));

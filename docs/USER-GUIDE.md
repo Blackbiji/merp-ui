@@ -1,6 +1,62 @@
 # MERP-ui — Guide utilisateur / User guide
 
-Référence / Baseline : MERP-ui 2.0.22 (Foundry V13–V14, système RMU / RMU system). Cette documentation décrit le fonctionnement existant, sans nouvelle mécanique. / This guide describes the existing functionality; it does not introduce new mechanics.
+## Connaissance des créatures · 2.3.2
+
+Le journal **Les tests de compétences** se trouve dans **Règles & Références**. Vous pouvez aussi l’ouvrir depuis la fenêtre d’identification.
+
+### Proposer une identification
+
+1. Ouvrez la fiche de la créature ou sa notice dans l’Encyclopédie. Le bouton **Identifier · Connaissance** se trouve à côté de **Repos** sur la fiche et sous le titre dans la notice. Cliquez dessus ou faites-le glisser vers le chat. Seul le Meneur dispose de cette commande. Le Troll et le Démon noir génériques se consultent depuis leur notice.
+2. Choisissez le mode et la visibilité. Laissez **Autoriser la révélation du nom** décoché si les personnages n’ont aucun moyen de reconnaître cet individu. L’invitation publique ne dévoile pas le sujet.
+3. Le joueur choisit son personnage et une spécialisation de *Creature Lore* qu’il possède. Lors d’un jet, il saisit le modificateur total une seule fois dans **Autre Modificateur**. Pour une nuit noire à −40 et un complément de 6 rangs admis à 100 %, il saisit −34. RMU fournit les rangs et le résultat de la manœuvre. Le modificateur ne change pas le degré de connaissance.
+4. Le Meneur reçoit un **brouillon privé** par réponse. Vérifiez le destinataire, les indices réellement perceptibles, la date de l’aventure et la composition du groupe. Une éventuelle fausse piste est écartée par défaut. Choisissez de l’inclure ou non avant de modifier le texte.
+5. Avec **Modifier le texte**, vous pouvez retirer une précision, adapter le lieu ou ajouter un détail. L’enregistrement garde la carte privée. Seul **Envoyer au joueur** transmet le récit. **Ne pas envoyer** clôt cette réponse. Lancez une nouvelle demande pour recommencer.
+
+Si une carte manque, cliquez sur **Vérifier la demande** pour examiner le résultat sans relancer le dé. Reprendre une demande ou rouvrir le monde ne provoque aucun envoi. Les anciens tests régionaux, historiques, raciaux et culturels du Loup et de l’Ouargue passent eux aussi par la validation du Meneur.
+
+### Distinguer le savoir de l’observation
+
+- **Mixte · degré de savoir et observation**. Les connaissances de la spécialisation choisie se cumulent aux rangs 1, 6, 11, 16 et 21. Une réussite partielle apporte un indice. Avec la spécialisation principale, une réussite permet de reconnaître la créature. Une réussite absolue apporte une précision supplémentaire quand elle est disponible. Une spécialisation apparentée exige une réussite absolue pour l’identification.
+- **Degrés de connaissance seulement · sans jet**. Le champ **Modificateur(s)** disparaît. Dès 21 rangs, un Sage dans la spécialisation principale reconnaît la créature à vue, y compris en mode mixte. Par **Nuit noire**, cette reconnaissance automatique disparaît. Il faut alors un jet réussi et les indices proviennent des autres sens.
+- **Observation seule (avec jet)**. La manœuvre détermine les observations et l’identification. Aucun acquis ne s’ajoute au récit.
+
+Pour reconnaître un individu nommé, il faut la spécialisation principale, une visibilité normale, une identification réussie ou automatique et l’autorisation du Meneur. Sans cette autorisation, un spécialiste peut reconnaître un Dragon de feu. Son nom et les faits propres à son histoire restent secrets. Les variantes rattachées à une même notice partagent son texte. Ainsi, vous pouvez préciser dans le brouillon lequel des six Vents de Taurang est présent. La notice commune de la Marouette et de la Foulque permet de décrire les différences entre leurs pattes.
+
+### Une meute sur le chemin
+
+Un Sage en Loups ou en Ouargues reconnaît l’une et l’autre bête à vue. Il conserve les connaissances de la spécialisation choisie. Les deux scènes proposent jusqu’à trois indices successifs. Les spécialités générales Carnivores pour le Loup et Morts-vivants pour l’Ouargue exigent une réussite absolue pour identifier la bête.
+
+Pour un seul Ouargue mêlé à des loups, le champ facultatif **Nombre de bêtes** inclut l’Ouargue. Saisissez **3** pour deux loups et un Ouargue. Le nombre figure dans le récit uniquement après identification à vue. Pour toute autre composition, laissez le champ vide et adaptez le brouillon.
+
+## Creature Lore · 2.3.2
+
+Open **Skill Checks** in **Rules & References** or from the identification dialogue.
+
+### Offering a check
+
+1. Open a creature’s Actor sheet or encyclopaedia entry. Find **Identify · Lore** next to **Rest** on the Actor sheet or below the entry title in the encyclopaedia. Click it or drag it to chat. Only GMs see the button. Use the encyclopaedia for the generic Troll and Black Demon.
+2. Select the mode and visibility. Leave **Allow the name to be revealed** unticked unless the characters could recognise the individual. The public invitation keeps the subject secret.
+3. The player chooses a character and a *Creature Lore* specialisation on their sheet. For a roll, enter the total modifier once under **Other Modifier**. For example, −40 in pitch darkness with six complementary ranks allowed at 100% gives −34. RMU supplies counted ranks and resolves the manoeuvre. The modifier leaves the knowledge tier unchanged.
+4. Each reply creates a **private GM draft**. Check the recipient, what could be perceived, the date and the composition of the group. A possible false lead is excluded by default. Decide whether to include it before editing.
+5. Choose **Edit text** to change the setting or adjust details. Saving keeps the card private. Only **Send to player** shares the narrative. **Do not send** closes that response. Make a fresh request to try again.
+
+If the card is missing, choose **Review request** to check the result without rolling again. Reviewing or reopening the world never sends a message. The GM also approves the existing regional, historical, racial and cultural checks for the Wolf and Warg.
+
+### Knowledge and observation
+
+- **Mixed · knowledge tier and observation** combines cumulative knowledge at 1, 6, 11, 16 and 21 ranks with observed clues. Partial success gives a clue. Success with the primary specialisation identifies the creature. Absolute success adds a further fact where available. Related fields require absolute success for identification.
+- **Knowledge tiers only · no roll** hides the **Modifier(s)** field. At 21 ranks a Sage in the primary field recognises the creature on sight, including in mixed mode. In **Pitch dark**, identification requires a successful roll and the clues draw on other senses.
+- **Observation only (with a roll)** relies on the manoeuvre for both clues and identification. The draft omits prior knowledge.
+
+Recognition of an individual requires the primary field, clear sight, successful or automatic identification and explicit GM permission. Otherwise, a specialist may recognise a Fire-drake while the name and personal history stay hidden. Variants share the text of their encyclopaedia entry. For instance, the GM can specify which of the six Winds of Taurang is present. The joint entry for crakes and coots explains how their feet differ.
+
+### A pack on the road
+
+A Sage in Wolves or Wargs can recognise either creature on sight and recalls knowledge from the chosen field. Both encounters offer up to three successive clues. A relevant general specialisation (Meat-Eaters for wolves, Undead Beings for Wargs) requires absolute success for identification.
+
+For one Warg among wolves, include it in the optional **Pack size**. Enter **3** for two wolves and one Warg. Only identification by sight discloses the number. For any other composition, leave it blank and edit the draft.
+
+## Guide général / General guide
 
 ## Français
 

@@ -1,8 +1,14 @@
-# MERP-ui 2.3.1
+# MERP-ui 2.3.2
 
 **MERP-UI** is a free, unofficial, non-commercial English/French module for **Foundry Virtual Tabletop**, designed to bring Middle-earth-oriented content to the **Rolemaster Unified (RMU)** system. RMU remains the rules engine: MERP-UI provides supplemental content, presentation and localization rather than replacing RMU.
 
 > **Rights and naming.** **Rolemaster Unified (RMU)** is a copyrighted and trademarked property of **Iron Crown Enterprises Ltd (ICE)**. **MERP-RMU** is used purely as a **descriptive title**, without any intention of challenging ICE's rights. This is an **unofficial** fan add-on: it is not authorised, licensed, affiliated with or endorsed by ICE or by Tolkien/Middle-earth rights holders. ICE's rights in RMU do not constitute permission to use Middle-earth material. See [NOTICE.md](NOTICE.md).
+
+### MERP-ui 2.3.2 · Connaissance des créatures / Creature Lore
+
+**FR** — Cliquez sur **Identifier · Connaissance** depuis l’un des 298 acteurs du Bestiaire ou l’une des 283 notices de l’Encyclopédie. Le Meneur reçoit une carte privée pour chaque réponse. Il peut l’adapter à la scène, l’envoyer au joueur ou la garder pour lui. Le [guide](docs/USER-GUIDE.md) explique quand autoriser la révélation d’un nom et comment gérer l’obscurité ou une meute.
+
+**EN** — Choose **Identify · Lore** on any of the 298 bestiary Actor sheets or 283 encyclopaedia entries. The GM receives a private draft for each response and can edit it, send it to the player or withhold it. The [guide](docs/USER-GUIDE.md) covers individual names, darkness and encounters with a pack.
 
 ### Creatures of Middle-earth · Les Créatures des Terres du Milieu
 
@@ -10,7 +16,7 @@
 
 **FR** — Le sommaire donne accès à 283 notices bilingues reliées à 298 acteurs RMU. Ouvrez le monde comme Meneur actif, activez Creature Law pour les nouveaux acteurs et Spell Law pour leur magie, puis attendez **298/298 créatures prêtes** avant de les importer. Pour les pions facultatifs de FA Nexus, consultez *Règles & Références → Les modules Foundry*.
 
-[Release notes / Notes de version](https://github.com/Blackbiji/merp-ui/releases/tag/v2.3.1)
+[2.3.1 · Release notes / Notes de version](https://github.com/Blackbiji/merp-ui/releases/tag/v2.3.1)
 
 **Documentation:** [User guide (FR/EN)](docs/USER-GUIDE.md) · [Developer guide](docs/DEVELOPER-GUIDE.md)
 

@@ -32,17 +32,17 @@ async function regroup(){
 }
 async function syncLinks(){
   const pack=game.packs.get("merp-ui.merp-ui-links");
-  if (!pack) return;
   const lang=configuredContentLanguage()==="fr"?"fr":"en";
   const title=lang==="fr"?"MERP-ui — Liens utiles":"MERP-ui — Useful Links";
-  if (pack.metadata.label!==title) {
+  if (pack && pack.metadata.label!==title) {
     pack.metadata.label=title;
     ui.compendium?.render?.({force:true});
   }
   if (!game.user.isGM || (game.users.activeGM && game.users.activeGM.id!==game.user.id)) return;
-  // This journal is built separately from the source-driven rules catalogue.
+  // Both journals are built separately from the source-driven rules catalogue.
   const rules=game.packs.get("merp-ui.merp-rmu-rules");
-  if (rules) await localizeCompendiumPack(rules,lang,"MerpModules0231x");
+  if (rules) await localizeCompendiumPack(rules,lang,["MerpModules0231x","MerpSkillChecks2"]);
+  if (!pack) return;
   await regroup();
   await localizeCompendiumPack(pack,lang);
 }

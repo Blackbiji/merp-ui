@@ -42,7 +42,10 @@ const LORE = Object.freeze({
   // Extra species/subtypes are MERP-UI specialisations, not book section titles.
   "Creature Lore": [
     entry("Animal Glossary", "Connaissance des Bêtes", "Beast Lore", [
-      entry("Bats and Birds", "Chauves-souris et Oiseaux", "Bats and Birds"),
+      entry("Bats and Birds", "Chauves-souris et Oiseaux", "Bats and Birds", [
+        entry("Bats and Birds", "Chauves-souris et Oiseaux — général", "Bats and Birds — general"),
+        entry("Birds of Prey", "Rapaces")
+      ]),
       entry("Water Beasts", "Animaux aquatiques", "Water Beasts"),
       entry("Potili (Insects & Spiders)", "Potili (Insectes et Araignées)", "Potili (Insects & Spiders)"),
       entry("Rávatsar (Amphibians & Reptiles)", "Rávatsar (Amphibiens et Reptiles)", "Rávatsar (Amphibians & Reptiles)"),
@@ -56,7 +59,11 @@ const LORE = Object.freeze({
       ]),
       entry("Apsanakûni (Meat-Eaters)", "Apsanakûni (Carnivores)", "Apsanakûni (Meat-Eaters)", [
         entry("Meat-Eaters", "Carnivores — général", "Meat-Eaters — general"),
-        entry("Wolves", "Loups", "Wolves")
+        entry("Wolves", "Loups"),
+        entry("Bears", "Ours"),
+        entry("Cats", "Félins"),
+        entry("Foxes", "Renards"),
+        entry("Hounds", "Chiens")
       ]),
       entry("Other Dangerous Animals", "Autres animaux dangereux", "Other Dangerous Animals")
     ]),

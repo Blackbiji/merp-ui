@@ -254,3 +254,93 @@
 :is(.application,.window-app).merp-ui-lore-table-window .window-content .table-results :is(button,.button) {
   font-family:var(--merp-font,"PragRoman",Georgia,serif) !important;
 }
+
+/* GM draft approval */
+.chat-message .merp-lore-review .merp-lore-draft {
+  padding: .2rem .65rem;
+  border-inline-start: 3px solid #9b7a3b;
+  background: rgb(135 111 71 / 8%);
+  overflow-wrap: anywhere;
+}
+.chat-message .merp-lore-review.merp-lore-chat-card button:is(.merp-approval-edit,.merp-approval-toggle) {
+  background: #344c61 !important;
+}
+.chat-message .merp-lore-review.merp-lore-chat-card button.merp-approval-withhold {
+  background: #793f35 !important;
+}
+.chat-message .merp-lore-review button.merp-lore-gm-reveal:hover {filter:brightness(1.13);}
+
+/* Identification belongs to the sheet actions or the journal's reading pane. */
+button.merp-lore-identify[data-merp-species] {
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
+  align-self:center;
+  flex:0 0 auto;
+  gap:.52em;
+  width:fit-content !important;
+  max-width:100%;
+  min-height:1.9rem;
+  height:auto !important;
+  padding:.38em .95em !important;
+  border:1px solid #aa874d !important;
+  border-radius:5px;
+  color:#fff9e7 !important;
+  background:#214d3d !important;
+  box-shadow:inset 0 0 0 1px #ffffff18,0 1px 3px #0002;
+  font:600 var(--font-size-14,14px)/1.28 var(--font-primary,system-ui) !important;
+  white-space:normal;
+  text-shadow:none;
+  cursor:pointer;
+}
+button.merp-lore-identify[data-merp-species]::before {
+  content:"\f518";
+  font:var(--fa-font-solid);
+  color:#f1d29a;
+}
+button.merp-lore-identify[data-merp-species]:is(:focus-visible,:hover) {
+  background:#2b664e !important;
+  outline:2px solid #b58e50;
+  outline-offset:1px;
+}
+button.merp-lore-identify.merp-lore-journal {
+  margin:.25rem auto .6rem;
+  min-height:2.1rem;
+}
+.merp-lore-setup {
+  display:flex;
+  flex-direction:column;
+  gap:.62rem;
+  max-height:calc(100vh - 12rem);
+  overflow:auto;
+  padding:.2rem .25rem;
+  min-width:0;
+}
+.merp-lore-setup [hidden] {display:none !important}
+.merp-lore-setup > * {flex:0 0 auto}
+.merp-lore-setup :is(p,.hint) {margin:0;line-height:1.38}
+.merp-lore-setup label.merp-lore-field {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.25rem 1rem;
+  line-height:1.35;
+}
+.merp-lore-setup label.merp-lore-field > span {flex:1 1 11rem;font-weight:600}
+.merp-lore-setup label.merp-lore-field > :is(select,input) {
+  flex:1 1 16rem;
+  max-width:100%;
+  min-width:0;
+  width:100%;
+}
+.merp-lore-setup label.merp-lore-mode > span {flex-basis:100%}
+.merp-lore-setup .merp-lore-help {
+  display:flex;
+  flex-direction:column;
+  gap:.38rem;
+  padding:.6rem .8rem;
+  border-left:3px solid #ac8b55;
+  background:#a78b5712;
+}
+.merp-lore-setup button.merp-lore-guide {align-self:flex-start;width:auto;padding-inline:.7rem}
+.merp-species-hint {white-space:pre-line;line-height:1.35}

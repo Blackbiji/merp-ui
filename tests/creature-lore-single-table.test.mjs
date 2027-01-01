@@ -19,6 +19,7 @@ const tables=[],separateResults=new Map();
 try{
  for await(const [key,value] of opened.iterator()){
   const doc=JSON.parse(value);
+  if(!doc.flags?.['merp-ui']?.creatureLoreTable && !doc.flags?.['merp-ui']?.creatureLoreEntry)continue;
   if(key.startsWith('!tables.results!'))separateResults.set(key,doc);
   else if(key.startsWith('!tables!'))tables.push({key,doc});
   else assert.fail('Unrecognised LevelDB record: '+key);
@@ -33,7 +34,7 @@ const entries=tables.flatMap(({doc})=>(doc.results??[]).map(id=>{
   return {key,doc:child};
 }));
 
-test('Two private RollTables and exactly one table per creature',()=>{
+test('Original Wolf and Warg Lore retains one private RollTable per creature',()=>{
  assert.equal(tables.length,2);
  assert.equal(entries.length,1055);
  assert.equal(separateResults.size,1055,'Orphan or missing TableResult rows');

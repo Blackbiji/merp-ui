@@ -696,6 +696,13 @@ export function planCompendiumLocaleUpdate(source, localizations, language, docu
   const pages = [];
   if (!localizations?.[language]) return { patch, pages };
   if (documentName === "JournalEntry") {
+    // Multi-page guides can declare a stable binding between language slots
+    // and embedded page IDs. An inserted page must never receive guide text.
+    const ids = source.flags?.[MODULE_ID]?.compendiumLocalizationPageIds;
+    if (Array.isArray(ids)) {
+      const byId = new Map((source.pages ?? []).map(page => [page._id, page]));
+      source = { ...source, pages: ids.map(id => byId.get(id)) };
+    }
     const localized = localizeJournalDocument(source, localizations, language);
     if (source.name !== localized.name) patch.name = localized.name;
     const count = Math.min(source.pages?.length ?? 0, localizations[language].pages?.length ?? 0);
@@ -703,7 +710,7 @@ export function planCompendiumLocaleUpdate(source, localizations, language, docu
       const current = source.pages[i];
       const wanted = localized.pages[i];
       // Independent settings guide and user-added pages have their own owner.
-      if (current.flags?.[MODULE_ID]?.settingsGuidePage) continue;
+      if (!current || current.flags?.[MODULE_ID]?.settingsGuidePage) continue;
       if (!current._id) throw Error(`Missing embedded JournalEntryPage ID: ${source.name}`);
       const update = { _id: current._id };
       if (current.name !== wanted.name) update.name = wanted.name;
@@ -739,9 +746,11 @@ export async function localizeCompendiumPack(pack, language, onlyId = null) {
     fields: ["name", "flags.merp-ui.compendiumLocalizations"]
   });
   const proposed = [];
+  // Localise selected standalone guides in a single unlock/relock pass.
+  const selected = onlyId ? new Set(Array.isArray(onlyId) ? onlyId : [onlyId]) : null;
   let scanned = 0;
   for (const entry of index) {
-    if (onlyId && entry._id !== onlyId) continue;
+    if (selected && !selected.has(entry._id)) continue;
     const localizations = entry.flags?.[MODULE_ID]?.compendiumLocalizations;
     if (!localizations?.[language]) continue;
     const document = await pack.getDocument(entry._id);
@@ -760,7 +769,10 @@ export async function localizeCompendiumPack(pack, language, onlyId = null) {
       if (plan.pages.length) {
         const parent = await pack.getDocument(document.id);
         if (!parent) throw Error(`Missing JournalEntry after update: ${document.id}`);
-        await JournalEntryPage.updateDocuments(plan.pages, { ...options, parent });
+        // Refresh an already open guide once, after its title and all
+        // translated chapters have been updated, even on an existing world.
+        const render = Array.isArray(parent.flags?.[MODULE_ID]?.compendiumLocalizationPageIds);
+        await JournalEntryPage.updateDocuments(plan.pages, { ...options, parent, render });
       }
       result.updated++;
       result.pageUpdates += plan.pages.length;

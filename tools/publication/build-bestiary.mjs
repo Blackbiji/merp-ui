@@ -55,6 +55,39 @@ const resources={
 assert(existsSync('packs/'+pack+'/CURRENT'));
 const useful=structuredClone(resources);
 useful['!journal!'+id].flags['merp-ui'].compendiumPack='merp-ui-links';
+// These bilingual guides belong to Rules & References only. The separate
+// Useful Links pack keeps its original single entry. IDs do not depend on
+// translated headings and the existing module guide retains its UUIDs.
+for (const [source, journalId, pageCount, pageId] of [
+  ['modules', 'MerpModules0231x', 1, () => 'MerpModGuide0231'],
+  ['skill-checks', 'MerpSkillChecks2', 5, n => 'MerpSkillsPg' + String(n).padStart(4, '0')]
+]) {
+  const guide=JSON.parse(readFileSync('editorial/'+source+'.json','utf8'));
+  assert.match(journalId,/^[a-zA-Z0-9]{16}$/);
+  assert(!Object.hasOwn(resources,'!journal!'+journalId),source+' duplicate journal ID');
+  for (const language of ['fr','en']) {
+    const locale=guide[language];
+    assert(locale?.name?.trim() && Array.isArray(locale.pages) && locale.pages.length, source+' / '+language);
+    assert.equal(locale.pages.length,pageCount,source+' page count mismatch in '+language);
+    for (const item of locale.pages)
+      assert(item.name?.trim() && item.text?.content?.trim(),source+' empty page in '+language);
+  }
+  const entry=structuredClone(resources['!journal!'+id]);
+  Object.assign(entry,{_id:journalId,name:guide.fr.name,pages:[]});
+  Object.assign(entry.flags['merp-ui'],{compendiumSourceKey:source,compendiumLocalizations:guide});
+  resources['!journal!'+journalId]=entry;
+  for (const [index, item] of guide.fr.pages.entries()) {
+    const chapter=structuredClone(resources['!journal.pages!'+id+'.'+page]);
+    const child=pageId(index+1);
+    assert.match(child,/^[a-zA-Z0-9]{16}$/);
+    assert(!entry.pages.includes(child),source+' duplicate page ID');
+    Object.assign(chapter,{_id:child,name:item.name,text:{format:1,...item.text},sort:100000*(index+1)});
+    entry.pages.push(child);
+    resources['!journal.pages!'+journalId+'.'+child]=chapter;
+  }
+  // Keep the text attached to its own page if a GM inserts or sorts pages.
+  if (pageCount > 1) entry.flags['merp-ui'].compendiumLocalizationPageIds = [...entry.pages];
+}
 const actors=JSON.parse(readFileSync('editorial/creatures.json'));
 const register=JSON.parse(readFileSync('editorial/conversion-register.json'));
 assert.equal(register.profiles.length,296);
@@ -74,14 +107,3 @@ for (const [name,data] of [['merp-rmu-spell-lists',{['!items!'+lore._id]:lore}],
     for(const [key,value] of Object.entries(data)) assert.deepEqual(await db.get(key),value);
   } finally { await db.close(); }
 }
-
-const modulesGuide=JSON.parse(readFileSync('editorial/modules.json'));
-const rulesDb=new ClassicLevel('packs/'+pack,{valueEncoding:'json',createIfMissing:false});
-try {
- const entry=structuredClone(resources['!journal!'+id]);
- const chapter=structuredClone(resources['!journal.pages!'+id+'.'+page]);
- Object.assign(entry,{_id:'MerpModules0231x',name:modulesGuide.fr.name,pages:['MerpModGuide0231']});
- Object.assign(entry.flags['merp-ui'],{compendiumSourceKey:'modules',compendiumLocalizations:modulesGuide});
- Object.assign(chapter,{_id:entry.pages[0],name:modulesGuide.fr.pages[0].name,text:{format:1,...modulesGuide.fr.pages[0].text}});
- await rulesDb.batch([{type:'put',key:'!journal!'+entry._id,value:entry},{type:'put',key:'!journal.pages!'+entry._id+'.'+chapter._id,value:chapter}]);
-} finally { await rulesDb.close(); }

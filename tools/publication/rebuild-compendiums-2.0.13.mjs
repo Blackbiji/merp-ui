@@ -14,6 +14,8 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, renameSync,
          rmSync, statSync, writeFileSync } from 'node:fs';
 import { resolve, join, basename } from 'node:path';
+import { buildSpeciesLore } from './species-lore.mjs';
+import { buildBestiaryLore } from './bestiary-lore.mjs';
 
 const root=resolve(process.cwd());
 const packsRoot=resolve(root,'packs');
@@ -33,6 +35,8 @@ assert(expected.every(name=>manifest.packs.some(p=>p.name===name && p.path==='pa
   'Compendium manifest identity or location mismatch');
 assert(existsSync(packsRoot),'Missing packs directory');
 await import('./build-bestiary.mjs');
+await buildSpeciesLore(root);
+await buildBestiaryLore(root);
 const stage=mkdtempSync(join(packsRoot,'.merp-offline-rebuild-'));
 const encoding={keyEncoding:'buffer',valueEncoding:'buffer'};
 const counters=new Map();
@@ -133,8 +137,9 @@ try {
     'Creature pack must hold 26 folders, two Actors and 55 embedded Items');
   const lore=rows.find(x=>x.pack==='merp-ui-lore');
   // The Lore data loaded earlier in this workflow must survive intact.
-  assert(lore.logical.types['!tables']===2 && lore.logical.types['!tables.results']===1055,
-    'Expected two RollTables and 1055 separately stored, parent-referenced TableResults');
+  assert(lore.logical.types['!tables']===283 && lore.logical.types['!tables.results']===3584 &&
+    lore.logical.types['!folders']===26 && lore.logical.entries===3893,
+    'Expected 283 RollTables, 3584 linked TableResults and 26 folders');
   for(const [name,count] of [['merp-rmu-races',12],['merp-rmu-cultures',60],
                              ['merp-rmu-professions',21]]){
     const row=rows.find(x=>x.pack===name);

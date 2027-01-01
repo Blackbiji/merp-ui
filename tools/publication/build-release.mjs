@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { resolve, join, relative, sep } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { compactStagedCatalogues } from './compact-catalogues.mjs';
 const root=process.cwd();
 const mod=JSON.parse(readFileSync('module.json','utf8'));
 const pkg=JSON.parse(readFileSync('package.json','utf8'));
@@ -18,7 +19,13 @@ const docs=new Set(['docs/USER-GUIDE.md','docs/DEVELOPER-GUIDE.md']);
 const syncManifest='source/compendiums/content-sync-manifest.json';
 const canonical=JSON.parse(readFileSync(syncManifest,'utf8'));
 const editorial=new Set(canonical.packs.map(p=>`source/compendiums/${p.name}`));
+const developmentData = new Set([
+  'data/merp-rmu/descriptions-audit.json',
+  'data/merp-rmu/talents-flaws.json', // superseded by talents-flaws-v2
+  'translations/translation-glossary.fr.json'
+]);
 const excluded=p=>{
+  if(developmentData.has(p) || /^translations\/[^/]+\/source(?:\/|$)/.test(p))return true;
   // Omit transient LevelDB locks and diagnostics, preserving numbered WAL files.
   if(p.startsWith('packs/') && ['LOCK','LOG','LOG.old'].includes(p.split('/').pop()))return true;
   if(/(?:^|\/)(?:\.DS_Store|Thumbs\.db|desktop\.ini|\.gitkeep)$/i.test(p)||/\.(?:zip|bak|old|tmp|pyc)$/i.test(p)) return true;
@@ -44,7 +51,6 @@ for(const pack of mod.packs){
   assert.ok(readdirSync(path).some(n=>n.endsWith('.ldb')),`${pack.name}: missing LevelDB`);
 }
 for(const path of [...mod.esmodules,...mod.styles,...mod.languages.map(x=>x.path),...docs])assert.ok(existsSync(path),`Missing ${path}`);
-command(process.execPath,['tools/publication/verify-compendium-source-catalogs.mjs'],{stdio:'inherit'});
 mkdirSync(resolve(root,'dist'),{recursive:true});assert.ok(!existsSync(output),`Refusing overwrite: ${output}`);
 const stage=mkdtempSync(join(tmpdir(),'merp-ui-release-'));
 try{
@@ -54,8 +60,12 @@ try{
     assert.ok(existsSync(dir),`Missing runtime directory: ${dir}`);
     cpSync(dir,join(stage,dir),{recursive:true,filter:src=>!excluded(relative(root,resolve(src)).split(sep).join('/'))});
   }
+  compactStagedCatalogues(stage);
+  // Verify all 624 original documents through the runtime loader on the
+  // staged distribution, including the compacted catalogues and exclusions.
+  command(process.execPath,['tools/publication/verify-compendium-source-catalogs.mjs',stage],{stdio:'inherit'});
   const selected=[...roots,...dirs.filter(d=>existsSync(join(stage,d)))];
-  command('zip',['-q','-r','-9',output,...selected],{cwd:stage});
+  command('zip',['-q','-r','-9','-X','-D',output,...selected],{cwd:stage});
   command('unzip',['-tq',output]);
   const entries=command('unzip',['-Z1',output]).trim().split(/\r?\n/).filter(e=>!e.endsWith('/'));
   for(const file of [...roots,...docs,syncManifest,'source/compendiums/manifest.json','source/creatures/actors/wolf.json','source/creatures/actors/warg.json'])assert.ok(entries.includes(file),`ZIP missing ${file}`);

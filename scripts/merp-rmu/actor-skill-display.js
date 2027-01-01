@@ -21,12 +21,29 @@ function entryFor(registry, ...candidates) {
   }
   return null;
 }
+// Native sections come from the cached RMU language files. Index each section
+// once and preserve the original first-in-file priority across competing aliases.
+const nativeIndexes = new WeakMap();
 function nativeEntry(section, ...candidates) {
-  const names = new Set(candidates.filter(Boolean).map(key));
-  for (const [canonical, value] of Object.entries(section ?? {})) {
-    if (names.has(key(canonical)) || names.has(key(value?.Name))) return value;
+  if (!section || typeof section !== 'object') return null;
+  let index = nativeIndexes.get(section);
+  if (!index) {
+    index = new Map();
+    for (const [order, [canonical, value]] of Object.entries(section).entries()) {
+      const match = { order, value };
+      for (const alias of [key(canonical), key(value?.Name)]) {
+        if (!index.has(alias)) index.set(alias, match);
+      }
+    }
+    nativeIndexes.set(section, index);
   }
-  return null;
+  let first;
+  for (const name of candidates) {
+    if (!name) continue;
+    const match = index.get(key(name));
+    if (match && (!first || match.order < first.order)) first = match;
+  }
+  return first?.value ?? null;
 }
 // Only replace the label's direct text nodes. Keep em, skill markers and controls.
 function labelHolder(element) { return element?.querySelector(':scope > em') ?? element; }
@@ -36,8 +53,8 @@ function setLabel(element, value) {
   const holder = labelHolder(element);
   if (!holder || !value || visibleLabel(element) === clean(value)) return;
   const nodes = textNodes(holder);
-  if (!nodes.some(n => n.nodeValue.trim())) return;
   const first = nodes.find(n => n.nodeValue.trim());
+  if (!first) return;
   first.nodeValue = `${first.nodeValue.match(/^\s*/)?.[0] ?? ''}${value}${first.nodeValue.match(/\s*$/)?.[0] ?? ''}`;
   for (const node of nodes) if (node !== first && node.nodeValue.trim()) node.nodeValue = '';
 }
@@ -89,32 +106,33 @@ export async function localizeActorSkillRows(root, language) {
     const shown = visibleLabel(nameEl);
     if (!shown) continue;
     const shownEntry = entryFor(skills, shown);
-    const sourceEntry = entryFor(skills, canonical);
     // Native special combat and arcane names can differ from skill.name: do not
     // replace those with their generic technical name.
-    const specialName = row.matches('.rmu-skill-style-group, .rmu-style-ability') || row.dataset.rmuSkillCategory === 'Combat Training';
-    const entry = shownEntry ?? (!specialName ? sourceEntry : null);
+    const style = row.matches('.rmu-skill-style-group, .rmu-style-ability');
+    const specialName = style || row.dataset.rmuSkillCategory === 'Combat Training';
+    const entry = shownEntry ?? (specialName ? null : entryFor(skills, canonical));
     const translated = labels.skill(entry?.canonicalName ?? shown);
     const nextName = translated || shown;
     setLabel(nameEl, nextName);
-    const nativeSkill = nativeEntry(native.Skills, entry?.canonicalName, shown, canonical, Object.keys(legacyNames).find(k => legacyNames[k] === entry?.canonicalName));
-    const desc = lang === 'fr' ? entry?.description || nativeSkill?.Description : nativeSkill?.Description;
-    if (!specialName || shownEntry) tooltip(nameEl, nextName, desc, lang);
+    if (!specialName || shownEntry) {
+      const desc = (lang === 'fr' && entry?.description) || nativeEntry(
+        native.Skills, entry?.canonicalName, shown, canonical,
+        Object.keys(legacyNames).find(k => legacyNames[k] === entry?.canonicalName)
+      )?.Description;
+      tooltip(nameEl, nextName, desc, lang);
+    }
     // RMU Character and Creature 1.4.103 share the first five columns.
     const specCell = row.cells[4];
     const spec = row.dataset.rmuSkillSpecialization;
     if (!specCell?.classList.contains('rmu-filter-field') || !spec || specCell.querySelector('input, select, button, a, [contenteditable=true]')) continue;
     const specEl = specCell.querySelector(':scope > span') ?? specCell;
     const current = visibleLabel(specEl);
-    // Only use the raw specialization where the visible value is the same or
-    // has a recognised translation. Fighting-style descriptive tips stay native.
-    if (!current || row.matches('.rmu-skill-style-group, .rmu-style-ability')) continue;
+    // Fighting-style descriptive tips stay native.
+    if (!current || style) continue;
     // A recognised raw key always wins, even when its translation is identical
     // to that key (Wagon -> Chariot in FR -> Wagon in EN, not Chariot in EN).
     const desired = labels.resolveSpec(entry?.canonicalName ?? canonical, spec);
-    const fromVisible = labels.resolveSpec(entry?.canonicalName ?? canonical, current);
     if (desired != null) setLabel(specEl, desired);
-    else if (fromVisible != null && current === spec) setLabel(specEl, fromVisible);
   }
   for (const row of root.querySelectorAll('.rmu-skills-table tr.rmu-skill-group, .rmu-skills-table tr[data-rmu-skill-group]')) {
     const target = row.cells[2]?.querySelector('span') ?? row.cells[2];
@@ -127,8 +145,8 @@ export async function localizeActorSkillRows(root, language) {
     const name = labels.text(raw, 'category');
     const translated = name !== raw || entry ? name : labels.text(shown, 'category');
     setLabel(target, translated);
-    const nativeCategory = nativeEntry(native.SkillCategory, helpEntry?.canonicalName, raw, shown);
-    const desc = lang === 'fr' ? helpEntry?.description || nativeCategory?.Description : nativeCategory?.Description;
+    const desc = (lang === 'fr' && helpEntry?.description)
+      || nativeEntry(native.SkillCategory, helpEntry?.canonicalName, raw, shown)?.Description;
     tooltip(target, translated, desc, lang);
   }
 }

@@ -5,6 +5,7 @@ import {
   localizedPatchNeedsUpdate
 } from "./localization.js";
 import {
+  folderDefinition,
   folderParentId,
   localizedFolderAliases,
   localizedFolderName
@@ -235,20 +236,14 @@ export async function refreshManagedDatasetLocalization(data, {
   const folderResults = [];
 
   if (Array.isArray(data?.folders) && itemFolderRoot) {
-    const definitions = data.folders.map((folder) =>
-      typeof folder === "string" ? { key: folder, name: folder, parent: null } : folder
-    );
     folderResults.push(...await localizeFolderDefinitions(
-      definitions, "Item", itemFolderRoot, { recoverExisting: true }
+      data.folders.map(folderDefinition), "Item", itemFolderRoot, { recoverExisting: true }
     ));
   }
 
   if (Array.isArray(data?.journalFolders) && journalFolderRoot) {
-    const definitions = data.journalFolders.map((folder) =>
-      typeof folder === "string" ? { key: folder, name: folder, parent: null } : folder
-    );
     folderResults.push(...await localizeFolderDefinitions(
-      definitions, "JournalEntry", journalFolderRoot
+      data.journalFolders.map(folderDefinition), "JournalEntry", journalFolderRoot
     ));
   }
 

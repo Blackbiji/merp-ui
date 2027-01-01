@@ -6,7 +6,10 @@ import {resolveBestiary} from '../../scripts/merp-rmu/bestiary-core.js';
 import {loreIndex,fieldLabels} from '../../scripts/merp-rmu/bestiary-index.js';
 const catalogs=Object.fromEntries(['wolf','warg'].map(k=>[k,JSON.parse(file('editorial/lore/'+k+'.json'))]));
 const bestiary=JSON.parse(file('editorial/lore/bestiary.json','utf8'));
-const html=file('dist/MERP-UI-2.3.2-Bestiaire-Lore.html','utf-8'),js=html.match(/<script>([\s\S]+?)<\/script>/)[1];
+const {version} = JSON.parse(file('module.json','utf8'));
+const html = file(`dist/MERP-UI-${version}-Bestiaire-Lore.html`, 'utf8');
+assert.ok(html.includes(`<title>MERP-ui ${version} · Bestiaire</title>`));
+const js = html.match(/<script>([\s\S]+?)<\/script>/)[1];
 const E=()=>({
  children:[],dataset:{},hidden:false,style:{},focus(){},setAttribute(k,v){this[k]=v},addEventListener(key,fn){this['on'+key]=fn;},
  append(el){this.children.push(el)},replaceChildren(...args){this.children=args;},click(){return this.onclick?.()},

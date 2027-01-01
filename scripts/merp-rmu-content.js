@@ -237,10 +237,7 @@ async function refreshMerpRmuLocalization({ data = null, notify = true } = {}) {
   });
 
   if (itemRoot && Array.isArray(data?.folders)) {
-    const folderDefs = data.folders.map((folder) =>
-      typeof folder === "string" ? { key: folder, name: folder, parent: null } : folder
-    );
-    const folders = await ensureConfiguredFolders(folderDefs, itemRoot, "Item");
+    const folders = await ensureConfiguredFolders(data.folders, itemRoot, "Item");
     result.nativeSpellLists = await upsertConfiguredNativeSpellLists(
       data.rmuNativeSpellLists ?? [],
       folders
@@ -265,7 +262,7 @@ async function refreshMerpRmuLocalization({ data = null, notify = true } = {}) {
   // Mark the independent editorial description layer current only when its
   // version itself is already current; a genuine prose update must still run.
   try {
-    const descriptionData = await loadProfessionDescriptionData();
+    const descriptionData = await loadProfessionDescriptionData({ readOnly: true });
     const descriptionTarget = Number(descriptionData?.version || 1);
     const descriptionInstalled = Number(
       game.settings.get(MODULE_ID, PROFESSION_DESCRIPTION_SETTING) || 0
@@ -307,12 +304,7 @@ export async function installMerpRmuContent({ force = false, notify = true } = {
   }
 
   const root = await ensureItemFolder(ROOT_FOLDER);
-  const folderDefs = (data.folders ?? []).map((folder) =>
-    typeof folder === "string"
-      ? { key: folder, name: folder, parent: null }
-      : folder
-  );
-  const folders = await ensureConfiguredFolders(folderDefs, root, "Item");
+  const folders = await ensureConfiguredFolders(data.folders ?? [], root, "Item");
 
   const results = [];
   for (const entry of data.items ?? []) {
@@ -371,10 +363,7 @@ export async function installMerpRmuContent({ force = false, notify = true } = {
       null,
       ["Règles MERP - RMU", "MERP-RMU Rules"]
     );
-    const journalFolderDefs = (data.journalFolders ?? []).map((folder) =>
-      typeof folder === "string" ? { key: folder, name: folder, parent: null } : folder
-    );
-    const journalFolders = await ensureConfiguredFolders(journalFolderDefs, journalRoot, "JournalEntry");
+    const journalFolders = await ensureConfiguredFolders(data.journalFolders ?? [], journalRoot, "JournalEntry");
     const journalDefinitions = await currentJournalDefinitions(data);
     for (const entry of journalDefinitions) {
       const folder = entry.folder ? journalFolders.get(entry.folder) : journalRoot;
@@ -612,7 +601,7 @@ Hooks.once("ready", async () => {
     }
 
     try {
-      const data = await loadMerpRmuData();
+      const data = await loadMerpRmuData({ readOnly: true });
       await syncRmuCampaignLanguages(data, {
         notify: false,
         language: contentLanguage()
@@ -1493,6 +1482,64 @@ Hooks.on("renderApplicationV2", (app) => {
 });
 
 
+// Only legacy worlds contain installed MERP Items and Journals. Never run
+// these installers during a language change in a compendium-first world.
+async function localizeLegacyWorld(result, mainData) {
+  result.main = await refreshMerpRmuLocalization({
+    data: mainData,
+    notify: false
+  });
+
+  installMerpSpecialPowerSkillTranslations();
+  result.specialPowerSkills = await installMerpSpecialPowerSkills({
+    force: false,
+    notify: false
+  });
+
+  result.presentation = await installMerpRmuIntroduction({
+    force: false,
+    notify: false
+  });
+
+  result.herbs = await installMerpRmuHerbs({
+    force: false,
+    notify: false
+  });
+
+  result.talentsFlaws = await refreshTalentsFlawsLocalization(
+    null,
+    { notify: false }
+  );
+
+  result.convertedSpellLists = await refreshNonRmuWorldSpellListLocalization();
+
+  result.honninSpellLists = await refreshHonninBetaLocalization({
+    notify: false
+  });
+}
+
+async function localizeImportedActors(result, data, language) {
+  result.actorIdentityNames = await relocalizeActorIdentityItems(data, { language });
+  try {
+    result.dunedainRacialTalents = await relocalizeActorDunedainTalents({ language });
+  } catch (error) {
+    console.warn(`${MODULE_ID} | Impossible de localiser les Talents dúnedain`, error);
+    result.dunedainRacialTalents = { error: String(error) };
+  }
+}
+
+async function localizeWorldJournals(result, language) {
+  if (game.user?.isGM) {
+    result.welcomeChat = await repostWelcomeChatMessage({ language });
+  }
+  try {
+    result.worldJournalFolderTitles = await localizeImportedJournalFolderTitles({ language });
+  } catch (error) {
+    console.warn(`${MODULE_ID} | Impossible de traduire les dossiers de Journaux importés`, error);
+    result.worldJournalFolderTitles = { error: String(error) };
+  }
+}
+
 async function applyMerpRmuContentLanguageNow({
   language = null,
   notify = false,
@@ -1501,184 +1548,50 @@ async function applyMerpRmuContentLanguageNow({
   if (!game.user?.isGM) return { skipped: true, reason: "not-gm" };
   if (game.system?.id !== "rmu") return { skipped: true, reason: "wrong-system" };
 
-  const requestedLanguage =
-    language === "en" ? "en" :
-    language === "fr" ? "fr" :
-    contentLanguage();
-
-  return withContentLanguage(requestedLanguage, async (effectiveLanguage) => {
-    const result = {
-      language: effectiveLanguage,
-      reason
-    };
-
-    // Fresh 1.6 Worlds are Compendium-first. Language changes only affect
-    // Campaign Languages and Documents the user has explicitly imported.
-    // They must never call the legacy World installers.
-    if (!hasLegacyMerpRmuWorldContent()) {
-      const mainData = await loadMerpRmuData();
-      result.campaignLanguages = await syncRmuCampaignLanguages(mainData, {
-        notify: false,
-        language: effectiveLanguage
+  const requested = ["en", "fr"].includes(language) ? language : contentLanguage();
+  return withContentLanguage(requested, async (locale) => {
+    const result = { language: locale, reason };
+    const legacy = hasLegacyMerpRmuWorldContent();
+    const data = await loadMerpRmuData({ readOnly: !legacy });
+    if (legacy) {
+      await localizeLegacyWorld(result, data);
+    } else {
+      result.campaignLanguages = await syncRmuCampaignLanguages(data, {
+        notify: false, language: locale
       });
-      // Source-driven sync already translates all 455 distributed documents.
-      // Do it first, then translate the FOLDERS only: the old order rewrote
-      // every document once before repeating a source-driven verification.
-      // CLEAN-38b's common maintenance lock remains intact for both passes.
-      result.sourceCompendiums = await synchronizeMerpRmuSources({
-        language: effectiveLanguage,
-        force: true,
-        notify: false
-      });
-      if (result.sourceCompendiums.errors) {
-        throw new Error(`MERP-RMU Compendium translation: ${result.sourceCompendiums.errors} synchronization errors`);
-      }
-      result.hybridSpellLists = await synchronizeNativeHybridSpellLists({ language: effectiveLanguage });
-      result.compendiums = await synchronizeCompendiumLibraries({
-        language: effectiveLanguage,
-        notify: false,
-        skipDocumentLocalization: true
-      });
-      // The managed Introduction may also have a World Journal copy.
-      result.presentationSync = await synchronizeMerpRmuIntroduction();
-      result.importedCompendiumItems =
-        await relocalizeImportedCompendiumItems({ notify: false });
-      result.actorIdentityNames = await relocalizeActorIdentityItems(mainData, {
-        language: effectiveLanguage
-      });
-      try {
-        result.dunedainRacialTalents = await relocalizeActorDunedainTalents({
-          language: effectiveLanguage
-        });
-      } catch (error) {
-        console.warn(`${MODULE_ID} | Impossible de localiser les Talents dúnedain`, error);
-        result.dunedainRacialTalents = { error: String(error) };
-      }
-
-      if (game.user?.isGM) {
-        result.welcomeChat = await repostWelcomeChatMessage({
-          language: effectiveLanguage
-        });
-      }
-
-      // Imported World folders are separate from the Compendium's folders.
-      // Rename only known FR/EN aliases; preserve user-customized titles.
-      try {
-        result.worldJournalFolderTitles = await localizeImportedJournalFolderTitles({
-          language: effectiveLanguage
-        });
-      } catch (error) {
-        console.warn(`${MODULE_ID} | Impossible de traduire les dossiers de Journaux importés`, error);
-        result.worldJournalFolderTitles = { error: String(error) };
-      }
-
-      await rerenderLocalizedDirectories();
-      refreshLocalizedCompendiumWindowTitles({ language: effectiveLanguage });
-
-      if (notify) {
-        ui.notifications.info(
-          `MERP UI : contenu importé basculé en ` +
-          `${effectiveLanguage === "en" ? "anglais" : "français"}.`
-        );
-      }
-      return result;
     }
 
-    // Every nested localization helper sees the exact language received
-    // from the setting callback. Language switching is now editorial only:
-    // it no longer recreates, deduplicates, or migrates Spell Lists.
-    const mainData = await loadMerpRmuData();
-    result.main = await refreshMerpRmuLocalization({
-      data: mainData,
-      notify: false
-    });
-
-    installMerpSpecialPowerSkillTranslations();
-    result.specialPowerSkills = await installMerpSpecialPowerSkills({
-      force: false,
-      notify: false
-    });
-
-    result.presentation = await installMerpRmuIntroduction({
-      force: false,
-      notify: false
-    });
-
-    result.herbs = await installMerpRmuHerbs({
-      force: false,
-      notify: false
-    });
-
-    result.talentsFlaws = await refreshTalentsFlawsLocalization(
-      null,
-      { notify: false }
-    );
-
-    result.convertedSpellLists = await refreshNonRmuWorldSpellListLocalization();
-
-    result.honninSpellLists = await refreshHonninBetaLocalization({
-      notify: false
-    });
-
-    // Legacy Worlds use the same module Compendiums as new Worlds. Keep
-    // their locale in sync without rewriting the World's character Items.
+    // Both kinds of world use the same source documents. Update them once,
+    // before resolving Spell Law references or renaming any imported Items.
     result.sourceCompendiums = await synchronizeMerpRmuSources({
-      language: effectiveLanguage,
-      force: true,
-      notify: false
+      language: locale, force: true, notify: false
     });
     if (result.sourceCompendiums.errors) {
       throw new Error(`MERP-RMU Compendium translation: ${result.sourceCompendiums.errors} synchronization errors`);
     }
+    result.hybridSpellLists = await synchronizeNativeHybridSpellLists({ language: locale });
 
-    result.hybridSpellLists = await synchronizeNativeHybridSpellLists({ language: effectiveLanguage });
-
-    if (game.user?.isGM) {
-      result.welcomeChat = await repostWelcomeChatMessage({
-        language: effectiveLanguage
+    // Preserve each world's existing order for journals and actor identities.
+    if (legacy) {
+      await localizeWorldJournals(result, locale);
+      await localizeImportedActors(result, data, locale);
+    } else {
+      result.compendiums = await synchronizeCompendiumLibraries({
+        language: locale, notify: false, skipDocumentLocalization: true
       });
-    }
-
-    // Document updates are done with render:false for speed. Explicitly repaint
-    // the open directories once, after the whole transaction, so folder and
-    // Item names change on screen immediately.
-    // Imported World folder aliases are separate from Compendium folder labels.
-    try {
-      result.worldJournalFolderTitles = await localizeImportedJournalFolderTitles({
-        language: effectiveLanguage
-      });
-    } catch (error) {
-      console.warn(`${MODULE_ID} | Impossible de traduire les dossiers de Journaux importés`, error);
-      result.worldJournalFolderTitles = { error: String(error) };
-    }
-
-
-    // Translate pre-existing embedded identities without altering character data.
-    result.actorIdentityNames = await relocalizeActorIdentityItems(mainData, {
-      language: effectiveLanguage
-    });
-    try {
-      result.dunedainRacialTalents = await relocalizeActorDunedainTalents({
-        language: effectiveLanguage
-      });
-    } catch (error) {
-      console.warn(`${MODULE_ID} | Impossible de localiser les Talents dúnedain`, error);
-      result.dunedainRacialTalents = { error: String(error) };
+      result.presentationSync = await synchronizeMerpRmuIntroduction();
+      result.importedCompendiumItems = await relocalizeImportedCompendiumItems({ notify: false });
+      await localizeImportedActors(result, data, locale);
+      await localizeWorldJournals(result, locale);
     }
 
     await rerenderLocalizedDirectories();
-    refreshLocalizedCompendiumWindowTitles({ language: effectiveLanguage });
-
+    refreshLocalizedCompendiumWindowTitles({ language: locale });
     if (notify) {
-      ui.notifications.info(
-        `MERP UI : contenu basculé en ${effectiveLanguage === "en" ? "anglais" : "français"}.`
-      );
+      const subject = legacy ? "contenu" : "contenu importé";
+      ui.notifications.info(`MERP UI : ${subject} basculé en ${locale === "en" ? "anglais" : "français"}.`);
     }
-
-    console.log(
-      `${MODULE_ID} | Langue appliquée ${effectiveLanguage.toUpperCase()} (${reason})`,
-      result
-    );
+    if (legacy) console.log(`${MODULE_ID} | Langue appliquée ${locale.toUpperCase()} (${reason})`, result);
     return result;
   });
 }
@@ -1753,7 +1666,7 @@ function exposeMerpRmuContentApi() {
   globalThis.MERPUI.installMerpRmuTalentsFlaws = (options = {}) =>
     installMerpRmuTalentsFlaws({ ...options, force: options.force ?? true, notify: options.notify ?? true });
   globalThis.MERPUI.exportNativeSpellTranslationSources = async () => {
-    const data = await loadMerpRmuData();
+    const data = await loadMerpRmuData({ readOnly: true });
     const wantedNames = [...new Set(
       (data.rmuNativeSpellLists ?? []).map((entry) => entry.name).filter(Boolean)
     )].sort((a, b) => a.localeCompare(b));
@@ -1826,7 +1739,7 @@ function exposeMerpRmuContentApi() {
     return enforceMerpRmuTopLevelItemFolderOrder(itemRoot);
   };
   globalThis.MERPUI.syncCampaignLanguages = async (options = {}) =>
-    syncRmuCampaignLanguages(await loadMerpRmuData(), {
+    syncRmuCampaignLanguages(await loadMerpRmuData({ readOnly: true }), {
       notify: options.notify ?? true
     });
   globalThis.MERPUI.syncCultureLanguages = async (actor = null, options = {}) => {

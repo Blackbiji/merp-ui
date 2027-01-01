@@ -19,17 +19,35 @@ export function moduleJsonRoute(path) {
   const local = modulePath(path);
   return globalThis.foundry?.utils?.getRoute?.(local) ?? local;
 }
-function freezeJson(value) {
-  if (value && typeof value === 'object') {
-    for (const child of Object.values(value)) freezeJson(child);
-    Object.freeze(value);
+// The ZIP can store identical long passages once per catalogue. Expand
+// references in the same pass that freezes the parsed, private response.
+function freezeJson(value, texts) {
+  if (!value || typeof value !== 'object') return value;
+  if (texts && Object.hasOwn(value, '$merpText')) {
+    const index = value.$merpText;
+    if (Object.keys(value).length !== 1 || !Number.isSafeInteger(index) ||
+        index < 0 || index >= texts.length || typeof texts[index] !== 'string') {
+      throw new Error('Invalid MERP-ui catalogue text reference');
+    }
+    return texts[index];
   }
-  return value;
+  for (const key of Object.keys(value)) {
+    const child = freezeJson(value[key], texts);
+    if (child !== value[key]) value[key] = child;
+  }
+  return Object.freeze(value);
+}
+export function decodeModuleJson(json) {
+  if (!json || !Object.hasOwn(json, '$merpTextsV1')) return freezeJson(json);
+  if (!Array.isArray(json.$merpTextsV1) || !Object.hasOwn(json, 'data')) {
+    throw new Error('Invalid MERP-ui catalogue');
+  }
+  return freezeJson(json.data, json.$merpTextsV1);
 }
 async function readJson(path) {
   const response = await fetch(moduleJsonRoute(path), { cache: 'no-store', credentials: 'same-origin' });
   if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
-  return freezeJson(await response.json());
+  return decodeModuleJson(await response.json());
 }
 export async function loadModuleJson(path, { readOnly = false, refresh = false, uncached = false } = {}) {
   const key = modulePath(path);
@@ -51,9 +69,9 @@ export async function loadModuleJson(path, { readOnly = false, refresh = false, 
   const data = await pending;
   return readOnly ? data : structuredClone(data);
 }
-/** Mutable working copy of the historical consolidated MERP-RMU catalogue. */
-export async function loadMerpRmuData() {
-  return loadModuleJson("data/merp-rmu/khazad.json");
+/** World installers need a copy. Lookups can share the immutable catalogue. */
+export function loadMerpRmuData({ readOnly = false } = {}) {
+  return loadModuleJson('data/merp-rmu/khazad.json', { readOnly });
 }
 
 export function invalidateModuleJson(path = null) {

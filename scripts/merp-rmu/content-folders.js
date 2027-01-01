@@ -78,9 +78,15 @@ export function localizedFolderAliases(definition) {
   return [...names].filter(Boolean);
 }
 
+// Older catalogues store a bare name for a root folder. Use the same
+// conversion when creating folders and when relabelling an existing tree.
+export function folderDefinition(folder) {
+  return typeof folder === "string" ? { key: folder, name: folder, parent: null } : folder;
+}
+
 export async function ensureConfiguredFolders(folderDefs, root, type = "Item") {
   const folders = new Map();
-  const pending = [...folderDefs];
+  const pending = Array.from(folderDefs, folderDefinition);
 
   while (pending.length) {
     let progressed = false;
@@ -90,7 +96,7 @@ export async function ensureConfiguredFolders(folderDefs, root, type = "Item") {
       const parent = def.parent ? folders.get(def.parent) : root;
       if (def.parent && !parent) continue;
 
-            const folderName = localizedFolderName(def);
+      const folderName = localizedFolderName(def);
       const aliases = localizedFolderAliases(def);
       const folder = await ensureFolder(
         folderName,

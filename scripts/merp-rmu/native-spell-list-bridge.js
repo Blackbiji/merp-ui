@@ -27,7 +27,10 @@ export function withRangerReferences(data, config) {
   return {...data, rmuNativeSpellLists:[...(data?.rmuNativeSpellLists ?? []).filter(d=>!keys.has(d.key)), ...defs], rangerBasePolicy:config};
 }
 async function loadSharedBaseData() {
-  const [data,config] = await Promise.all([loadMerpRmuData(),loadModuleJson(RANGER_CONFIG,{readOnly:true})]);
+  const [data, config] = await Promise.all([
+    loadMerpRmuData({ readOnly: true }),
+    loadModuleJson(RANGER_CONFIG, { readOnly: true })
+  ]);
   return withRangerReferences(data,config);
 }
 

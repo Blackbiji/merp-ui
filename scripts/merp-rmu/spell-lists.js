@@ -1,7 +1,6 @@
 import { matchingNativeBaseEntry } from "./native-spell-list-bridge.js";
 import { loadVracaraDefinitions, matchesVracaraSource, selectVracaraSpells, finalizeVracaraDocument, isVracaraSplitKey, legacyVracaraSplitInUse, currentVracaraActors } from "./vracara-native-lists.js";
 import { loadModuleJson, loadMerpRmuData } from "./json-loader.js";
-import { rmuRealmSpellListIcon } from "./spell-list-utils.js";
 import {
   contentLanguage,
   flattenLocalizationUpdate,
@@ -16,6 +15,7 @@ import {
 } from "./content-folders.js";
 import { getRmuCompendiumIndex } from "./rmu-adapter.js";
 import {
+  rmuRealmSpellListIcon,
   removeExactImportedSpellListDuplicates,
   spellListSignature
 } from "./spell-list-utils.js";
@@ -308,16 +308,10 @@ export async function repairMerpRmuCustomSpellListCatalog({
   folders = null,
   notify = false
 } = {}) {
-  data = data ?? await loadMerpRmuData();
-
   if (!folders) {
+    data ??= await loadMerpRmuData({ readOnly: true });
     const root = await ensureItemFolder(ROOT_FOLDER);
-    const folderDefs = (data.folders ?? []).map((folder) =>
-      typeof folder === "string"
-        ? { key: folder, name: folder, parent: null }
-        : folder
-    );
-    folders = await ensureConfiguredFolders(folderDefs, root, "Item");
+    folders = await ensureConfiguredFolders(data.folders ?? [], root, "Item");
   }
 
   const nonRmuData = await loadNonRmuSpellListData();

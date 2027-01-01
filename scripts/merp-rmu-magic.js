@@ -15,7 +15,6 @@ const SETTINGS = {
 };
 
 const pendingCommandWords = new Map();
-const corruptionContexts = new Map();
 const processedSCRChatIds = new Set();
 
 const RISK_BY_TYPE = Object.freeze({

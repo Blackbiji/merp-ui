@@ -3,10 +3,9 @@ import { performSpeciesCheck, countedKnowledge } from './species-native.js';
 import { loreIndex, fieldLabels } from './bestiary-index.js';
 import { resolveBestiary } from './bestiary-core.js';
 import { speciesSubject, prepareSpeciesOffer, attachSpeciesButton, specialtyFor, offerInstructions } from './species-offer.js';
-import { configuredContentLanguage } from './localization.js';
+import { configuredContentLanguage as loreLanguage } from './localization.js';
 import { loadModuleJson } from './json-loader.js';
 import { resolveLoreNarrative, needsWargRacialTranslation } from './creature-lore-localizations.js';
-const tr = (fr, en) => configuredContentLanguage() === 'fr' ? fr : en;
 import { installCreatureActorLocalisation } from './creature-localization.js';
 installCreatureActorLocalisation();
 /**
@@ -16,28 +15,32 @@ installCreatureActorLocalisation();
  */
 const MODULE_ID = 'merp-ui';
 const LORE_PACK = 'merp-ui.merp-ui-lore';
+const LORE_TABLE_IDS = Object.freeze({wolf:'7JWt3bPc6Y1caPuJ',warg:'117558b93eeff76b'});
 const DRAG_TYPE = 'application/x-merp-ui-lore';
+const tr = (fr, en) => loreLanguage() === 'fr' ? fr : en;
 const LORE = Object.freeze({
-  creature: {skill:'Creature Lore',label:'Beast and Creature Lore'},
-  region: {skill:'Region Lore', label:'Region Lore'},
-  historic: {skill:'Historic Lore', label:'Historic Lore'},
-  racial: {skill:'Racial Lore', label:'Racial Lore'}
+  creature:['Connaissance des Bêtes et des Créatures','Beast and Creature Lore'],
+  region:['Connaissance Régionale','Region Lore'],
+  historic:['Connaissance Historique','Historic Lore'],
+  racial:['Connaissance des Races','Racial Lore']
 });
-const OUTCOMES = Object.freeze([
-  ['absoluteFailure','Échec absolu'], ['failure','Échec'],
-  ['partialSuccess','Succès partiel'], ['success','Succès'],
-  ['absoluteSuccess','Succès absolu']
-]);
-const LORE_LABELS = Object.freeze({creature:'Connaissance des Bêtes et des Créatures',region:'Connaissance Régionale',historic:'Connaissance Historique',racial:'Connaissance des Races'});
-const loreLabel = key => tr(LORE_LABELS[key] ?? key, LORE[key]?.label ?? key);
-const OUTCOME_EN = Object.freeze({absoluteFailure:'Absolute failure',failure:'Failure',partialSuccess:'Partial success',success:'Success',absoluteSuccess:'Absolute success'});
-const outcomeLabel = key => tr(OUTCOMES.find(([k])=>k===key)?.[1] ?? key, OUTCOME_EN[key] ?? key);
+const OUTCOMES = Object.freeze({
+  absoluteFailure:['Échec absolu','Absolute failure'],
+  failure:['Échec','Failure'],
+  partialSuccess:['Succès partiel','Partial success'],
+  success:['Succès','Success'],
+  absoluteSuccess:['Succès absolu','Absolute success']
+});
+const loreLabel = key => Object.hasOwn(LORE,key) ? tr(...LORE[key]) : key;
+const outcomeLabel = key => Object.hasOwn(OUTCOMES,key) ? tr(...OUTCOMES[key]) : key;
 const familyLabel = key => ({region:tr('Région','Region'),historic:tr('Histoire','History'),racial:tr('Race','Race'),cultural:tr('Culture','Culture')})[key] ?? key;
 const reliabilityLabel = key => ({exact:tr('Exact','Accurate'),errone:tr('Erroné','Incorrect')})[key] ?? key;
 const specializationDisplay = (key, value) => {
+  if(key==='creature'){
+    if(Object.hasOwn(fieldLabels,value))return tr(...fieldLabels[value]);
+    return value==='Wargs'?tr('Ouargues','Wargs'):value;
+  }
   const normal = String(value??'').trim().toLowerCase().replace(/’/g,"'");
-  if(key==='creature' && Object.hasOwn(fieldLabels,value))return tr(...fieldLabels[value]);
-  if(key==='creature')return ({Wolves:tr('Loups','Wolves'),Wargs:tr('Ouargues','Wargs'),'Meat-Eaters':tr('Carnivores — général','Meat-Eaters — general'),'Undead Beings':tr('Morts-vivants — général','Undead Beings — general')})[value]??value;
   if(key==='region' && ['own','own region',"région d'origine",'propre région'].includes(normal)) return tr('Région d’origine','Own region');
   if(key==='racial' && ['own culture',"culture d'origine"].includes(normal)) return tr('Culture d’origine','Own culture');
   return value;
@@ -51,7 +54,7 @@ async function variantDisplay(meta, key) {
     try {
       const catalogue=await loadModuleJson('data/merp-rmu/identity-localizations.json',{readOnly:true});
       const identity=catalogue.entries.find(e=>e.keys.includes(key));
-      if(identity) return identity.names[configuredContentLanguage()] ?? key;
+      if(identity) return identity.names[loreLanguage()] ?? key;
     } catch(error) {console.warn('[merp-ui] Lore identity label',error);}
     return tr(meta.raceLabel??meta.cultureLabelFr,meta.raceLabelEn??meta.cultureLabel) ?? meta.raceLabel ?? meta.cultureLabelFr ?? key;
   }
@@ -135,9 +138,9 @@ function choicesForUser(loreKey='region') {
         actorName:actor.name,itemName:item.name});
     }
   }
-  const assigned=game.user.character?.id;
+  const assigned=game.user.character?.id, lang=loreLanguage();
   output.sort((a,b)=>Number(b.actorId===assigned)-Number(a.actorId===assigned)
-    || a.actorName.localeCompare(b.actorName,loreLanguage()) || a.itemName.localeCompare(b.itemName,loreLanguage()));
+    || a.actorName.localeCompare(b.actorName,lang) || a.itemName.localeCompare(b.itemName,lang));
   return output;
 }
 async function chooseOption({title,lead,items,name='choice',ok=tr('Valider', 'Confirm'),foot=''}) {
@@ -446,17 +449,15 @@ function cultureCandidates(actor){
 async function getCreatureTable(creatureKey){
   const pack=game.packs.get(LORE_PACK);
   if(!pack||pack.documentName!=='RollTable')throw new Error(tr('Compendium Creature Lore introuvable.', 'Creature Lore compendium not found.'));
-  const id={wolf:'7JWt3bPc6Y1caPuJ',warg:'117558b93eeff76b'}[creatureKey];
+  const id=LORE_TABLE_IDS[creatureKey];
   const table=id && await pack.getDocument(id);
   if(!table||rawLore(table).creatureKey!==creatureKey||rawLore(table).loreKey!=='all')
     throw new Error(tr('Table de Lore inaccessible.', 'Lore table unavailable.'));
   return table;
 }
-const loreFamily = result=>{
-  const meta=rawLore(result);
+function loreFamily(meta){
   return meta.loreKind??(meta.loreKey==='racial'&&meta.cultureKey?.startsWith('culture-')?'cultural':meta.loreKey);
-};
-const loreLanguage=()=>configuredContentLanguage();
+}
 async function translatedLore(entry){
   const meta=rawLore(entry), lang=loreLanguage();
   // Only legacy untranslated Warg racial entries require the approved catalogue.
@@ -465,18 +466,16 @@ async function translatedLore(entry){
     ? await loadModuleJson('data/merp-rmu/warg-racial-lore-en.json',{readOnly:true}) : null;
   return resolveLoreNarrative(meta,entry.description,lang,catalogue,entry.id??entry._id);
 }
-async function getTableEntries(creatureKey,loreKey,variantKey='*',family=null){
-  const table=await getCreatureTable(creatureKey);
-  const kind=family??(loreKey==='racial'?(variantKey.startsWith('race-')?'racial':'cultural'):loreKey);
-  const results=[...table.results].filter(result=>{
+function matchingTableEntries(table,loreKey,variantKey,family,outcome){
+  const found=[];
+  const variantField={racial:'raceKey',cultural:'cultureKey',region:'regionKey'}[family];
+  for(const result of table.results){
     const meta=rawLore(result);
-    if(meta.loreKey!==loreKey||loreFamily(result)!==kind)return false;
-    if(kind==='racial')return (meta.raceKey??'*')===variantKey;
-    if(kind==='cultural')return (meta.cultureKey??'*')===variantKey;
-    if(kind==='region')return (meta.regionKey??'*')===variantKey;
-    return variantKey==='*';
-  });
-  return {table,results};
+    if(meta.loreKey!==loreKey||meta.outcome!==outcome||loreFamily(meta)!==family)continue;
+    const key=variantField?meta[variantField]??'*':'*';
+    if(key===variantKey)found.push(result);
+  }
+  return found;
 }
 const raceAliases={
  'race-humans':['men','humans','hommes','humains','hildor'],
@@ -493,14 +492,14 @@ const raceAliases={
  'race-half-trolls':['half-trolls','demi-trolls']
 };
 const normalizedTopic =value=>norm(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u2018\u2019]/g,"'").replace(/\s+/g,' ').trim();
-async function pickRacialVariant(actor,creatureKey,specialization,{automatic=false,familyHint=null}={}){
-  const table=await getCreatureTable(creatureKey);
+async function pickRacialVariant(actor,table,specialization,{automatic=false,familyHint=null}={}){
   const races=new Map(),cultures=new Map();
   for(const result of table.results){
     const meta=rawLore(result);
     if(meta.loreKey!=='racial')continue;
-    if(loreFamily(result)==='racial')races.set(meta.raceKey??'*',meta.raceLabel??meta.raceKey??tr('Général', 'General'));
-    if(loreFamily(result)==='cultural'&&meta.cultureKey?.startsWith('culture-'))
+    const family=loreFamily(meta);
+    if(family==='racial')races.set(meta.raceKey??'*',meta.raceLabel??meta.raceKey??tr('Général', 'General'));
+    if(family==='cultural'&&meta.cultureKey?.startsWith('culture-'))
       cultures.set(meta.cultureKey,meta.cultureLabelFr??meta.cultureKey);
   }
   if(familyHint==='racial')cultures.clear();
@@ -521,13 +520,15 @@ async function pickRacialVariant(actor,creatureKey,specialization,{automatic=fal
       normalizedTopic(key.replace(/^culture-/,'').replace(/-/g,' '))===name);
     if(matched.length===1)return {kind:'cultural',key:matched[0][0]};
   }
-  if(creatureKey==='wolf'&&races.has('*')&&automatic)return {kind:'racial',key:'*'};
+  if(rawLore(table).creatureKey==='wolf'&&races.has('*')&&automatic)return {kind:'racial',key:'*'};
   if(automatic)return null;
-  const choices=(await Promise.all([
+  const choices=await Promise.all([
     ...[...races].map(async ([key,label])=>({key:'racial:'+key,label:'Race — '+await variantDisplay({raceKey:key,raceLabel:label},key)})),
     ...[...cultures].map(async ([key,label])=>({key:'cultural:'+key,label:'Culture — '+await variantDisplay({cultureKey:key,cultureLabelFr:label},key)+
       (ownedCulture.includes(key)?tr(' (du personnage)', ' (character’s own)'):'')}))
-  ])).sort((a,b)=>a.label.localeCompare(b.label,loreLanguage()));
+  ]);
+  const lang=loreLanguage();
+  choices.sort((a,b)=>a.label.localeCompare(b.label,lang));
   if(!choices.length)throw new Error(tr('Aucune variante raciale ou culturelle.', 'No racial or cultural variant.'));
   const selected=await chooseOption({
     title:tr('Connaissance des Races — Race ou culture', 'Racial Lore — Race or culture'),
@@ -543,16 +544,16 @@ async function pickRacialVariant(actor,creatureKey,specialization,{automatic=fal
  * specialisation when unambiguous; otherwise ask the GM rather than
  * supplying a result from a random neighbouring region.
  */
-async function pickCreatureRegion(creatureKey,specialization,{automatic=false}={}) {
-  const table=await getCreatureTable(creatureKey);
+async function pickCreatureRegion(table,specialization,{automatic=false}={}) {
+  const creatureKey=rawLore(table).creatureKey,lang=loreLanguage();
   const regions=new Map();
   for(const entry of table.results){
-    if(loreFamily(entry)!=='region')continue;
     const meta=rawLore(entry);
+    if(loreFamily(meta)!=='region')continue;
     if(meta.regionKey && !regions.has(meta.regionKey))
-      regions.set(meta.regionKey,{key:meta.regionKey,label:(loreLanguage()==='fr'?meta.regionLabelFr:null)||meta.regionLabel||meta.regionKey});
+      regions.set(meta.regionKey,{key:meta.regionKey,label:(lang==='fr'?meta.regionLabelFr:null)||meta.regionLabel||meta.regionKey});
   }
-  const options=[...regions.values()].sort((a,b)=>a.label.localeCompare(b.label,loreLanguage()));
+  const options=[...regions.values()].sort((a,b)=>a.label.localeCompare(b.label,lang));
   if(options.length!==32)throw new Error(creatureKey+' Region Lore: 32 regional variants expected.');
   const normalise=value=>norm(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'')
     .replace(/^region lore\s*[:\/\-]?\s*/,'').trim();
@@ -575,7 +576,7 @@ async function pickCreatureRegion(creatureKey,specialization,{automatic=false}={
 
 async function pickOutcome(resolved){
   const preferred=suggestedOutcome(resolved);
-  const choices=OUTCOMES.map(([key,label])=>({key,label:(key===preferred?'★ ':'')+outcomeLabel(key)}));
+  const choices=Object.keys(OUTCOMES).map(key=>({key,label:(key===preferred?'★ ':'')+outcomeLabel(key)}));
   choices.sort((a,b)=>Number(b.key===preferred)-Number(a.key===preferred));
   return (await chooseOption({title:tr('Degré RMU constaté', 'Confirmed RMU outcome'),
     lead:preferred?tr('Vérifiez que le résultat proposé correspond à celui de la carte RMU du Meneur.', 'Check the suggested outcome against the GM’s RMU card.'):tr('Sélectionnez le résultat indiqué sur la carte RMU du Meneur.', 'Read the GM’s RMU roll card and select its actual outcome.'),
@@ -594,17 +595,18 @@ function nativeRollDiagnostics(complete,started){
     ?game.messages.contents.filter(m=>flag(m,'nativeRollToken')===token):[];
   const native=[...new Map([...viaIds,...viaToken].map(m=>[m.id,m])).values()];
   if(!native.length)return {verified:false,native,reason:tr('la carte du jet secret est introuvable côté MJ (marqueur de corrélation absent)', 'the secret roll card cannot be found on the GM client (missing correlation marker)')};
-  if(native.some(m=>!m.blind || !Array.from(m.whisper??[]).length
-    ||Array.from(m.whisper??[]).some(id=>!gmIds().includes(id))))
+  const recipients=new Set(gmIds());
+  if(native.some(m=>{
+    const whisper=Array.from(m.whisper??[]);
+    return !m.blind||!whisper.length||whisper.some(id=>!recipients.has(id));
+  }))
     return {verified:false,native,reason:tr('une carte RMU n’est pas blind/GM-only', 'an RMU card is not blind/GM-only')};
-  if(native.some(m=>authorId(m)!==authorId(started)))
+  const requester=authorId(started);
+  if(native.some(m=>authorId(m)!==requester))
     return {verified:false,native,reason:tr('les auteurs du jet et de la demande ne correspondent pas', 'the roll and request authors do not match')};
   return {verified:true,native,reason:'ok'};
 }
-function confirmedOutcome(complete,started,{automatic=false}={}) {
-  const nativeCheck=nativeRollDiagnostics(complete,started);
-  if(!nativeCheck.verified)return null;
-  const native=nativeCheck.native;
+function confirmedOutcome(complete,native) {
   const hint=flag(complete,'suggestedOutcome');
   const observations=[...new Set(native.map(m=>{
     const content=String(m.content??'').replace(/<[^>]*>/g,' ');
@@ -618,7 +620,7 @@ function confirmedOutcome(complete,started,{automatic=false}={}) {
     if(hint&&hint!==observations[0])return null;
     return observations[0];
   }
-  return OUTCOMES.some(([k])=>k===hint)?hint:null;
+  return typeof hint==='string'&&Object.hasOwn(OUTCOMES,hint)?hint:null;
 }
 function primaryActiveGM() {
   return game.users.filter(u=>u.isGM&&u.active!==false).sort((a,b)=>a.id.localeCompare(b.id))[0]?.id??null;
@@ -638,12 +640,11 @@ function speciesDecision(card){
 async function speciesCatalogs(){
   const pack=game.packs.get(LORE_PACK);
   if(pack?.documentName!=='RollTable')throw Error('MERP-UI · Creature Lore');
-  const pairs=[['wolf','7JWt3bPc6Y1caPuJ'],['warg','117558b93eeff76b']];
-  return Object.fromEntries(await Promise.all(pairs.map(async ([key,id])=>{
+  return Object.fromEntries(await Promise.all(Object.entries(LORE_TABLE_IDS).map(async ([key,id])=>{
     const table=await pack.getDocument(id);
     const catalog=table?.flags?.[MODULE_ID]?.speciesLore;
     if(rawLore(table).creatureKey!==key||!rawLore(table).gmOnly||catalog?.subject!==key)
-      throw Error(tr('Catalogue de Connaissance 2.3.2 introuvable.','Lore catalogue 2.3.2 not found.'));
+      throw Error(tr('Catalogue de Connaissance introuvable.','Lore catalogue not found.'));
     return [key,catalog];
   })));
 }
@@ -783,7 +784,7 @@ async function gmReview(complete,{automatic=false}={}) {
   if(inFlight.has(key))return false;
   inFlight.add(key);
   try {
-    const detected=confirmedOutcome(complete,started,{automatic});
+    const detected=confirmedOutcome(complete,nativeCheck.native);
     const outcome=automatic?detected:await pickOutcome(detected?{outcome:detected}:null);
     if(!outcome){
       if(automatic)console.warn(`[${MODULE_ID}] MP non envoyé : degré RMU introuvable (ne PAS déduire du d100 seul). Cliquer « Vérifier la demande » sur la carte privée.`,{requestId,completeId:complete.id,rmuresult:flag(complete,'suggestedOutcome')});
@@ -791,9 +792,10 @@ async function gmReview(complete,{automatic=false}={}) {
     }
 
     const creatureKey=source.creature.flags['merp-ui'].creatureLore.key;
+    const table=await getCreatureTable(creatureKey);
     let variantKey='*',family=loreKey;
     if(loreKey==='racial'){
-      const chosen=await pickRacialVariant(actor,creatureKey,specialization,{automatic,familyHint:source.familyHint});
+      const chosen=await pickRacialVariant(actor,table,specialization,{automatic,familyHint:source.familyHint});
       if(!chosen){
         if(automatic)console.info('[merp-ui] Racial Lore: spécialisation ambiguë; sélection MJ nécessaire.',{requestId,specialization});
         return false;
@@ -801,11 +803,10 @@ async function gmReview(complete,{automatic=false}={}) {
       variantKey=chosen.key;family=chosen.kind;
     }
     if(loreKey==='region'&&['wolf','warg'].includes(creatureKey)){
-      variantKey=await pickCreatureRegion(creatureKey,specialization,{automatic});
+      variantKey=await pickCreatureRegion(table,specialization,{automatic});
       if(!variantKey)return false;
     }
-    const {table,results}=await getTableEntries(creatureKey,loreKey,variantKey,family);
-    const found=results.filter(r=>rawLore(r).outcome===outcome);
+    const found=matchingTableEntries(table,loreKey,variantKey,family,outcome);
     if(found.length!==1){
       if(automatic){console.warn(`[${MODULE_ID}] MP non envoyé : table sans résultat unique.`,{requestId,loreKey,family,variantKey,outcome,count:found.length});return false;}
       throw new Error(`${tr('Aucune entrée unique','No unique entry')}: ${family}/${variantKey}/${outcome} (${found.length}).`);

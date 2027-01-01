@@ -5,6 +5,7 @@
  */
 import { loadSharedSkillRegistry, loadSharedSkillCategoryRegistry } from "../skill-registry.js";
 import { configuredContentLanguage } from "./localization.js";
+import { applyInitialFilter, decoratePickerGroups } from "./creation-picker-groups.js";
 import { localizeIdentityPicker } from "./creation-identity-labels.js";
 import { loadLanguageSpecializationLabels, isLanguageSpecializationSkill } from "./language-skill-labels.js";
 import { nativeRmuLabels } from "./creation-skill-labels.js";
@@ -48,10 +49,7 @@ const INSTRUCTIONS_EN = new Map([
   ["rmu-pick-culture-dialog", "Choose the character's culture. It will replace their current culture."],
   ["rmu-pick-profession-dialog", "Choose the character's profession. It will replace their current profession."]
 ]);
-const FILTERS_EN = Object.freeze({
-  "": "All", coreLaw: "Core Law", shadowWorld: "Shadow World",
-  characterCompanion: "Character Companion", custom: "MERP", other: "MERP"
-});
+const FILTERS_EN = Object.freeze({...FILTERS, "": "All"});
 const CHROME = new Map([
   ["Choose", "Choisir"], ["Cancel", "Annuler"], ["Add", "Ajouter"],
   ["Confirm", "Confirmer"], ["Select", "Sélectionner"],
@@ -235,6 +233,7 @@ function localizeSkillMenus(root, app, dict, lang, cultureName, languageSpec) {
   // Never relabel a spell list or a different skill's specialization from a
   // coincidental shared word in the glossary. Scope translations to the picker.
   for (const select of root.querySelectorAll("select")) {
+    if (select.closest("[data-merp-lore-picker]")) continue;
     const options = [...select.options];
     let kind = fieldKind(select);
     if (!kind && key) {
@@ -244,7 +243,6 @@ function localizeSkillMenus(root, app, dict, lang, cultureName, languageSpec) {
       else if (specMatch && !skillMatch) kind = "spec";
     }
     for (const opt of options) {
-      if (select.closest("[data-merp-lore-picker]")) continue;
       if (ownCultureOption(opt,cultureName,lang)) continue;
       const languageLabel = isLanguage && kind === "spec" ? languageSpec(activeSkill, /^\d+$/.test(opt.value) ? context.options?.[Number(opt.value)] : opt.value) ?? languageSpec(activeSkill,opt.textContent) : null;
       if (languageLabel) {setOptionLabel(opt,languageLabel); continue;}
@@ -343,11 +341,17 @@ async function decorate(app, html) {
   const fr = isFrench();
   // Décoration strictement visuelle, sur la liste native déjà rendue.
   // Les titres ne sont pas sélectionnables, les lignes restent intactes.
-  decorateMerpRaceGroups(root);
-  decorateMerpCultureGroups(root);
-  // The source key itself is always the original RMU `custom`.
-  const custom = root.querySelector('.rmu-pick-filter__chip[data-filter="custom"] span:first-child');
-  if (custom) replacePlainText(custom, "MERP");
+  if (type === "rmu-pick-race-dialog") {
+    decoratePickerGroups(root, {
+      filter: "other", headingClass: "merp-ui-race-section-heading",
+      groups: merpRaceGroupsByUuid, labels: fr ? RACE_LABELS_FR : RACE_LABELS_EN
+    });
+  } else if (type === "rmu-pick-culture-dialog") {
+    decoratePickerGroups(root, {
+      filter: "custom", headingClass: "merp-ui-culture-section-heading",
+      groups: merpCultureGroupsByUuid, labels: fr ? CULTURE_LABELS_FR : CULTURE_LABELS_EN
+    });
+  }
   const named = TITLES.find(([key]) => key === type);
   const title = fr ? named?.[1] : TITLES_EN.get(type);
   if (title) replacePlainText(root.querySelector(".window-title"), title);
@@ -391,36 +395,11 @@ async function decorate(app, html) {
 function register(app, html) {
   const root = getRoot(app, html);
   if (!root) return;
-  // During the first opening of the RACE picker only, activate MERP through
-  // RMU's own `data-action="filter"` control. Do not touch private state, the
-  // selected UUID, the list entries, or the filter behavior of other pickers.
-  // A WeakSet keyed by the dialog instance prevents repeat activation on
-  // renders after the user has explicitly switched back to Core Law / All.
-  if (root.classList.contains("rmu-pick-race-dialog") && !initialRaceFilterApplied.has(app)) {
-    const merpChip = root.querySelector('.rmu-pick-filter__chip[data-filter="other"]');
-    if (merpChip) {
-      initialRaceFilterApplied.add(app);
-      requestAnimationFrame(() => {
-        if (!root.isConnected) return;
-        const chip = root.querySelector('.rmu-pick-filter__chip[data-filter="other"]');
-        if (chip && !chip.classList.contains("rmu-pick-filter__chip--active")) chip.click();
-      });
-    }
+  if (root.classList.contains("rmu-pick-race-dialog")) {
+    applyInitialFilter(app, root, "other", initialRaceFilterApplied);
   }
-  // The culture picker starts on MERP when the actor has a known MERP race.
-  // We click the native RMU chip only ONCE per dialog instance; players retain
-  // control of the tab thereafter. No selection or private dialog state is set.
-  if (root.classList.contains("rmu-pick-culture-dialog") &&
-      app._contextData?.merpUiCultureRace && !initialCultureFilterApplied.has(app)) {
-    const merpChip = root.querySelector('.rmu-pick-filter__chip[data-filter="custom"]');
-    if (merpChip) {
-      initialCultureFilterApplied.add(app);
-      requestAnimationFrame(() => {
-        if (!root.isConnected) return;
-        const chip = root.querySelector('.rmu-pick-filter__chip[data-filter="custom"]');
-        if (chip && !chip.classList.contains("rmu-pick-filter__chip--active")) chip.click();
-      });
-    }
+  if (root.classList.contains("rmu-pick-culture-dialog") && app._contextData?.merpUiCultureRace) {
+    applyInitialFilter(app, root, "custom", initialCultureFilterApplied);
   }
   const apply = () => decorate(app, root).catch(error => console.warn("merp-ui | Localisation des fenêtres RMU", error));
   apply();
@@ -526,61 +505,22 @@ function merpRaceGroup(row) {
  * clavier : aucune option fictive, aucun remplacement d'UUID.
  */
 function groupMerpRaceRows(rows) {
-  const grouped = rows.filter(row => merpRaceGroup(row));
-  if (grouped.length < 2) return rows;
-  const ordered = [
-    ...grouped.filter(row => merpRaceGroup(row) === "common"),
-    ...grouped.filter(row => merpRaceGroup(row) === "restricted")
-  ];
-  let index = 0;
-  return rows.map(row => merpRaceGroup(row) ? ordered[index++] : row);
+  const positions = [], common = [], restricted = [];
+  for (const [position, row] of rows.entries()) {
+    const group = merpRaceGroup(row);
+    if (!group) continue;
+    merpRaceGroupsByUuid.set(row.uuid, group);
+    positions.push(position);
+    (group === "common" ? common : restricted).push(row);
+  }
+  if (positions.length < 2) return rows;
+  const result = rows.slice();
+  const ordered = common.concat(restricted);
+  positions.forEach((position, i) => { result[position] = ordered[i]; });
+  return result;
 }
-/**
- * Ajoute deux titres NON cliquables dans la liste déjà rendue. Aucun élément
- * de race n'est déplacé et aucun handler de sélection RMU n'est intercepté.
- * Un observer peut relancer cette méthode : elle est entièrement idempotente.
- */
-function decorateMerpRaceGroups(root) {
-  if (!root?.classList?.contains("rmu-pick-race-dialog")) return;
-  const list = root.querySelector(".rmu-spec-skill-list");
-  if (!list) return;
-  const activeMerp = !!root.querySelector(
-    '.rmu-pick-filter__chip[data-filter="other"].rmu-pick-filter__chip--active'
-  );
-  const headings = list.querySelectorAll(":scope > .merp-ui-race-section-heading");
-  if (!activeMerp) {
-    for (const heading of headings) heading.remove();
-    return;
-  }
-  const labels = isFrench() ? {
-    common: "Races communes", restricted: "Races restreintes"
-  } : {
-    common: "Common races", restricted: "Restricted races"
-  };
-  const seen = new Set();
-  for (const item of list.querySelectorAll(":scope > .rmu-spec-skill-item[data-uuid]")) {
-    const group = merpRaceGroupsByUuid.get(item.dataset.uuid);
-    if (!group || seen.has(group)) continue;
-    seen.add(group);
-    const prior = item.previousElementSibling;
-    if (prior?.classList.contains("merp-ui-race-section-heading") && prior.dataset.group === group) {
-      if (prior.textContent !== labels[group]) prior.textContent = labels[group];
-      continue;
-    }
-    const heading = document.createElement("div");
-    heading.className = "merp-ui-race-section-heading";
-    heading.dataset.group = group;
-    heading.textContent = labels[group];
-    heading.setAttribute("role", "heading");
-    heading.setAttribute("aria-level", "3");
-    item.before(heading);
-  }
-  // Nettoyage défensif : les titres ne doivent pas persister après un filtrage
-  // ou un rendu différent de RMU.
-  for (const heading of list.querySelectorAll(":scope > .merp-ui-race-section-heading")) {
-    if (!seen.has(heading.dataset.group)) heading.remove();
-  }
-}
+const RACE_LABELS_FR = {common: "Races communes", restricted: "Races restreintes"};
+const RACE_LABELS_EN = {common: "Common races", restricted: "Restricted races"};
 
 function raceSourcePriority(row) {
   const uuid = String(row?.uuid ?? "");
@@ -623,12 +563,7 @@ async function installRacePickerDeduplication() {
         const replacement = originalSelected && dedup.winners.get(raceKey(originalSelected.name));
         if (replacement) this._contextData.selectedUuid = replacement.uuid;
       }
-      const grouped = groupMerpRaceRows(dedup.visible);
-      for (const row of grouped) {
-        const group = merpRaceGroup(row);
-        if (group) merpRaceGroupsByUuid.set(row.uuid, group);
-      }
-      return grouped;
+      return groupMerpRaceRows(dedup.visible);
     };
     patched.__merpUiDedupRaces = true;
     proto._loadRows = patched;
@@ -872,14 +807,20 @@ const merpHumanCultureRegionById = new Map(
 const MERP_CULTURE_DISPLAY_ORDER = MERP_CULTURE_GROUP_ORDER.flatMap(group =>
   group === "race-humans" ? MERP_HUMAN_CULTURE_REGIONS.map(([slug]) => "region-"+slug) : [group]
 );
-function merpCultureDisplayGroup(row) {
-  const race = merpCultureGroup(row);
+const cultureGroupOrder = new Map(MERP_CULTURE_DISPLAY_ORDER.map((group, rank) => [group, rank]));
+function merpCultureDisplayGroup(row, race) {
   if (race !== "race-humans") return race;
   const id = String(row.uuid).split(".").at(-1);
   return merpHumanCultureRegionById.get(id) ?? race;
 }
 
 const merpCultureGroupsByUuid = new Map();
+const CULTURE_LABELS_FR = {...MERP_CULTURE_GROUP_FR};
+const CULTURE_LABELS_EN = {...MERP_CULTURE_GROUP_EN};
+for (const [slug, fr, en] of MERP_HUMAN_CULTURE_REGIONS) {
+  CULTURE_LABELS_FR["region-" + slug] = fr;
+  CULTURE_LABELS_EN["region-" + slug] = en;
+}
 
 /** A bounded race-name fallback for historical Petits-Nains variants.
  * Accept punctuation and accent changes, not generic dwarf/khazad names.
@@ -993,58 +934,16 @@ function merpCultureGroup(row) {
 function compatibleMerpCultureRows(rows, raceKey) {
   if (!Array.isArray(rows) || !MERP_RACE_KEYS.has(raceKey)) return rows;
   const allowed = allowedMerpCultureRaces(raceKey);
-  const relevant = rows.filter(row => allowed.has(merpCultureGroup(row)));
-  // Sort only the already-filtered MERP culture rows; their UUIDs, names,
-  // sources and native click handlers are never modified.
-  relevant.sort((a, b) => {
-    const x = MERP_CULTURE_DISPLAY_ORDER.indexOf(merpCultureDisplayGroup(a));
-    const y = MERP_CULTURE_DISPLAY_ORDER.indexOf(merpCultureDisplayGroup(b));
-    return x - y; // native RMU sorted order remains stable within each group
-  });
-  for (const row of relevant) merpCultureGroupsByUuid.set(row.uuid, merpCultureDisplayGroup(row));
-  return relevant;
-}
-
-/** Add visible section titles WITHOUT adding fake selectable rows. */
-function decorateMerpCultureGroups(root) {
-  if (!root?.classList?.contains("rmu-pick-culture-dialog")) return;
-  const list = root.querySelector(".rmu-spec-skill-list");
-  if (!list) return;
-  const activeMerp = !!root.querySelector(
-    '.rmu-pick-filter__chip[data-filter="custom"].rmu-pick-filter__chip--active'
-  );
-  const headings = list.querySelectorAll(":scope > .merp-ui-culture-section-heading");
-  if (!activeMerp) {
-    for (const heading of headings) heading.remove();
-    return;
+  const relevant = [];
+  for (const row of rows) {
+    const race = merpCultureGroup(row);
+    if (!allowed.has(race)) continue;
+    merpCultureGroupsByUuid.set(row.uuid, merpCultureDisplayGroup(row, race));
+    relevant.push(row);
   }
-  const french = isFrench();
-  const labels = {...(french ? MERP_CULTURE_GROUP_FR : MERP_CULTURE_GROUP_EN),
-    ...Object.fromEntries(MERP_HUMAN_CULTURE_REGIONS.map(([slug, fr, en]) => ["region-"+slug, french ? fr : en]))};
-  const firstRows = new Map();
-  for (const item of list.querySelectorAll(":scope > .rmu-spec-skill-item[data-uuid]")) {
-    const group = merpCultureGroupsByUuid.get(item.dataset.uuid);
-    if (group && !firstRows.has(group)) firstRows.set(group, item);
-  }
-  // Remove stale or misplaced headings. Idempotent under MutationObserver.
-  for (const heading of headings) {
-    if (heading.nextElementSibling !== firstRows.get(heading.dataset.group)) heading.remove();
-  }
-  for (const [group, first] of firstRows) {
-    const previous = first.previousElementSibling;
-    if (previous?.classList?.contains("merp-ui-culture-section-heading") &&
-        previous.dataset.group === group) {
-      if (previous.textContent !== labels[group]) previous.textContent = labels[group];
-      continue;
-    }
-    const heading = document.createElement("div");
-    heading.className = "merp-ui-culture-section-heading";
-    heading.dataset.group = group;
-    heading.textContent = labels[group];
-    heading.setAttribute("role", "heading");
-    heading.setAttribute("aria-level", "3");
-    first.before(heading);
-  }
+  // The stable sort preserves native RMU order within each group.
+  const rank = row => cultureGroupOrder.get(merpCultureGroupsByUuid.get(row.uuid)) ?? -1;
+  return relevant.sort((a, b) => rank(a) - rank(b));
 }
 
 /**

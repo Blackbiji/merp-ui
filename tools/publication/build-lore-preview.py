@@ -4,7 +4,10 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'dist' / 'MERP-UI-2.3.2-Bestiaire-Lore.html'
+VERSION = json.loads((ROOT / 'module.json').read_text(encoding='utf-8'))['version']
+if not re.fullmatch(r'\d+\.\d+\.\d+', VERSION):
+    raise ValueError('The preview requires a numeric module version')
+OUT = ROOT / 'dist' / f'MERP-UI-{VERSION}-Bestiaire-Lore.html'
 OUT.parent.mkdir(exist_ok=True)
 
 PAGE = r"""<!doctype html>
@@ -13,7 +16,7 @@ PAGE = r"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>MERP-ui 2.3.2 · Bestiaire</title>
+<title>MERP-ui __VERSION__ · Bestiaire</title>
 <style>
 :root{
  --pine:#163e33;--forest:#10362c;--moss:#355747;--ink:#232f29;--faint:#5b635a;
@@ -237,7 +240,7 @@ button:disabled{cursor:not-allowed;opacity:.44}
 </style>
 </head>
 <body>
-<noscript><style>#gm,#player{display:none!important}</style><main class="wrap prose" style="padding:2rem 0"><h1>MERP-ui 2.3.2</h1><p>Ouvrez ce fichier hors ligne dans un navigateur avec JavaScript pour préparer et valider les messages.</p><p lang="en">Open this file offline in a browser with JavaScript enabled to review and approve messages.</p></main></noscript>
+<noscript><style>#gm,#player{display:none!important}</style><main class="wrap prose" style="padding:2rem 0"><h1>MERP-ui __VERSION__</h1><p>Ouvrez ce fichier hors ligne dans un navigateur avec JavaScript pour préparer et valider les messages.</p><p lang="en">Open this file offline in a browser with JavaScript enabled to review and approve messages.</p></main></noscript>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
  <symbol id="sendIcon" viewBox="0 0 24 24"><path d="M3 10 21 3l-7 18-3-8zM11 13 21 3"/></symbol>
  <symbol id="stopIcon" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></symbol>
@@ -271,7 +274,7 @@ button:disabled{cursor:not-allowed;opacity:.44}
 </svg>
 <div class="wrap">
 <svg id="seal" aria-hidden="true" viewBox="0 0 76 90"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M38 2Q51 12 72 14V46Q70 70 38 87 6 70 4 46V14Q25 12 38 2Z"/><path fill="none" stroke="currentColor" opacity=".6" d="M38 8Q50 17 66 19V46Q65 66 38 80 11 66 10 46V19Q26 17 38 8Z"/><use href="#paw" x="16" y="20" width="44" height="44"/><path fill="currentColor" d="m38 63 2 4-2 4-2-4Z"/></svg>
-<div><p class="kicker">MERP-ui 2.3.2&nbsp; · &nbsp;<span data-t="tag"></span></p><h1 data-t="title"></h1><p id="intro" data-t="intro"></p></div>
+<div><p class="kicker">MERP-ui __VERSION__&nbsp; · &nbsp;<span data-t="tag"></span></p><h1 data-t="title"></h1><p id="intro" data-t="intro"></p></div>
 <div class="lang" role="group" aria-label="Français / English"><button lang="fr" data-lang="fr">FR</button><button lang="en" data-lang="en">EN</button></div>
 </div>
 </header>
@@ -714,7 +717,7 @@ def build():
     if len(catalogs['bestiary']['scenes'])!=281:
         raise ValueError('Incomplete bestiary')
     packed = json.dumps(catalogs, ensure_ascii=False, separators=(',',':')).replace('<',r'\u003c')
-    output = PAGE.replace('__CORE__',core).replace('__CATALOGS__',packed)
+    output = PAGE.replace('__VERSION__', VERSION).replace('__CORE__',core).replace('__CATALOGS__',packed)
     OUT.write_text(output,encoding='utf-8')
     print(OUT,OUT.stat().st_size)
 

@@ -87,7 +87,11 @@ try {
     let before=null,after=null;
     try {
       origin=new ClassicLevel(original,{...encoding,createIfMissing:false});
-      rebuilt=new ClassicLevel(fresh,{...encoding,createIfMissing:true,writeBufferSize:256*1024});
+      // Neighbouring entries share markup and field names. Group enough of
+      // them in a block to let LevelDB compress the repetition on disk.
+      rebuilt=new ClassicLevel(fresh,{
+        ...encoding,createIfMissing:true,writeBufferSize:256*1024,blockSize:64*1024
+      });
       await origin.open();await rebuilt.open();
       before=await inspect(origin);
       assert(before.entries>0,'Unexpected empty pack '+name);

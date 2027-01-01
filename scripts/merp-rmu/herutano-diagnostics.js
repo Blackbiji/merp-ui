@@ -6,7 +6,7 @@ import { applyHerutanoBasePolicy } from "./herutano-base-policy.js";
 /** Read-only audit: no document creation, deletion, update or official pack edits. */
 export async function auditHerutano(actor = null) {
   const manifest = await loadModuleJson("source/compendiums/content-sync-manifest.json");
-  const catalogue = await loadModuleJson("data/merp-rmu/khazad.json");
+  const catalogue = await loadModuleJson("data/merp-rmu/khazad.json", { readOnly: true });
   const pack = game.packs.get("merp-ui.merp-rmu-spell-lists");
   const index = pack ? [...await pack.getIndex({fields:["system.profession","system.realms","system.listType","flags.merp-ui.key","flags.merp-ui.compendiumSourceKey"]})] : [];
   const world = [...(game.items ?? [])].filter(item => item.type === "spell-list");

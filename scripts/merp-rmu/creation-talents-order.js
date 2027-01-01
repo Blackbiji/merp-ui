@@ -213,7 +213,7 @@ function styleEmptyTalents(section) {
   for (const element of section.querySelectorAll("button")) paint(element, "11px");
 }
 
-function createEmptyTalentsStep(actor) {
+function createEmptyTalentsStep() {
   const copy = creationTalentsCopy();
   const section = document.createElement("section");
   section.className = `rmu-card with-legend ${EMPTY_TALENTS_CLASS}`;
@@ -260,7 +260,7 @@ function createEmptyTalentsStep(actor) {
   return section;
 }
 
-function ensureCreationTalentsStep(root, actor, state) {
+function ensureCreationTalentsStep(root, main, actor, state) {
   const existing = root.querySelector(`.${EMPTY_TALENTS_CLASS}`);
   // Only show the empty placeholder on the actual Talents stage. Remove it
   // on Back/Next and whenever the actor receives a native racial Talent.
@@ -268,24 +268,20 @@ function ensureCreationTalentsStep(root, actor, state) {
     existing?.remove();
     return false;
   }
-  const main = root.querySelector(".rmu-character-creation-main")
-    ?? root.querySelector(".rmu-character-creation")
-    ?? root.querySelector(".window-content");
+  main ??= root.querySelector(".window-content");
   if (!main) return false;
 
   if (findNativeTalentTable(main)) {
     existing?.remove();
     return false;
   }
-  // A partial RMU render can include no creation container. Avoid accidentally
-  // inserting above the Actor header by checking the content hierarchy first.
+  // A partial render may omit the creation container. Never insert above the Actor header.
   if (main.classList.contains("window-content") &&
       !main.querySelector(".rmu-character-creation-main, .rmu-character-creation")) return false;
-
   if (existing && main.contains(existing) &&
       existing.dataset.merpUiContentLanguage === contentLanguage()) return true;
   existing?.remove();
-  const section = createEmptyTalentsStep(actor);
+  const section = createEmptyTalentsStep();
   // Insert at the start of the creation content, not into Foundry's header.
   main.prepend(section);
   return true;
@@ -314,7 +310,7 @@ function enhance(app, html) {
   );
   if (checklist) insertReviewCheckbox(checklist, actor);
   wireNavigation(root, actor);
-  ensureCreationTalentsStep(root, actor, state);
+  ensureCreationTalentsStep(root, creationMain, actor, state);
 }
 
 export function registerCreationTalentsOrder() {

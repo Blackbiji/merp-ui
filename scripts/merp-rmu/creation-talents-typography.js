@@ -62,15 +62,14 @@ export function applyCreationTalentTypography(root, defaultPixels = 16) {
     // more-specific MERP-UI actor selectors regardless of stylesheet order.
     for (const el of table.querySelectorAll("h1,h2,h3,h4,h5,h6,p,li")) {
       if (!el.closest("td,[role='cell']")) continue;
-      const isMainHeading = el.matches("h1");
-      const isHeading = isMainHeading || el.matches("h2,h3,h4,h5,h6");
+      const isHeading = el.matches("h1,h2,h3,h4,h5,h6");
       // In the creation grid the Talent name already has its own column.
       // Keep rich headings compact, at the same size as the instructions,
       // rather than inheriting item-sheet h1/h2 typography.
       el.style.setProperty("font-size", String(base) + "px", "important");
       el.style.setProperty("line-height", isHeading ? "1.28" : "1.35", "important");
       if (isHeading) {
-        el.style.setProperty("margin", isMainHeading ? "3px 0 2px" : "3px 0 2px", "important");
+        el.style.setProperty("margin", "3px 0 2px", "important");
         el.style.setProperty("padding", "0", "important");
       }
     }

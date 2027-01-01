@@ -35,8 +35,8 @@ const PROFESSION_DESCRIPTION_ALIASES = new Map([
   ["drughan", ["Drughân", "Drughan"]]
 ]);
 
-export async function loadProfessionDescriptionData() {
-  return loadModuleJson(PROFESSION_DESCRIPTIONS_PATH);
+export function loadProfessionDescriptionData({ readOnly = false } = {}) {
+  return loadModuleJson(PROFESSION_DESCRIPTIONS_PATH, { readOnly });
 }
 
 export function professionDescriptionDefinitions(descriptionData) {
@@ -72,7 +72,7 @@ export async function forceProfessionDescriptions({ data = null, notify = false 
   if (!game.user?.isGM) return { skipped: true, reason: "not-gm", updated: 0, matched: 0 };
   if (game.system?.id !== "rmu") return { skipped: true, reason: "wrong-system", updated: 0, matched: 0 };
 
-  const descriptionData = await loadProfessionDescriptionData();
+  const descriptionData = await loadProfessionDescriptionData({ readOnly: true });
   const definitions = professionDescriptionDefinitions(descriptionData);
   let updated = 0;
   let matched = 0;
@@ -163,7 +163,7 @@ export function findManagedProfessionCandidates(key, expectedName = null) {
 export async function forceProfessionChassis({ data = null, notify = false, includeEmbedded = true } = {}) {
   if (!game.user?.isGM) return { skipped: true, reason: "not-gm", updated: 0, matched: 0, expected: 20 };
   if (game.system?.id !== "rmu") return { skipped: true, reason: "wrong-system", updated: 0, matched: 0, expected: 20 };
-  const sourceData = data ?? await loadMerpRmuData();
+  const sourceData = data ?? await loadMerpRmuData({ readOnly: true });
   const definitions = [];
 
   for (const def of (sourceData.items ?? []).filter((entry) => entry?.document?.type === "profession")) {

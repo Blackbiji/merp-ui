@@ -171,7 +171,7 @@ export async function synchronizeNativeHybridSpellLists({
       return report;
     }
     let data;
-    try { data = await loadMerpRmuData(); }
+    try { data = await loadMerpRmuData({ readOnly: true }); }
     catch (error) {
       report.errors.push(`Unable to load hybrid definitions: ${error.message}`);
       return report;
